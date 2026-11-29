@@ -1,1 +1,3 @@
 build_assets.py
+make_og.py
+deploy.sh
