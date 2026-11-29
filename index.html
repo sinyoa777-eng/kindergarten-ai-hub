@@ -72,6 +72,7 @@
   .nav a:hover{border-color:var(--peach-deep); color:var(--ink)}
   .topbar .btn{font-size:13.5px; padding:9px 16px}
   @media (max-width:860px){ .nav{display:none} }
+  @media (max-width:460px){ .brand small{display:none} .brand{font-size:19px} }
 
   /* ── 버튼 ──────────────────────────────── */
   .btn{
@@ -104,7 +105,7 @@
   .hero h1{
     font-size:clamp(34px,5.4vw,58px); line-height:1.24; margin:20px auto 0; max-width:16em; color:#463A31;
   }
-  .hero h1 .mark{position:relative; display:inline-block; color:var(--green)}
+  .hero h1 .mark{position:relative; display:inline-block; color:var(--green); white-space:nowrap}
   .hero h1 .mark svg{position:absolute; left:0; right:0; bottom:-10px; width:100%; height:14px}
   .hero p.lead{margin:22px auto 0; max-width:33em; font-size:17px; color:var(--ink-soft)}
   .hero .cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:30px 0 0}
@@ -367,7 +368,7 @@
       <div class="deco d5" aria-hidden="true"><img src="assets/sticker-05-bunting.png" alt=""></div>
 
       <span class="badge"><span class="dot"></span>2026 개정 누리과정 반영 · 설치 없이 바로</span>
-      <h1>선생님의 <span class="mark">퇴근을 앞당기는<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c34-6 68-7 100-4 30 3 64 2 94-4" fill="none" stroke="#F6B99A" stroke-width="5" stroke-linecap="round"/></svg></span><br>업무 도구 4종</h1>
+      <h1>선생님의 퇴근을<br>앞당기는 <span class="mark">업무 도구 4종<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c34-6 68-7 100-4 30 3 64 2 94-4" fill="none" stroke="#F6B99A" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
       <p class="lead">학부모 답장부터 생기부·활동지·얼굴 합성까지, 브라우저만 열면 바로 써요.<br>회원가입도, 설치도, 결제도 없이 먼저 체험해 보세요.</p>
       <div class="cta">
         <a class="btn" href="#apps">무료로 바로 써보기 ↓</a>
@@ -572,7 +573,7 @@
           <div class="price"><b>19,900</b><span>원 · 1인</span></div>
           <ul>
             <li><span class="ck">✓</span>앱 4종 전부 (AI 비서·생기부·얼굴합성·활동지)</li>
-            <li><span class="ck">✓</span>2026 개정 누리과정 기준 계속 업데이트</li>
+            <li><span class="ck">✓</span>2026 개정 누리과정 기준 문구·도안</li>
             <li><span class="ck">✓</span>새로 추가되는 도안·기능 포함</li>
             <li><span class="ck">✓</span>도안 키트 정식 원본 파일 안내</li>
           </ul>
@@ -586,7 +587,7 @@
           <ul>
             <li><span class="ck">✓</span>개인 패스 혜택을 3~5명이 함께</li>
             <li><span class="ck">✓</span>원 단위로 한 번에 결제·안내</li>
-            <li><span class="ck">✓</span>앱 4종 + 도안 키트 업데이트 포함</li>
+            <li><span class="ck">✓</span>도안 키트 원본 파일 안내 포함</li>
             <li><span class="ck">✓</span>6인 이상·원 전체 도입은 메일로 문의</li>
           </ul>
           <button class="btn btn-ghost btn-block" type="button" data-buy="team">49,000원 묶음 패스</button>
@@ -650,7 +651,7 @@
       <div class="faq reveal">
         <details>
           <summary>앱은 진짜 무료예요?</summary>
-          <p>네, 4가지 앱 모두 링크를 누르면 설치·가입 없이 바로 열리고 그대로 써볼 수 있어요. 이용권은 앱 4종을 계속 쓰면서 업데이트와 도안 원본까지 받는 패스예요.</p>
+          <p>네, 4가지 앱 모두 링크를 누르면 설치·가입 없이 바로 열리고 그대로 써볼 수 있어요. 이용권은 앱 4종 정식 이용 안내와 도안 원본을 함께 받는 패스예요.</p>
         </details>
         <details>
           <summary>아이 이름이나 반 정보가 어디로 가나요?</summary>
@@ -709,7 +710,7 @@
     <span class="kicker">카카오페이 송금으로 결제</span>
     <h3 id="buyTitle">교사 개인 올인원 패스</h3>
     <div class="priceline"><b id="buyPrice">19,900</b><span id="buyUnit">원</span></div>
-    <p class="incl" id="buyIncl">앱 4종 전부 + 2026 개정 누리과정 업데이트 + 도안 키트 원본 안내</p>
+    <p class="incl" id="buyIncl">앱 4종 전부 + 2026 개정 누리과정 반영 + 도안 키트 원본 안내</p>
 
     <a class="btn btn-kakao s1" id="kakaoBtn" href="https://qr.kakaopay.com/Ej8mc5Np7" target="_blank" rel="noopener">
       <span aria-hidden="true">💛</span> <span id="kakaoLabel">카카오페이로 19,900원 송금하기</span>
@@ -741,8 +742,8 @@
 (function(){
   "use strict";
   var DATA = {
-    solo: {name:"교사 개인 올인원 패스", price:"19,900", unit:"원 · 1인", incl:"앱 4종 전부 + 2026 개정 누리과정 업데이트 + 도안 키트 원본 안내"},
-    team: {name:"어린이집·유치원 묶음 패스", price:"49,000", unit:"원 · 3~5인", incl:"앱 4종 + 도안 키트 업데이트 · 같은 원 선생님 3~5명이 함께 사용"},
+    solo: {name:"교사 개인 올인원 패스", price:"19,900", unit:"원 · 1인", incl:"앱 4종 전부 + 2026 개정 누리과정 반영 + 도안 키트 원본 안내"},
+    team: {name:"어린이집·유치원 묶음 패스", price:"49,000", unit:"원 · 3~5인", incl:"앱 4종 + 도안 키트 원본 · 같은 원 선생님 3~5명이 함께 사용"},
     kit:  {name:"놀이이야기·졸업영상 도안 키트", price:"14,900", unit:"원 · 원본 파일", incl:"A4 2종 + SNS 카드 4종 + 졸업영상 도안 6종 + 투명 스티커 10종 (PNG·SVG)"}
   };
   var KAKAO = "https://qr.kakaopay.com/Ej8mc5Np7";
