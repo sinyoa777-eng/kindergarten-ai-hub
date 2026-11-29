@@ -20,4 +20,4 @@ done
 echo "--- key strings on the landing page"
 curl -s "$BASE/" | grep -o -e "업무 도구 4종" -e "2026 개정 누리과정" -e "qr.kakaopay.com/Ej8mc5Np7" -e "sinyoa777@gmail.com" | sort | uniq -c
 echo "--- 2019 leftovers on the site"
-curl -rs "$BASE/" | grep -c "2019" || true
+curl -s "$BASE/" | grep -c "2019" || true
