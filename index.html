@@ -844,7 +844,7 @@
   });
   function closeLb(){
     lb.classList.remove("open");
-    lbImg.src = "";
+    lbImg.removeAttribute("src");
     document.body.style.overflow = "";
   }
   lb.addEventListener("click", function(e){ if (e.target !== lbImg) closeLb(); });
