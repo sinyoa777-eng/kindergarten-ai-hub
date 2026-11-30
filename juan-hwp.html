@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>윤아쌤 · 주간교육계획안(주안) 한글파일 생성기</title>
+<meta name="description" content="기존 주안 사진을 올리고 이번 주 놀이 방향성만 적으면, 2026 개정 누리과정에 맞춘 주간교육계획안을 진짜 한글파일(.hwpx)로 만들어 드려요. 설치 없이 무료, 사진은 기기 안에서만.">
+<meta name="theme-color" content="#FFFBF4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="윤아쌤 · 주안 한글파일 생성기">
+<meta property="og:description" content="주안 사진 + 방향성 한 줄 → 한글(.hwpx) 파일로 뚝딱. 2026 개정 누리과정 반영.">
+<meta property="og:url" content="https://sinyoa777-eng.github.io/kindergarten-ai-hub/juan-hwp.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8C%B7%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+  :root{
+    --cream:#FFFBF4; --paper:#FFFFFF;
+    --peach:#FFE3D2; --peach-2:#FFD2BC; --peach-deep:#F0A183; --coral:#E9835F;
+    --lilac:#EDE3FA; --lilac-2:#DDCCF5; --lilac-deep:#AD8BDE;
+    --mint:#DFF3E8; --mint-2:#C8EADB; --mint-deep:#6FBFA2;
+    --butter:#FFF4C9; --butter-deep:#E8CF7A;
+    --ink:#4A4038; --ink-soft:#6D6157; --muted:#9A8E83;
+    --line:#F1E5D6; --line-2:#E6D6C3;
+    --r-xl:30px; --r:22px; --r-sm:14px;
+    --shadow:0 14px 34px rgba(198,166,132,.16);
+    --shadow-sm:0 6px 18px rgba(198,166,132,.14);
+    --font-title:"Jua","Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --font-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.7;
+    background:
+      radial-gradient(900px 520px at 6% -8%, #FFEBDC 0%, rgba(255,235,220,0) 60%),
+      radial-gradient(760px 480px at 100% 2%, #F0E6FC 0%, rgba(240,230,252,0) 58%),
+      radial-gradient(700px 520px at 50% 108%, #E4F5ED 0%, rgba(228,245,237,0) 60%),
+      var(--cream);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#FCD9C6}
+  h1,h2,h3,h4,button,.btn{font-family:var(--font-title); font-weight:400; letter-spacing:-.01em}
+  h2{font-size:21px; margin:0 0 4px; display:flex; align-items:center; gap:9px}
+  p{margin:0}
+  button{font-family:var(--font-title); cursor:pointer; border:0; background:none; color:inherit}
+  input,select,textarea{font-family:var(--font-body); font-size:15px; color:var(--ink); width:100%;
+    border:1.5px solid var(--line-2); background:#FFFDFA; border-radius:var(--r-sm); padding:11px 13px;
+    outline:none; transition:border-color .18s, box-shadow .18s, background .18s; -webkit-appearance:none; appearance:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--peach-deep); box-shadow:0 0 0 4px rgba(240,161,131,.16); background:#fff}
+  textarea{resize:vertical; line-height:1.65; min-height:64px}
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23A99786' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center; padding-right:36px}
+
+  /* ---------- 상단 ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    max-width:1140px; margin:22px auto 0; padding:34px 26px 30px;
+    border-radius:var(--r-xl);
+    background:linear-gradient(135deg,#FFF3E6 0%,#FCEBFA 48%,#E9F6EF 100%);
+    border:1.5px solid #FBEEDF; box-shadow:var(--shadow);
+    text-align:center;
+  }
+  .hero::before,.hero::after{content:""; position:absolute; border-radius:50%; opacity:.55; pointer-events:none}
+  .hero::before{width:180px;height:180px; right:-50px; top:-60px; background:radial-gradient(circle at 30% 30%,#FFD9C4,#FFEBDD 70%)}
+  .hero::after{width:150px;height:150px; left:-46px; bottom:-58px; background:radial-gradient(circle at 60% 40%,#D9EFE4,#EFFAF4 70%)}
+  .brand{
+    display:inline-flex; align-items:center; gap:8px; padding:6px 16px 6px 12px; margin-bottom:12px;
+    background:#fff; border-radius:999px; box-shadow:var(--shadow-sm); font-family:var(--font-title);
+    font-size:15px; color:#7A6455; position:relative; z-index:1;
+  }
+  .brand span{font-size:19px}
+  .hero h1{position:relative; z-index:1; font-size:clamp(26px,4.6vw,40px); line-height:1.32; margin:0 0 10px; color:#4A3B31}
+  .hero h1 b{color:var(--coral)}
+  .hero .sub{position:relative; z-index:1; color:var(--ink-soft); font-size:15.5px; max-width:640px; margin:0 auto}
+  .tags{position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin-top:16px}
+  .tags span{font-size:12.5px; padding:5px 12px; border-radius:999px; background:#fff; border:1px solid #F5E7D8; color:#8A7767}
+
+  /* ---------- 레이아웃 ---------- */
+  .wrap{max-width:1140px; margin:0 auto; padding:20px 18px 90px}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start}
+  .card{
+    background:#fff; border-radius:var(--r); border:1.5px solid #F7EBDD; box-shadow:var(--shadow);
+    padding:22px 22px 24px; margin-bottom:18px; position:relative;
+  }
+  .card.soft{background:linear-gradient(180deg,#FFFDF9,#FFF8F0)}
+  .step{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; flex:0 0 30px;
+    border-radius:11px; font-size:15px; background:var(--peach); color:#9B5B3E; box-shadow:inset 0 -2px 0 rgba(0,0,0,.04)}
+  .card:nth-of-type(2) .step{background:var(--lilac); color:#6B4E96}
+  .card:nth-of-type(3) .step{background:var(--mint); color:#2F7561}
+  .card.soft .step{background:var(--butter); color:#8A6B2A}
+  .card-head{display:flex; align-items:center; gap:11px; margin-bottom:3px}
+  .card-sub{color:var(--muted); font-size:13.5px; margin:0 0 16px; padding-left:41px}
+
+  .field{display:block; margin-bottom:13px}
+  .field > span{display:block; font-size:13.5px; color:#7E6F63; margin-bottom:6px; font-weight:400}
+  .field > span em{font-style:normal; color:var(--muted); font-size:12.5px}
+  .field-grid{display:grid; grid-template-columns:1fr 1fr; gap:13px}
+  .hint{font-size:12.8px; color:var(--muted); margin-top:-4px}
+  .hint b{color:#8A6A4E; font-weight:400}
+
+  /* ---------- 칩 ---------- */
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    padding:8px 14px; border-radius:999px; font-size:14px; background:#FFF9F1; border:1.5px solid var(--line-2);
+    color:#7E6F63; transition:transform .12s, background .16s, border-color .16s, color .16s; font-family:var(--font-title);
+  }
+  .chip:hover{transform:translateY(-1px)}
+  .chip.on{background:var(--peach); border-color:var(--peach-deep); color:#8A4A2C; box-shadow:0 4px 12px rgba(240,161,131,.24)}
+  .chips.purple .chip.on{background:var(--lilac); border-color:var(--lilac-deep); color:#5B4380; box-shadow:0 4px 12px rgba(173,139,222,.22)}
+  .chips.mint .chip.on{background:var(--mint); border-color:var(--mint-deep); color:#2C6E5A; box-shadow:0 4px 12px rgba(111,191,162,.22)}
+  .chips.areas .chip{font-size:12.6px; padding:6px 11px; cursor:pointer; background:#FBF7FF; border-color:#EDE2FA; color:#8877A3}
+  .chips.areas .chip.on{background:var(--lilac); border-color:var(--lilac-deep); color:#5B4380; box-shadow:0 4px 12px rgba(173,139,222,.2)}
+
+  /* ---------- 사진 업로드 ---------- */
+  .drop{
+    border:2.5px dashed var(--peach-2); border-radius:var(--r); background:linear-gradient(180deg,#FFFAF4,#FFF5EC);
+    padding:26px 18px; text-align:center; cursor:pointer; transition:background .18s, border-color .18s, transform .12s;
+  }
+  .drop:hover{background:#FFF3E7; border-color:var(--peach-deep)}
+  .drop.over{background:#FFEEDF; border-color:var(--peach-deep); transform:scale(1.005)}
+  .drop .emoji{font-size:33px; line-height:1}
+  .drop p{margin:8px 0 3px; font-size:15px; color:#7C6A5C}
+  .drop p b{color:#9B5B3E; font-family:var(--font-title); font-weight:400}
+  .drop .mini{font-size:12.4px; color:var(--muted)}
+
+  .preview-wrap{margin-top:14px}
+  .preview{
+    position:relative; width:100%; height:300px; background:#FBF7F1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23EADCCB'/%3E%3C/svg%3E");
+    border-radius:var(--r-sm); overflow:hidden; touch-action:none; cursor:grab; border:1px solid var(--line-2);
+  }
+  .preview.grabbing{cursor:grabbing}
+  .preview img{position:absolute; left:50%; top:50%; transform-origin:center; max-width:none; user-select:none; -webkit-user-drag:none; will-change:transform}
+  .zoom-bar{display:flex; align-items:center; gap:7px; margin-top:9px; flex-wrap:wrap}
+  .zoom-bar button{background:#FFF6EC; border:1.5px solid var(--line-2); color:#7E6F63; border-radius:10px; padding:5px 11px; font-size:13px}
+  .zoom-bar button:hover{background:#FFEEDF}
+  .zoom-val{font-size:12.5px; color:var(--muted); min-width:44px; text-align:center}
+  .zoom-bar .spacer{flex:1}
+  .danger{color:#C4644C !important; border-color:#F3D3C9 !important; background:#FFF4F1 !important}
+  .thumbs{display:flex; gap:9px; overflow-x:auto; padding:11px 2px 3px}
+  .thumb{position:relative; flex:0 0 74px; height:74px; border-radius:12px; overflow:hidden; border:2.5px solid transparent; background:#fff; box-shadow:var(--shadow-sm); cursor:pointer}
+  .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .thumb.on{border-color:var(--peach-deep)}
+  .thumb .x{position:absolute; top:2px; right:2px; width:20px; height:20px; border-radius:50%; background:rgba(74,64,56,.62); color:#fff; font-size:12px; line-height:20px; text-align:center; padding:0; font-family:var(--font-body)}
+  .hidden{display:none !important}
+
+  /* ---------- 만들기 ---------- */
+  .genbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:2px 0 16px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 22px; border-radius:16px;
+    font-size:16px; transition:transform .12s, box-shadow .16s, background .16s; border:1.5px solid transparent; white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px) scale(.995)}
+  .btn.primary{background:linear-gradient(135deg,#F7A987,#EA8763); color:#fff; box-shadow:0 10px 24px rgba(233,131,95,.30)}
+  .btn.primary:hover{box-shadow:0 14px 30px rgba(233,131,95,.38)}
+  .btn.primary:disabled{background:#F0D9CE; color:#fff; box-shadow:none; cursor:default}
+  .btn.soft{background:#FFF3E7; color:#8A5B40; border-color:#F7DCC7}
+  .btn.soft:hover{background:#FFEAD8}
+  .btn.ghost{background:#fff; color:#8A7767; border-color:var(--line-2)}
+  .btn.ghost:hover{background:#FFFBF5}
+  .btn.big{font-size:17px; padding:16px 26px; border-radius:18px}
+  .btn.full{width:100%}
+  .grow{flex:1}
+
+  /* ---------- 결과 표 ---------- */
+  .paper-shell{background:linear-gradient(180deg,#FFF7EC,#FFFDF9); border-radius:var(--r); padding:14px; border:1.5px solid #F7EADB}
+  .paper{background:#fff; border-radius:14px; box-shadow:0 8px 24px rgba(190,160,130,.14); padding:22px 20px 18px; overflow-x:auto}
+  .paper-inner{min-width:820px}
+  .doc-title{font-family:var(--font-title); font-size:23px; text-align:center; color:#4A3F35; margin-bottom:3px}
+  .doc-sub{text-align:center; font-size:12.5px; color:#7E6F63; margin-bottom:10px}
+  .doc-info{font-size:12.5px; color:#5F544A; margin:0 0 3px}
+  .doc-info .k{color:#9B7E66}
+  .tbl{width:100%; border-collapse:collapse; table-layout:fixed; background:#fff; margin-top:9px}
+  .tbl th,.tbl td{border:1px solid #D9C6B4; padding:0; vertical-align:top; font-size:12.6px; line-height:1.55}
+  .tbl thead th{background:#FDEBDD; color:#6B4F3C; font-family:var(--font-title); font-weight:400; text-align:center; padding:7px 4px; vertical-align:middle}
+  .tbl thead th .d{display:block; font-size:11px; color:#A08571; font-family:var(--font-body)}
+  .tbl tbody th{background:#F3EAFB; color:#5B4A6B; font-family:var(--font-title); font-weight:400; text-align:center; vertical-align:middle; padding:8px 5px; font-size:12.4px}
+  .tbl td{padding:7px 8px; white-space:pre-wrap; word-break:break-word; min-height:34px}
+  .tbl td:focus{outline:2.5px solid #F7C9B4; outline-offset:-2px; background:#FFFCF8}
+  .tbl tbody tr:nth-child(7) td{background:#FFFDF6}
+  .doc-foot{font-size:11px; color:#9A8E83; margin-top:9px; display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between}
+  .edit-note{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); margin:0 0 10px}
+  .edit-note b{font-weight:400; color:#8A6A4E}
+
+  /* ---------- 저장 ---------- */
+  .export{display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:space-between}
+  .export .txt{flex:1 1 320px}
+  .filename{font-size:12.8px; color:var(--muted); margin-top:5px; word-break:break-all}
+  .filename b{color:#7A6455; font-weight:400}
+  .export-btns{display:flex; gap:10px; flex-wrap:wrap}
+  .trust{display:flex; gap:7px; flex-wrap:wrap; margin-top:14px}
+  .trust span{font-size:12px; color:#8A7767; background:#FBF7F1; border:1px solid #F2E7D9; border-radius:999px; padding:5px 11px}
+
+  .tips{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:6px}
+  .tip{background:#fff; border:1.5px solid #F7EBDD; border-radius:var(--r-sm); padding:14px 15px; box-shadow:var(--shadow-sm)}
+  .tip b{display:block; font-family:var(--font-title); font-weight:400; color:#7A6455; font-size:14px; margin-bottom:2px}
+  .tip span{font-size:12.8px; color:var(--muted)}
+
+  footer{max-width:1140px; margin:0 auto; padding:8px 18px 40px; text-align:center; color:var(--muted); font-size:12.8px}
+  footer a{color:#A9749B; text-decoration:none; border-bottom:1px dashed #DCC7E2; padding-bottom:1px}
+  footer .badge{display:inline-flex; align-items:center; gap:7px; background:#fff; border:1.5px solid #F3E6F6; border-radius:999px; padding:7px 15px; margin-bottom:10px; color:#7A6455; font-family:var(--font-title); font-size:13.5px; box-shadow:var(--shadow-sm)}
+
+  /* ---------- 토스트 ---------- */
+  #toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,26px); opacity:0; pointer-events:none;
+    background:#4A4038; color:#fff; font-size:14px; padding:12px 20px; border-radius:999px; z-index:80;
+    box-shadow:0 12px 30px rgba(74,64,56,.28); transition:opacity .22s, transform .22s; max-width:88vw; text-align:center}
+  #toast.show{opacity:.96; transform:translate(-50%,0)}
+  #toast.ok{background:#3F7A63}
+  #toast.err{background:#B4583F}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .tips{grid-template-columns:1fr}
+    .field-grid{grid-template-columns:1fr 1fr}
+    .hero{margin:12px 12px 0; padding:26px 18px 24px; border-radius:24px}
+    .wrap{padding:16px 12px 70px}
+    .card{padding:18px 16px 20px}
+    .card-sub{padding-left:0}
+    .preview{height:240px}
+  }
+  @media (max-width:520px){
+    .field-grid{grid-template-columns:1fr}
+    .hero .sub br.m{display:none}
+    .btn{padding:12px 16px; font-size:15px}
+    .export-btns{width:100%}
+    .export-btns .btn{flex:1 1 100%}
+    .doc-title{font-size:19px}
+  }
+
+  @media print{
+    @page{size:A4 landscape; margin:8mm}
+    body{background:#fff}
+    .hero,.no-print,footer,#toast{display:none !important}
+    .wrap{padding:0; max-width:none}
+    .card{border:0; box-shadow:none; padding:0; margin:0}
+    .card.result .paper-shell{margin-top:0}
+    .paper-shell{background:#fff; padding:0; border:0}
+    .paper{box-shadow:none; padding:0; overflow:visible}
+    .paper-inner{min-width:0}
+    .tbl th,.tbl td{font-size:9.6pt; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .doc-title{font-size:17pt}
+    .doc-sub,.doc-info,.doc-foot{font-size:8.4pt}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand"><span>🌷</span> 윤아쌤</div>
+  <h1>주간교육계획안(주안)<br><b>한글파일</b> 생성기</h1>
+  <p class="sub">기존 주안 사진을 올리고 이번 주 방향성만 적으면,<br class="m"> 2026 개정 누리과정에 맞춘 주안을 진짜 한글파일(.hwpx)로 만들어 드려요.</p>
+  <div class="tags"><span>설치 없이 무료</span><span>사진은 기기 안에서만</span><span>한글 2014 이상에서 열려요</span></div>
+</header>
+
+<main class="wrap">
+
+  <div class="grid">
+    <section class="card">
+      <div class="card-head"><span class="step">1</span><h2>우리 반 정보</h2></div>
+      <p class="card-sub">제목과 파일 이름에 그대로 들어가요. 언제든 고칠 수 있어요.</p>
+      <div class="field-grid">
+        <label class="field"><span>유치원·어린이집 이름</span>
+          <input id="kgName" type="text" placeholder="예) 해님유치원" autocomplete="off">
+        </label>
+        <label class="field"><span>반 이름</span>
+          <input id="clsName" type="text" placeholder="예) 해님반" autocomplete="off">
+        </label>
+        <label class="field"><span>대상 연령</span>
+          <select id="ageSel">
+            <option>만 3세</option>
+            <option selected>만 4세</option>
+            <option>만 5세</option>
+            <option>혼합반</option>
+          </select>
+        </label>
+        <label class="field"><span>이번 주 월요일</span>
+          <input id="weekStart" type="date">
+        </label>
+      </div>
+      <label class="field"><span>주차 표기</span>
+        <input id="weekLabel" type="text" placeholder="예) 12월 1주" autocomplete="off">
+      </label>
+      <p class="hint" id="weekInfo"></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><span class="step">2</span><h2>기존 주안 사진</h2></div>
+      <p class="card-sub">지금 쓰는 주안을 올려두면 옆에 두고 참고해 만들 수 있어요. (선택)</p>
+
+      <div class="drop" id="drop">
+        <div class="emoji">🖼️</div>
+        <p><b>사진을 끌어다 놓거나</b> 눌러서 올려주세요</p>
+        <span class="mini">PNG · JPG · WebP / 여러 장 가능 / 서버로 보내지 않아요</span>
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/*" multiple hidden>
+      </div>
+
+      <div class="preview-wrap hidden" id="previewWrap">
+        <div class="preview" id="preview"><img id="previewImg" alt="업로드한 주안 미리보기"></div>
+        <div class="zoom-bar">
+          <button type="button" data-zoom="out" aria-label="축소">－</button>
+          <button type="button" data-zoom="reset">맞춤</button>
+          <button type="button" data-zoom="in" aria-label="확대">＋</button>
+          <span class="zoom-val" id="zoomVal">100%</span>
+          <span class="spacer"></span>
+          <button type="button" id="addMore">＋ 사진 추가</button>
+          <button type="button" id="clearImgs" class="danger">모두 지우기</button>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+
+      <label class="field" style="margin-top:14px"><span>사진에서 참고할 점 <em>(선택)</em></span>
+        <textarea id="imgNote" rows="2" placeholder="예) 겨울·눈 놀이 위주 / 바깥놀이 비중 높게 / 금요일은 요리 활동"></textarea>
+      </label>
+    </section>
+  </div>
+
+  <section class="card soft">
+    <div class="card-head"><span class="step">3</span><h2>이번 주 방향성</h2></div>
+    <p class="card-sub">한 줄만 적어도 좋아요. 많이 적을수록 아이들 반에 더 가까워져요.</p>
+
+    <label class="field"><span>생활주제</span>
+      <input id="themeInput" type="text" placeholder="예) 겨울" autocomplete="off">
+    </label>
+    <div class="chips" id="themeChips" style="margin:-6px 0 14px"></div>
+
+    <label class="field"><span>이번 주 놀이 방향성</span>
+      <textarea id="direction" rows="3" placeholder="예) 눈과 얼음을 직접 만지고 관찰하며 겨울의 변화를 느껴보도록 해요. 친구와 함께하는 놀이를 넉넉히 넣어주세요."></textarea>
+    </label>
+
+    <div class="field"><span>핵심 경험 <em>(여러 개 고를 수 있어요)</em></span>
+      <div class="chips purple" id="expChips"></div>
+    </div>
+
+    <div class="field"><span>강조하고 싶은 활동</span>
+      <div class="chips mint" id="hlChips"></div>
+    </div>
+
+    <div class="field" style="margin-bottom:0"><span>2026 개정 누리과정 5개 영역 <em>(이번 주 중점 영역을 골라도 좋아요)</em></span>
+      <div class="chips areas" id="areaChips"></div>
+    </div>
+  </section>
+
+  <section class="card result" id="resultCard">
+    <div class="genbar no-print">
+      <button type="button" class="btn primary" id="btnGen">✨ 주안 초안 만들기</button>
+      <button type="button" class="btn soft" id="btnVary">🎲 다른 버전으로</button>
+      <button type="button" class="btn ghost" id="btnClear">표 비우기</button>
+      <span class="grow"></span>
+      <span class="hint" id="genHint">버튼을 누르면 아래 표가 채워져요</span>
+    </div>
+
+    <p class="edit-note no-print">✏️ <span><b>표의 칸을 눌러 바로 고칠 수 있어요.</b> 고친 내용 그대로 한글파일이 만들어져요. <span style="opacity:.8">(휴대폰에서는 표를 옆으로 밀어서 볼 수 있어요)</span></span></p>
+
+    <div class="paper-shell">
+      <div class="paper">
+        <div class="paper-inner" id="paperInner">
+          <div class="doc-title" id="docTitle">해님유치원 해님반 주간교육계획안</div>
+          <div class="doc-sub" id="docSub">해님유치원 · 해님반 · 만 4세 · 2026학년도 12월 1주</div>
+          <p class="doc-info" id="docInfo">생활주제: <span id="docTheme">겨울</span> · 기간: <span id="docPeriod">2026.12.01.(월) ~ 12.05.(금)</span></p>
+          <p class="doc-info" id="docDir"></p>
+          <table class="tbl" id="tbl">
+            <colgroup><col style="width:96px"><col><col><col><col><col></colgroup>
+            <thead><tr id="theadRow"><th>구분</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+          <div class="doc-foot">
+            <span id="docArea">2026 개정 누리과정 5개 영역 · 신체운동·건강 / 의사소통 / 사회관계 / 예술경험 / 자연탐구</span>
+            <span>윤아쌤 · 주간교육계획안 생성기</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hint no-print" style="margin-top:10px">💡 빈 칸은 그대로 비워서 한글파일로 저장돼요. 표가 길어지면 한글에서 행 높이를 늘려 쓰세요.</p>
+  </section>
+
+  <section class="card no-print">
+    <div class="card-head"><span class="step">4</span><h2>한글파일로 저장</h2></div>
+    <p class="card-sub">표를 다 고쳤으면 아래 버튼을 눌러 주세요. 파일은 내 기기로 바로 내려받아져요.</p>
+    <div class="export">
+      <div class="txt">
+        <p class="filename">저장될 파일 이름: <b id="fileName">해님유치원_해님반_12월1주_주간교육계획안.hwpx</b></p>
+        <div class="trust">
+          <span>📄 진짜 한글파일(.hwpx)</span>
+          <span>🔒 사진·내용은 서버로 가지 않아요</span>
+          <span>🖨️ A4 가로 인쇄 지원</span>
+        </div>
+      </div>
+      <div class="export-btns">
+        <button type="button" class="btn primary big" id="btnHwpx">⬇ 한글파일(.hwpx) 다운로드</button>
+        <button type="button" class="btn soft" id="btnPrint">🖨️ A4 인쇄 / PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="tips no-print">
+    <div class="tip"><b>① 사진은 보기용</b><span>올린 주안 사진은 참고용이에요. 문서에 사진이 들어가지는 않아요.</span></div>
+    <div class="tip"><b>② 방향성은 자유롭게</b><span>“바깥놀이 많이”, “요리 활동 넣어줘”처럼 편하게 적어 주세요.</span></div>
+    <div class="tip"><b>③ 한글에서 마지막 다듬기</b><span>받은 .hwpx를 한글에서 열어 글꼴·줄 간격만 다듬으면 끝!</span></div>
+  </div>
+</main>
+
+<footer>
+  <div class="badge">🌷 윤아쌤 · 선생님의 저녁을 돌려드려요</div>
+  <p>다른 선생님 도구들도 함께 써보세요 · <a href="https://sinyoa777-eng.github.io/kindergarten-ai-hub/">유치원 AI 도구 모음</a></p>
+  <p style="margin-top:6px; opacity:.75">2026 개정 누리과정 기준 · 만든 파일은 내 컴퓨터에만 저장됩니다</p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   윤아쌤 · 주안 한글파일 생성기 — 주안 내용 엔진
+   2026 개정 누리과정 5개 영역 기반
+   ============================================================ */
+var YOONA_ENGINE = (function () {
+  'use strict';
+
+  var AREAS = ['신체운동·건강', '의사소통', '사회관계', '예술경험', '자연탐구'];
+  var DAYS = ['월', '화', '수', '목', '금'];
+
+  var ROWS = [
+    { key: 'arrival', label: '등원 및 맞이', area: '사회관계' },
+    { key: 'indoor', label: '실내놀이', area: '예술경험' },
+    { key: 'outdoor', label: '바깥놀이', area: '신체운동·건강' },
+    { key: 'talk', label: '이야기나누기·대소집단', area: '의사소통' },
+    { key: 'safety', label: '안전·기본생활', area: '신체운동·건강' },
+    { key: 'home', label: '가정연계', area: '사회관계' },
+    { key: 'prep', label: '준비물', area: '' }
+  ];
+
+  /* ---------- 놀이 주제별 활동 자료 ---------- */
+  var THEMES = {
+    '겨울': {
+      aliases: ['겨울', '눈', '크리스마스', '성탄', '겨울잠', '장갑', '목도리', '겨울방학'],
+      subs: ['겨울이 왔어요', '눈과 얼음 탐색', '따뜻한 겨울나기', '즐거운 겨울 맞이'],
+      arrival: [
+        '따뜻한 손 인사 나누고 날씨 그림판에 표시하기',
+        '겨울 옷 스스로 벗어 바르게 걸어두기',
+        '기분 카드 골라 친구에게 먼저 인사하기',
+        '등원길에 본 겨울 풍경 이야기하기',
+        '손 비비며 “따뜻해졌다!” 인사 놀이'
+      ],
+      indoor: [
+        '색한지 눈 결정 오려 붙이기',
+        '겨울 옷 입히기 인형 놀이',
+        '목도리·장갑 짝 찾기 놀이',
+        '블록으로 따뜻한 겨울 집 짓기',
+        '겨울 그림책 장면 그리기'
+      ],
+      outdoor: [
+        '눈밭 산책하며 발자국 관찰하기',
+        '얼음 조각 만져보고 녹는 모습 보기',
+        '입김 불어 하얀 김 관찰하기',
+        '겨울나무 겨울눈 관찰하기',
+        '몸을 크게 움직이며 따뜻해지기'
+      ],
+      talk: [
+        '『겨울이 왔어요』 읽고 달라진 것 나누기',
+        '겨울에 필요한 물건 찾아보기',
+        '눈은 어디에서 만들어질까?',
+        '겨울잠 자는 동물 이야기',
+        '따뜻하게 지내는 방법 이야기'
+      ],
+      safety: [
+        '손 씻고 로션 발라 손 보호하기',
+        '미끄러운 길 천천히 걷기',
+        '난방기 가까이 가지 않기',
+        '따뜻한 물 자주 마시기',
+        '기침 예절 익히기'
+      ],
+      home: [
+        '겨울 장갑·목도리 준비 부탁드려요',
+        '가족과 눈 사진 찍어 보내주세요',
+        '집 근처 겨울 풍경 사진 보내주세요',
+        '겨울잠 동물 책 함께 읽어주세요',
+        '따뜻한 겨울 간식 이야기 나눠주세요'
+      ],
+      prep: ['색한지·가위·풀', '겨울 옷·장갑', '눈사람 퍼즐·블록', '겨울 그림책 2권', '투명컵·얼음'],
+      cook: { act: '따뜻한 유자차 만들어 나누기', prep: '유자청·따뜻한 물·컵' },
+      art: { act: '눈 결정 모빌 만들기', prep: '투명필름·색한지·털실' }
+    },
+
+    '봄': {
+      aliases: ['봄', '봄꽃', '새싹', '씨앗', '벚꽃', '나비'],
+      subs: ['봄이 왔어요', '봄꽃과 새싹', '봄 날씨와 생활', '봄 놀이'],
+      arrival: [
+        '봄 햇살 느끼며 창가에서 인사하기',
+        '봄 옷으로 갈아입고 가방 정리하기',
+        '오늘 피어난 꽃 이야기 나누기',
+        '새싹 관찰 일지에 날짜 쓰기',
+        '내 기분을 꽃 그림으로 그려 인사하기'
+      ],
+      indoor: [
+        '색종이 접어 봄꽃 만들기',
+        '봄꽃 목걸이 꿰기',
+        '씨앗 심을 화분 꾸미기',
+        '봄 곤충 그림 퍼즐 맞추기',
+        '봄 동시 짓고 그림 그리기'
+      ],
+      outdoor: [
+        '봄꽃 찾아 산책하기',
+        '새싹 돋은 흙 관찰하기',
+        '솔방울·나뭇가지 모으기',
+        '그림자 밟기 놀이',
+        '자연물로 봄 그림 만들기'
+      ],
+      talk: [
+        '『봄이 왔어요』 읽고 봄의 변화 나누기',
+        '봄꽃 이름 알아보기',
+        '봄 날씨에 맞는 옷 이야기',
+        '씨앗이 자라는 데 필요한 것',
+        '봄에 하는 놀이 이야기'
+      ],
+      safety: [
+        '바깥활동 후 손 씻고 손톱 정리하기',
+        '옷에 붙은 풀·흙 털고 들어오기',
+        '꽃은 꺾지 않고 눈으로 보기',
+        '미세먼지 심한 날은 실내에서 놀기',
+        '물 충분히 마시기'
+      ],
+      home: [
+        '봄 옷·모자 준비 부탁드려요',
+        '가족과 봄꽃 사진 보내주세요',
+        '아이와 산책하며 봄 이야기 나눠주세요',
+        '화분에 심은 씨앗 관찰 부탁드려요',
+        '봄 동시 함께 읽어주세요'
+      ],
+      prep: ['색종이·풀·가위', '화분·흙·씨앗', '돋보기·관찰판', '봄꽃 그림카드', '물뿌리개'],
+      cook: { act: '봄 딸기 우유 만들어 마시기', prep: '딸기·우유·컵' },
+      art: { act: '봄꽃 모빌 만들기', prep: '색종이·나뭇가지·털실' }
+    },
+
+    '여름': {
+      aliases: ['여름', '물놀이', '바다', '수박', '장마', '부채', '아이스크림'],
+      subs: ['여름이 왔어요', '더운 날의 생활', '물과 바람 놀이', '시원한 여름'],
+      arrival: [
+        '시원한 물 한 잔 마시고 인사하기',
+        '여름 옷 입고 개운하게 등원하기',
+        '날씨 그림판에 해 그림 표시하기',
+        '손 부채로 부채질하며 인사하기',
+        '여름 과일 이름 이야기하기'
+      ],
+      indoor: [
+        '색종이 우산 만들기',
+        '여름 과일 가게 놀이',
+        '바닷속 동물 꾸미기',
+        '부채 만들어 그림 그리기',
+        '여름 그림책 읽고 풍경 그리기'
+      ],
+      outdoor: [
+        '물뿌리개로 물길 만들기',
+        '그늘에서 그림자 밟기',
+        '바람개비 돌리며 뛰기',
+        '여름 나무 그늘 관찰하기',
+        '물그림 그리며 걷기'
+      ],
+      talk: [
+        '『여름이 왔어요』 읽고 더위 이기는 방법 나누기',
+        '물은 어디에 쓰일까?',
+        '여름 과일 이야기',
+        '장마철 안전 이야기',
+        '시원하게 지내는 방법'
+      ],
+      safety: [
+        '물놀이 전 준비운동 하기',
+        '뜨거운 햇볕에 오래 있지 않기',
+        '손 씻기 자주 하기',
+        '땀 흘리면 옷 갈아입기',
+        '모기 물리지 않게 하기'
+      ],
+      home: [
+        '여름 옷·모자·수건 준비 부탁드려요',
+        '자외선 차단제 발라 보내주세요',
+        '물 자주 마시도록 부탁드려요',
+        '가족과 물놀이 안전 이야기 나눠주세요',
+        '여름 과일 간식 이야기 나눠주세요'
+      ],
+      prep: ['색종이·부채·가위', '물뿌리개·수건', '여름 과일 그림카드', '모자·차단제', '바람개비'],
+      cook: { act: '여름 과일 화채 만들기', prep: '과일·사이다·그릇' },
+      art: { act: '바닷속 풍경 꾸미기', prep: '도화지·물감·파란지' }
+    },
+
+    '가을': {
+      aliases: ['가을', '단풍', '낙엽', '추석', '허수아비', '도토리', '곡식'],
+      subs: ['가을이 왔어요', '가을 곡식과 열매', '단풍과 나뭇잎', '풍성한 가을'],
+      arrival: [
+        '가을 바람 느끼며 창문 열고 인사하기',
+        '긴팔 옷 입고 스스로 정리하기',
+        '등원길에 주운 나뭇잎 보여주기',
+        '날씨 그림판에 바람 그림 표시하기',
+        '가을 열매 이름 이야기하기'
+      ],
+      indoor: [
+        '낙엽으로 얼굴 꾸미기',
+        '가을 곡식 분류 놀이',
+        '솔방울·도토리 소꿉놀이',
+        '허수아비 만들기',
+        '가을 그림책 장면 그리기'
+      ],
+      outdoor: [
+        '단풍잎 찾아 산책하기',
+        '낙엽 밟으며 소리 들어보기',
+        '도토리·솔방울 줍기',
+        '가을 하늘 구름 관찰하기',
+        '낙엽 모아 던지기 놀이'
+      ],
+      talk: [
+        '『가을이 왔어요』 읽고 달라진 것 나누기',
+        '가을에 익는 곡식 이야기',
+        '낙엽은 왜 떨어질까?',
+        '가을에 하는 일 이야기',
+        '허수아비가 하는 일 이야기'
+      ],
+      safety: [
+        '낙엽 쌓인 길 조심히 걷기',
+        '주운 열매는 입에 넣지 않기',
+        '일교차에 맞춰 겉옷 입기',
+        '실내외 온도 차에 몸 적응하기',
+        '바깥활동 후 손 씻기'
+      ],
+      home: [
+        '긴팔 옷·겉옷 준비 부탁드려요',
+        '가족과 낙엽 사진 보내주세요',
+        '가을 열매 함께 관찰해주세요',
+        '가을 풍경 이야기 나눠주세요',
+        '아이와 단풍 산책 부탁드려요'
+      ],
+      prep: ['낙엽·풀·가위', '도토리·솔방울·바구니', '가을 곡식 그림카드', '허수아비 재료', '도화지·풀'],
+      cook: { act: '가을 송편 모양 떡 만들기', prep: '찹쌀가루·깨·찜기' },
+      art: { act: '낙엽으로 가을 나무 꾸미기', prep: '낙엽·풀·도화지' }
+    },
+
+    '우리 동네': {
+      aliases: ['우리 동네', '동네', '시장', '가게', '이웃', '마을'],
+      subs: ['우리 동네 둘러보기', '동네 가게와 시장', '동네 사람들', '우리 동네 소개'],
+      arrival: [
+        '동네에서 본 것 이야기하며 인사하기',
+        '오늘 만난 이웃 이야기 나누기',
+        '동네 지도에 우리 집 표시하기',
+        '우리 동네 노래 부르며 인사하기',
+        '동네 그림 카드 골라 이야기하기'
+      ],
+      indoor: [
+        '블록으로 우리 동네 만들기',
+        '동네 가게 간판 만들기',
+        '시장 놀이 (물건·돈 주고받기)',
+        '우리 동네 지도 그리기',
+        '동네 건물 색종이로 접기'
+      ],
+      outdoor: [
+        '동네 한 바퀴 산책하기',
+        '동네 가게 앞 지나가며 관찰하기',
+        '동네 놀이터에서 놀기',
+        '이웃에게 인사하며 걷기',
+        '동네 나무와 길 관찰하기'
+      ],
+      talk: [
+        '우리 동네에는 무엇이 있을까?',
+        '동네 사람들은 무슨 일을 할까?',
+        '가게에 가 본 경험 나누기',
+        '우리 동네를 소개하는 말 만들기',
+        '안전한 동네를 위해 필요한 것'
+      ],
+      safety: [
+        '길을 건널 때 손잡고 건너기',
+        '차도 근처에서 뛰지 않기',
+        '모르는 사람 따라가지 않기',
+        '공사장 근처 지나가지 않기',
+        '가게 안에서 뛰지 않기'
+      ],
+      home: [
+        '동네 산책하며 찍은 사진 보내주세요',
+        '아이와 다녀온 가게 이야기 나눠주세요',
+        '동네 지도 그려보기 부탁드려요',
+        '이웃에게 인사하는 모습 보여주세요',
+        '동네 행사 안내 부탁드려요'
+      ],
+      prep: ['블록·종이상자', '간판 만들기 재료', '시장 놀이 물건·지폐', '동네 지도 종이', '동네 사진자료'],
+      cook: { act: '동네 빵집 놀이 (토스트 만들기)', prep: '식빵·잼·접시' },
+      art: { act: '우리 동네 지도 벽화 만들기', prep: '전지·색연필·스티커' }
+    },
+
+    '동물': {
+      aliases: ['동물', '애완동물', '강아지', '고양이', '동물원', '곤충', '새'],
+      subs: ['동물을 만나요', '동물의 사는 곳', '동물의 먹이와 새끼', '동물과 친구 되기'],
+      arrival: [
+        '동물 흉내 내며 인사하기',
+        '동물 인형 골라 소개하기',
+        '동물 소리 듣고 맞히기',
+        '오늘 만날 동물 이야기하기',
+        '동물 그림 카드 나누기'
+      ],
+      indoor: [
+        '동물 발자국 그림 만들기',
+        '동물 가면 만들기',
+        '동물 병원 역할놀이',
+        '동물 먹이 짝짓기 놀이',
+        '동물 그림책 읽고 그리기'
+      ],
+      outdoor: [
+        '개미·지렁이 찾아 관찰하기',
+        '공원에서 새 소리 듣기',
+        '동물 흉내 릴레이 놀이',
+        '풀숲 곤충 찾기',
+        '동물처럼 뛰고 기어가기'
+      ],
+      talk: [
+        '『동물원에 갔어요』 읽고 이야기 나누기',
+        '동물마다 사는 곳이 다른 이유',
+        '동물의 새끼 이야기',
+        '동물을 사랑하는 방법',
+        '동물 소리 흉내 내보기'
+      ],
+      safety: [
+        '동물 만지기 전 손 씻기',
+        '길에서 만난 동물 함부로 만지지 않기',
+        '곤충은 잡지 않고 관찰하기',
+        '놀이 후 손 씻기',
+        '동물에 다치지 않게 조심하기'
+      ],
+      home: [
+        '가족과 동물 책 함께 읽어주세요',
+        '반려동물 이야기 나눠주세요',
+        '동물원·농장 방문 사진 보내주세요',
+        '동물 소리 맞히기 놀이 해보세요',
+        '동물 인형과 함께 사진 보내주세요'
+      ],
+      prep: ['동물 인형·가면 재료', '동물 그림카드', '돋보기·관찰판', '동물 병원 놀이 도구', '풀·색종이'],
+      cook: { act: '동물 모양 주먹밥 만들기', prep: '밥·김·틀' },
+      art: { act: '동물 가면 만들기', prep: '도화지·고무줄·색연필' }
+    },
+
+    '나와 가족': {
+      aliases: ['나와 가족', '가족', '엄마', '아빠', '형제', '우리 집'],
+      subs: ['나는 누구일까요', '우리 가족', '가족과 함께하는 일', '고마운 가족'],
+      arrival: [
+        '오늘의 기분 말하고 인사하기',
+        '가족 사진 보며 인사하기',
+        '내 이름 첫 글자 찾기',
+        '가족에게 하고 싶은 말 카드 쓰기',
+        '거울 보고 내 얼굴 관찰하기'
+      ],
+      indoor: [
+        '내 얼굴 꾸미기',
+        '가족 인형 만들기',
+        '블록으로 우리 집 꾸미기',
+        '가족 역할놀이',
+        '가족 그림 퍼즐 맞추기'
+      ],
+      outdoor: [
+        '가족과 한 놀이 흉내 내기',
+        '친구와 함께 뛰어놀기',
+        '손잡고 줄 서서 걷기',
+        '가족 이름 부르며 공 주고받기',
+        '그림자로 내 몸 모양 만들기'
+      ],
+      talk: [
+        '내가 잘하는 것 이야기하기',
+        '우리 가족은 몇 명일까?',
+        '가족이 하는 일 알아보기',
+        '가족에게 고마운 점 말하기',
+        '가족을 위한 약속 정하기'
+      ],
+      safety: [
+        '내 몸은 소중해 (안전하게 놀기)',
+        '가족 연락처를 알고 있기',
+        '손 씻고 식사 예절 지키기',
+        '친구 몸 함부로 만지지 않기',
+        '길 잃었을 때 도움 요청하기'
+      ],
+      home: [
+        '가족사진 한 장 보내주세요',
+        '아이와 가족 소개 놀이 해주세요',
+        '아이가 좋아하는 놀이 알려주세요',
+        '가족에게 고마운 점 이야기 나눠주세요',
+        '아이의 최근 사진 보내주세요'
+      ],
+      prep: ['가족사진·전지·풀', '인형 만들기 재료', '퍼즐·블록', '이름 카드', '거울·도화지'],
+      cook: { act: '가족 샌드위치 만들기', prep: '식빵·햄·채소' },
+      art: { act: '가족 액자 꾸미기', prep: '액자 틀·사진·스티커' }
+    },
+
+    '교통기관': {
+      aliases: ['교통기관', '자동차', '버스', '지하철', '기차', '자전거', '비행기'],
+      subs: ['여러 가지 교통기관', '바퀴와 길', '안전하게 타요', '고마운 교통기관'],
+      arrival: [
+        '오늘 타고 온 교통기관 이야기하기',
+        '교통기관 그림 카드로 인사하기',
+        '자전거·버스 흉내 내기',
+        '안전벨트 스스로 매기 약속하기',
+        '신호등 색깔 이야기하기'
+      ],
+      indoor: [
+        '바퀴 달린 장난감 만들기',
+        '교통기관 그림자 맞히기',
+        '주유소 역할놀이',
+        '모형 도로 위에서 놀이',
+        '버스·지하철 그림 그리기'
+      ],
+      outdoor: [
+        '자전거·킥보드 타기',
+        '교통기관 소리 들으며 산책',
+        '도로 건너기 연습하기',
+        '신호등 놀이',
+        '바퀴 굴리기 놀이'
+      ],
+      talk: [
+        '어떤 교통기관을 타 봤나요?',
+        '바퀴는 왜 동그랄까?',
+        '교통기관마다 하는 일',
+        '안전하게 타는 방법',
+        '버스 기사님께 감사 편지 쓰기'
+      ],
+      safety: [
+        '안전벨트 매는 습관 기르기',
+        '차도에서 놀지 않기',
+        '버스 정류장에서 기다리기',
+        '자전거 탈 때 보호장구 착용',
+        '초록불에 손잡고 건너기'
+      ],
+      home: [
+        '아이가 타 본 교통기관 이야기 나눠주세요',
+        '안전벨트 습관 함께 해주세요',
+        '교통기관 사진 보내주세요',
+        '가족 나들이 계획 알려주세요',
+        '자전거 보호장구 준비 부탁드려요'
+      ],
+      prep: ['바퀴·상자·테이프', '교통기관 그림카드', '모형 도로·신호등', '자전거·킥보드', '안전장구'],
+      cook: { act: '자동차 모양 샌드위치 만들기', prep: '식빵·치즈·과자' },
+      art: { act: '바퀴 그림 도장 찍기', prep: '물감·병뚜껑·도화지' }
+    }
+  };
+
+  var HIGHLIGHTS = [
+    { key: '요리 활동', row: 1, day: 2 },
+    { key: '미술 표현', row: 1, day: 0 },
+    { key: '신체 놀이', row: 2, day: 3 },
+    { key: '동시·동화', row: 3, day: 1 },
+    { key: '음악·율동', row: 1, day: 3 },
+    { key: '역할놀이', row: 1, day: 4 },
+    { key: '탐색·실험', row: 2, day: 0 },
+    { key: '바깥놀이', row: 2, day: 2 }
+  ];
+
+  var EXPERIENCES = [
+    '관찰하고 탐색하기', '친구와 협력하기', '생각을 말로 표현하기',
+    '스스로 해보기', '감사와 배려 나누기', '자연과 친해지기',
+    '안전하게 놀이하기', '즐겁게 몸 움직이기'
+  ];
+
+  /* ---------- 도우미 ---------- */
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rand) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function pick5(pool, rand) {
+    var p = shuffle(pool, rand);
+    var out = [];
+    for (var i = 0; i < 5; i++) out.push(p[i % p.length]);
+    return out;
+  }
+
+  function genericTheme(subject) {
+    var s = (subject || '우리 반 놀이').trim();
+    return {
+      key: s,
+      aliases: [],
+      subs: [s + ' 알아보기', s + ' 자세히 살펴보기', s + ' 놀이하기', s + ' 함께 이야기하기'],
+      arrival: [
+        '오늘의 주제 그림 보며 인사하기',
+        s + ' 그림 카드 골라 이야기하기',
+        '어제 놀이 기억하며 인사하기',
+        '친구에게 오늘의 기분 물어보기',
+        '주제 노래 부르며 인사하기'
+      ],
+      indoor: [
+        s + ' 자료 살펴보기',
+        s + ' 그림 그리기',
+        s + ' 만들기 놀이',
+        s + ' 책 읽고 이야기하기',
+        s + ' 역할놀이 하기'
+      ],
+      outdoor: [
+        s + ' 생각하며 산책하기',
+        s + ' 자연물 찾아보기',
+        '친구와 함께 뛰어놀기',
+        s + ' 몸으로 표현하기',
+        '바깥에서 관찰 놀이하기'
+      ],
+      talk: [
+        s + '에 대해 이야기 나누기',
+        s + ' 경험 나누기',
+        s + ' 궁금한 점 묻고 답하기',
+        s + ' 생각을 그림으로 표현하기',
+        s + ' 약속 함께 정하기'
+      ],
+      safety: [
+        '손 씻기와 정리 정돈 지키기',
+        '놀이 기구 안전하게 이용하기',
+        '친구와 사이좋게 놀기',
+        '놀이 후 정리하기',
+        '실내에서 천천히 걷기'
+      ],
+      home: [
+        '아이와 주제 이야기 나눠주세요',
+        '가정에서 본 사진 보내주세요',
+        '아이의 생각을 들어봐 주세요',
+        '주제 책 함께 읽어주세요',
+        '준비물 챙겨 보내주세요'
+      ],
+      prep: ['주제 그림자료', '색종이·풀·가위', '도화지·색연필', '그림책 1권', '활동 재료'],
+      cook: { act: s + ' 간식 만들어 나누기', prep: '간식 재료·그릇' },
+      art: { act: s + ' 작품 만들기', prep: '만들기 재료' }
+    };
+  }
+
+  function resolveTheme(text, month) {
+    var t = (text || '').trim();
+    if (t) {
+      var keys = Object.keys(THEMES);
+      for (var i = 0; i < keys.length; i++) {
+        var th = THEMES[keys[i]];
+        if (keys[i] === t) return { theme: th, key: keys[i], matched: true };
+        for (var j = 0; j < th.aliases.length; j++) {
+          if (t.indexOf(th.aliases[j]) >= 0) return { theme: th, key: keys[i], matched: true };
+        }
+      }
+      // 별칭에 없는 주제어는 그대로 살려서 일반 틀로
+      return { theme: genericTheme(t), key: t, matched: false };
+    }
+    var byMonth = { 12: '겨울', 1: '겨울', 2: '겨울', 3: '봄', 4: '봄', 5: '봄', 6: '여름', 7: '여름', 8: '여름', 9: '가을', 10: '가을', 11: '가을' };
+    var name = byMonth[month] || '겨울';
+    return { theme: THEMES[name], key: name, matched: false };
+  }
+
+  function guessThemeFromText(text) {
+    if (!text) return '';
+    var keys = Object.keys(THEMES);
+    for (var i = 0; i < keys.length; i++) {
+      var th = THEMES[keys[i]];
+      for (var j = 0; j < th.aliases.length; j++) {
+        if (text.indexOf(th.aliases[j]) >= 0) return keys[i];
+      }
+    }
+    return '';
+  }
+
+  /* ---------- 주안 만들기 ---------- */
+  function buildPlan(input) {
+    input = input || {};
+    var month = input.month || (new Date()).getMonth() + 1;
+    var subjectText = (input.theme || '').trim() || guessThemeFromText(input.note + ' ' + input.direction) ||
+      ({ 12: '겨울', 1: '겨울', 2: '겨울', 3: '봄', 4: '봄', 5: '봄', 6: '여름', 7: '여름', 8: '여름' }[month] || '가을');
+    var resolved = resolveTheme(subjectText, month);
+    var th = resolved.theme;
+    var themeName = resolved.key || '겨울';
+    var seed = hashStr(themeName + '|' + (input.weekLabel || '') + '|' + (input.variant || 0) + '|' + (input.direction || ''));
+    var rand = rng(seed);
+
+    var sub = (input.subTheme || '').trim() ||
+      th.subs[Math.floor(rand() * th.subs.length) % th.subs.length];
+
+    var rows = [];
+    for (var r = 0; r < ROWS.length; r++) {
+      var def = ROWS[r];
+      rows.push({ label: def.label, area: def.area, cells: pick5(th[def.key], rand) });
+    }
+
+    // 강조 활동 반영
+    var hl = input.highlights || [];
+    for (var h = 0; h < hl.length; h++) {
+      var spec = null;
+      for (var k = 0; k < HIGHLIGHTS.length; k++) if (HIGHLIGHTS[k].key === hl[h]) spec = HIGHLIGHTS[k];
+      if (!spec) continue;
+      var target = rows[spec.row].cells;
+      if (hl[h] === '요리 활동') {
+        target[spec.day] = th.cook.act;
+        rows[6].cells[spec.day] = th.cook.prep;
+      } else if (hl[h] === '미술 표현') {
+        target[spec.day] = th.art.act;
+        rows[6].cells[spec.day] = th.art.prep;
+      } else if (hl[h] === '신체 놀이') {
+        target[spec.day] = sub + ' 몸으로 표현하기';
+      } else if (hl[h] === '동시·동화') {
+        target[spec.day] = '「' + sub + '」 동극으로 표현하기';
+      } else if (hl[h] === '음악·율동') {
+        target[spec.day] = sub + ' 노래 만들어 부르기';
+      } else if (hl[h] === '역할놀이') {
+        target[spec.day] = sub + ' 역할놀이 하기';
+      } else if (hl[h] === '탐색·실험') {
+        target[spec.day] = sub + ' 탐색 놀이하기';
+      }
+    }
+
+    // 연령에 따른 결
+    if (input.age === '만 5세') {
+      rows[3].cells[0] = '이번 주 놀이 계획 세우고 약속 정하기';
+      rows[5].cells[4] = '주말에 해본 놀이를 그림으로 그려 보내주세요';
+    } else if (input.age === '만 3세') {
+      rows[3].cells[0] = '그림 자료 보며 천천히 이야기 나누기';
+      rows[0].cells[0] = '선생님과 눈 맞추고 인사 나누기';
+    } else if (input.age === '혼합반') {
+      rows[1].cells[4] = '형님반·동생반 함께 만드는 놀이';
+    }
+
+    var areaNote = ROWS.filter(function (d) { return d.area; }).map(function (d) {
+      return d.area + '(' + d.label + ')';
+    });
+    var uniqueAreas = [];
+    areaNote.forEach(function (line) {
+      var a = line.split('(')[0];
+      if (uniqueAreas.indexOf(a) < 0) uniqueAreas.push(a);
+    });
+
+    return {
+      theme: themeName,
+      matched: resolved.matched,
+      subTheme: sub,
+      rows: rows,
+      areas: uniqueAreas,
+      seed: seed
+    };
+  }
+
+  return {
+    AREAS: AREAS, DAYS: DAYS, ROWS: ROWS, THEMES: THEMES,
+    EXPERIENCES: EXPERIENCES, HIGHLIGHTS: HIGHLIGHTS,
+    buildPlan: buildPlan, guessThemeFromText: guessThemeFromText,
+    hashStr: hashStr, rng: rng, genericTheme: genericTheme
+  };
+})();
+
+</script>
+<script>
+/* ============================================================
+   윤아쌤 · 주안 한글파일 생성기 — HWPX(OWPML) 생성 엔진
+   외부 라이브러리·CDN 없이 브라우저 안에서 .hwpx(ZIP)를 만든다.
+   ZIP은 무압축(store) + 자체 CRC32 사용.
+   ============================================================ */
+var YOONA_HWPX = (function () {
+  'use strict';
+
+  var NS = 'xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" ' +
+    'xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" ' +
+    'xmlns:hp10="http://www.hancom.co.kr/hwpml/2016/paragraph" ' +
+    'xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" ' +
+    'xmlns:hc="http://www.hancom.co.kr/hwpml/2011/core" ' +
+    'xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head" ' +
+    'xmlns:hhs="http://www.hancom.co.kr/hwpml/2011/history" ' +
+    'xmlns:hm="http://www.hancom.co.kr/hwpml/2011/master-page" ' +
+    'xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf" ' +
+    'xmlns:dc="http://purl.org/dc/elements/1.1/" ' +
+    'xmlns:opf="http://www.idpf.org/2007/opf/" ' +
+    'xmlns:ooxmlchart="http://www.hancom.co.kr/hwpml/2016/ooxmlchart" ' +
+    'xmlns:hwpunitchar="http://www.hancom.co.kr/hwpml/2016/HwpUnitChar" ' +
+    'xmlns:epub="http://www.idpf.org/2007/ops" ' +
+    'xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0"';
+
+  var XML_HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>';
+
+  /* ---------- 글자·문단·테두리 정의 ---------- */
+  function fontFace(lang) {
+    return '<hh:fontface lang="' + lang + '" fontCnt="1">' +
+      '<hh:font id="0" face="함초롬돋움" type="TTF" isEmbedded="0">' +
+      '<hh:typeInfo familyType="FCAT_GOTHIC" weight="6" proportion="4" contrast="0" ' +
+      'strokeVariation="1" armStyle="1" letterform="1" midline="1" xHeight="1"/>' +
+      '</hh:font></hh:fontface>';
+  }
+
+  function borderFillNONE(id) {
+    return '<hh:borderFill id="' + id + '" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0">' +
+      '<hh:slash type="NONE" Crooked="0" isCounter="0"/><hh:backSlash type="NONE" Crooked="0" isCounter="0"/>' +
+      '<hh:leftBorder type="NONE" width="0.1 mm" color="#000000"/>' +
+      '<hh:rightBorder type="NONE" width="0.1 mm" color="#000000"/>' +
+      '<hh:topBorder type="NONE" width="0.1 mm" color="#000000"/>' +
+      '<hh:bottomBorder type="NONE" width="0.1 mm" color="#000000"/>' +
+      '<hh:diagonal type="SOLID" width="0.1 mm" color="#000000"/></hh:borderFill>';
+  }
+
+  function borderFillBOX(id, color, fillColor) {
+    var b = '<hh:borderFill id="' + id + '" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0">' +
+      '<hh:slash type="NONE" Crooked="0" isCounter="0"/><hh:backSlash type="NONE" Crooked="0" isCounter="0"/>' +
+      '<hh:leftBorder type="SOLID" width="0.12 mm" color="' + color + '"/>' +
+      '<hh:rightBorder type="SOLID" width="0.12 mm" color="' + color + '"/>' +
+      '<hh:topBorder type="SOLID" width="0.12 mm" color="' + color + '"/>' +
+      '<hh:bottomBorder type="SOLID" width="0.12 mm" color="' + color + '"/>' +
+      '<hh:diagonal type="SOLID" width="0.1 mm" color="#000000"/>';
+    if (fillColor) {
+      b += '<hc:fillBrush><hc:winBrush faceColor="' + fillColor + '" hatchColor="#999999" alpha="0"/></hc:fillBrush>';
+    }
+    return b + '</hh:borderFill>';
+  }
+
+  function charPr(id, height, color, bold, spacing) {
+    var sp = (spacing === undefined ? 0 : spacing);
+    return '<hh:charPr id="' + id + '" height="' + height + '" textColor="' + color + '" shadeColor="none" ' +
+      'useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="2">' +
+      '<hh:fontRef hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>' +
+      '<hh:ratio hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>' +
+      '<hh:spacing hangul="' + sp + '" latin="' + sp + '" hanja="' + sp + '" japanese="' + sp + '" other="' + sp + '" symbol="' + sp + '" user="' + sp + '"/>' +
+      '<hh:relSz hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>' +
+      '<hh:offset hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>' +
+      (bold ? '<hh:bold/>' : '') +
+      '<hh:underline type="NONE" shape="SOLID" color="#000000"/>' +
+      '<hh:strikeout shape="NONE" color="#000000"/>' +
+      '<hh:outline type="NONE"/>' +
+      '<hh:shadow type="NONE" color="#C0C0C0" offsetX="10" offsetY="10"/></hh:charPr>';
+  }
+
+  function marginUnit(v) {
+    return '<hc:intent value="0" unit="HWPUNIT"/><hc:left value="0" unit="HWPUNIT"/>' +
+      '<hc:right value="0" unit="HWPUNIT"/><hc:prev value="' + v + '" unit="HWPUNIT"/>' +
+      '<hc:next value="' + v + '" unit="HWPUNIT"/>';
+  }
+
+  function paraPr(id, align, linePct, prevNext) {
+    var pn = prevNext || 0;
+    return '<hh:paraPr id="' + id + '" tabPrIDRef="0" condense="0" fontLineHeight="0" snapToGrid="1" ' +
+      'suppressLineNumbers="0" checked="0" textDir="LTR">' +
+      '<hh:align horizontal="' + align + '" vertical="BASELINE"/>' +
+      '<hh:heading type="NONE" idRef="0" level="0"/>' +
+      '<hh:breakSetting breakLatinWord="KEEP_WORD" breakNonLatinWord="BREAK_WORD" widowOrphan="0" ' +
+      'keepWithNext="0" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/>' +
+      '<hh:autoSpacing eAsianEng="0" eAsianNum="0"/>' +
+      '<hp:switch><hp:case hp:required-namespace="http://www.hancom.co.kr/hwpml/2016/HwpUnitChar">' +
+      '<hh:margin>' + marginUnit(pn) + '</hh:margin>' +
+      '<hh:lineSpacing type="PERCENT" value="' + linePct + '" unit="HWPUNIT"/></hp:case>' +
+      '<hp:default><hh:margin>' + marginUnit(pn * 2) + '</hh:margin>' +
+      '<hh:lineSpacing type="PERCENT" value="' + linePct + '" unit="HWPUNIT"/></hp:default></hp:switch>' +
+      '<hh:border borderFillIDRef="2" offsetLeft="0" offsetRight="0" offsetTop="0" offsetBottom="0" ' +
+      'connect="0" ignoreMargin="0"/></hh:paraPr>';
+  }
+
+  function style(id, name, engName, paraPrID, charPrID) {
+    return '<hh:style id="' + id + '" type="PARA" name="' + name + '" engName="' + engName + '" ' +
+      'paraPrIDRef="' + paraPrID + '" charPrIDRef="' + charPrID + '" nextStyleIDRef="' + id + '" ' +
+      'langID="1042" lockForm="0"/>';
+  }
+
+  function buildHeader() {
+    var fonts = ['HANGUL', 'LATIN', 'HANJA', 'JAPANESE', 'OTHER', 'SYMBOL', 'USER']
+      .map(fontFace).join('');
+
+    var borders =
+      borderFillNONE(1) + borderFillNONE(2) +
+      borderFillBOX(3, '#C9B7A8', '') +
+      borderFillBOX(4, '#C9B7A8', '#FDEBDD') +
+      borderFillBOX(5, '#C9B7A8', '#F1E8FA') +
+      borderFillBOX(6, '#C9B7A8', '#FFFDF7');
+
+    var chars =
+      charPr(0, 1000, '#3D3A37', false, 0) +
+      charPr(1, 900, '#3D3A37', false, -5) +
+      charPr(2, 2000, '#4A3F35', true, -10) +
+      charPr(3, 950, '#6D6157', false, 0) +
+      charPr(4, 850, '#8C8175', false, 0) +
+      charPr(5, 900, '#6B4F3C', true, -5) +
+      charPr(6, 850, '#5B4A6B', true, -5);
+
+    var paras =
+      paraPr(0, 'JUSTIFY', 160, 0) +
+      paraPr(1, 'CENTER', 130, 0) +
+      paraPr(2, 'CENTER', 160, 0) +
+      paraPr(3, 'LEFT', 150, 100) +
+      paraPr(4, 'CENTER', 120, 0) +
+      paraPr(5, 'JUSTIFY', 140, 60) +
+      paraPr(6, 'RIGHT', 120, 0) +
+      paraPr(7, 'RIGHT', 120, 140);
+
+    var styles = style(0, '바탕글', 'Normal', 0, 0) +
+      style(1, '제목', 'Title', 1, 2) +
+      style(2, '표', 'Table', 4, 1) +
+      style(3, '안내', 'Note', 3, 3);
+
+    return XML_HEAD + '<hh:head ' + NS + ' version="1.5" secCnt="1">' +
+      '<hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/>' +
+      '<hh:refList>' +
+      '<hh:fontfaces itemCnt="7">' + fonts + '</hh:fontfaces>' +
+      '<hh:borderFills itemCnt="6">' + borders + '</hh:borderFills>' +
+      '<hh:charProperties itemCnt="7">' + chars + '</hh:charProperties>' +
+      '<hh:tabProperties itemCnt="1"><hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/></hh:tabProperties>' +
+      '<hh:numberings itemCnt="1"><hh:numbering id="1" start="0">' +
+      '<hh:paraHead start="1" level="1" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" ' +
+      'textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0">^1.</hh:paraHead>' +
+      '</hh:numbering></hh:numberings>' +
+      '<hh:paraProperties itemCnt="8">' + paras + '</hh:paraProperties>' +
+      '<hh:styles itemCnt="4">' + styles + '</hh:styles>' +
+      '</hh:refList>' +
+      '<hh:compatibleDocument targetProgram="HWP201X"><hh:layoutCompatibility/></hh:compatibleDocument>' +
+      '<hh:docOption><hh:linkinfo path="" pageInherit="0" footnoteInherit="0"/></hh:docOption>' +
+      '<hh:metaTag>{"name":""}</hh:metaTag>' +
+      '<hh:trackchageConfig flags="56"/></hh:head>';
+  }
+
+  /* ---------- 값 정리 ---------- */
+  function esc(s) {
+    return String(s === undefined || s === null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&apos;')
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  }
+  function lines(text) {
+    return String(text === undefined || text === null ? '' : text)
+      .replace(/\r/g, '').split('\n')
+      .map(function (t) { return t.replace(/\s+$/, ''); })
+      .filter(function (t, i, a) { return t.trim() !== '' || a.length === 1; });
+  }
+
+  /* ---------- 문서 뼈대 ---------- */
+  var PAGE_W = 59528, PAGE_H = 84186;   // 편집 용지의 세로 기준 크기(가로 방향은 landscape="NARROWLY"로 뒤집힘)
+  var M_L = 2268, M_R = 2268, M_T = 1701, M_B = 1417;
+  var CONTENT_W = PAGE_H - M_L - M_R;      // 79650 (가로 방향일 때의 본문 폭)
+  var LABEL_W = 9600;
+  var DAY_W = Math.floor((CONTENT_W - LABEL_W) / 5); // 14010
+  var ROW_H = [2600, 4200, 7600, 5400, 7000, 4600, 5000, 3400];
+
+  function secPr() {
+    return '<hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" ' +
+      'tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="1" memoShapeIDRef="0" ' +
+      'textVerticalWidthHead="0" masterPageCnt="0">' +
+      '<hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/>' +
+      '<hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/>' +
+      '<hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" ' +
+      'fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/>' +
+      '<hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/>' +
+      '<hp:pagePr landscape="NARROWLY" width="' + PAGE_W + '" height="' + PAGE_H + '" gutterType="LEFT_ONLY">' +
+      '<hp:margin header="1134" footer="1134" gutter="0" left="' + M_L + '" right="' + M_R + '" ' +
+      'top="' + M_T + '" bottom="' + M_B + '"/></hp:pagePr>' +
+      '<hp:footNotePr><hp:autoNumFormat type="DIGIT" userChar="" prefixChar="" suffixChar=")" supscript="0"/>' +
+      '<hp:noteLine length="-1" type="SOLID" width="0.12 mm" color="#000000"/>' +
+      '<hp:noteSpacing betweenNotes="283" belowLine="567" aboveLine="850"/>' +
+      '<hp:numbering type="CONTINUOUS" newNum="1"/><hp:placement place="EACH_COLUMN" beneathText="0"/></hp:footNotePr>' +
+      '<hp:endNotePr><hp:autoNumFormat type="DIGIT" userChar="" prefixChar="" suffixChar=")" supscript="0"/>' +
+      '<hp:noteLine length="14692344" type="SOLID" width="0.12 mm" color="#000000"/>' +
+      '<hp:noteSpacing betweenNotes="0" belowLine="567" aboveLine="850"/>' +
+      '<hp:numbering type="CONTINUOUS" newNum="1"/><hp:placement place="END_OF_DOCUMENT" beneathText="0"/></hp:endNotePr>' +
+      '<hp:pageBorderFill type="BOTH" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill>' +
+      '<hp:pageBorderFill type="EVEN" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill>' +
+      '<hp:pageBorderFill type="ODD" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill>' +
+      '</hp:secPr>';
+  }
+
+  function buildSection(model) {
+    var idSeq = 1;
+    function nextId() { return String(idSeq++); }
+
+    function p(opts) {
+      var ls = lines(opts.text);
+      var inner = ls.map(esc).join('<hp:lineBreak/>');
+      var runs = '<hp:run charPrIDRef="' + opts.charPr + '">' +
+        (inner ? '<hp:t>' + inner + '</hp:t>' : '<hp:t/>') + '</hp:run>';
+      var pre = opts.secPr ? '<hp:run charPrIDRef="' + opts.charPr + '">' + opts.secPr +
+        '<hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl></hp:run>' : '';
+      return '<hp:p id="' + (opts.id || nextId()) + '" paraPrIDRef="' + opts.paraPr + '" styleIDRef="0" ' +
+        'pageBreak="0" columnBreak="0" merged="0">' + pre + runs + '</hp:p>';
+    }
+
+    // 셀 안 문단 (줄마다 문단 하나)
+    function cellParas(text, charPrID, paraPrID) {
+      var ls = lines(text);
+      return ls.map(function (t) {
+        return '<hp:p id="' + nextId() + '" paraPrIDRef="' + paraPrID + '" styleIDRef="0" ' +
+          'pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="' + charPrID + '">' +
+          (t ? '<hp:t>' + esc(t) + '</hp:t>' : '<hp:t/>') + '</hp:run></hp:p>';
+      }).join('');
+    }
+
+    function tc(o) {
+      return '<hp:tc name="" header="' + (o.header ? 1 : 0) + '" hasMargin="0" protect="0" editable="0" dirty="0" ' +
+        'borderFillIDRef="' + o.borderFill + '">' +
+        '<hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="' + (o.valign || 'TOP') + '" ' +
+        'linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">' +
+        cellParas(o.text, o.charPr || 1, o.paraPr || 4) + '</hp:subList>' +
+        '<hp:cellAddr colAddr="' + o.col + '" rowAddr="' + o.row + '"/>' +
+        '<hp:cellSpan colSpan="1" rowSpan="1"/>' +
+        '<hp:cellSz width="' + o.width + '" height="' + o.height + '"/>' +
+        '<hp:cellMargin left="170" right="170" top="113" bottom="113"/></hp:tc>';
+    }
+
+    // 표 만들기 (1행 머리글 + 7행)
+    var trs = []
+    var head = ['구분'].concat(model.days.map(function (d, i) {
+      return model.dayNames[i] + '\n' + d;
+    }));
+
+    trs.push('<hp:tr>' + head.map(function (t, c) {
+      var isLabel = c === 0;
+      return tc({
+        col: c, row: 0, width: isLabel ? LABEL_W : DAY_W, height: ROW_H[0],
+        borderFill: 4, text: t, charPr: 5, paraPr: 4, header: true, valign: 'CENTER'
+      });
+    }).join('') + '</hp:tr>');
+
+    for (var r = 0; r < model.rows.length; r++) {
+      var row = model.rows[r];
+      trs.push('<hp:tr>' +
+        tc({
+          col: 0, row: r + 1, width: LABEL_W, height: ROW_H[r + 1] || 4000,
+          borderFill: 5, text: row.label, charPr: 6, paraPr: 4, valign: 'CENTER'
+        }) +
+        row.cells.slice(0, 5).map(function (t, c) {
+          return tc({
+            col: c + 1, row: r + 1, width: DAY_W, height: ROW_H[r + 1] || 4000,
+            borderFill: 3, text: t, charPr: 1, paraPr: 4,
+            valign: (row.label === '준비물') ? 'CENTER' : 'TOP'
+          });
+        }).join('') + '</hp:tr>');
+    }
+
+    var totalH = ROW_H.reduce(function (a, b) { return a + b; }, 0);
+    var table = '<hp:tbl id="' + nextId() + '" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" ' +
+      'textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1" ' +
+      'rowCnt="8" colCnt="6" cellSpacing="0" borderFillIDRef="3" noAdjust="0">' +
+      '<hp:sz width="' + CONTENT_W + '" widthRelTo="ABSOLUTE" height="' + totalH + '" heightRelTo="ABSOLUTE" protect="0"/>' +
+      '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" ' +
+      'vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>' +
+      '<hp:outMargin left="0" right="0" top="0" bottom="0"/>' +
+      '<hp:inMargin left="170" right="170" top="113" bottom="113"/>' +
+      trs.join('') + '</hp:tbl>';
+
+    var out = [];
+    // 0) 제목 (secPr 포함)
+    out.push(p({
+      id: '0', paraPr: 1, charPr: 2, secPr: secPr(),
+      text: (model.kg ? model.kg + ' ' : '') + model.cls + ' 주간교육계획안'
+    }));
+    // 1) 부제
+    out.push(p({
+      paraPr: 2, charPr: 3,
+      text: model.subtitle
+    }));
+    // 2) 생활주제·방향성
+    var info = '생활주제: ' + model.theme + (model.subTheme ? ' (' + model.subTheme + ')' : '');
+    info += '   |   기간: ' + model.period;
+    out.push(p({ paraPr: 3, charPr: 1, text: info }));
+    if (model.direction) {
+      out.push(p({ paraPr: 5, charPr: 1, text: '놀이 방향성: ' + model.direction }));
+    }
+    // 3) 표
+    out.push('<hp:p id="' + nextId() + '" paraPrIDRef="4" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">' +
+      '<hp:run charPrIDRef="1">' + table + '</hp:run></hp:p>');
+
+    // 4) 핵심 경험
+    if (model.experiences && model.experiences.length) {
+      out.push(p({ paraPr: 3, charPr: 3, text: '이번 주 핵심 경험: ' + model.experiences.join(' · ') }));
+    }
+    // 5) 누리과정 영역
+    var focusLine = (model.focusAreas && model.focusAreas.length)
+      ? '이번 주 중점 영역: ' + model.focusAreas.join(' / ') + '  ·  ' : '';
+    out.push(p({
+      paraPr: 3, charPr: 4,
+      text: focusLine + '2026 개정 누리과정 관련 요소' + (model.areaNote ? ' — ' + model.areaNote : ' · 신체운동·건강 / 의사소통 / 사회관계 / 예술경험 / 자연탐구')
+    }));
+    // 6) 꼬리말
+    out.push(p({ paraPr: 7, charPr: 4, text: '윤아쌤 · 주간교육계획안(주안) 한글파일 생성기' }));
+
+    return XML_HEAD + '<hs:sec ' + NS + '>' + out.join('') + '</hs:sec>';
+  }
+
+  /* ---------- 나머지 부속 파일 ---------- */
+  function buildContentHpf(title) {
+    return XML_HEAD + '<opf:package ' + NS + ' version="" unique-identifier="" id="">' +
+      '<opf:metadata><opf:title>' + esc(title) + '</opf:title><opf:language>ko</opf:language>' +
+      '<opf:meta name="creator" content="text">윤아쌤</opf:meta>' +
+      '<opf:meta name="subject" content="text">주간교육계획안</opf:meta>' +
+      '<opf:meta name="description" content="text"/>' +
+      '<opf:meta name="lastsaveby" content="text">윤아쌤</opf:meta>' +
+      '<opf:meta name="CreatedDate" content="text">' + nowStamp() + '</opf:meta>' +
+      '<opf:meta name="ModifiedDate" content="text">' + nowStamp() + '</opf:meta>' +
+      '<opf:meta name="date" content="text">' + koDate() + '</opf:meta>' +
+      '<opf:meta name="keyword" content="text"/></opf:metadata>' +
+      '<opf:manifest>' +
+      '<opf:item id="header" href="Contents/header.xml" media-type="application/xml"/>' +
+      '<opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/>' +
+      '<opf:item id="settings" href="settings.xml" media-type="application/xml"/>' +
+      '</opf:manifest>' +
+      '<opf:spine><opf:itemref idref="header" linear="yes"/><opf:itemref idref="section0" linear="yes"/></opf:spine>' +
+      '</opf:package>';
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function nowStamp() {
+    var d = new Date();
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + 'T' +
+      pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ':' + pad2(d.getUTCSeconds()) + 'Z';
+  }
+  function koDate() {
+    var d = new Date();
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+
+  function buildSettings() {
+    return XML_HEAD + '<ha:HWPApplicationSetting xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" ' +
+      'xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0">' +
+      '<ha:CaretPosition listIDRef="0" paraIDRef="0" pos="0"/></ha:HWPApplicationSetting>';
+  }
+
+  function buildVersion() {
+    return XML_HEAD + '<hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" ' +
+      'tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="1" buildNumber="0" os="1" ' +
+      'xmlVersion="1.5" application="Hancom Office Hangul" appVersion="13, 0, 0, 1408 WIN32LEWindows_10"/>';
+  }
+
+  function buildContainer() {
+    return XML_HEAD + '<ocf:container xmlns:ocf="urn:oasis:names:tc:opendocument:xmlns:container" ' +
+      'xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf">' +
+      '<ocf:rootfiles>' +
+      '<ocf:rootfile full-path="Contents/content.hpf" media-type="application/hwpml-package+xml"/>' +
+      '<ocf:rootfile full-path="Preview/PrvText.txt" media-type="text/plain"/>' +
+      '</ocf:rootfiles></ocf:container>';
+  }
+
+  function buildManifest() {
+    return XML_HEAD + '<odf:manifest xmlns:odf="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0"/>';
+  }
+
+  function buildPreviewText(model) {
+    var t = model.cls + ' 주간교육계획안\n' + model.theme + ' · ' + model.period;
+    return t;
+  }
+
+  /* ---------- ZIP (무압축) ---------- */
+  var CRC_TABLE = null;
+  function crcTable() {
+    if (CRC_TABLE) return CRC_TABLE;
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    CRC_TABLE = t;
+    return t;
+  }
+  function crc32(bytes) {
+    var t = crcTable();
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) c = t[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function utf8(str) {
+    var out = [], i, c, c2, cp;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) { out.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+      else if (c >= 0xD800 && c <= 0xDBFF) {
+        c2 = str.charCodeAt(++i);
+        if (isNaN(c2)) { out.push(0xEF, 0xBF, 0xBD); continue; }
+        cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else { out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+    }
+    return new Uint8Array(out);
+  }
+
+  function toBytes(data) {
+    return (typeof data === 'string') ? utf8(data) : data;
+  }
+
+  function zip(entries) {
+    var now = new Date();
+    var dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() / 2) & 31);
+    var dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+
+    var locals = [], centrals = [], offset = 0;
+
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      var nameBytes = utf8(e.name);
+      var dataBytes = toBytes(e.data);
+      var crc = crc32(dataBytes);
+      var size = dataBytes.length;
+
+      var lh = new Uint8Array(30 + nameBytes.length);
+      var dv = new DataView(lh.buffer);
+      dv.setUint32(0, 0x04034b50, true);
+      dv.setUint16(4, 20, true);
+      dv.setUint16(6, 0x0800, true);   // UTF-8 이름
+      dv.setUint16(8, 0, true);        // store
+      dv.setUint16(10, dosTime, true);
+      dv.setUint16(12, dosDate, true);
+      dv.setUint32(14, crc, true);
+      dv.setUint32(18, size, true);
+      dv.setUint32(22, size, true);
+      dv.setUint16(26, nameBytes.length, true);
+      dv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+
+      locals.push(lh, dataBytes);
+
+      var ch = new Uint8Array(46 + nameBytes.length);
+      var cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, size, true);
+      cv.setUint32(24, size, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+      centrals.push(ch);
+
+      offset += lh.length + size;
+    }
+
+    var centralSize = centrals.reduce(function (a, b) { return a + b.length; }, 0);
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    var total = offset + centralSize + 22;
+    var out = new Uint8Array(total);
+    var pos = 0;
+    locals.forEach(function (chunk) { out.set(chunk, pos); pos += chunk.length; });
+    centrals.forEach(function (chunk) { out.set(chunk, pos); pos += chunk.length; });
+    out.set(eocd, pos);
+    return out;
+  }
+
+  /* ---------- 공개 API ---------- */
+  function build(model) {
+    var title = model.cls + ' 주간교육계획안';
+    var entries = [
+      { name: 'mimetype', data: 'application/hwp+zip' },
+      { name: 'version.xml', data: buildVersion() },
+      { name: 'settings.xml', data: buildSettings() },
+      { name: 'META-INF/container.xml', data: buildContainer() },
+      { name: 'META-INF/manifest.xml', data: buildManifest() },
+      { name: 'Contents/content.hpf', data: buildContentHpf(title) },
+      { name: 'Contents/header.xml', data: buildHeader() },
+      { name: 'Contents/section0.xml', data: buildSection(model) },
+      { name: 'Preview/PrvText.txt', data: buildPreviewText(model) }
+    ];
+    return zip(entries);
+  }
+
+  return {
+    build: build,
+    buildSection: buildSection,
+    buildHeader: buildHeader,
+    utf8: utf8,
+    crc32: crc32,
+    zip: zip,
+    esc: esc
+  };
+})();
+
+</script>
+<script>
+/* ============================================================
+   윤아쌤 · 주안 한글파일 생성기 — 화면 동작
+   ============================================================ */
+var YOONA_APP = (function () {
+  'use strict';
+
+  var DAY_NAMES = ['월', '화', '수', '목', '금'];
+  var THEME_CHIPS = ['겨울', '봄', '여름', '가을', '우리 동네', '동물', '나와 가족', '교통기관', '도구와 기계', '지구와 환경'];
+  var STORE_KEY = 'yoona-juan-v1';
+
+  var state = {
+    kg: '해님유치원',
+    cls: '해님반',
+    age: '만 4세',
+    weekStart: '',
+    weekLabel: '',
+    weekLabelAuto: true,
+    theme: '',
+    subTheme: '',
+    direction: '',
+    note: '',
+    exps: [],
+    hls: [],
+    focusAreas: [],
+    rows: [],
+    variant: 0,
+    generated: false
+  };
+
+  var images = [];
+  var current = 0;
+  var view = { scale: 1, x: 0, y: 0 };
+  var pointers = {};
+  var pinchStart = 0;
+  var pinchScale = 1;
+
+  /* ---------- 작은 도구 ---------- */
+  function $(id) { return document.getElementById(id); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function toast(msg, kind) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'show' + (kind ? ' ' + kind : '');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.className = ''; }, 2600);
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function safeName(s) {
+    return String(s || '').replace(/[\\/:*?"<>|\n\r\t]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  /* ---------- 날짜 ---------- */
+  function parseDate(v) {
+    if (!v) return null;
+    var p = String(v).split('-');
+    if (p.length !== 3) return null;
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function mondayOf(d) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var day = x.getDay();
+    var diff = (day === 0) ? -6 : (1 - day);
+    x.setDate(x.getDate() + diff);
+    return x;
+  }
+  function fmtDate(d, withYear) {
+    var s = (withYear ? d.getFullYear() + '.' : '') + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+    return s;
+  }
+  function weekDates() {
+    var base = parseDate(state.weekStart) || mondayOf(new Date());
+    var out = [];
+    for (var i = 0; i < 5; i++) {
+      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      out.push(d);
+    }
+    return out;
+  }
+  function periodText() {
+    var ds = weekDates();
+    return fmtDate(ds[0], true) + '.(' + DAY_NAMES[0] + ') ~ ' +
+      fmtDate(ds[4], false) + '.(' + DAY_NAMES[4] + ')';
+  }
+  function autoWeekLabel() {
+    var ds = weekDates();
+    var counts = {};
+    ds.forEach(function (d) { var m = d.getMonth(); counts[m] = (counts[m] || 0) + 1; });
+    var best = ds[0].getMonth();
+    Object.keys(counts).forEach(function (k) { if (counts[k] > counts[best]) best = +k; });
+    var first = ds[0];
+    for (var i = 0; i < ds.length; i++) if (ds[i].getMonth() === best) { first = ds[i]; break; }
+    return (best + 1) + '월 ' + Math.ceil(first.getDate() / 7) + '주';
+  }
+
+  /* ---------- 저장/복원 ---------- */
+  function save() {
+    try {
+      var copy = clone(state);
+      delete copy.generated;
+      localStorage.setItem(STORE_KEY, JSON.stringify(copy));
+    } catch (e) { /* 저장 공간이 없어도 동작에는 문제 없음 */ }
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return false;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object') return false;
+      Object.keys(obj).forEach(function (k) { if (k in state) state[k] = obj[k]; });
+      if (!Array.isArray(state.focusAreas)) state.focusAreas = [];
+      if (!Array.isArray(state.exps)) state.exps = [];
+      if (!Array.isArray(state.hls)) state.hls = [];
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 표 ---------- */
+  function emptyRows() {
+    return YOONA_ENGINE.ROWS.map(function (r) {
+      return { label: r.label, area: r.area, cells: ['', '', '', '', ''] };
+    });
+  }
+
+  function renderHead() {
+    var ds = weekDates();
+    var row = $('theadRow');
+    if (!row) return;
+    var html = '<th>구분</th>';
+    for (var i = 0; i < 5; i++) {
+      html += '<th>' + DAY_NAMES[i] + '<span class="d">' + fmtDate(ds[i], false) + '</span></th>';
+    }
+    row.innerHTML = html;
+  }
+
+  function renderTable() {
+    var tb = $('tbody');
+    if (!tb) return;
+    tb.innerHTML = '';
+    state.rows.forEach(function (row, r) {
+      var tr = document.createElement('tr');
+      var th = document.createElement('th');
+      th.textContent = row.label;
+      if (row.label === '이야기나누기·대소집단') th.style.lineHeight = '1.35';
+      tr.appendChild(th);
+      for (var c = 0; c < 5; c++) {
+        var td = document.createElement('td');
+        td.contentEditable = 'true';
+        td.spellcheck = false;
+        td.textContent = row.cells[c] || '';
+        td.setAttribute('data-r', r);
+        td.setAttribute('data-c', c);
+        td.addEventListener('input', function () {
+          var rr = +this.getAttribute('data-r'), cc = +this.getAttribute('data-c');
+          state.rows[rr].cells[cc] = this.innerText.replace(/\u00A0/g, ' ').replace(/\n$/, '');
+          save();
+        });
+        td.addEventListener('paste', function (e) {
+          e.preventDefault();
+          var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+          document.execCommand('insertText', false, text.replace(/\r/g, ''));
+        });
+        tr.appendChild(td);
+      }
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderDocHeader() {
+    var title = $('docTitle'), sub = $('docSub'), info = $('docInfo'), period = $('docPeriod'), theme = $('docTheme'), dir = $('docDir');
+    if (title) title.textContent = (state.kg ? state.kg + ' ' : '') + state.cls + ' 주간교육계획안';
+    if (sub) sub.textContent = state.kg + ' · ' + state.cls + ' · ' + state.age + ' · 2026학년도 ' + (state.weekLabel || autoWeekLabel());
+    if (period) period.textContent = periodText();
+    if (theme) theme.textContent = state.theme || '생활주제를 적어주세요';
+    if (info) info.style.display = 'block';
+    if (dir) {
+      dir.textContent = state.direction ? '놀이 방향성: ' + state.direction : '';
+      dir.style.display = state.direction ? 'block' : 'none';
+    }
+    var fn = $('fileName');
+    if (fn) {
+      fn.textContent = safeName(state.kg) + '_' + safeName(state.cls) + '_' +
+        safeName(state.weekLabel || autoWeekLabel()) + '_주간교육계획안.hwpx';
+    }
+  }
+
+  function buildAreaNote() {
+    var groups = [];
+    YOONA_ENGINE.ROWS.forEach(function (r) {
+      if (!r.area) return;
+      var g = null;
+      for (var i = 0; i < groups.length; i++) if (groups[i].area === r.area) g = groups[i];
+      if (!g) { g = { area: r.area, rows: [] }; groups.push(g); }
+      g.rows.push(r.label);
+    });
+    var order = ['신체운동·건강', '의사소통', '사회관계', '예술경험', '자연탐구'];
+    var shortName = function (s) {
+      return s.replace('등원 및 맞이', '등원·맞이').replace('이야기나누기·대소집단', '이야기나누기');
+    };
+    groups.sort(function (a, b) { return order.indexOf(a.area) - order.indexOf(b.area); });
+    return groups.map(function (g) {
+      return g.area + '(' + g.rows.map(shortName).join('·') + ')';
+    }).join(' / ');
+  }
+
+  function renderAreasNote() {
+    var el = $('docArea');
+    if (!el) return;
+    var focus = (state.focusAreas || []).length
+      ? '이번 주 중점 영역: ' + state.focusAreas.join(' / ') + '  ·  '
+      : '';
+    el.textContent = focus + '2026 개정 누리과정 관련 요소 — ' + buildAreaNote();
+  }
+
+  /* ---------- 칩 ---------- */
+  function buildChips() {
+    var tc = $('themeChips');
+    if (tc) {
+      tc.innerHTML = '';
+      THEME_CHIPS.forEach(function (name) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = name;
+        b.addEventListener('click', function () {
+          state.theme = (state.theme === name) ? '' : name;
+          state.subTheme = '';
+          $('themeInput').value = state.theme;
+          syncChips();
+          renderDocHeader();
+          save();
+        });
+        tc.appendChild(b);
+      });
+    }
+
+    var ec = $('expChips');
+    if (ec) {
+      ec.innerHTML = '';
+      YOONA_ENGINE.EXPERIENCES.forEach(function (name) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (state.exps.indexOf(name) >= 0 ? ' on' : '');
+        b.textContent = name;
+        b.addEventListener('click', function () {
+          var i = state.exps.indexOf(name);
+          if (i >= 0) state.exps.splice(i, 1); else state.exps.push(name);
+          b.classList.toggle('on');
+          save();
+        });
+        ec.appendChild(b);
+      });
+    }
+
+    var hc = $('hlChips');
+    if (hc) {
+      hc.innerHTML = '';
+      YOONA_ENGINE.HIGHLIGHTS.forEach(function (h) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (state.hls.indexOf(h.key) >= 0 ? ' on' : '');
+        b.textContent = h.key;
+        b.addEventListener('click', function () {
+          var i = state.hls.indexOf(h.key);
+          if (i >= 0) state.hls.splice(i, 1); else state.hls.push(h.key);
+          b.classList.toggle('on');
+          save();
+        });
+        hc.appendChild(b);
+      });
+    }
+
+    var ac = $('areaChips');
+    if (ac) {
+      ac.innerHTML = '';
+      YOONA_ENGINE.AREAS.forEach(function (name) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (state.focusAreas.indexOf(name) >= 0 ? ' on' : '');
+        b.textContent = name;
+        b.addEventListener('click', function () {
+          var i = state.focusAreas.indexOf(name);
+          if (i >= 0) state.focusAreas.splice(i, 1); else state.focusAreas.push(name);
+          b.classList.toggle('on');
+          renderAreasNote();
+          save();
+        });
+        ac.appendChild(b);
+      });
+    }
+  }
+
+  function syncChips() {
+    var tc = $('themeChips');
+    if (!tc) return;
+    Array.prototype.forEach.call(tc.children, function (b) {
+      b.classList.toggle('on', b.textContent === state.theme);
+    });
+  }
+
+  /* ---------- 생성 ---------- */
+  function ensureRows() {
+    if (!state.rows || state.rows.length !== 7) state.rows = emptyRows();
+  }
+
+  function generate(silent) {
+    var ds = weekDates();
+    var month = ds[0].getMonth() + 1;
+    var plan = YOONA_ENGINE.buildPlan({
+      theme: state.theme,
+      note: state.note,
+      direction: state.direction,
+      age: state.age,
+      weekLabel: state.weekLabel || autoWeekLabel(),
+      subTheme: state.subTheme,
+      highlights: state.hls,
+      month: month,
+      variant: state.variant
+    });
+    state.rows = plan.rows;
+    state.theme = plan.theme;
+    state.subTheme = plan.subTheme;
+    state.generated = true;
+    $('themeInput').value = plan.theme;
+    syncChips();
+    renderTable();
+    renderDocHeader();
+    save();
+    if (!silent) {
+      toast('주안 초안을 만들었어요! 칸을 눌러 고쳐보세요 ✏️', 'ok');
+      var hint = $('genHint');
+      if (hint) hint.textContent = '마음에 안 들면 [다른 버전으로]를 눌러보세요';
+    }
+  }
+
+  /* ---------- 이미지 ---------- */
+  function addFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    var added = 0;
+    files.forEach(function (f) {
+      if (!/^image\//.test(f.type)) return;
+      if (images.length >= 8) return;
+      images.push({ url: URL.createObjectURL(f), name: f.name });
+      added++;
+    });
+    if (!added) {
+      if (files.length) toast('이미지 파일만 올릴 수 있어요 (PNG·JPG·WebP)');
+      return;
+    }
+    current = 0;
+    renderThumbs();
+    $('previewWrap').classList.remove('hidden');
+    $('drop').classList.add('hidden');
+    showImage(0, true);
+    toast(added + '장을 올렸어요. 확대해서 확인해 보세요 🔍');
+  }
+
+  function renderThumbs() {
+    var box = $('thumbs');
+    if (!box) return;
+    box.innerHTML = '';
+    images.forEach(function (im, i) {
+      var d = document.createElement('div');
+      d.className = 'thumb' + (i === current ? ' on' : '');
+      var img = document.createElement('img');
+      img.src = im.url;
+      img.alt = im.name || ('주안 이미지 ' + (i + 1));
+      d.appendChild(img);
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'x';
+      x.textContent = '×';
+      x.setAttribute('aria-label', '이 사진 지우기');
+      x.addEventListener('click', function (e) {
+        e.stopPropagation();
+        URL.revokeObjectURL(im.url);
+        images.splice(i, 1);
+        if (!images.length) {
+          $('previewWrap').classList.add('hidden');
+          $('drop').classList.remove('hidden');
+          $('previewImg').removeAttribute('src');
+        } else {
+          if (current >= images.length) current = images.length - 1;
+          renderThumbs();
+          showImage(current, true);
+        }
+      });
+      d.appendChild(x);
+      d.addEventListener('click', function () { current = i; renderThumbs(); showImage(i, true); });
+      box.appendChild(d);
+    });
+  }
+
+  function showImage(i, fit) {
+    var img = $('previewImg');
+    if (!img || !images[i]) return;
+    img.onload = function () {
+      if (fit) fitView();
+      applyView();
+    };
+    img.src = images[i].url;
+  }
+
+  function fitView() {
+    var img = $('previewImg'), box = $('preview');
+    if (!img || !box || !img.naturalWidth) return;
+    var s = Math.min(box.clientWidth / img.naturalWidth, box.clientHeight / img.naturalHeight, 1.6);
+    view.scale = s || 1;
+    view.fitScale = view.scale;
+    view.x = 0; view.y = 0;
+    applyView();
+  }
+
+  function applyView() {
+    var img = $('previewImg'), val = $('zoomVal');
+    if (!img) return;
+    img.style.width = img.naturalWidth ? (img.naturalWidth + 'px') : '';
+    img.style.transform = 'translate(-50%,-50%) translate(' + view.x + 'px,' + view.y + 'px) scale(' + view.scale + ')';
+    if (val) val.textContent = Math.round(view.scale / (view.fitScale || view.scale) * 100) + '%';
+  }
+
+  function zoomBy(factor, cx, cy) {
+    var box = $('preview');
+    if (!box) return;
+    var prev = view.scale;
+    var next = Math.min(Math.max(prev * factor, 0.15), 6);
+    if (cx !== undefined) {
+      var rx = cx - box.clientWidth / 2;
+      var ry = cy - box.clientHeight / 2;
+      view.x -= rx * (next / prev - 1);
+      view.y -= ry * (next / prev - 1);
+    }
+    view.scale = next;
+    applyView();
+  }
+
+  function bindImageUI() {
+    var drop = $('drop'), input = $('fileInput'), preview = $('preview');
+    if (!drop || !input) return;
+
+    drop.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'INPUT') return;
+      input.click();
+    });
+    input.addEventListener('change', function () { addFiles(input.files); input.value = ''; });
+
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+      if (preview) preview.addEventListener(ev, function (e) { e.preventDefault(); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+      drop.addEventListener(ev, function () { drop.classList.remove('over'); });
+    });
+    drop.addEventListener('drop', function (e) {
+      e.preventDefault();
+      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+    });
+    if (preview) {
+      preview.addEventListener('dragover', function (e) { e.preventDefault(); });
+      preview.addEventListener('drop', function (e) {
+        e.preventDefault();
+        if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+      });
+    }
+
+    var bar = document.querySelector('.zoom-bar');
+    if (bar) {
+      bar.addEventListener('click', function (e) {
+        var z = e.target.getAttribute('data-zoom');
+        if (!z) return;
+        if (z === 'in') zoomBy(1.25);
+        else if (z === 'out') zoomBy(0.8);
+        else fitView();
+      });
+    }
+    var clear = $('clearImgs');
+    if (clear) {
+      clear.addEventListener('click', function () {
+        images.forEach(function (im) { URL.revokeObjectURL(im.url); });
+        images = [];
+        $('previewWrap').classList.add('hidden');
+        $('drop').classList.remove('hidden');
+      });
+    }
+
+    var addMore = $('addMore');
+    if (addMore) addMore.addEventListener('click', function () { input.click(); });
+
+    if (preview) {
+      preview.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        var rect = preview.getBoundingClientRect();
+        zoomBy(e.deltaY < 0 ? 1.12 : 0.89, e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+
+      preview.addEventListener('pointerdown', function (e) {
+        preview.setPointerCapture(e.pointerId);
+        pointers[e.pointerId] = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, sx: view.x, sy: view.y };
+        preview.classList.add('grabbing');
+        var ids = Object.keys(pointers);
+        if (ids.length === 2) {
+          var a = pointers[ids[0]], b = pointers[ids[1]];
+          pinchStart = Math.hypot(a.x - b.x, a.y - b.y);
+          pinchScale = view.scale;
+        }
+      });
+      preview.addEventListener('pointermove', function (e) {
+        if (!pointers[e.pointerId]) return;
+        var p = pointers[e.pointerId];
+        p.x = e.clientX; p.y = e.clientY;
+        var ids = Object.keys(pointers);
+        if (ids.length >= 2) {
+          var a = pointers[ids[0]], b = pointers[ids[1]];
+          var dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (pinchStart > 0) {
+            view.scale = Math.min(Math.max(pinchScale * dist / pinchStart, 0.15), 6);
+            applyView();
+          }
+        } else {
+          view.x = p.sx + (e.clientX - p.x0);
+          view.y = p.sy + (e.clientY - p.y0);
+          applyView();
+        }
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+        preview.addEventListener(ev, function (e) {
+          delete pointers[e.pointerId];
+          if (!Object.keys(pointers).length) preview.classList.remove('grabbing');
+          if (Object.keys(pointers).length < 2) pinchStart = 0;
+        });
+      });
+    }
+
+    window.addEventListener('resize', function () {
+      if (images.length) fitView();
+    });
+  }
+
+  /* ---------- 모델 만들기 ---------- */
+  function currentModel() {
+    var ds = weekDates();
+    var rows = state.rows && state.rows.length ? state.rows : emptyRows();
+    return {
+      kg: state.kg,
+      cls: state.cls,
+      age: state.age,
+      theme: state.theme || '생활주제',
+      subTheme: state.subTheme,
+      subtitle: state.kg + ' · ' + state.cls + ' · ' + state.age + ' · 2026학년도 ' + (state.weekLabel || autoWeekLabel()) + ' (' + periodText() + ')',
+      period: periodText(),
+      days: ds.map(function (d) { return fmtDate(d, false); }),
+      dayNames: DAY_NAMES,
+      direction: state.direction,
+      experiences: state.exps,
+      areaNote: buildAreaNote(),
+      focusAreas: state.focusAreas || [],
+      rows: rows.map(function (r) { return { label: r.label, cells: (r.cells || ['', '', '', '', '']).slice(0, 5) }; })
+    };
+  }
+
+  function download() {
+    try {
+      if (!state.generated) {
+        var anyText = state.rows.some(function (r) { return r.cells.some(function (c) { return c && c.trim(); }); });
+        if (!anyText) generate(true);
+      }
+      var model = currentModel();
+      var bytes = YOONA_HWPX.build(model);
+      var blob = new Blob([bytes], { type: 'application/hwp+zip' });
+      var name = safeName(state.kg) + '_' + safeName(state.cls) + '_' +
+        safeName(state.weekLabel || autoWeekLabel()) + '_주간교육계획안.hwpx';
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 1500);
+      toast('한글파일을 만들었어요! 다운로드 폴더를 확인해 주세요 📄', 'ok');
+    } catch (err) {
+      toast('파일을 만드는 중 문제가 생겼어요. 다시 한 번 눌러주세요.', 'err');
+      if (window.console && console.error) console.error(err);
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bindForm() {
+    var map = [['kgName', 'kg'], ['clsName', 'cls'], ['ageSel', 'age'], ['themeInput', 'theme'],
+      ['direction', 'direction'], ['imgNote', 'note'], ['weekLabel', 'weekLabel']];
+    map.forEach(function (pair) {
+      var el = $(pair[0]);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        state[pair[1]] = el.value;
+        if (pair[0] === 'weekLabel') state.weekLabelAuto = false;
+        if (pair[0] === 'themeInput') { state.subTheme = ''; syncChips(); }
+        renderDocHeader();
+        save();
+      });
+      el.addEventListener('change', function () {
+        state[pair[1]] = el.value;
+        renderDocHeader();
+        save();
+      });
+    });
+
+    var ws = $('weekStart');
+    if (ws) {
+      ws.addEventListener('change', function () {
+        var d = parseDate(ws.value);
+        if (!d) return;
+        var monday = mondayOf(d);
+        state.weekStart = monday.getFullYear() + '-' + pad2(monday.getMonth() + 1) + '-' + pad2(monday.getDate());
+        ws.value = state.weekStart;
+        if (state.weekLabelAuto || !state.weekLabel) state.weekLabel = autoWeekLabel();
+        var wl = $('weekLabel');
+        if (wl) wl.value = state.weekLabel;
+        renderHead();
+        renderDocHeader();
+        updateWeekInfo();
+        save();
+      });
+    }
+
+    var gen = $('btnGen');
+    if (gen) gen.addEventListener('click', function () { generate(false); });
+
+    var vary = $('btnVary');
+    if (vary) vary.addEventListener('click', function () {
+      state.variant = (state.variant || 0) + 1;
+      generate(false);
+    });
+
+    var clr = $('btnClear');
+    if (clr) {
+      var armed = false;
+      clr.addEventListener('click', function () {
+        if (!armed) {
+          armed = true;
+          clr.textContent = '한 번 더 누르면 비워요';
+          setTimeout(function () { armed = false; clr.textContent = '표 비우기'; }, 3000);
+          return;
+        }
+        armed = false;
+        clr.textContent = '표 비우기';
+        state.rows = emptyRows();
+        state.generated = false;
+        renderTable();
+        save();
+        toast('표를 비웠어요. 다시 만들거나 직접 적어보세요');
+      });
+    }
+
+    var hw = $('btnHwpx');
+    if (hw) hw.addEventListener('click', download);
+
+    var pr = $('btnPrint');
+    if (pr) pr.addEventListener('click', function () {
+      toast('인쇄 창에서 “PDF로 저장”을 고르면 PDF가 돼요');
+      setTimeout(function () { window.print(); }, 350);
+    });
+  }
+
+  function updateWeekInfo() {
+    var el = $('weekInfo');
+    if (!el) return;
+    el.innerHTML = '기간: <b>' + periodText() + '</b> · 주차: <b>' + (state.weekLabel || autoWeekLabel()) + '</b>';
+    var fn = $('fileName');
+    if (fn) {
+      fn.textContent = safeName(state.kg) + '_' + safeName(state.cls) + '_' +
+        safeName(state.weekLabel || autoWeekLabel()) + '_주간교육계획안.hwpx';
+    }
+  }
+
+  /* ---------- 시작 ---------- */
+  function boot() {
+    var restored = load();
+
+    if (!state.weekStart) {
+      var monday = mondayOf(new Date());
+      state.weekStart = monday.getFullYear() + '-' + pad2(monday.getMonth() + 1) + '-' + pad2(monday.getDate());
+      state.weekLabel = autoWeekLabel();
+      state.weekLabelAuto = true;
+    }
+
+    $('kgName').value = state.kg;
+    $('clsName').value = state.cls;
+    $('ageSel').value = state.age;
+    if ($('weekStart')) $('weekStart').value = state.weekStart;
+    if ($('weekLabel')) $('weekLabel').value = state.weekLabel || autoWeekLabel();
+    $('themeInput').value = state.theme || '';
+    $('direction').value = state.direction || '';
+    $('imgNote').value = state.note || '';
+
+    buildChips();
+    ensureRows();
+    if (!restored || !state.rows || !state.rows.length) state.rows = emptyRows();
+    renderHead();
+    renderTable();
+    renderDocHeader();
+    renderAreasNote();
+    updateWeekInfo();
+    bindForm();
+    bindImageUI();
+
+    if (restored && state.rows.some(function (r) { return r.cells.some(function (c) { return c && c.trim(); }); })) {
+      state.generated = true;
+      var hint = $('genHint');
+      if (hint) hint.textContent = '지난번에 만든 주안을 불러왔어요';
+    }
+  }
+
+  return { boot: boot, state: state, generate: generate, download: download };
+})();
+
+if (typeof document !== 'undefined' && document.getElementById) {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { YOONA_APP.boot(); });
+  } else {
+    YOONA_APP.boot();
+  }
+}
+
+</script>
+</body>
+</html>
