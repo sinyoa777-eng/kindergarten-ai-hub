@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>윤아쌤 · 수료·졸업 영상 메이커</title>
+<title>요아쌤 · 수료·졸업 영상 메이커</title>
 <meta name="description" content="우리 반 사진 몇 장이면 끝! 유치원·어린이집 수료식·졸업식 영상을 브라우저에서 바로 만들고 저장하세요. 사진은 기기 밖으로 나가지 않아요.">
 <meta name="theme-color" content="#FFFBF4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
@@ -314,7 +314,7 @@
   <a class="brand" href="./">
     <span class="logo">🎓</span>
     <span>
-      <b>윤아쌤</b>
+      <b>요아쌤</b>
       <em>수료·졸업 영상 메이커</em>
     </span>
   </a>
@@ -426,7 +426,7 @@
         <textarea id="fOutroText" rows="2"></textarea>
       </label>
       <label class="fld"><span>선생님 이름 <em style="font-style:normal;color:#BFB4A8;font-weight:400">(선택)</em></span>
-        <input id="fTeacher" type="text" placeholder="예) 김윤아" maxlength="16">
+        <input id="fTeacher" type="text" placeholder="예) 김하늘" maxlength="16">
       </label>
     </div>
 
@@ -491,7 +491,7 @@
 
 <script>
 /* ============================================================
-   윤아쌤 · 수료·졸업 영상 메이커
+   요아쌤 · 수료·졸업 영상 메이커
    단일 파일 앱 · 사진은 브라우저 안에서만 처리됩니다.
    ============================================================ */
 
@@ -2524,7 +2524,7 @@ const Music = (function(){
       if (!blob.size){ toast('영상 저장에 실패했어요. 다시 시도해 주세요.'); resetRecUI(); return; }
       if (lastUrl) URL.revokeObjectURL(lastUrl);
       lastUrl = URL.createObjectURL(blob);
-      const name = '윤아쌤_' + (S.academy || '우리원') + '_' + (S.className || '') + '_' + S.ceremony + '_' + (S.year || '') + '.' + ext;
+      const name = '요아쌤_' + (S.academy || '우리원') + '_' + (S.className || '') + '_' + S.ceremony + '_' + (S.year || '') + '.' + ext;
       const safe = name.replace(/[\\/:*?"<>|\s]+/g, '_');
       const v = $('resVideo');
       v.src = lastUrl;

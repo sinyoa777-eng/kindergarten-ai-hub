@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F2">
 <meta name="description" content="유치원·어린이집 선생님을 위한 AI 비서 — 학부모 답장, 보육일지, 가정통신문, 주간 체크리스트를 한 파일에서.">
-<title>다솜쌤 · 유치원·어린이집 맞춤 AI 비서</title>
+<title>요아쌤 · 유치원·어린이집 맞춤 AI 비서</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
@@ -673,7 +673,7 @@
     <div class="brand">
       <div class="logo" aria-hidden="true">🌼</div>
       <div>
-        <h1>다솜쌤 <span>비서</span></h1>
+        <h1>요아쌤 <span>비서</span></h1>
         <p class="tag">유치원·어린이집 선생님을 위한 AI 비서 · 알림장부터 가정통신문까지</p>
         <div class="org-line">
           <button type="button" class="org-chip" id="orgChip" title="원 이름을 눌러 바로 수정">
@@ -694,12 +694,12 @@
 </div>
 
 <main class="layout">
-  <section class="chat card" aria-label="다솜쌤과 대화">
+  <section class="chat card" aria-label="요아쌤과 대화">
     <div class="chat-head">
       <div class="chat-who">
         <div class="avatar" aria-hidden="true">🌼<span class="dot" id="statusDot"></span></div>
         <div>
-          <strong>다솜쌤</strong>
+          <strong>요아쌤</strong>
           <p id="chatStatus">기본 모드 · 인터넷 없이도 쓸 수 있어요</p>
         </div>
       </div>
@@ -721,7 +721,7 @@
     <div class="drawer" id="drawer" hidden aria-label="초안 만들기"></div>
 
     <form class="composer" id="composer" autocomplete="off">
-      <label class="sr" for="input">다솜쌤에게 할 말</label>
+      <label class="sr" for="input">요아쌤에게 할 말</label>
       <textarea id="input" rows="1" maxlength="600" placeholder="예) 콩이 편식 답장 써 줘"></textarea>
       <button class="send" id="btnSend" type="submit" aria-label="보내기">↑</button>
     </form>
@@ -737,7 +737,7 @@
         <label class="pfield"><span>반 이름</span><input type="text" id="pRoom" maxlength="16" placeholder="예: 해바라기반"></label>
       </div>
       <div class="frow2">
-        <label class="pfield"><span>담임 이름</span><input type="text" id="pTeacher" maxlength="14" placeholder="예: 김다솜"></label>
+        <label class="pfield"><span>담임 이름</span><input type="text" id="pTeacher" maxlength="14" placeholder="예: 김하늘"></label>
         <label class="pfield"><span>원아 수</span><input type="number" id="pCount" min="1" max="40" inputmode="numeric"></label>
       </div>
       <span class="pfield" style="margin-bottom:2px"><span>연령</span></span>
@@ -810,7 +810,7 @@
 </main>
 
 <footer>
-  <b>다솜쌤 비서</b> · 유치원·어린이집 선생님을 위한 단일 파일 프로토타입입니다. 인터넷·설치 없이 열리고, 반 정보·메모·할 일·대화는 이 브라우저(localStorage)에만 남습니다.
+  <b>요아쌤 비서</b> · 유치원·어린이집 선생님을 위한 단일 파일 프로토타입입니다. 인터넷·설치 없이 열리고, 반 정보·메모·할 일·대화는 이 브라우저(localStorage)에만 남습니다.
   <div class="fnote">글꼴(주아체·고운돋움)은 인터넷이 있을 때 불러오고, 없으면 기기 글꼴로 자동 대체돼요. 기능은 똑같이 동작합니다.</div>
   <div class="fnote">AI가 만든 초안은 참고용이에요. 아이의 실제 모습과 원의 규정을 확인한 뒤 선생님의 말로 다듬어 사용해 주세요. 아이 실명·연락처 등 민감한 정보는 입력하지 않는 것을 권합니다.</div>
 </footer>
@@ -860,7 +860,7 @@
       </div>
 
       <h3>ℹ️ 이 비서에 대해</h3>
-      <p class="small">다솜쌤 비서 v1.0 · 단일 HTML 파일 · 라이브러리·CDN 없음.<br>
+      <p class="small">요아쌤 비서 v1.0 · 단일 HTML 파일 · 라이브러리·CDN 없음.<br>
       학부모 답장, 보육일지·놀이관찰, 가정통신문, 주간 체크리스트를 돕습니다. 의료·법률 자문이 아니며, 최종 판단과 책임은 담임 선생님께 있습니다.</p>
     </div>
   </div>
@@ -893,7 +893,7 @@
 <script>
 
 /* =====================================================================
-   다솜쌤 비서 — 단일 파일 프로토타입 (라이브러리·CDN 없음)
+   요아쌤 비서 — 단일 파일 프로토타입 (라이브러리·CDN 없음)
    유치원·어린이집 교사를 위한 문장 엔진 + 선택적 AI 연결
    ① 반 정보·할 일·메모 저장  ② 학부모 답장  ③ 보육일지·놀이관찰
    ④ 가정통신문  ⑤ 주간 체크리스트  ⑥ (선택) OpenAI/Gemini
@@ -1604,7 +1604,7 @@ function isoWeek(d){
 
 /* ── 1. 상태 ─────────────────────────────────────────────────── */
 var DEFAULT_PROFILE = { center:'', room:'', teacher:'', age:5, count:'' };
-var SAMPLE_PROFILE = { center:'햇살어린이집', room:'해바라기반', teacher:'김다솜', age:5, count:18 };
+var SAMPLE_PROFILE = { center:'햇살어린이집', room:'해바라기반', teacher:'김하늘', age:5, count:18 };
 
 var S = {
   profile: load(LS.P, null) || { center:'', room:'', teacher:'', age:5, count:'' },
@@ -1649,7 +1649,7 @@ function sampleChat(){
   });
   return [
     { id:uid(), role:'bot', kind:'text', time:minutesAgo(9),
-      text:'선생님, 안녕하세요! 저는 다솜쌤이에요 🌼\n\n알림장 답장, 보육일지·놀이관찰, 가정통신문, 주간 체크리스트까지 — 말로만 툭 던져 주시면 초안으로 정리해 드릴게요.\n\n지금 보시는 대화는 예시예요. 오른쪽 위 🗑 버튼으로 지우고 새로 시작하셔도 됩니다. 원하시면 ⚙ 설정에서 내 AI 키를 연결할 수 있어요.' },
+      text:'선생님, 안녕하세요! 저는 요아쌤이에요 🌼\n\n알림장 답장, 보육일지·놀이관찰, 가정통신문, 주간 체크리스트까지 — 말로만 툭 던져 주시면 초안으로 정리해 드릴게요.\n\n지금 보시는 대화는 예시예요. 오른쪽 위 🗑 버튼으로 지우고 새로 시작하셔도 됩니다. 원하시면 ⚙ 설정에서 내 AI 키를 연결할 수 있어요.' },
     { id:uid(), role:'user', kind:'text', time:minutesAgo(6),
       text:'이번 주 체크리스트 먼저 만들어 줘' },
     { id:uid(), role:'bot', kind:'checklist', time:minutesAgo(6), ck:buildChecklistData() },
@@ -2070,7 +2070,7 @@ function printText(title, body){
     'pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.85;margin:0}' +
     'footer{margin-top:28px;border-top:1px solid #eee;padding-top:10px;color:#999;font-size:10.5px}' +
     '@media print{body{margin:0;max-width:none}}</style></head><body>' +
-    '<h1>' + esc(title) + '</h1><p class="meta">' + esc(fmtDot(new Date())) + ' · 다솜쌤 비서</p>' +
+    '<h1>' + esc(title) + '</h1><p class="meta">' + esc(fmtDot(new Date())) + ' · 요아쌤 비서</p>' +
     '<pre>' + esc(body) + '</pre><footer>이 초안은 선생님의 확인을 거쳐 사용해 주세요.</footer></body></html>';
   try{
     w.document.open(); w.document.write(html); w.document.close(); w.focus();
@@ -2701,7 +2701,7 @@ function closeModal(id){
 function welcomeMessage(){
   return {
     id:uid(), role:'bot', kind:'text', time:nowHM(),
-    text:'선생님, 안녕하세요! 저는 다솜쌤이에요 🌼\n\n알림장 답장, 보육일지·놀이관찰, 가정통신문, 주간 체크리스트를 도와드려요. 아래 빠른 메뉴를 누르거나, 상황을 편하게 말씀해 주세요.'
+    text:'선생님, 안녕하세요! 저는 요아쌤이에요 🌼\n\n알림장 답장, 보육일지·놀이관찰, 가정통신문, 주간 체크리스트를 도와드려요. 아래 빠른 메뉴를 누르거나, 상황을 편하게 말씀해 주세요.'
   };
 }
 
@@ -2773,7 +2773,7 @@ function handleAct(act, id, btn){
       toast('AI 연결에 실패했어요: ' + trimSlash(String(e && e.message || e)).slice(0, 40));
     });
   }else if(act === 'print'){
-    printText(m.title || '다솜쌤 초안', m.body || m.text || '');
+    printText(m.title || '요아쌤 초안', m.body || m.text || '');
   }else if(act === 'copyck'){
     copyText(checklistText(m.ck || buildChecklistData()), function(ok){ toast(ok ? '체크리스트를 복사했어요.' : '복사가 안 되면 직접 선택해 주세요.'); });
   }else if(act === 'resetck'){
