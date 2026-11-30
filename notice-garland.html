@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>요아쌤 · 알림장·놀이이야기 &amp; 가랜드 스튜디오</title>
-<meta name="description" content="사진 균등 배분 알림장, 놀이이야기 카드, 문구 가랜드와 대형 환경판 A4 분할 인쇄까지. 2026 개정 누리과정을 담은 유치원·어린이집 선생님용 도구. 설치 없이 브라우저에서 바로.">
+<meta name="description" content="사진 균등 배분 알림장, 놀이이야기 카드, 문구 가랜드와 대형 환경판 A4 분할 인쇄까지. 개정 누리과정을 담은 유치원·어린이집 선생님용 도구. 설치 없이 브라우저에서 바로.">
 <meta name="theme-color" content="#FFFBF3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -397,7 +397,7 @@
       <div class="logo" aria-hidden="true">💌</div>
       <div>
         <h1><b>요아쌤</b> · 알림장·놀이이야기 &amp; 가랜드 스튜디오</h1>
-        <p>2026 개정 누리과정 · 유치원·어린이집 선생님을 위한 7번째 도구</p>
+        <p>개정 누리과정 · 유치원·어린이집 선생님을 위한 7번째 도구</p>
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="도구 선택">
@@ -490,7 +490,7 @@
       <div class="card-head">
         <span class="step">4</span>
         <h3>개별 알림장 만들기</h3>
-        <span class="hint">2026 개정 누리과정 연결 문장 포함</span>
+        <span class="hint">개정 누리과정 연결 문장 포함</span>
       </div>
       <p class="sub">친구 → 오늘 놀이·기분 순서로 누르고 <b>알림장 만들기</b>를 누르면 끝. 마음에 안 드는 문장은 아래에서 바로 고칠 수 있어요.</p>
 
@@ -765,7 +765,7 @@
 
 <footer>
   <b>요아쌤 · 알림장·놀이이야기 &amp; 가랜드 스튜디오</b><br>
-  2026 개정 누리과정 5개 영역(신체운동·건강 / 의사소통 / 사회관계 / 예술경험 / 자연탐구)을 담은 유아교육 업무 도구.<br>
+  개정 누리과정 5개 영역(신체운동·건강 / 의사소통 / 사회관계 / 예술경험 / 자연탐구)을 담은 유아교육 업무 도구.<br>
   원아 사진과 이름은 서버로 전송되지 않고 이 브라우저 안에서만 처리돼요. 아이들의 소중한 정보를 안전하게 지켜 주세요 🌿
 </footer>
 
@@ -1442,13 +1442,13 @@ function buildLetterText(name){
   if (areas.length) {
     const areaStr = areas.join(' · ');
     const cv = [
-      '오늘의 놀이는 2026 개정 누리과정의 ' + areaStr + ' 영역과 자연스럽게 이어졌습니다.',
-      '2026 개정 누리과정으로 보면, 오늘 ' + josa.i(name) + ' 경험한 놀이는 ' + areaStr + ' 영역의 배움으로 이어졌어요.',
-      areaStr + ' 영역에서 기대하는 경험과도 잘 맞닿아 있던 하루였습니다. (2026 개정 누리과정)'
+      '오늘의 놀이는 개정 누리과정의 ' + areaStr + ' 영역과 자연스럽게 이어졌습니다.',
+      '개정 누리과정으로 보면, 오늘 ' + josa.i(name) + ' 경험한 놀이는 ' + areaStr + ' 영역의 배움으로 이어졌어요.',
+      areaStr + ' 영역에서 기대하는 경험과도 잘 맞닿아 있던 하루였습니다. (개정 누리과정)'
     ];
     parts.push(pick(cv));
   } else {
-    parts.push('오늘의 놀이는 2026 개정 누리과정의 다섯 영역과 고르게 이어졌습니다.');
+    parts.push('오늘의 놀이는 개정 누리과정의 다섯 영역과 고르게 이어졌습니다.');
   }
 
   const map = photoCounts();
@@ -1617,9 +1617,9 @@ function cardStoryDraft(title){
   const t = (title || '').trim() || '오늘의 놀이';
   const cls = state.cls || '우리 반';
   const variants = [
-    '오늘 ' + cls + ' 친구들은 ‘' + t + '’ 놀이에 푹 빠졌어요. 저마다 다른 방법으로 놀이를 이어 가며 서로의 생각을 나누었답니다.\n손끝으로 만지고 눈으로 살피는 동안 아이들의 표정은 한 뼘씩 자랐어요. 2026 개정 누리과정이 담으려는 ‘놀이로 배우는 하루’ 그대로였습니다.',
-    '‘' + t + '’. 이름만 들어도 설레는 오늘의 놀이가 시작되었어요. 친구들과 함께 계획을 세우고 끝까지 해 보는 동안 작은 성취가 하나씩 쌓였습니다.\n스스로 선택하고 몸으로 부딪혀 본 이 시간은 2026 개정 누리과정의 다섯 영역과 고르게 이어졌어요.',
-    '오늘 ' + cls + '에서는 ‘' + t + '’ 놀이가 한창이었어요. “선생님, 이거 봐요!” 부르는 목소리가 교실마다 울렸고, 친구의 작품을 함께 들여다보며 웃음이 번졌답니다.\n놀이는 곧 배움이기에, 오늘의 경험은 2026 개정 누리과정의 소중한 관찰 기록이 되었어요.'
+    '오늘 ' + cls + ' 친구들은 ‘' + t + '’ 놀이에 푹 빠졌어요. 저마다 다른 방법으로 놀이를 이어 가며 서로의 생각을 나누었답니다.\n손끝으로 만지고 눈으로 살피는 동안 아이들의 표정은 한 뼘씩 자랐어요. 개정 누리과정이 담으려는 ‘놀이로 배우는 하루’ 그대로였습니다.',
+    '‘' + t + '’. 이름만 들어도 설레는 오늘의 놀이가 시작되었어요. 친구들과 함께 계획을 세우고 끝까지 해 보는 동안 작은 성취가 하나씩 쌓였습니다.\n스스로 선택하고 몸으로 부딪혀 본 이 시간은 개정 누리과정의 다섯 영역과 고르게 이어졌어요.',
+    '오늘 ' + cls + '에서는 ‘' + t + '’ 놀이가 한창이었어요. “선생님, 이거 봐요!” 부르는 목소리가 교실마다 울렸고, 친구의 작품을 함께 들여다보며 웃음이 번졌답니다.\n놀이는 곧 배움이기에, 오늘의 경험은 개정 누리과정의 소중한 관찰 기록이 되었어요.'
   ];
   if (state.card.lastDraft && variants.indexOf(state.card.lastDraft) >= 0) {
     return pick(variants.filter(v => v !== state.card.lastDraft));

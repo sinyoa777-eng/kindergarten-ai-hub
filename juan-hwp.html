@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>요아쌤 · 주간교육계획안(주안) 한글파일 생성기</title>
-<meta name="description" content="기존 주안 사진을 올리고 이번 주 놀이 방향성만 적으면, 2026 개정 누리과정에 맞춘 주간교육계획안을 진짜 한글파일(.hwpx)로 만들어 드려요. 설치 없이 무료, 사진은 기기 안에서만.">
+<meta name="description" content="기존 주안 사진을 올리고 이번 주 놀이 방향성만 적으면, 개정 누리과정에 맞춘 주간교육계획안을 진짜 한글파일(.hwpx)로 만들어 드려요. 설치 없이 무료, 사진은 기기 안에서만.">
 <meta name="theme-color" content="#FFFBF4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="요아쌤 · 주안 한글파일 생성기">
-<meta property="og:description" content="주안 사진 + 방향성 한 줄 → 한글(.hwpx) 파일로 뚝딱. 2026 개정 누리과정 반영.">
+<meta property="og:description" content="주안 사진 + 방향성 한 줄 → 한글(.hwpx) 파일로 뚝딱. 개정 누리과정 반영.">
 <meta property="og:url" content="https://sinyoa777-eng.github.io/kindergarten-ai-hub/juan-hwp.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8C%B7%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -249,7 +249,7 @@
 <header class="hero">
   <div class="brand"><span>🌷</span> 요아쌤</div>
   <h1>주간교육계획안(주안)<br><b>한글파일</b> 생성기</h1>
-  <p class="sub">기존 주안 사진을 올리고 이번 주 방향성만 적으면,<br class="m"> 2026 개정 누리과정에 맞춘 주안을 진짜 한글파일(.hwpx)로 만들어 드려요.</p>
+  <p class="sub">기존 주안 사진을 올리고 이번 주 방향성만 적으면,<br class="m"> 개정 누리과정에 맞춘 주안을 진짜 한글파일(.hwpx)로 만들어 드려요.</p>
   <div class="tags"><span>설치 없이 무료</span><span>사진은 기기 안에서만</span><span>한글 2014 이상에서 열려요</span></div>
 </header>
 
@@ -336,7 +336,7 @@
       <div class="chips mint" id="hlChips"></div>
     </div>
 
-    <div class="field" style="margin-bottom:0"><span>2026 개정 누리과정 5개 영역 <em>(이번 주 중점 영역을 골라도 좋아요)</em></span>
+    <div class="field" style="margin-bottom:0"><span>개정 누리과정 5개 영역 <em>(이번 주 중점 영역을 골라도 좋아요)</em></span>
       <div class="chips areas" id="areaChips"></div>
     </div>
   </section>
@@ -365,7 +365,7 @@
             <tbody id="tbody"></tbody>
           </table>
           <div class="doc-foot">
-            <span id="docArea">2026 개정 누리과정 5개 영역 · 신체운동·건강 / 의사소통 / 사회관계 / 예술경험 / 자연탐구</span>
+            <span id="docArea">개정 누리과정 5개 영역 · 신체운동·건강 / 의사소통 / 사회관계 / 예술경험 / 자연탐구</span>
             <span>요아쌤 · 주간교육계획안 생성기</span>
           </div>
         </div>
@@ -403,7 +403,7 @@
 <footer>
   <div class="badge">🌷 요아쌤 · 선생님의 저녁을 돌려드려요</div>
   <p>다른 선생님 도구들도 함께 써보세요 · <a href="https://sinyoa777-eng.github.io/kindergarten-ai-hub/">유치원 AI 도구 모음</a></p>
-  <p style="margin-top:6px; opacity:.75">2026 개정 누리과정 기준 · 만든 파일은 내 컴퓨터에만 저장됩니다</p>
+  <p style="margin-top:6px; opacity:.75">개정 누리과정 기준 · 만든 파일은 내 컴퓨터에만 저장됩니다</p>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -411,7 +411,7 @@
 <script>
 /* ============================================================
    요아쌤 · 주안 한글파일 생성기 — 주안 내용 엔진
-   2026 개정 누리과정 5개 영역 기반
+   개정 누리과정 5개 영역 기반
    ============================================================ */
 var YOONA_ENGINE = (function () {
   'use strict';
@@ -1369,7 +1369,7 @@ var YOONA_HWPX = (function () {
       ? '이번 주 중점 영역: ' + model.focusAreas.join(' / ') + '  ·  ' : '';
     out.push(p({
       paraPr: 3, charPr: 4,
-      text: focusLine + '2026 개정 누리과정 관련 요소' + (model.areaNote ? ' — ' + model.areaNote : ' · 신체운동·건강 / 의사소통 / 사회관계 / 예술경험 / 자연탐구')
+      text: focusLine + '개정 누리과정 관련 요소' + (model.areaNote ? ' — ' + model.areaNote : ' · 신체운동·건강 / 의사소통 / 사회관계 / 예술경험 / 자연탐구')
     }));
     // 6) 꼬리말
     out.push(p({ paraPr: 7, charPr: 4, text: '요아쌤 · 주간교육계획안(주안) 한글파일 생성기' }));
@@ -1797,7 +1797,7 @@ var YOONA_APP = (function () {
     var focus = (state.focusAreas || []).length
       ? '이번 주 중점 영역: ' + state.focusAreas.join(' / ') + '  ·  '
       : '';
-    el.textContent = focus + '2026 개정 누리과정 관련 요소 — ' + buildAreaNote();
+    el.textContent = focus + '개정 누리과정 관련 요소 — ' + buildAreaNote();
   }
 
   /* ---------- 칩 ---------- */

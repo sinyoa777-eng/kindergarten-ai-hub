@@ -71,7 +71,7 @@ X = 76
 bx0, by0, bx1, by1 = X, 58, X + 392, 108
 d.rounded_rectangle([bx0, by0, bx1, by1], radius=25, fill=(255, 255, 255, 245), outline=(246, 227, 200, 255), width=2)
 d.ellipse([bx0 + 20, by0 + 19, bx0 + 32, by0 + 31], fill=(236, 134, 99))
-d.text((bx0 + 44, by0 + 14), "2026 개정 누리과정 반영", font=gow(23), fill=(122, 91, 60))
+d.text((bx0 + 44, by0 + 14), "개정 누리과정 반영", font=gow(23), fill=(122, 91, 60))
 
 def fit(text, font_fn, start, max_w):
     s = start
@@ -84,13 +84,13 @@ def fit(text, font_fn, start, max_w):
 
 maxw = 520
 l1, s1 = fit("선생님의 퇴근을", jua, 64, maxw)
-l2, s2 = fit("앞당기는 업무 도구 4종", jua, 64, maxw)
+l2, s2 = fit("앞당기는 업무 도구 7종", jua, 64, maxw)
 ls = min(s1, s2)
 f1, f2 = jua(ls), jua(ls)
 y = 140
 d.text((X, y), "선생님의 퇴근을", font=f1, fill=(70, 58, 49))
 y += int(ls * 1.16)
-d.text((X, y), "앞당기는 업무 도구 4종", font=f2, fill=(47, 110, 94))
+d.text((X, y), "앞당기는 업무 도구 7종", font=f2, fill=(47, 110, 94))
 y += int(ls * 1.12)
 d.line([(X + 4, y), (X + 210, y - 4), (X + 380, y - 1)], fill=(246, 185, 154), width=7, joint="curve")
 
@@ -103,7 +103,7 @@ uf = gow(22)
 tw = d.textlength(u, font=uf)
 d.rounded_rectangle([X, 498, X + tw + 46, 550], radius=26, fill=(47, 110, 94))
 d.text((X + 23, 512), u, font=uf, fill=(255, 255, 255))
-d.text((X, 566), "다솜쌤", font=jua(28), fill=(120, 104, 90))
+d.text((X, 566), "요아쌤", font=jua(28), fill=(120, 104, 90))
 
 bg.convert("RGB").save(A + "og-cover.jpg", "JPEG", quality=90, optimize=True, progressive=True)
 print("saved", os.path.getsize(A + "og-cover.jpg") // 1024, "KB", "title size", ls)
