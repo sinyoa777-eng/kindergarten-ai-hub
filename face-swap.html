@@ -1,0 +1,3551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>요아쌤 얼굴 합성기 · 시즌·생활주제 도안 40종</title>
+<meta name="description" content="봄·여름·가을·겨울 행사와 생활주제·프로젝트별 40가지 도안에 아이 얼굴을 넣어 인쇄용 PNG로 저장하는 요아쌤 얼굴 합성기. 아이 사진은 기기 안에서만 합성됩니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+  :root{
+    --bg:#FFF8F1; --ink:#463B33; --muted:#9B8D82; --line:#F6E9DE;
+    --coral:#FF907C; --coral-dark:#E4705A; --mint:#59C2B2; --card:#fff;
+    --f-cute:'Jua','Gaegu','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    --f-body:'Gowun Dodum','Jua','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--f-body); color:var(--ink); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased; min-height:100vh;
+    background:
+      radial-gradient(900px 520px at 10% -8%, #FFF0CF 0%, rgba(255,240,207,0) 60%),
+      radial-gradient(820px 520px at 100% -4%, #E6F7F1 0%, rgba(230,247,241,0) 58%),
+      radial-gradient(760px 520px at 50% 108%, #F0EAFB 0%, rgba(240,234,251,0) 62%),
+      radial-gradient(520px 420px at 96% 64%, #FFE8E0 0%, rgba(255,232,224,0) 60%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  .app{max-width:1230px;margin:0 auto;padding:16px 16px 40px}
+  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+  .home{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#fff;border:1.5px solid var(--line);text-decoration:none;font-size:17px;box-shadow:0 3px 10px rgba(150,110,85,.08)}
+  .logo{display:flex;align-items:center;gap:9px;font-family:var(--f-cute);font-weight:400;font-size:22px;letter-spacing:0}
+  .logo .dot{width:44px;height:44px;border-radius:16px;font-size:23px;display:grid;place-items:center;background:linear-gradient(150deg,#FFE9BC,#FFC4A8);box-shadow:0 8px 18px rgba(255,150,120,.26), inset 0 -3px 0 rgba(255,255,255,.6)}
+  .logo small{display:block;font-family:var(--f-body);font-size:11.5px;font-weight:400;color:var(--muted);letter-spacing:0}
+  .privacy{margin-left:auto;display:flex;align-items:center;gap:7px;background:#EAF8F3;border:1.5px solid #CBE8DF;color:#1C7A6C;padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:700}
+  .layout{display:grid;grid-template-columns:412px minmax(0,1fr);gap:18px;align-items:start;min-width:0}
+  .panel{min-width:0}
+
+  .card{background:var(--card);border-radius:26px;padding:16px 16px 18px;margin-bottom:14px;border:1.5px solid #FFF9F3;box-shadow:0 3px 6px rgba(150,110,85,.05), 0 14px 34px rgba(150,110,85,.10)}
+  .card h2{font-family:var(--f-cute);font-weight:400;font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px;letter-spacing:0}
+  .num{width:26px;height:26px;border-radius:10px;background:#FFE7C4;color:#A9711F;display:grid;place-items:center;font-family:var(--f-cute);font-size:13px;flex:0 0 auto;box-shadow:inset 0 -2px 0 rgba(0,0,0,.06)}
+  .card .sub{font-size:12px;color:#A2938A;margin:-4px 0 11px 34px}
+  .panel .card:nth-of-type(1) .num{background:#FFE7C4;color:#A9711F}
+  .panel .card:nth-of-type(2) .num{background:#DDF3EB;color:#237A66}
+  .panel .card:nth-of-type(3) .num{background:#E8E1FB;color:#6552A8}
+  .panel .card:nth-of-type(4) .num{background:#FFE0D8;color:#B8543A}
+
+  /* ---------- search ---------- */
+  .searchbox{position:relative;display:flex;align-items:center}
+  .searchbox .mag{position:absolute;left:14px;font-size:15px;opacity:.7;pointer-events:none}
+  .searchbox input{
+    width:100%;border:2px solid #F3E6DB;border-radius:16px;background:#FFFCF9;
+    padding:12px 40px 12px 40px;font-size:14.5px;font-family:inherit;color:var(--ink);outline:none;
+    -webkit-appearance:none;appearance:none;
+  }
+  .searchbox input::-webkit-search-cancel-button{display:none}
+  .searchbox input:focus{border-color:#FFC1B4;background:#fff;box-shadow:0 0 0 4px rgba(255,150,130,.13)}
+  .searchbox .clr{
+    position:absolute;right:9px;width:26px;height:26px;border-radius:50%;border:0;background:#F4EAE2;color:#8A7A6E;
+    font-size:12px;font-weight:800;cursor:pointer;display:grid;place-items:center;font-family:inherit;
+  }
+  .searchbox .clr:hover{background:#FFE6DC;color:#C4523A}
+  .searchbox .clr[hidden]{display:none}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:9px 1px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;
+    font-size:12px;font-weight:700;color:#7A6C61;cursor:pointer;font-family:inherit;white-space:nowrap;transition:.14s;
+  }
+  .chip:hover{border-color:#FFCDBE;background:#FFF8F4}
+  .chip.on{background:#FFE9E1;border-color:#FFBFAE;color:#C4523A}
+  .chip .c{font-size:11px;opacity:.75;font-weight:700;margin-left:2px}
+
+  .countline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#A2938A;margin:8px 2px 7px}
+  .countline b{color:#C4523A;font-weight:800}
+  .countline .hint{font-size:11px;color:#B5A79C}
+
+  .gridwrap{position:relative;min-width:0;max-height:408px;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 4px;margin:0 -2px;scrollbar-width:thin}
+  .gridwrap::-webkit-scrollbar{width:7px}
+  .gridwrap::-webkit-scrollbar-thumb{background:#EFDFD2;border-radius:99px}
+  .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tbtn{
+    position:relative;min-width:0;border:2px solid #F6EBE2;background:#fff;border-radius:18px;padding:5px 5px 4px;cursor:pointer;
+    transition:border-color .15s, box-shadow .15s, transform .15s;font-family:inherit;
+  }
+  .tbtn:hover{border-color:#FFCDBE;transform:translateY(-1px)}
+  .tbtn canvas{width:100%;height:auto;display:block;border-radius:12px;background:#faf6f2}
+  .tbtn .nm{display:block;font-family:var(--f-cute);font-size:11.5px;color:#6B6570;margin-top:4px;text-align:center;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tbtn.on{border-color:var(--coral);box-shadow:0 8px 18px rgba(255,122,107,.22)}
+  .tbtn.on .nm{color:var(--coral-dark)}
+  .tbtn.on::after{content:"✓";position:absolute;top:-7px;right:-7px;width:21px;height:21px;border-radius:50%;background:var(--coral);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 8px rgba(255,122,107,.45)}
+  .tbtn.hit{border-color:#FFB59F;box-shadow:0 0 0 3px rgba(255,170,140,.20), 0 8px 18px rgba(255,122,107,.16)}
+  .tbtn.hit .nm{color:#C4523A}
+  .tbtn mark{background:#FFE7A8;color:#8A5A12;border-radius:4px;padding:0 1px}
+  .tbtn .cat{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.86);border-radius:8px;padding:1px 5px;font-size:9px;font-weight:800;color:#8A7A6E;backdrop-filter:blur(2px)}
+  .tbtn .why{display:none;margin:2px 2px 0;font-size:9.5px;color:#B08D7A;line-height:1.2;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .searching .tbtn.hit .why{display:block}
+  .empty{display:none;text-align:center;padding:26px 12px;color:#A2938A;font-size:12.5px;line-height:1.7}
+  .empty.show{display:block}
+  .empty b{color:#6B5D53}
+  .empty .sug{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+  .empty .sug button{border:1.5px solid #F3E1D5;background:#FFFBF7;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:700;color:#8A7A6E;cursor:pointer;font-family:inherit}
+
+  .custom-drop{
+    display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:11px 13px;border-radius:18px;
+    border:2px dashed #EAD8C9;background:#FFFBF7;cursor:pointer;font-family:inherit;text-align:left;transition:.15s;
+  }
+  .custom-drop:hover{border-color:#FFC9BD;background:#FFF6F2}
+  .custom-drop .plus{width:30px;height:30px;border-radius:11px;background:#FFF2EC;color:#E8735F;font-size:19px;display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+  .custom-drop .tx{min-width:0}
+  .custom-drop b{display:block;font-family:var(--f-cute);font-weight:400;font-size:13px;color:#6B5D53}
+  .custom-drop small{display:block;font-size:11px;color:#A2938A;line-height:1.35}
+  .custom-drop.on{border-style:solid;border-color:#FFBFAE;background:#FFF4EF}
+  .custom-drop img{width:34px;height:42px;border-radius:8px;object-fit:cover;background:#F3ECE6}
+
+  /* ---------- photo ---------- */
+  .drop{border:2px dashed #F3E1D5;background:#FFFBF7;border-radius:22px;padding:16px;text-align:center;cursor:pointer;transition:.15s}
+  .drop:hover{border-color:#FFC9BD;background:#FFF7F3}
+  .drop .ic{font-size:26px;line-height:1}
+  .drop b{display:block;margin-top:6px;font-size:13.5px;font-family:var(--f-cute);font-weight:400}
+  .drop span{font-size:11.5px;color:var(--muted)}
+  .drop.has{display:flex;align-items:center;gap:12px;text-align:left;padding:10px}
+  .drop.has .thumb{width:52px;height:65px;border-radius:11px;object-fit:cover;background:#f3ece6;flex:0 0 auto}
+  .drop.has .meta{min-width:0;flex:1}
+  .drop.has .meta b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;font-family:var(--f-body)}
+  .drop.has .meta span{display:block}
+  .linkbtn{border:0;background:none;color:var(--coral-dark);font-weight:800;font-size:12.5px;cursor:pointer;padding:0;font-family:inherit;text-decoration:underline;text-underline-offset:2px}
+
+  .row{display:flex;align-items:center;gap:10px;margin:11px 0}
+  .row>label{width:58px;font-size:12.5px;color:#7A6C61;font-weight:600;flex:0 0 auto}
+  .row input[type=range]{flex:1;min-width:0;accent-color:var(--coral);height:22px}
+  .val{width:58px;text-align:right;font-size:11.5px;color:#A2938A;font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .seg{display:flex;background:#FBF3EC;border-radius:15px;padding:4px;gap:4px}
+  .seg button{flex:1;border:0;background:transparent;padding:8px 6px;border-radius:11px;font-size:12.5px;font-weight:700;color:#A2938A;cursor:pointer;font-family:inherit}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 3px 9px rgba(140,100,80,.10)}
+  .mini{display:flex;gap:8px;margin-top:12px}
+  .mini button{flex:1;border:1px solid #F3E6DB;background:#fff;border-radius:14px;padding:9px;font-size:12.5px;font-weight:700;color:#7A6C61;cursor:pointer;font-family:inherit}
+  .mini button:hover{background:#FDF7F3}
+
+  .field{width:100%;border:1.5px solid #F3E6DB;border-radius:16px;padding:11px 13px;font-size:14.5px;font-family:inherit;color:var(--ink);background:#FFFCF9;outline:none}
+  .field:focus{border-color:#FFC1B4;background:#fff;box-shadow:0 0 0 4px rgba(255,150,130,.12)}
+  .check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:#7A6C61}
+  .check input{width:17px;height:17px;accent-color:var(--coral)}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:999px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;letter-spacing:-.01em}
+  .btn.primary{background:linear-gradient(150deg,#FFA98F,#FF7A66);color:#fff;box-shadow:0 12px 26px rgba(255,122,102,.30)}
+  .btn.primary:active{transform:translateY(1px) scale(.996)}
+  .note{font-size:11.5px;color:#9B8D82;margin-top:10px;line-height:1.6}
+  .note b{color:#6B5D53}
+
+  .stage{position:sticky;top:16px}
+  .stage-head{display:flex;align-items:center;gap:8px;margin:0 4px 8px;font-size:12.5px;color:#8A7A6E}
+  .stage-head .now{font-family:var(--f-cute);font-size:15px;color:#6B5D53}
+  .stage-head .savenote{margin-left:auto;font-size:11px;color:#B5A79C}
+  .canvas-wrap{background:#fff;border-radius:30px;padding:12px;box-shadow:0 6px 14px rgba(150,110,85,.07), 0 20px 46px rgba(150,110,85,.13);display:flex;justify-content:center;position:relative}
+  .canvas-wrap::before,.canvas-wrap::after{position:absolute;pointer-events:none;font-size:22px;line-height:1;filter:drop-shadow(0 3px 6px rgba(180,140,120,.25));z-index:2}
+  .canvas-wrap::before{content:"✨";left:0;top:-9px}
+  .canvas-wrap::after{content:"🎀";right:2px;bottom:-7px}
+  #preview{border-radius:18px;max-width:100%;max-height:70vh;width:auto;height:auto;display:block;touch-action:pan-y;cursor:grab;background:#f4eee8}
+  #preview.draggable{touch-action:none}
+  #preview.dragging{cursor:grabbing}
+  .stage-tips{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;color:#A2938A;margin-top:12px}
+  .stage-tips span{display:inline-flex;align-items:center;gap:5px}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#4A4038;color:#fff;padding:12px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 30px rgba(74,64,56,.28);max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .err{position:fixed;left:12px;right:12px;top:12px;background:#ffe9e5;border:1px solid #ffc4b9;color:#a13322;padding:10px 14px;border-radius:14px;font-size:12.5px;z-index:60;display:none}
+  ::selection{background:#FFE0D3;color:#4A4038}
+
+  @media (max-width:960px){
+    .layout{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+    .stage{position:sticky;top:0;z-index:5;order:-1;padding:6px 0 8px;background:linear-gradient(180deg,#FDF6F0 84%,rgba(253,246,240,0))}
+    .canvas-wrap{border-radius:22px;padding:7px;box-shadow:0 8px 22px rgba(140,100,80,.12)}
+    #preview{max-height:34vh}
+    .stage-tips{margin-top:7px;font-size:11px;gap:10px}
+    .stage-head{margin:0 2px 5px;font-size:11.5px}
+    .stage-head .savenote{display:none}
+    .app{padding:12px 12px 32px}
+    .privacy{margin-left:0;font-size:11.5px;width:100%;justify-content:flex-start;border-radius:14px;line-height:1.35}
+    .logo{font-size:18px}
+    .home{width:34px;height:34px;font-size:15px}
+    .gridwrap{max-height:52vh}
+    .tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (max-width:430px){
+    .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="err" id="err"></div>
+<div class="app">
+  <div class="top">
+    <a class="home" href="index.html" title="요아쌤 홈으로" aria-label="요아쌤 홈">🌷</a>
+    <div class="logo">
+      <div class="dot">🎨</div>
+      <div>요아쌤 얼굴 합성기
+        <small>시즌·생활주제 도안 40종에 아이 얼굴을 쏙</small>
+      </div>
+    </div>
+    <div class="privacy"><span class="lock">🔒</span> 아이 사진은 기기 안에서만 합성됩니다</div>
+  </div>
+
+  <div class="layout">
+    <!-- ======================= control panel ======================= -->
+    <div class="panel">
+
+      <div class="card">
+        <h2><span class="num">1</span> 도안 찾기</h2>
+        <div class="sub">봄·여름·가을·겨울, 생활주제·프로젝트별 40가지</div>
+        <div class="searchbox">
+          <span class="mag">🔍</span>
+          <input id="searchInput" type="search" placeholder="공룡, 크리스마스, 졸업, 소방관…" autocomplete="off" aria-label="도안 검색">
+          <button class="clr" id="clearSearch" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        </div>
+        <div class="chips" id="catChips" role="tablist" aria-label="도안 분류"></div>
+        <div class="countline"><span id="resultCount"></span><span class="hint" id="resultHint"></span></div>
+        <div class="gridwrap" id="gridWrap">
+          <div class="tgrid" id="tplGrid"></div>
+          <div class="empty" id="emptyState">
+            <b>그 도안은 아직 없어요</b><br>다른 낱말로 찾아보거나, 내 도안을 올려 보세요.
+            <div class="sug" id="sugBox"></div>
+          </div>
+        </div>
+        <button class="custom-drop" id="customBtn" type="button">
+          <span class="plus">＋</span>
+          <span class="tx"><b>내 도안 올리기</b><small>배경 그림·컷아웃 PNG도 얼굴 합성 도안이 돼요</small></span>
+        </button>
+        <input type="file" id="tplInput" accept="image/*" hidden>
+        <div id="customBox" style="display:none;margin-top:12px">
+          <div class="row">
+            <label>얼굴 자리</label>
+            <input type="range" id="regionSize" min="70" max="420" step="1" value="225">
+            <span class="val" id="regionSizeVal">225</span>
+          </div>
+          <div class="mini">
+            <button id="placingBtn" type="button">👆 얼굴 자리 옮기기</button>
+            <button id="regionReset" type="button">가운데로</button>
+          </div>
+          <div class="note">도안에서 아이 얼굴이 들어갈 곳을 <b>미리보기에서 드래그</b>해 옮기고, 위 슬라이더로 크기를 맞춰 주세요.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 아이 사진 넣기</h2>
+        <div class="sub">얼굴이 잘 보이는 정면 사진이 가장 예뻐요</div>
+        <div class="drop" id="photoDrop">
+          <div class="ic">📷</div>
+          <b>사진 선택하기</b>
+          <span>탭하거나 파일을 끌어다 놓으세요</span>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+        <div id="photoTools" style="display:none">
+          <div class="row">
+            <label>크기</label>
+            <input type="range" id="zoom" min="40" max="320" step="1" value="100">
+            <span class="val" id="zoomVal">100%</span>
+          </div>
+          <div class="row">
+            <label>회전</label>
+            <input type="range" id="rot" min="-180" max="180" step="1" value="0">
+            <span class="val" id="rotVal">0°</span>
+          </div>
+          <div class="row">
+            <label>밝기</label>
+            <input type="range" id="bright" min="55" max="165" step="1" value="100">
+            <span class="val" id="brightVal">100</span>
+          </div>
+          <div class="row">
+            <label>채도</label>
+            <input type="range" id="sat" min="0" max="200" step="1" value="100">
+            <span class="val" id="satVal">100</span>
+          </div>
+          <div class="row">
+            <label>테두리</label>
+            <input type="range" id="feather" min="0" max="60" step="1" value="14">
+            <span class="val" id="featherVal">부드럽게</span>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <label>모양</label>
+            <div class="seg" id="shapeSeg" style="flex:1">
+              <button type="button" data-shape="ellipse" class="on">타원</button>
+              <button type="button" data-shape="circle">동그라미</button>
+            </div>
+          </div>
+          <div class="mini">
+            <button id="centerBtn" type="button">가운데 맞춤</button>
+            <button id="resetAdjust" type="button">조정 초기화</button>
+          </div>
+          <div class="note">사진을 <b>끌어서 얼굴 위치</b>를 맞추고, 슬라이더로 크기·회전·밝기를 조절해 보세요.<br>아이폰 <b>HEIC</b> 사진은 ‘스크린샷’이나 JPG로 저장하면 안전하게 열려요.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 유치원 이름 · 이름표 (선택)</h2>
+        <div class="sub">도안 아래 띠에 예쁘게 들어가요</div>
+        <div class="note" style="margin:0 0 6px;font-weight:800;color:#7A6C61">유치원·어린이집 이름</div>
+        <input class="field" id="orgInput" maxlength="24" placeholder="예: 햇살유치원" autocomplete="off">
+        <label class="check"><input type="checkbox" id="showOrg" checked> 유치원 이름 보이기</label>
+        <div class="note" style="margin:14px 0 6px;font-weight:800;color:#7A6C61">아이 이름표</div>
+        <input class="field" id="nameInput" maxlength="18" placeholder="예: 햇살반 김하준" autocomplete="off">
+        <label class="check"><input type="checkbox" id="showName" checked> 이름표 보이기</label>
+        <div class="note" style="margin:14px 0 6px;font-weight:800;color:#7A6C61">이름표 글꼴</div>
+        <div class="seg" id="fontSeg">
+          <button type="button" data-font="jua" class="on">동글동글</button>
+          <button type="button" data-font="gothic">단정</button>
+          <button type="button" data-font="hand">손글씨</button>
+        </div>
+        <div class="note">유치원 이름은 아이 이름표 위에 작게 들어가요. 비워 두면 표시되지 않습니다.</div>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 인쇄용 저장</h2>
+        <button class="btn primary" id="downloadBtn">⬇️ 인쇄용 고화질 PNG 다운로드</button>
+        <div class="note">
+          <b>300dpi · 2400×3000px</b> 고해상도로 저장돼요. 크게 인쇄해도 깨지지 않아요.<br>
+          A4에 2~3개씩 모아 인쇄하면 환경판·행사 게시용으로 딱 좋아요.<br>
+          아이폰에서 저장이 안 되면 이미지를 길게 눌러 ‘사진에 저장’을 선택해 주세요.
+        </div>
+      </div>
+
+      <div class="note" style="text-align:center;padding:0 8px">
+        개정 누리과정의 생활주제·프로젝트에 맞춰 고른 도안이에요.<br>모든 합성은 브라우저 안에서만 이루어져요. 아이 사진이 인터넷으로 나가지 않습니다.
+      </div>
+    </div>
+
+    <!-- ======================= stage ======================= -->
+    <div class="stage">
+      <div class="stage-head">
+        <span>지금 도안</span><span class="now" id="nowTpl">🎅 크리스마스</span>
+        <span class="savenote">인쇄 300dpi · 2400×3000</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="preview" width="1200" height="1500"></canvas>
+      </div>
+      <div class="stage-tips">
+        <span>👆 사진을 끌어서 위치 조정</span>
+        <span>🎚️ 슬라이더로 크기·회전</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   기본 설정
+   ============================================================ */
+const BASE_W = 1200, BASE_H = 1500, TAU = Math.PI * 2;
+const FACE = { cx:600, cy:642, rx:236, ry:246 };   /* 아이 얼굴이 들어가는 자리 */
+const SKIN = "#FFDFC9", SKIN_DK = "#F1C6AC";
+
+const LS_ORG = "fc2_org", LS_SHOWORG = "fc2_showorg", LS_FONT = "fc2_font", LS_TPL = "fc2_tpl";
+function lsGet(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : v; } catch(e){ return d; } }
+function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+const FONTS = {
+  jua:    '"Jua","Gaegu","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif',
+  gothic: '"Gowun Dodum","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif',
+  hand:   '"Gaegu","Jua","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+};
+let FONT_KEY = lsGet(LS_FONT, "jua");
+if (!FONTS[FONT_KEY]) FONT_KEY = "jua";
+let FONT = FONTS[FONT_KEY];
+
+const $ = (id) => document.getElementById(id);
+const preview = $("preview");
+const pctx = preview.getContext("2d");
+
+window.addEventListener("error", function(e){
+  const el = $("err");
+  el.style.display = "block";
+  el.textContent = "앱에서 문제가 발생했어요: " + (e.message || "알 수 없는 오류");
+});
+
+/* ============================================================
+   그리기 도구 (도안 좌표계 1200×1500)
+   ============================================================ */
+function ell(g, cx, cy, rx, ry, fill, stroke, wd){
+  if (rx <= 0 || ry <= 0) return;
+  g.beginPath();
+  g.ellipse(cx, cy, rx, ry, 0, 0, TAU);
+  if (fill){ g.fillStyle = fill; g.fill(); }
+  if (stroke){ g.lineWidth = wd || 1; g.strokeStyle = stroke; g.stroke(); }
+}
+function circ(g, cx, cy, r, fill, stroke, wd){ ell(g, cx, cy, r, r, fill, stroke, wd); }
+
+function rrect(g, x, y, x2, y2, r, fill, stroke, wd){
+  const X = Math.min(x, x2), Y = Math.min(y, y2);
+  const Wd = Math.abs(x2 - x), Ht = Math.abs(y2 - y);
+  r = Math.min(r, Wd / 2, Ht / 2);
+  g.beginPath();
+  g.moveTo(X + r, Y);
+  g.lineTo(X + Wd - r, Y); g.quadraticCurveTo(X + Wd, Y, X + Wd, Y + r);
+  g.lineTo(X + Wd, Y + Ht - r); g.quadraticCurveTo(X + Wd, Y + Ht, X + Wd - r, Y + Ht);
+  g.lineTo(X + r, Y + Ht); g.quadraticCurveTo(X, Y + Ht, X, Y + Ht - r);
+  g.lineTo(X, Y + r); g.quadraticCurveTo(X, Y, X + r, Y);
+  g.closePath();
+  if (fill){ g.fillStyle = fill; g.fill(); }
+  if (stroke){ g.lineWidth = wd || 1; g.strokeStyle = stroke; g.stroke(); }
+}
+
+function poly(g, pts, fill, stroke, wd){
+  g.beginPath();
+  for (let i = 0; i < pts.length; i++){
+    const p = pts[i];
+    if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]);
+  }
+  g.closePath();
+  if (fill){ g.fillStyle = fill; g.fill(); }
+  if (stroke){ g.lineWidth = wd || 1; g.lineJoin = "round"; g.strokeStyle = stroke; g.stroke(); }
+}
+function line(g, pts, color, wd){
+  g.beginPath();
+  for (let i = 0; i < pts.length; i++){
+    const p = pts[i];
+    if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]);
+  }
+  g.strokeStyle = color; g.lineWidth = wd; g.lineJoin = "round"; g.lineCap = "round";
+  g.stroke();
+}
+function arc(g, cx, cy, rx, ry, a0, a1, color, wd){
+  g.beginPath();
+  g.ellipse(cx, cy, rx, ry, 0, a0 * Math.PI / 180, a1 * Math.PI / 180);
+  g.strokeStyle = color; g.lineWidth = wd; g.lineCap = "round";
+  g.stroke();
+}
+function bez(pts, steps){
+  steps = steps || 26;
+  const out = [pts[0]];
+  const cubic = pts.length > 3 && (pts.length - 1) % 3 === 0;
+  if (pts.length === 3){
+    /* 2차 베이지어: 시작점 + 조절점 + 끝점 */
+    const p0 = pts[0], c1 = pts[1], p1 = pts[2];
+    for (let s = 1; s <= steps; s++){
+      const t = s / steps, u = 1 - t;
+      out.push([
+        u*u*p0[0] + 2*u*t*c1[0] + t*t*p1[0],
+        u*u*p0[1] + 2*u*t*c1[1] + t*t*p1[1]
+      ]);
+    }
+    return out;
+  }
+  const group = cubic ? 3 : 2;
+  for (let i = 1; i + group < pts.length; i += group){
+    const p0 = out[out.length - 1], c1 = pts[i], p1 = pts[i + (group === 3 ? 2 : 1)];
+    const c2 = group === 3 ? pts[i + 1] : pts[i];
+    for (let s = 1; s <= steps; s++){
+      const t = s / steps, u = 1 - t;
+      out.push([
+        u*u*u*p0[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*p1[0],
+        u*u*u*p0[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*p1[1]
+      ]);
+    }
+  }
+  return out;
+}
+function star(g, cx, cy, r, fill, points, inner, rot){
+  points = points || 5; inner = inner == null ? 0.45 : inner; rot = rot == null ? -90 : rot;
+  const pts = [];
+  for (let i = 0; i < points * 2; i++){
+    const a = (rot + i * 180 / points) * Math.PI / 180;
+    const rr = (i % 2 === 0) ? r : r * inner;
+    pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]);
+  }
+  poly(g, pts, fill);
+}
+function sparkle(g, cx, cy, r, fill){
+  poly(g, [
+    [cx, cy - r], [cx + r*.26, cy - r*.26], [cx + r, cy], [cx + r*.26, cy + r*.26],
+    [cx, cy + r], [cx - r*.26, cy + r*.26], [cx - r, cy], [cx - r*.26, cy - r*.26]
+  ], fill);
+}
+function heart(g, cx, cy, r, fill, rot){
+  const a = (rot || 0) * Math.PI / 180, co = Math.cos(a), si = Math.sin(a);
+  const pts = [];
+  for (let i = 0; i <= 40; i++){
+    const t = i / 40 * TAU;
+    const x = 16 * Math.pow(Math.sin(t), 3);
+    const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+    pts.push([cx + (x * co - y * si) * r / 16, cy + (x * si + y * co) * r / 16]);
+  }
+  poly(g, pts, fill);
+}
+function scallop(g, cx, cy, rx, ry, r, color, a0, a1){
+  const n = Math.max(8, Math.floor(2 * Math.PI * Math.max(rx, ry) / (r * 1.05)));
+  for (let i = 0; i <= n; i++){
+    const a = (a0 + i * (a1 - a0) / n) * Math.PI / 180;
+    circ(g, cx + rx * Math.cos(a), cy + ry * Math.sin(a), r, color);
+  }
+}
+function flower(g, cx, cy, r, petal, center){
+  for (let i = 0; i < 5; i++){
+    const a = (-90 + i * 72) * Math.PI / 180;
+    circ(g, cx + r * 0.62 * Math.cos(a), cy + r * 0.62 * Math.sin(a), r * 0.52, petal);
+  }
+  circ(g, cx, cy, r * 0.34, center);
+}
+function leaf(g, cx, cy, r, ang, color){
+  const a = ang * Math.PI / 180;
+  const dx = Math.cos(a), dy = Math.sin(a), px = -dy, py = dx;
+  const p0 = [cx - dx * r * .5, cy - dy * r * .5];
+  const p3 = [cx + dx * r * .5, cy + dy * r * .5];
+  let pts = bez([p0, [cx + px*r*.55, cy + py*r*.55],
+                 [cx + px*r*.55 + dx*r*.3, cy + py*r*.55 + dy*r*.3], p3], 12);
+  pts = pts.concat(bez([p3, [cx - px*r*.55 + dx*r*.3, cy - py*r*.55 + dy*r*.3],
+                        [cx - px*r*.55, cy - py*r*.55], p0], 12));
+  poly(g, pts, color);
+}
+function linGrad(g, p0, p1, stops){
+  const gr = g.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
+  stops.forEach(s => gr.addColorStop(s[0], s[1]));
+  g.fillStyle = gr;
+  g.fillRect(0, 0, BASE_W, BASE_H);
+}
+function radialGlow(g, cx, cy, r, rgb, a0, a1){
+  const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+  gr.addColorStop(0, "rgba(" + rgb + "," + a0 + ")");
+  gr.addColorStop(1, "rgba(" + rgb + "," + a1 + ")");
+  g.fillStyle = gr;
+  g.fillRect(0, 0, BASE_W, BASE_H);
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function rgba(hex, a){
+  const h = hex.replace("#", "");
+  const n = parseInt(h.length === 3 ? h.split("").map(function(c){ return c + c; }).join("") : h, 16);
+  return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+}
+function clipCanvas(g, cx, cy, rx, ry){
+  g.beginPath();
+  g.ellipse(cx, cy, rx, ry, 0, 0, TAU);
+  g.clip();
+}
+
+/* ============================================================
+   배경 소품
+   ============================================================ */
+function cloud(g, cx, cy, s, c){
+  c = c || "#FFFFFF";
+  ell(g, cx, cy, 62*s, 40*s, c);
+  ell(g, cx - 54*s, cy + 8*s, 44*s, 30*s, c);
+  ell(g, cx + 58*s, cy + 6*s, 48*s, 32*s, c);
+  ell(g, cx + 18*s, cy - 26*s, 40*s, 32*s, c);
+}
+function sun(g, cx, cy, r, c1, c2){
+  const gr = g.createRadialGradient(cx, cy, r*0.2, cx, cy, r*2.3);
+  gr.addColorStop(0, c1 || "#FFE8A8");
+  gr.addColorStop(1, "rgba(255,232,168,0)");
+  g.fillStyle = gr;
+  g.beginPath(); g.arc(cx, cy, r*2.3, 0, TAU); g.fill();
+  for (let i = 0; i < 12; i++){
+    const a = i * TAU / 12;
+    rrect(g, cx + Math.cos(a)*r*1.12 - 4, cy + Math.sin(a)*r*1.12 - 4,
+              cx + Math.cos(a)*r*1.36 + 4, cy + Math.sin(a)*r*1.36 + 4, 4, c2 || "rgba(255,220,140,.85)");
+  }
+  circ(g, cx, cy, r, c1 || "#FFE8A8");
+}
+function bunting(g, y, colors, sag){
+  sag = sag == null ? 70 : sag;
+  const str = bez([[-30, y], [300, y + sag], [900, y + sag], [1230, y]], 24);
+  line(g, str, "#C9B1A0", 5);
+  for (let i = 0; i < 16; i++){
+    const p = str[Math.floor(i * str.length / 16) + 3];
+    if (!p) continue;
+    const c = colors[i % colors.length];
+    poly(g, [[p[0] - 34, p[1] - 2], [p[0] + 34, p[1] - 2], [p[0], p[1] + 62]], c);
+  }
+}
+function confetti(g, seed, n, colors, y0, y1){
+  const rnd = mulberry32(seed || 5);
+  for (let i = 0; i < n; i++){
+    const x = rnd() * 1220 - 10, y = (y0 || 0) + rnd() * ((y1 || 1500) - (y0 || 0));
+    const c = colors[i % colors.length], t = rnd();
+    g.save(); g.translate(x, y); g.rotate(rnd() * TAU);
+    if (t < 0.45) rrect(g, -9, -4, 9, 4, 2, c);
+    else if (t < 0.75) circ(g, 0, 0, 4.5, c);
+    else poly(g, [[0,-11],[8,7],[-8,7]], c);
+    g.restore();
+  }
+}
+function stars(g, seed, n, y1){
+  const rnd = mulberry32(seed || 3);
+  for (let i = 0; i < n; i++){
+    circ(g, rnd() * 1200, rnd() * (y1 || 1200), 1 + rnd() * 2.6, "rgba(255,255,255," + (0.35 + rnd() * 0.6).toFixed(2) + ")");
+  }
+}
+function snow(g, seed, n, color){
+  const rnd = mulberry32(seed || 11);
+  for (let i = 0; i < n; i++){
+    const x = rnd() * 1200, y = rnd() * 1500, r = 2 + rnd() * 5;
+    if (i % 4 === 0){
+      g.save(); g.translate(x, y); g.strokeStyle = color || "rgba(255,255,255,.9)";
+      g.lineWidth = 2.4; g.lineCap = "round";
+      for (let k = 0; k < 3; k++){
+        const a = k * Math.PI / 3;
+        g.beginPath();
+        g.moveTo(-Math.cos(a)*r*1.9, -Math.sin(a)*r*1.9);
+        g.lineTo(Math.cos(a)*r*1.9, Math.sin(a)*r*1.9);
+        g.stroke();
+      }
+      g.restore();
+    } else circ(g, x, y, r, color || "rgba(255,255,255,.85)");
+  }
+}
+function petals(g, seed, n, colors, y1){
+  const rnd = mulberry32(seed || 7);
+  for (let i = 0; i < n; i++){
+    const x = rnd() * 1200, y = rnd() * (y1 || 1500);
+    g.save(); g.translate(x, y); g.rotate(rnd() * TAU);
+    const c = colors[i % colors.length];
+    ell(g, 0, 0, 11 + rnd() * 6, 7 + rnd() * 4, c);
+    g.restore();
+  }
+}
+function leaves(g, seed, n, colors){
+  const rnd = mulberry32(seed || 13);
+  for (let i = 0; i < n; i++){
+    const x = rnd() * 1200, y = rnd() * 1500;
+    leaf(g, x, y, 34 + rnd() * 26, rnd() * 360, colors[i % colors.length]);
+  }
+}
+function bubble(g, x, y, r, c){
+  circ(g, x, y, r, c || "rgba(255,255,255,.34)", "rgba(255,255,255,.55)", 2);
+  circ(g, x - r*.32, y - r*.32, r*.2, "rgba(255,255,255,.7)");
+}
+function pine(g, x, baseY, h, c1, c2, trunk){
+  rrect(g, x - 12, baseY - h*0.22, x + 12, baseY, 6, trunk || "#8A5A3B");
+  for (let i = 0; i < 3; i++){
+    const top = baseY - h + i * h * 0.24;
+    poly(g, [[x, top], [x + h*0.28, top + h*0.34], [x - h*0.28, top + h*0.34]], i % 2 ? (c2 || c1) : c1);
+  }
+}
+function tree(g, x, baseY, h, c1, c2, trunk){
+  rrect(g, x - 14, baseY - h*0.5, x + 14, baseY, 8, trunk || "#A2704E");
+  circ(g, x, baseY - h*0.7, h*0.3, c1);
+  circ(g, x - h*0.22, baseY - h*0.55, h*0.22, c1);
+  circ(g, x + h*0.22, baseY - h*0.56, h*0.23, c2 || c1);
+  circ(g, x, baseY - h*0.86, h*0.2, c2 || c1);
+}
+function bird(g, x, y, s, c){
+  arc(g, x - 12*s, y, 14*s, 10*s, 200, 340, c || "#7E8A9A", 4*s);
+  arc(g, x + 12*s, y, 14*s, 10*s, 200, 340, c || "#7E8A9A", 4*s);
+}
+function hill(g, y, ry, color){
+  ell(g, 600, y + ry, 880, ry, color);
+}
+function grassTufts(g, seed, n, y0, y1, c){
+  const rnd = mulberry32(seed || 21);
+  for (let i = 0; i < n; i++){
+    const x = rnd() * 1200, y = y0 + rnd() * (y1 - y0);
+    line(g, [[x, y], [x - 9, y - 22]], c, 4);
+    line(g, [[x, y], [x + 9, y - 26]], c, 4);
+    line(g, [[x, y], [x + 1, y - 30]], c, 4);
+  }
+}
+function gingham(g, y0, c1, c2, size){
+  g.save();
+  g.beginPath(); g.rect(0, y0, BASE_W, BASE_H - y0); g.clip();
+  g.fillStyle = c1; g.fillRect(0, y0, BASE_W, BASE_H - y0);
+  g.fillStyle = c2;
+  for (let x = -size; x < BASE_W + size; x += size * 2) g.fillRect(x, y0, size, BASE_H - y0);
+  for (let y = y0; y < BASE_H + size; y += size * 2) g.fillRect(0, y, BASE_W, size);
+  g.fillStyle = "rgba(255,255,255,.35)";
+  g.restore();
+}
+function buntingMini(g, x0, y, x1, colors){
+  const str = bez([[x0, y], [x0 + (x1-x0)*0.35, y + 26], [x0 + (x1-x0)*0.7, y + 26], [x1, y]], 14);
+  line(g, str, "rgba(200,175,158,.9)", 4);
+  for (let i = 0; i < 8; i++){
+    const p = str[Math.floor(i * str.length / 8) + 2];
+    if (!p) continue;
+    poly(g, [[p[0]-24, p[1]-1], [p[0]+24, p[1]-1], [p[0], p[1]+44]], colors[i % colors.length]);
+  }
+}
+
+/* ============================================================
+   사람 · 머리 · 옷
+   ============================================================ */
+const HAIR = { dark:"#4A3228", black:"#33292B", brown:"#7A5236", light:"#A9764C",
+               gold:"#D9A94E", pink:"#E58A9A", mint:"#7FBFA8", snow:"#E9F1F7",
+               purple:"#8E72B8", green:"#5FA36A", orange:"#E08A44", cream:"#F1E0C6" };
+
+function headShape(g, sk, skd){
+  sk = sk || SKIN; skd = skd || SKIN_DK;
+  ell(g, 328, 666, 36, 48, skd);
+  ell(g, 872, 666, 36, 48, skd);
+  ell(g, 600, 642, 274, 298, sk);
+  ell(g, 600, 642, 274, 298, null, "rgba(226,176,150,.30)", 2);
+  ell(g, 402, 782, 44, 26, "rgba(255,150,140,.16)");
+  ell(g, 798, 782, 44, 26, "rgba(255,150,140,.16)");
+}
+function neckPiece(g){
+  rrect(g, 548, 856, 652, 952, 34, SKIN_DK);
+  rrect(g, 558, 852, 642, 948, 28, SKIN);
+}
+
+/* ---------- 앞머리 · 옆머리 ---------- */
+function fringe(g, c){
+  g.beginPath();
+  g.moveTo(320, 620);
+  g.bezierCurveTo(328, 432, 448, 348, 600, 348);
+  g.bezierCurveTo(752, 348, 872, 432, 880, 620);
+  g.bezierCurveTo(866, 566, 850, 514, 820, 502);
+  g.bezierCurveTo(790, 460, 742, 442, 702, 456);
+  g.bezierCurveTo(660, 432, 540, 432, 498, 456);
+  g.bezierCurveTo(458, 442, 410, 460, 380, 502);
+  g.bezierCurveTo(350, 514, 334, 566, 320, 620);
+  g.closePath();
+  g.fillStyle = c; g.fill();
+}
+function fringeSide(g, c){
+  fringe(g, c);
+  g.beginPath();
+  g.moveTo(360, 470);
+  g.bezierCurveTo(430, 420, 560, 404, 690, 430);
+  g.bezierCurveTo(600, 430, 470, 452, 402, 512);
+  g.closePath();
+  g.fillStyle = c; g.fill();
+  poly(g, bez([[700,430],[780,446],[830,510],[802,560],[760,500],[700,470],[700,430]],10), c);
+}
+function sideLocks(g, c){
+  poly(g, bez([[332,590],[300,760],[312,908],[366,912],[352,790],[366,650],[332,590]],10), c);
+  poly(g, bez([[868,590],[900,760],[888,908],[834,912],[848,790],[834,650],[868,590]],10), c);
+}
+
+/* ---------- 머리 모양 ---------- */
+function hairLongBack(g, c){
+  ell(g, 600, 648, 318, 340, c);
+  poly(g, bez([[292,600],[250,860],[240,1100],[248,1220],[354,1224],[344,1000],[364,720],[292,600]],12), c);
+  poly(g, bez([[908,600],[950,860],[960,1100],[952,1220],[846,1224],[856,1000],[836,720],[908,600]],12), c);
+}
+function hairBobBack(g, c){
+  ell(g, 600, 646, 312, 330, c);
+  ell(g, 300, 820, 62, 78, c);
+  ell(g, 900, 820, 62, 78, c);
+}
+function hairShortBack(g, c){
+  ell(g, 600, 640, 296, 316, c);
+}
+function hairCurlyBack(g, c){
+  scallop(g, 600, 650, 300, 326, 54, c, 0, 360);
+  ell(g, 600, 640, 288, 310, c);
+}
+function hairPigtails(g, c){
+  circ(g, 268, 742, 78, c);
+  circ(g, 932, 742, 78, c);
+  circ(g, 268, 742, 40, "rgba(255,255,255,.18)");
+  circ(g, 932, 742, 40, "rgba(255,255,255,.18)");
+  circ(g, 244, 700, 26, "#FF8FA8");
+  circ(g, 956, 700, 26, "#FF8FA8");
+}
+function hairBun(g, c){
+  circ(g, 600, 330, 86, c);
+  arc(g, 600, 330, 54, 54, 20, 160, "rgba(255,255,255,.22)", 8);
+}
+function hairBraids(g, c){
+  for (let i = 0; i < 4; i++){
+    circ(g, 292 - i*4, 820 + i*46, 46 - i*4, c);
+    circ(g, 908 + i*4, 820 + i*46, 46 - i*4, c);
+  }
+  circ(g, 280, 1010, 22, "#FF8FA8");
+  circ(g, 920, 1010, 22, "#FF8FA8");
+}
+
+/* ---------- 몸통 ---------- */
+function torsoPts(){
+  return bez([[600,898],[802,908],[886,1000],[908,1140],[936,1400],[944,1500],
+              [600,1520],[256,1500],[264,1400],[292,1140],[314,1000],[398,908],[600,898]], 20);
+}
+function clipTorso(g){
+  const tp = torsoPts();
+  g.beginPath();
+  g.moveTo(tp[0][0], tp[0][1]);
+  for (let i = 1; i < tp.length; i++) g.lineTo(tp[i][0], tp[i][1]);
+  g.closePath();
+  g.clip();
+}
+function body(g, o){
+  o = o || {};
+  const c = o.c || "#F7A9A0";
+  if (o.arms !== false){
+    rrect(g, 228, 1036, 326, 1390, 50, o.skin || SKIN);
+    rrect(g, 874, 1036, 972, 1390, 50, o.skin || SKIN);
+    circ(g, 277, 1394, 47, o.skin || SKIN);
+    circ(g, 923, 1394, 47, o.skin || SKIN);
+  }
+  if (o.sleeve){ ell(g, 306, 1048, 104, 90, c); ell(g, 894, 1048, 104, 90, c); }
+  poly(g, torsoPts(), c);
+  poly(g, bez([[794,926],[878,1010],[902,1140],[930,1400],[938,1504],[860,1500],[844,1250],[818,1040],[794,926]], 14), "rgba(0,0,0,.07)");
+  if (o.collar === "round") ell(g, 600, 924, 94, 50, o.inner || "rgba(255,255,255,.55)");
+  if (o.collar === "v") poly(g, [[522,898],[678,898],[600,1008]], o.inner || "rgba(255,255,255,.55)");
+  if (o.collar === "boat") ell(g, 600, 914, 132, 42, o.inner || "rgba(255,255,255,.55)");
+}
+function basePerson(g, o){
+  o = o || {};
+  if (o.wings) o.wings(g);
+  if (o.cape) capeShape(g, o.cape);
+  body(g, o);
+  if (o.hairBack) o.hairBack(g, o.hairC || HAIR.dark);
+  neckPiece(g);
+  headShape(g, o.skin || SKIN, o.skinDk || SKIN_DK);
+  if (o.underHair) o.underHair(g, o.hairC || HAIR.dark);
+}
+function capeShape(g, c){
+  poly(g, bez([[430,900],[300,940],[236,1180],[210,1500],[990,1500],[964,1180],[900,940],[770,900],[700,1100],[600,1140],[500,1100],[430,900]], 18), c);
+}
+
+/* ---------- 옷 ---------- */
+function gGown(g){
+  poly(g, [[300,900],[470,930],[600,1080],[730,930],[900,900],[860,1500],[340,1500]], "#2F3C58");
+  poly(g, [[600,1080],[560,1500],[640,1500]], "rgba(255,255,255,.10)");
+  poly(g, [[526,900],[674,900],[600,1064]], "#FBF8F0");
+  poly(g, [[600,1064],[624,1094],[600,1130],[576,1094]], "#C9A24E");
+  line(g, bez([[470,930],[600,1080],[730,930]], 12), "rgba(201,162,78,.85)", 6);
+  line(g, [[300,900],[340,1500]], "rgba(201,162,78,.55)", 6);
+  line(g, [[900,900],[860,1500]], "rgba(201,162,78,.55)", 6);
+}
+function gCoat(g){
+  poly(g, [[420,900],[600,1010],[780,900],[806,940],[620,1060],[600,1080],[580,1060],[394,940]], "#FFFFFF");
+  poly(g, [[420,900],[600,1010],[600,1500],[360,1500]], "#FDFEFF");
+  line(g, [[600,1080],[600,1420]], "rgba(214,230,240,.9)", 4);
+  ell(g, 556, 1140, 9, 9, "#C3D8E6"); ell(g, 556, 1218, 9, 9, "#C3D8E6");
+  rrect(g, 640, 1150, 790, 1246, 12, "#F2F9FD", "#DBE9F3", 3);
+  rrect(g, 656, 1166, 700, 1182, 4, "#B9D2E2");
+  rrect(g, 656, 1196, 772, 1206, 5, "#CFE0EC");
+  rrect(g, 656, 1216, 740, 1226, 5, "#CFE0EC");
+  /* 청잼 */
+  line(g, bez([[700,930],[790,1020],[772,1140],[700,1200]], 16), "#3E6E8E", 12);
+  circ(g, 700, 1200, 42, "#3E6E8E");
+  circ(g, 700, 1200, 26, "#EAF4FA");
+  circ(g, 704, 1200, 12, "#8FB6CC");
+}
+function gApron(g){
+  poly(g, [[426,906],[600,1002],[774,906],[792,952],[600,1070],[408,952]], "#FFFFFF");
+  poly(g, [[600,1002],[628,1030],[600,1074],[572,1030]], "#E2685E");
+  line(g, [[600,1074],[600,1300]], "#E8EEF3", 4);
+  [[560,1110],[560,1180],[560,1250]].forEach(function(p){ circ(g, p[0], p[1], 11, "#D9B24C"); });
+  ell(g, 560, 1110, 4, 4, "#B58E2E");
+  rrect(g, 300, 1120, 470, 1210, 14, "#FCFAF5", "#EADFCB", 3);
+  rrect(g, 316, 1134, 454, 1146, 5, "#D9B24C");
+  rrect(g, 316, 1160, 420, 1170, 5, "#E3D5BC");
+  rrect(g, 316, 1180, 440, 1190, 5, "#E3D5BC");
+}
+function gHanbok(g, cTop, cSkirt, cRib){
+  cRib = cRib || "#C4485A";
+  poly(g, [[268,1120],[932,1120],[1012,1500],[188,1500]], cSkirt);
+  for (let x = 250; x < 980; x += 62) line(g, [[x, 1140],[x - 18, 1500]], "rgba(0,0,0,.055)", 7);
+  poly(g, [[300,1104],[900,1104],[904,1140],[296,1140]], "rgba(0,0,0,.08)");
+  poly(g, [[600,890],[800,900],[880,1010],[862,1130],[600,1150],[338,1130],[320,1010],[400,900]], cTop);
+  /* 흰동정 — 목선을 따라 좁게 */
+  line(g, [[516,898],[600,1074]], "#FBF7EE", 30);
+  line(g, [[684,898],[600,1074]], "#FBF7EE", 30);
+  circ(g, 600, 1074, 15, "#FBF7EE");
+  /* 고름 */
+  rrect(g, 586, 1050, 614, 1250, 12, cRib);
+  poly(g, [[600,1050],[548,1082],[560,1136],[600,1102]], cRib);
+  poly(g, [[600,1050],[652,1082],[640,1136],[600,1102]], cRib);
+  circ(g, 600, 1052, 13, "#F7E3C8");
+  /* 소매 끝 */
+  line(g, [[332,1140],[368,1120]], "rgba(255,255,255,.5)", 10);
+  line(g, [[868,1140],[832,1120]], "rgba(255,255,255,.5)", 10);
+}
+function gDress(g, c1, c2){
+  poly(g, [[300,1120],[900,1120],[996,1500],[204,1500]], c2);
+  for (let i = 0; i < 7; i++) line(g, [[360 + i*80, 1150],[300 + i*100, 1500]], "rgba(255,255,255,.35)", 8);
+  poly(g, [[600,890],[790,900],[878,1010],[872,1140],[600,1160],[328,1140],[322,1010],[410,900]], c1);
+  rrect(g, 330, 1120, 870, 1176, 26, c2);
+  circ(g, 600, 1148, 26, c2);
+  heart(g, 600, 1148, 14, "rgba(255,255,255,.7)");
+  poly(g, [[520,900],[680,900],[600,1012]], "rgba(255,255,255,.55)");
+}
+function gUniform(g, c, trim){
+  poly(g, [[600,890],[800,900],[884,1000],[906,1140],[930,1500],[270,1500],[294,1140],[316,1000],[400,900]], c);
+  poly(g, [[520,896],[680,896],[600,1010]], trim || "rgba(255,255,255,.85)");
+  line(g, [[600,1010],[600,1300]], "rgba(0,0,0,.14)", 5);
+  [[556,1080],[556,1140],[556,1200]].forEach(function(p){ circ(g, p[0], p[1], 10, trim || "#F1E3C2"); });
+  rrect(g, 664, 1064, 806, 1112, 10, trim || "#F1E3C2");
+  rrect(g, 676, 1074, 794, 1082, 4, "rgba(0,0,0,.25)");
+  rrect(g, 340, 1064, 470, 1150, 12, "rgba(255,255,255,.55)");
+  rrect(g, 340, 1064, 470, 1090, 12, trim || "#F1E3C2");
+}
+function gOverall(g, shirt, bib){
+  poly(g, [[300,1000],[900,1000],[900,1200],[300,1200]], shirt);
+  for (let i = 0; i < 10; i++){
+    line(g, [[300 + i*66, 1000],[300 + i*66, 1200]], "rgba(255,255,255,.28)", 12);
+    line(g, [[300, 1010 + i*20],[900, 1010 + i*20]], "rgba(255,255,255,.24)", 12);
+  }
+  rrect(g, 470, 1010, 730, 1300, 18, bib);
+  line(g, [[470,1010],[410,920]], bib, 26);
+  line(g, [[730,1010],[790,920]], bib, 26);
+  circ(g, 470, 1022, 12, "#E3B24D"); circ(g, 730, 1022, 12, "#E3B24D");
+  rrect(g, 520, 1060, 680, 1140, 12, "rgba(255,255,255,.55)");
+  poly(g, [[600,1170],[620,1210],[580,1210]], "rgba(255,255,255,.55)");
+}
+function gRain(g, c){
+  poly(g, [[600,890],[800,900],[886,1010],[910,1160],[936,1500],[264,1500],[290,1160],[314,1010],[400,900]], c);
+  line(g, [[600,960],[600,1350]], "rgba(0,0,0,.12)", 4);
+  [[560,1040],[560,1110],[560,1180]].forEach(function(p){ rrect(g, p[0]-24, p[1]-8, p[0]+24, p[1]+8, 8, "rgba(255,255,255,.7)"); });
+  rrect(g, 320, 1100, 460, 1200, 14, "rgba(255,255,255,.45)");
+  rrect(g, 740, 1100, 880, 1200, 14, "rgba(255,255,255,.45)");
+}
+function gTutu(g, c, skirt){
+  poly(g, [[600,890],[780,900],[856,1010],[868,1130],[600,1150],[332,1130],[344,1010],[420,900]], c);
+  for (let i = 0; i < 4; i++){
+    const y = 1120 + i * 58, w = 470 + i * 44;
+    ell(g, 600, y, w, 66 - i * 6, skirt);
+  }
+  for (let i = 0; i < 5; i++) ell(g, 380 + i*110, 1130 + (i%2)*16, 60, 26, "rgba(255,255,255,.55)");
+  poly(g, [[600,900],[680,930],[700,1040],[600,1100],[520,1040],[544,930]], "#FCE9F0");
+}
+function gShirt(g){
+  poly(g, [[600,890],[800,900],[886,1000],[906,1140],[930,1500],[270,1500],[294,1140],[314,1000],[400,900]], "#FDF7EC");
+  poly(g, [[520,900],[680,900],[600,1080]], "#F0E2CD");
+  for (let i = 0; i < 4; i++){
+    line(g, [[560 - i*6, 940 + i*30],[640 + i*6, 940 + i*30]], "#C9A24E", 4);
+  }
+  rrect(g, 280, 1290, 920, 1390, 16, "#8A5A3B");
+  rrect(g, 540, 1280, 660, 1400, 10, "#D9B24C");
+  poly(g, [[300,1140],[430,1122],[440,1210],[310,1230]], "rgba(0,0,0,.06)");
+}
+function gSweater(g, c, collar){
+  poly(g, [[600,890],[800,900],[886,1010],[908,1150],[930,1500],[270,1500],[292,1150],[314,1010],[400,900]], c);
+  for (let y = 1090; y < 1300; y += 34){
+    for (let x = 300; x < 900; x += 34){
+      arc(g, x + 17, y, 8, 8, 20, 160, "rgba(255,255,255,.20)", 4);
+    }
+  }
+  rrect(g, 480, 890, 720, 950, 30, collar || "rgba(255,255,255,.65)");
+}
+
+/* ============================================================
+   모자 · 소품
+   ============================================================ */
+function hatSanta(g){
+  poly(g, bez([[352,400],[374,296],[470,224],[600,198],[720,184],[802,196],[872,238],[862,300],[838,360],[818,400]], 14), "#DE4438");
+  poly(g, bez([[420,356],[468,258],[560,220],[518,288],[478,356]], 10), "rgba(255,255,255,.16)");
+  circ(g, 886, 234, 46, "#FFFCF7");
+  rrect(g, 314, 340, 886, 424, 42, "#FFFCF7");
+  for (let x = 340; x < 870; x += 50) circ(g, x, 418, 24, "#FFFCF7");
+}
+function hatParty(g, c1, c2){
+  g.save();
+  g.beginPath(); g.moveTo(600,168); g.lineTo(400,392); g.lineTo(800,392); g.closePath();
+  g.fillStyle = c1; g.fill(); g.clip();
+  for (let i = 0; i < 4; i++) rrect(g, 380, 286 + i * 28, 820, 300 + i * 28, 6, c2);
+  g.restore();
+  circ(g, 600, 160, 32, c2);
+  rrect(g, 388, 372, 812, 420, 26, c2);
+  star(g, 600, 300, 22, "rgba(255,255,255,.85)");
+}
+function hatCrown(g){
+  poly(g, [[424,424],[424,306],[508,368],[600,272],[692,368],[776,306],[776,424]], "#F3C64E");
+  poly(g, [[424,424],[424,388],[776,388],[776,424]], "#E0AC33");
+  circ(g, 600, 366, 17, "#E8607A"); circ(g, 506, 392, 11, "#6FB4E8"); circ(g, 694, 392, 11, "#7CC6A6");
+  star(g, 600, 318, 16, "#FFF3C4");
+}
+function hatTiara(g, c1, c2){
+  poly(g, [[470,416],[492,330],[546,378],[600,300],[654,378],[708,330],[730,416]], c1 || "#F0C75E");
+  circ(g, 600, 300, 14, c2 || "#FFF4CF");
+  circ(g, 492, 330, 11, c2 || "#FFF4CF");
+  circ(g, 708, 330, 11, c2 || "#FFF4CF");
+  for (let x = 500; x < 720; x += 44) circ(g, x, 404, 7, "rgba(255,255,255,.75)");
+}
+function hatGradCap(g){
+  rrect(g, 466, 348, 734, 436, 28, "#2A3550");
+  rrect(g, 466, 348, 734, 372, 14, "#36415E");
+  poly(g, [[600,262],[906,352],[600,442],[294,352]], "#333F5C");
+  poly(g, [[600,262],[906,352],[600,398],[294,352]], "#28324A");
+  line(g, [[600,268],[900,352]], "rgba(212,178,92,.9)", 5);
+  line(g, [[600,268],[300,352]], "rgba(212,178,92,.65)", 5);
+  line(g, bez([[898,352],[928,420],[922,486]], 12), "#D4B25C", 8);
+  circ(g, 922, 494, 16, "#E8C66E");
+  circ(g, 600, 262, 12, "#C9A24E");
+}
+function hatFire(g){
+  ell(g, 600, 432, 306, 66, "#C9402F");
+  poly(g, bez([[350,430],[368,336],[474,286],[600,276],[726,286],[832,336],[850,430]], 14), "#E4574A");
+  poly(g, bez([[600,276],[680,282],[720,318],[700,400],[660,430],[620,430],[640,340],[600,276]], 10), "rgba(255,255,255,.18)");
+  rrect(g, 520, 348, 680, 430, 18, "#F7DA8C");
+  star(g, 600, 388, 28, "#C7512F");
+  rrect(g, 352, 412, 848, 440, 14, "#A83225");
+}
+function hatPolice(g){
+  poly(g, [[418,404],[782,404],[812,444],[388,444]], "#1D2A48");
+  rrect(g, 412, 330, 788, 410, 26, "#2C3B62");
+  rrect(g, 412, 330, 788, 356, 16, "#374873");
+  line(g, [[452,376],[748,376]], "rgba(255,255,255,.14)", 10);
+  circ(g, 600, 344, 30, "#E7C25C");
+  star(g, 600, 344, 17, "#8A6A18");
+  circ(g, 470, 352, 12, "#E7C25C"); circ(g, 730, 352, 12, "#E7C25C");
+}
+function hatChef(g){
+  circ(g, 508, 292, 84, "#FFFFFF");
+  circ(g, 690, 292, 84, "#FFFFFF");
+  circ(g, 600, 262, 96, "#FFFFFF");
+  rrect(g, 450, 336, 750, 434, 28, "#FFFFFF");
+  for (let x = 470; x < 740; x += 34) line(g, [[x, 350],[x, 426]], "rgba(214,224,232,.55)", 3);
+  rrect(g, 450, 400, 750, 434, 16, "#F4F8FB");
+}
+function hatStraw(g){
+  ell(g, 600, 400, 366, 112, "#EBCB84");
+  ell(g, 600, 400, 366, 112, null, "#D6AF60", 3);
+  for (let a = 0; a < 360; a += 30){
+    const r = a * Math.PI / 180;
+    line(g, [[600 + 300*Math.cos(r), 400 + 92*Math.sin(r)], [600 + 356*Math.cos(r), 400 + 106*Math.sin(r)]], "rgba(198,158,88,.5)", 3);
+  }
+  ell(g, 600, 352, 214, 148, "#F2DC9E");
+  rrect(g, 386, 368, 814, 424, 14, "#E98C7A");
+  flower(g, 760, 396, 30, "#FFF7F0", "#F2C14E");
+}
+function hatBeanie(g, c, c2, pom){
+  poly(g, bez([[344,404],[352,318],[470,262],[600,248],[730,262],[848,318],[856,404]], 14), c);
+  for (let x = 366; x < 840; x += 32) line(g, [[x, 262 + Math.abs(600-x)*0.05],[x, 400]], "rgba(255,255,255,.18)", 3);
+  rrect(g, 336, 382, 864, 436, 26, c2 || c);
+  if (pom !== false) circ(g, 600, 236, 42, pom || c2 || c);
+}
+function hatBunnyBack(g, c){
+  g.save(); g.translate(512, 300); g.rotate(-0.16); ell(g, 0, -148, 66, 156, c); g.restore();
+  g.save(); g.translate(688, 300); g.rotate(0.16); ell(g, 0, -148, 66, 156, c); g.restore();
+}
+function hatBunnyFront(g){
+  g.save(); g.translate(512, 300); g.rotate(-0.16); ell(g, 0, -152, 34, 118, "#FFC6D2"); g.restore();
+  g.save(); g.translate(688, 300); g.rotate(0.16); ell(g, 0, -152, 34, 118, "#FFC6D2"); g.restore();
+}
+function hatBeeFront(g){
+  line(g, bez([[536,368],[498,300],[536,244]], 10), "#3A3A3A", 11);
+  line(g, bez([[664,368],[702,300],[664,244]], 10), "#3A3A3A", 11);
+  circ(g, 538, 238, 24, "#3A3A3A");
+  circ(g, 662, 238, 24, "#3A3A3A");
+  circ(g, 538, 238, 12, "#F2C14E");
+  circ(g, 662, 238, 12, "#F2C14E");
+  rrect(g, 376, 358, 824, 402, 22, "#4A3A22");
+  for (let x = 392; x < 810; x += 54) rrect(g, x, 366, x + 20, 394, 8, "#F5C842");
+}
+function hatDinoBack(g, c){
+  ell(g, 600, 628, 330, 356, c);
+  [[470,300],[600,272],[730,300]].forEach(function(p, i){
+    poly(g, [[p[0]-46, 330], [p[0], 330 - 90 - i*6], [p[0]+46, 330]], c, "rgba(255,255,255,.25)", 3);
+  });
+}
+function hatDinoFront(g, c){
+  g.save();
+  g.beginPath(); g.ellipse(600, 644, 288, 312, 0, 0, TAU);
+  g.strokeStyle = c; g.lineWidth = 46; g.stroke();
+  g.restore();
+  for (let i = 0; i < 5; i++){
+    const x = 430 + i * 86;
+    poly(g, [[x-16, 356], [x+16, 356], [x, 392]], "#FFFDF6");
+  }
+  ell(g, 372, 470, 26, 20, "#FFFDF6");
+  ell(g, 828, 470, 26, 20, "#FFFDF6");
+}
+function hatSpaceHelmet(g){
+  ell(g, 600, 648, 352, 372, "rgba(214,240,255,.30)");
+  ell(g, 600, 648, 352, 372, null, "rgba(255,255,255,.85)", 16);
+  ell(g, 600, 648, 336, 356, null, "rgba(150,200,235,.45)", 4);
+  arc(g, 600, 648, 250, 266, 200, 260, "rgba(255,255,255,.55)", 26);
+  arc(g, 600, 648, 250, 266, 268, 292, "rgba(255,255,255,.35)", 14);
+  star(g, 380, 520, 16, "rgba(255,255,255,.7)");
+  star(g, 812, 790, 12, "rgba(255,255,255,.6)");
+  rrect(g, 430, 930, 770, 990, 30, "#DCE8F4");
+  rrect(g, 430, 930, 770, 952, 12, "#F4FAFF");
+  circ(g, 470, 966, 11, "#B9CEE2"); circ(g, 730, 966, 11, "#B9CEE2");
+}
+function hatPirate(g){
+  /* 챙이 넓은 삼각 모자 */
+  ell(g, 600, 402, 344, 104, "#2E2637");
+  ell(g, 600, 402, 344, 104, null, "rgba(217,178,92,.45)", 4);
+  poly(g, [[252,412],[276,320],[344,300],[356,392],[330,440]], "#241C2C");
+  poly(g, [[948,412],[924,320],[856,300],[844,392],[870,440]], "#241C2C");
+  poly(g, [[348,392],[600,300],[852,392],[600,430]], "#332A3E");
+  line(g, [[356,388],[600,424],[844,388]], "rgba(217,178,92,.55)", 5);
+  rrect(g, 372, 344, 828, 398, 20, "#3A3040");
+  circ(g, 600, 348, 34, "#F4EAD8");
+  circ(g, 586, 344, 9, "#2E2637"); circ(g, 614, 344, 9, "#2E2637");
+  rrect(g, 578, 358, 622, 380, 7, "#F4EAD8");
+  line(g, [[600,430],[600,478]], "#D9584C", 5);
+}
+function hatSailor(g){
+  poly(g, [[452,396],[748,396],[782,442],[418,442]], "#20395E");
+  ell(g, 600, 372, 262, 92, "#FDFDFD");
+  rrect(g, 476, 296, 724, 372, 54, "#FDFDFD");
+  rrect(g, 458, 350, 742, 400, 16, "#28466F");
+  line(g, [[600,362],[600,392]], "#E7C25C", 5);
+  circ(g, 600, 356, 7, "#E7C25C");
+  line(g, [[584,378],[616,378]], "#E7C25C", 5);
+  rrect(g, 476, 404, 724, 420, 8, "rgba(40,70,111,.35)");
+}
+function hatPumpkinBack(g){
+  ell(g, 600, 588, 366, 320, "#EE8C2C");
+  for (let i = -4; i <= 4; i++){
+    g.beginPath();
+    g.ellipse(600 + i * 54, 588, 40, 314, 0, 0, TAU);
+    g.strokeStyle = "rgba(176,84,14,.22)"; g.lineWidth = 9; g.stroke();
+  }
+  ell(g, 600, 588, 366, 320, null, "rgba(176,84,14,.35)", 5);
+}
+function hatPumpkin(g){
+  rrect(g, 578, 244, 622, 322, 12, "#6E8A3E");
+  leaf(g, 660, 274, 92, 18, "#7FA83F");
+  leaf(g, 548, 282, 76, 198, "#8FBB4A");
+  arc(g, 600, 588, 366, 320, 200, 340, "rgba(255,196,120,.55)", 10);
+}
+function crownFlowers(g, c1, c2, c3){
+  for (let i = 0; i < 9; i++){
+    const a = Math.PI * (1.02 + i * 0.12);
+    const x = 600 + 314 * Math.cos(a), y = 650 + 336 * Math.sin(a);
+    flower(g, x, y, 42, i % 2 ? (c2 || c1) : c1, c3 || "#FFD86B");
+  }
+  leaf(g, 330, 560, 62, 150, "#7CBE8A");
+  leaf(g, 870, 560, 62, 30, "#7CBE8A");
+}
+function hatMask(g, c){
+  rrect(g, 348, 360, 852, 416, 24, c);
+  star(g, 600, 388, 24, "#FFE27A");
+}
+function hatSprout(g){
+  line(g, bez([[600,350],[596,300],[604,266]], 8), "#5FA36A", 12);
+  leaf(g, 548, 280, 92, -34, "#7CC47A");
+  leaf(g, 654, 276, 92, -146, "#8FD08B");
+  line(g, [[600,300],[600,360]], "rgba(95,163,106,.45)", 4);
+}
+function hanbokHead(g){
+  poly(g, [[600,348],[648,314],[676,352],[640,392],[608,368]], "#D9584C");
+  poly(g, [[600,348],[552,314],[524,352],[560,392],[592,368]], "#D9584C");
+  circ(g, 600, 352, 16, "#F7D97A");
+  line(g, bez([[640,370],[700,420],[690,480]], 10), "#D9584C", 12);
+  line(g, [[600,352],[600,300]], "#E7C25C", 6);
+  circ(g, 600, 296, 12, "#F7D97A");
+}
+function hatRainHood(g){
+  g.save();
+  g.beginPath(); g.ellipse(600, 646, 288, 310, 0, 0, TAU);
+  g.strokeStyle = "#F5C84B"; g.lineWidth = 62; g.stroke();
+  g.restore();
+  poly(g, bez([[318,600],[360,430],[600,376],[840,430],[882,600],[846,540],[600,470],[354,540],[318,600]], 12), "#F7D264");
+  rrect(g, 430, 340, 770, 384, 22, "rgba(255,255,255,.35)");
+  for (let x = 400; x < 830; x += 60) circ(g, x, 362, 7, "rgba(255,255,255,.6)");
+}
+function rudolph(g, c){
+  /* 사슴뿔 */
+  line(g, bez([[540,400],[500,300],[452,214]], 10), c, 18);
+  line(g, bez([[646,400],[690,300],[738,214]], 10), c, 18);
+  line(g, [[510,296],[432,286]], c, 14);
+  line(g, [[486,250],[416,236]], c, 13);
+  line(g, [[692,296],[768,286]], c, 14);
+  line(g, [[712,250],[782,236]], c, 13);
+  line(g, [[466,222],[468,178]], c, 12);
+  line(g, [[724,222],[722,178]], c, 12);
+  circ(g, 468, 172, 13, c);
+  circ(g, 722, 172, 13, c);
+  /* 귀 */
+  ell(g, 352, 540, 60, 78, c);
+  ell(g, 848, 540, 60, 78, c);
+  ell(g, 352, 540, 32, 48, "#F6C9A8");
+  ell(g, 848, 540, 32, 48, "#F6C9A8");
+}
+
+/* ============================================================
+   배경 장면
+   ============================================================ */
+function balloon(g, x, y, r, c){
+  ell(g, x, y, r * .86, r, c);
+  ell(g, x - r*.3, y - r*.35, r*.22, r*.28, "rgba(255,255,255,.45)");
+  poly(g, [[x-7, y+r*.95],[x+7, y+r*.95],[x, y+r*1.14]], c);
+  line(g, bez([[x, y+r*1.14],[x+16, y+r*1.9],[x-8, y+r*2.6]], 8), "rgba(130,110,100,.45)", 3);
+}
+function scOutdoor(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, o.sky1 || "#DCF0FF"], [.52, o.sky2 || "#FFF7EC"], [1, o.sky3 || "#FFF0E2"]]);
+  radialGlow(g, o.glowX || 600, o.glowY || 520, 720, o.glow || "255,250,235", .5, 0);
+  if (o.sun !== false) sun(g, o.sunX || 976, o.sunY || 168, o.sunR || 64);
+  (o.clouds || [[196,168,1],[986,124,.78],[452,104,.5]]).forEach(function(c){ cloud(g, c[0], c[1], c[2], o.cloudC); });
+  hill(g, 1030, 240, o.hill1 || "#CFE9C8");
+  hill(g, 1110, 200, o.hill2 || "#B6DDB0");
+  if (o.trees){
+    tree(g, 116, 1150, 330, o.tree1 || "#8CCB8F", o.tree2 || "#7BBE80");
+    tree(g, 1082, 1160, 300, o.tree1 || "#8CCB8F", o.tree2 || "#7BBE80");
+  }
+  if (o.flowers){
+    [[128, 1226, "#FFAFC2"], [1076, 1246, "#FFD37A"], [214, 1300, "#C6B6F2"], [998, 1318, "#FFAFC2"]]
+      .forEach(function(f){
+        line(g, [[f[0], f[1]], [f[0], f[1]+70]], "#7CBE8A", 5);
+        flower(g, f[0], f[1], 26, f[2], "#FFE28A");
+      });
+  }
+  if (o.petals) petals(g, o.petals, 26, ["#FFC2D2", "#FFE1EA", "#FFD7B0"], 1200);
+  if (o.leaves) leaves(g, o.leaves, 18, ["#F2A04B", "#E4784B", "#F6C65B"]);
+  if (o.snow) snow(g, o.snow, 60, "rgba(255,255,255,.9)");
+}
+function scParty(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, o.c1 || "#FFF0F4"], [.55, o.c2 || "#FFF9EE"], [1, o.c3 || "#F4F0FF"]]);
+  circ(g, 90, 210, 250, "rgba(255,214,226,.55)");
+  circ(g, 1130, 330, 260, "rgba(214,236,255,.55)");
+  circ(g, 120, 1330, 250, "rgba(226,244,224,.55)");
+  circ(g, 1120, 1250, 230, "rgba(255,236,200,.55)");
+  bunting(g, 74, ["#FFAFC2", "#FFD37A", "#9BD8CC", "#C6B6F2"], 64);
+  balloon(g, 176, 470, 74, "#FF9FB4");
+  balloon(g, 120, 720, 58, "#FFD37A");
+  balloon(g, 1024, 520, 70, "#9BD8CC");
+  balloon(g, 1084, 780, 54, "#C6B6F2");
+  confetti(g, o.seed || 9, 60, ["#FFAFC2", "#FFD37A", "#9BD8CC", "#C6B6F2", "#FFB59F"]);
+}
+function scNight(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, o.c1 || "#12244A"], [.55, o.c2 || "#24406E"], [1, o.c3 || "#3A5C8C"]]);
+  radialGlow(g, 600, 700, 660, "255,244,214", .28, 0);
+  stars(g, o.seed || 4, 90);
+  circ(g, 942, 214, 88, "#FFF6D8");
+  circ(g, 910, 196, 78, o.c1 || "#12244A");
+  [[212,154,14],[1044,470,10],[128,700,12],[600,120,8]].forEach(function(s){ sparkle(g, s[0], s[1], s[2], "rgba(255,255,255,.8)"); });
+}
+function scSnow(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, o.c1 || "#CFE4F7"], [.5, o.c2 || "#E8F2FB"], [1, o.c3 || "#FBFDFF"]]);
+  radialGlow(g, 600, 560, 700, "255,255,255", .55, 0);
+  cloud(g, 220, 180, 1.1, "#FFFFFF");
+  cloud(g, 980, 130, .9, "#FFFFFF");
+  pine(g, 118, 1230, 380, "#6E9E86", "#5E8E77", "#8A6A52");
+  pine(g, 1082, 1240, 340, "#6E9E86", "#5E8E77", "#8A6A52");
+  hill(g, 1120, 260, "#F4FAFF");
+  snow(g, o.seed || 11, 70, "rgba(255,255,255,.95)");
+}
+function scSpace(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#0A1130"], [.5, "#182A5E"], [1, "#2B3F7A"]]);
+  radialGlow(g, 280, 420, 620, "120,90,200", .35, 0);
+  radialGlow(g, 1000, 900, 560, "40,140,190", .28, 0);
+  stars(g, 6, 110);
+  circ(g, 196, 300, 96, "#F2B45C");
+  ell(g, 168, 268, 24, 18, "#DDA044");
+  ell(g, 214, 336, 16, 12, "#DDA044");
+  ell(g, 150, 344, 11, 9, "#DDA044");
+  circ(g, 1004, 560, 52, "#8FB8E8", "rgba(255,255,255,.35)", 4);
+  g.save();
+  g.translate(1004, 566); g.rotate(-0.32);
+  g.beginPath(); g.ellipse(0, 0, 104, 26, 0, 0, TAU);
+  g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 9; g.stroke();
+  g.restore();
+  [[148,560,16],[1056,300,12],[92,1010,10],[1116,1120,14],[348,742,9]].forEach(function(s){ sparkle(g, s[0], s[1], s[2], "rgba(255,255,255,.8)"); });
+}
+function scUnderwater(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#7FD8E8"], [.45, "#43B6D6"], [1, "#1E6E9E"]]);
+  radialGlow(g, 600, 200, 700, "255,255,235", .35, 0);
+  for (let i = 0; i < 5; i++){
+    poly(g, [[240 + i*180, 0], [300 + i*180, 0], [180 + i*180, 900], [110 + i*180, 900]], "rgba(255,255,255,.07)");
+  }
+  [[120, 380, 22], [1060, 460, 28], [250, 760, 14], [980, 900, 18], [400, 180, 12]].forEach(function(b){ bubble(g, b[0], b[1], b[2]); });
+  ell(g, 600, 1520, 900, 250, "#F3DCA6");
+  for (let i = 0; i < 6; i++){
+    const x = 80 + i * 210;
+    g.beginPath();
+    g.moveTo(x, 1500);
+    g.bezierCurveTo(x - 50, 1360, x + 60, 1280, x - 10, 1150);
+    g.strokeStyle = i % 2 ? "#2E9C7E" : "#3FB08C"; g.lineWidth = 26; g.lineCap = "round"; g.stroke();
+  }
+  [[150, 980, "#FFB25C"], [1056, 1040, "#FF9AA8"]].forEach(function(f){
+    ell(g, f[0], f[1], 44, 30, f[2]);
+    poly(g, [[f[0]+42, f[1]-4], [f[0]+74, f[1]-26], [f[0]+74, f[1]+18]], f[2]);
+    circ(g, f[0]-22, f[1]-8, 6, "#fff");
+  });
+}
+function scSea(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,700], [[0, "#CFEEFF"], [1, "#FFF4DE"]]);
+  g.fillStyle = "#7FC9D8"; g.fillRect(0, 560, BASE_W, 420);
+  for (let i = 0; i < 4; i++){
+    const y = 600 + i * 44;
+    arc(g, 300 + (i%2) * 120, y, 260, 26, 190, 350, "rgba(255,255,255,.55)", 8);
+    arc(g, 820 - (i%2) * 100, y + 20, 300, 26, 190, 350, "rgba(255,255,255,.45)", 8);
+  }
+  sun(g, 980, 160, 62);
+  cloud(g, 210, 150, 1);
+  cloud(g, 760, 96, .7);
+  bird(g, 300, 300, 1.1); bird(g, 380, 268, .8); bird(g, 900, 340, 1);
+  poly(g, [[520, 560], [600, 520], [680, 560]], "#FDFDFD");
+  rrect(g, 540, 556, 660, 590, 8, "#E4574A");
+  waveFront(g);
+}
+function waveFront(g){
+  g.beginPath();
+  g.moveTo(0, 620 / 1.0 * 1);
+  g.lineTo(0, 640);
+  for (let x = 0; x <= BASE_W; x += 100){
+    g.quadraticCurveTo(x + 50, 610, x + 100, 640);
+  }
+  g.lineTo(BASE_W, 700); g.lineTo(0, 700); g.closePath();
+  g.fillStyle = "#9BD8E2"; g.fill();
+}
+function scField(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#FFF1CE"], [.4, "#FFE3A8"], [1, "#F6D98E"]]);
+  radialGlow(g, 900, 200, 560, "255,255,235", .6, 0);
+  sun(g, 940, 176, 66);
+  cloud(g, 250, 160, 1);
+  for (let i = 0; i < 3; i++){
+    const y = 900 + i * 90;
+    poly(g, [[0, y], [BASE_W, y - 20], [BASE_W, y + 60], [0, y + 80]], i % 2 ? "#EFC86B" : "#E7BE5E");
+  }
+  for (let i = 0; i < 22; i++){
+    const x = 40 + i * 54, y = 980 + (i % 5) * 34;
+    line(g, [[x, y], [x - 12, y - 48]], "#D9A94E", 5);
+    line(g, [[x, y], [x + 12, y - 46]], "#D9A94E", 5);
+    ell(g, x - 10, y - 54, 7, 13, "#C99A3E");
+    ell(g, x + 12, y - 52, 7, 13, "#C99A3E");
+  }
+  bird(g, 220, 300, 1.2, "#8A7A66"); bird(g, 300, 268, .9, "#8A7A66"); bird(g, 980, 330, 1, "#8A7A66");
+}
+function scHanok(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, o.c1 || "#2B2A55"], [.5, o.c2 || "#5A4A7A"], [1, o.c3 || "#8A6E96"]]);
+  radialGlow(g, 600, 300, 520, "255,246,214", .45, 0);
+  circ(g, 600, 300, 236, "#FFF6DC");
+  circ(g, 540, 250, 30, "rgba(226,214,180,.35)");
+  circ(g, 660, 350, 22, "rgba(226,214,180,.3)");
+  stars(g, 8, 50, 600);
+  poly(g, [[-20, 700], [250, 560], [520, 700]], o.roof || "#33304F");
+  poly(g, [[680, 700], [950, 560], [1220, 700]], o.roof || "#33304F");
+  rrect(g, -20, 690, 1220, 760, 8, "#2A2742");
+  for (let x = 0; x < 1200; x += 60) circ(g, x, 700, 12, "#4A4468");
+  hill(g, 1140, 260, "#3A3556");
+  [[120, 1000], [1080, 1030]].forEach(function(p){
+    rrect(g, p[0]-14, p[1], p[0]+14, p[1]+240, 6, "#4A3A2E");
+    ell(g, p[0], p[1]-10, 70, 54, "#E9A24B");
+  });
+}
+function scRoom(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,1100], [[0, o.w1 || "#F4FBFD"], [1, o.w2 || "#DDEEF3"]]);
+  g.fillStyle = o.floor || "#E7DCCF";
+  g.fillRect(0, 1080, BASE_W, 420);
+  for (let x = 0; x < BASE_W; x += 120) line(g, [[x, 1080],[x - 40, 1500]], "rgba(0,0,0,.05)", 3);
+  for (let y = 1120; y < 1500; y += 80) line(g, [[0, y],[BASE_W, y]], "rgba(0,0,0,.05)", 3);
+  rrect(g, 0, 1064, BASE_W, 1084, 8, o.trim || "#CFE0E6");
+  if (o.window !== false){
+    rrect(g, 792, 210, 1092, 520, 18, "#FFFFFF", "#CFE4EC", 6);
+    rrect(g, 812, 230, 1072, 500, 12, "#BFE6F7");
+    line(g, [[942, 230],[942, 500]], "#FFFFFF", 10);
+    line(g, [[812, 366],[1072, 366]], "#FFFFFF", 10);
+    cloud(g, 900, 300, .45, "#FFFFFF");
+  }
+  if (o.crosses){
+    [[200, 300], [300, 420]].forEach(function(p){
+      rrect(g, p[0]-14, p[1]-52, p[0]+14, p[1]+52, 6, "#8FD0D8");
+      rrect(g, p[0]-52, p[1]-14, p[0]+52, p[1]+14, 6, "#8FD0D8");
+    });
+  }
+  if (o.shelf){
+    rrect(g, 120, 560, 330, 600, 8, "#D9B58A");
+    [[150, 500, "#FFB3A7"], [230, 486, "#A8D8C8"], [292, 510, "#FFD98A"]].forEach(function(b){
+      rrect(g, b[0]-22, b[1], b[0]+22, b[1]+58, 8, b[2]);
+    });
+  }
+}
+function scCastle(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#E8E2FF"], [.5, "#FBE6F3"], [1, "#FFF2E4"]]);
+  radialGlow(g, 600, 420, 620, "255,255,255", .5, 0);
+  cloud(g, 210, 220, 1); cloud(g, 1000, 180, .8); cloud(g, 640, 120, .6);
+  poly(g, [[-20, 1200], [-20, 720], [90, 720], [90, 640], [150, 640], [150, 720], [250, 720], [250, 660], [310, 660], [310, 1200]], "#D8C7EE");
+  poly(g, [[1220, 1200], [1220, 760], [1120, 760], [1120, 680], [1060, 680], [1060, 760], [960, 760], [960, 700], [900, 700], [900, 1200]], "#D8C7EE");
+  for (let i = 0; i < 3; i++){
+    const y = 800 + i * 130;
+    rrect(g, 60, y, 120, y + 50, 20, "#C0AADC");
+    rrect(g, 1080, y + 40, 1140, y + 90, 20, "#C0AADC");
+  }
+  poly(g, [[520, 1180], [520, 980], [600, 880], [680, 980], [680, 1180]], "#C9B4E4");
+  hill(g, 1140, 260, "#CDEBD8");
+  petals(g, 15, 26, ["#FFD6E8", "#FFFFFF"], 1200);
+  star(g, 300, 400, 22, "rgba(255,255,255,.9)"); star(g, 900, 460, 18, "rgba(255,255,255,.85)");
+}
+function scHoney(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#FFF6D6"], [.5, "#FFEFB8"], [1, "#FFE29A"]]);
+  radialGlow(g, 980, 200, 520, "255,255,255", .55, 0);
+  g.save(); g.globalAlpha = .30; g.strokeStyle = "#E8A93A"; g.lineWidth = 5;
+  const s = 66;
+  for (let row = -1; row < 14; row++){
+    for (let col = -1; col < 12; col++){
+      const cx = col * s * 1.72 + (row % 2 ? s * .86 : 0), cy = row * s * 1.5;
+      g.beginPath();
+      for (let k = 0; k < 6; k++){
+        const a = (60 * k - 30) * Math.PI / 180;
+        const px = cx + s * .52 * Math.cos(a), py = cy + s * .52 * Math.sin(a);
+        if (k === 0) g.moveTo(px, py); else g.lineTo(px, py);
+      }
+      g.closePath(); g.stroke();
+    }
+  }
+  g.restore();
+  [[110, 420], [1080, 760], [220, 1100], [990, 1200]].forEach(function(f, i){
+    flower(g, f[0], f[1], 46, i % 2 ? "#FFC6D6" : "#FFFDF6", "#F2B33E");
+  });
+}
+function scCamp(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#1E2E4E"], [.45, "#2F4A6E"], [1, "#4A6B84"]]);
+  radialGlow(g, 600, 1250, 500, "255,180,90", .30, 0);
+  stars(g, 12, 70, 800);
+  circ(g, 940, 190, 70, "#FFF4D4");
+  circ(g, 916, 174, 62, "#1E2E4E");
+  pine(g, 90, 1240, 420, "#2F5B4E", "#284F44", "#4A3527");
+  pine(g, 1120, 1250, 400, "#2F5B4E", "#284F44", "#4A3527");
+  pine(g, 250, 1200, 260, "#356352", "#2C5445", "#4A3527");
+  poly(g, [[250, 1330], [430, 1330], [340, 1180]], "#D9773F");
+  poly(g, [[340, 1180], [430, 1330], [340, 1330]], "#C4652F");
+  poly(g, [[250, 1330], [340, 1330], [340, 1180]], "#E88B4C");
+  ell(g, 600, 1470, 640, 120, "#2A3E4A");
+  for (let i = 0; i < 5; i++){
+    poly(g, [[560 + i*16, 1430], [604 + i*16, 1360 - i * 10], [620 + i*16, 1430]], i % 2 ? "#FFB347" : "#FF9438");
+  }
+  ell(g, 620, 1444, 120, 30, "rgba(255,170,80,.35)");
+}
+function scRainy(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#C9DCE8"], [.5, "#E3EEF4"], [1, "#F2F7FA"]]);
+  cloud(g, 200, 150, 1.3, "#F6FAFC");
+  cloud(g, 940, 110, 1.1, "#F6FAFC");
+  cloud(g, 600, 60, .9, "#FBFDFE");
+  g.save(); g.strokeStyle = "rgba(140,180,205,.55)"; g.lineWidth = 5; g.lineCap = "round";
+  for (let i = 0; i < 70; i++){
+    const rnd = mulberry32(31 + i)();
+    const x = rnd * 1240 - 20, y = (i * 97) % 1400;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x - 12, y + 34); g.stroke();
+  }
+  g.restore();
+  ell(g, 600, 1560, 900, 220, "#C6DAE6");
+  ell(g, 260, 1400, 130, 26, "rgba(255,255,255,.55)");
+  ell(g, 960, 1460, 150, 28, "rgba(255,255,255,.55)");
+  hill(g, 1240, 180, "#BFD8C4");
+  g.save(); g.globalAlpha = .55;
+  for (let i = 0; i < 6; i++){
+    g.fillStyle = ["#FFB3B3", "#FFD37A", "#9BD8CC", "#A9C6F0", "#C6B6F2", "#FFC4D6"][i];
+    g.beginPath();
+    g.arc(100 + i * 34, 300 + Math.abs(i - 2.5) * 26, 90, 0, Math.PI);
+    g.arc(134 + i * 34 + 1, 300 + Math.abs(i - 2.5) * 26, 90, 0, Math.PI);
+    g.fill();
+  }
+  g.restore();
+}
+function scPicnic(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#DCF0FF"], [.45, "#FFF6E4"], [1, "#F6EFD9"]]);
+  sun(g, 940, 170, 62);
+  cloud(g, 220, 160, 1);
+  hill(g, 980, 220, "#CBE7BE");
+  tree(g, 130, 1080, 340, "#8CCB8F", "#7BBE80");
+  tree(g, 1074, 1090, 320, "#8CCB8F", "#7BBE80");
+  gingham(g, 1180, "#FBE7E1", "rgba(240,160,160,.35)", 74);
+  rrect(g, 268, 1240, 468, 1380, 14, "#D9A05B");
+  arc(g, 368, 1240, 100, 90, 180, 360, "#C48B47", 12);
+  line(g, [[368, 1150],[368, 1240]], "#C48B47", 10);
+  rrect(g, 300, 1268, 440, 1288, 8, "#EFC98F");
+  ell(g, 760, 1330, 150, 40, "#FFFDF8", "#E6D8C4", 4);
+  circ(g, 720, 1318, 22, "#F5C6C6"); circ(g, 780, 1326, 18, "#D7E8B8");
+  flower(g, 206, 1188, 26, "#FFF7F0", "#F2C14E");
+  flower(g, 1000, 1200, 24, "#FFC6D6", "#F2C14E");
+}
+function scGarden(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#E9F8EE"], [.5, "#F4FBEA"], [1, "#EAF3D8"]]);
+  radialGlow(g, 600, 500, 700, "255,255,235", .55, 0);
+  sun(g, 980, 170, 58);
+  cloud(g, 200, 170, .9);
+  hill(g, 1060, 230, "#C6E3AE");
+  hill(g, 1140, 200, "#B2D69A");
+  for (let i = 0; i < 5; i++){
+    const x = 90 + i * 260, y = 1180 + (i % 2) * 40;
+    line(g, [[x, y], [x, y - 90]], "#6AA84F", 8);
+    leaf(g, x - 30, y - 80, 60, 200, "#88C46F");
+    leaf(g, x + 30, y - 90, 60, 20, "#9AD484");
+  }
+  [[300, 900, "#FFD1E0"], [880, 860, "#FFE1A8"]].forEach(function(b){
+    ell(g, b[0]-16, b[1]-10, 24, 18, b[2]);
+    ell(g, b[0]+16, b[1]-10, 24, 18, b[2]);
+    line(g, [[b[0], b[1]-26],[b[0]-4, b[1]-44]], "#6E5B4A", 4);
+  });
+  petals(g, 21, 16, ["#FFFFFF", "#FFF0B8"], 1100);
+}
+function scEarth(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#DFF2FF"], [.5, "#EAF8F2"], [1, "#F6FBE8"]]);
+  radialGlow(g, 600, 600, 700, "255,255,255", .5, 0);
+  circ(g, 176, 1180, 300, "#6FBF8E");
+  poly(g, [[60, 1080],[220, 1020],[330, 1110],[300, 1250],[200, 1290],[80, 1230]], "#5AAF7E");
+  circ(g, 1064, 1240, 230, "#6FBF8E");
+  for (let i = 0; i < 3; i++) cloud(g, 240 + i * 400, 130 + (i % 2) * 60, .8 - i * .1, "#FFFFFF");
+  [[140, 420, 0], [1060, 560, 1], [80, 800, 2]].forEach(function(l, i){
+    leaf(g, l[0], l[1], 120, i % 2 ? 30 : -30, i % 2 ? "#8ED08A" : "#7CC27C");
+  });
+  heart(g, 900, 400, 26, "#FFB3C0");
+  heart(g, 330, 620, 20, "#FFC9D3");
+  [[700, 330, "#FFD88A"], [210, 700, "#BFE6F7"], [980, 940, "#A8DFC4"]].forEach(function(b){
+    circ(g, b[0], b[1], 16, b[2], "rgba(255,255,255,.8)", 3);
+  });
+}
+function scSavanna(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#FFE3A8"], [.45, "#FFD08A"], [1, "#F6C377"]]);
+  radialGlow(g, 900, 240, 620, "255,250,220", .65, 0);
+  sun(g, 930, 230, 120, "#FFEFB0", "rgba(255,235,160,.6)");
+  hill(g, 1080, 220, "#E8B95F");
+  hill(g, 1160, 180, "#DCAA4F");
+  rrect(g, 118, 700, 152, 1150, 10, "#8A5A3B");
+  ell(g, 136, 660, 190, 60, "#6E9E5B");
+  ell(g, 60, 700, 110, 44, "#77A862");
+  ell(g, 210, 706, 100, 40, "#77A862");
+  tree(g, 1080, 1160, 300, "#7FA35E", "#6E9250");
+  grassTufts(g, 33, 40, 1150, 1480, "#C99A3E");
+}
+function scJungle(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#DFF3D8"], [.5, "#CBEBC4"], [1, "#B5DFB0"]]);
+  radialGlow(g, 600, 420, 620, "255,255,225", .55, 0);
+  for (let i = 0; i < 5; i++){
+    const x = -20 + i * 34;
+    g.beginPath();
+    g.moveTo(x, 1200);
+    g.bezierCurveTo(x + 40, 900, x - 40, 640, x + 20, 420);
+    g.strokeStyle = i % 2 ? "#6FAE63" : "#7BBC6D"; g.lineWidth = 22; g.stroke();
+    leaf(g, x + 30, 620, 110, 40, "#8FCC7F");
+    leaf(g, x + 10, 500, 100, 200, "#9BD98A");
+  }
+  for (let i = 0; i < 5; i++){
+    const x = 1220 - i * 34;
+    g.beginPath();
+    g.moveTo(x, 1200);
+    g.bezierCurveTo(x - 40, 900, x + 40, 640, x - 20, 420);
+    g.strokeStyle = i % 2 ? "#6FAE63" : "#7BBC6D"; g.lineWidth = 22; g.stroke();
+    leaf(g, x - 30, 640, 110, 140, "#8FCC7F");
+    leaf(g, x - 10, 520, 100, -20, "#9BD98A");
+  }
+  hill(g, 1140, 240, "#A8D69E");
+  for (let i = 0; i < 3; i++){
+    ell(g, 160 + i * 440, 140, 120, 40, "#D9F0D2");
+  }
+  [[150, 1330, "#7CBE70"], [1050, 1360, "#7CBE70"]].forEach(function(f){
+    leaf(g, f[0] - 40, f[1], 160, -60, f[2]);
+    leaf(g, f[0] + 40, f[1] - 20, 160, -120, "#8FD08B");
+  });
+}
+function scStudio(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#FFF1F6"], [.5, "#FDE8F0"], [1, "#F7E2EC"]]);
+  rrect(g, 0, 1064, BASE_W, 1100, 10, "#E8CDD9");
+  g.fillStyle = "#EEDCE5"; g.fillRect(0, 1090, BASE_W, 420);
+  for (let x = 0; x < BASE_W; x += 110) line(g, [[x, 1090],[x - 45, 1500]], "rgba(255,255,255,.55)", 3);
+  for (let y = 1130; y < 1500; y += 76) line(g, [[0, y],[BASE_W, y]], "rgba(255,255,255,.5)", 3);
+  rrect(g, 60, 210, 460, 900, 20, "rgba(255,255,255,.55)", "#E7C7D6", 6);
+  line(g, [[260, 214],[260, 896]], "#F3DCE6", 6);
+  rrect(g, 740, 210, 1140, 900, 20, "rgba(255,255,255,.55)", "#E7C7D6", 6);
+  line(g, [[940, 214],[940, 896]], "#F3DCE6", 6);
+  line(g, [[770, 960],[1110, 960]], "#D9B8C6", 14);
+  line(g, [[770, 960],[770, 1010]], "#D9B8C6", 10);
+  line(g, [[1110, 960],[1110, 1010]], "#D9B8C6", 10);
+  for (let i = 0; i < 3; i++){
+    poly(g, [[0, 0],[300 + i*30, 0],[160 + i*20, 620]], i % 2 ? "rgba(255,183,205,.5)" : "rgba(255,200,218,.5)");
+    poly(g, [[1200, 0],[900 - i*30, 0],[1040 - i*20, 620]], i % 2 ? "rgba(255,183,205,.5)" : "rgba(255,200,218,.5)");
+  }
+  sparkle(g, 520, 300, 20, "rgba(255,255,255,.9)");
+}
+function scChristmas(g, o){
+  o = o || {};
+  linGrad(g, [0,0], [0,BASE_H], [[0, "#0E2144"], [.5, "#1B3A63"], [1, "#2D5580"]]);
+  radialGlow(g, 600, 700, 680, "255,240,200", .26, 0);
+  stars(g, 2, 90, 1100);
+  circ(g, 168, 190, 74, "#FFF6D8");
+  circ(g, 142, 176, 66, "#0E2144");
+  pine(g, 1042, 1290, 460, "#2E6B58", "#275C4C", "#4A3527");
+  for (let i = 0; i < 8; i++){
+    const r = mulberry32(40 + i)();
+    circ(g, 1000 + (i % 3) * 46 - 20, 950 + i * 44 + r * 20, 9, ["#FFD86B", "#FF8F7A", "#8FD0F0", "#FFF3C4"][i % 4]);
+  }
+  star(g, 1042, 828, 30, "#FFE07A");
+  rrect(g, 120, 1290, 300, 1400, 10, "#D9584C");
+  rrect(g, 172, 1290, 240, 1400, 8, "#F2C14E");
+  rrect(g, 120, 1332, 300, 1352, 6, "#F2C14E");
+  rrect(g, 320, 1330, 430, 1400, 8, "#6FAEE8");
+  line(g, [[375, 1330],[375, 1400]], "#FFF3C4", 4);
+  line(g, [[320, 1364],[430, 1364]], "#FFF3C4", 4);
+  hill(g, 1230, 260, "#F0F7FD");
+  snow(g, 14, 70, "rgba(255,255,255,.92)");
+  confetti(g, 17, 24, ["#FFE07A", "#FF8F7A", "#8FD0F0"], 0, 700);
+}
+
+function scarf(g, c1, c2){
+  rrect(g, 470, 894, 730, 976, 42, c1);
+  for (let x = 480; x < 720; x += 40) rrect(g, x, 896, x + 18, 974, 8, c2 || "rgba(255,255,255,.45)");
+  poly(g, [[624,960],[712,986],[742,1200],[672,1212]], c1);
+  poly(g, [[624,960],[672,1010],[660,1210],[610,1130]], c2 || "rgba(255,255,255,.4)");
+}
+function badge(g, x, y, r, c1, c2){
+  circ(g, x, y, r, c1 || "#E7C25C", "rgba(255,255,255,.6)", 3);
+  star(g, x, y, r * .58, c2 || "#8A6A18");
+}
+function patch(g, x, y, r, c){
+  g.save(); g.translate(x, y); g.rotate(0.2);
+  rrect(g, -r, -r * .8, r, r * .8, 6, c);
+  g.strokeStyle = "rgba(0,0,0,.25)"; g.lineWidth = 3; g.setLineDash([6,5]);
+  g.beginPath(); g.rect(-r + 6, -r*.8 + 6, r*2 - 12, r*1.6 - 12); g.stroke();
+  g.setLineDash([]);
+  g.restore();
+}
+
+/* ============================================================
+   도안 40종
+   ============================================================ */
+const TEMPLATES = [
+
+/* ---------------- 봄 ---------------- */
+{
+  id:"entrance", label:"입학", emoji:"🎒", cat:"봄",
+  tags:["입학","신학기","새학기","3월","입학식","첫날","설렘","초등학교","반가워","봄"],
+  band:"#4C6FA8", bandText:"#FFFDF7",
+  back(g){
+    scParty(g, { c1:"#E9F4FF", c2:"#FFF9EC", c3:"#FFF0F6", seed:5 });
+    basePerson(g, { c:"#FDFEFF", sleeve:true, hairBack:hairBobBack, hairC:HAIR.dark, collar:"round", inner:"#FCE3EA" });
+    poly(g, [[392,976],[808,976],[826,1190],[600,1214],[374,1190]], "#7FA3D8");
+    poly(g, [[600,1000],[640,1040],[600,1080],[560,1040]], "#FFFDF7");
+    line(g, [[392,976],[374,1190]], "rgba(0,0,0,.10)", 3);
+    line(g, [[808,976],[826,1190]], "rgba(0,0,0,.10)", 3);
+    rrect(g, 470, 1040, 730, 1120, 16, "#EAF2FF", "#C9DCF5", 3);
+    poly(g, [[600,1060],[618,1092],[586,1092]], "#FFC85C");
+  },
+  front(g){
+    fringe(g, HAIR.dark); sideLocks(g, HAIR.dark);
+    hatParty(g, "#9BD8CC", "#FFD37A");
+  }
+},
+{
+  id:"cherry", label:"벚꽃", emoji:"🌸", cat:"봄",
+  tags:["벚꽃","봄꽃","꽃놀이","벚나무","꽃잎","봄","꽃","벚꽃축제","산책"],
+  band:"#EE7F9C", bandText:"#FFFCF8",
+  back(g){
+    scOutdoor(g, { sky1:"#FFF3F7", sky2:"#FFF6F0", sky3:"#FFF0F4", glow:"255,240,245", sunX:150, sunY:150, petals:3, flowers:true, trees:true, tree1:"#F7C7D6", tree2:"#FBD9E3" });
+    basePerson(g, { c:"#FFF9F2", sleeve:true, hairBack:hairLongBack, hairC:HAIR.brown, collar:"boat", inner:"#FFE6EE" });
+    poly(g, [[360,1000],[840,1000],[880,1180],[600,1200],[320,1180]], "#F7B7C8");
+    for (let i = 0; i < 5; i++) ell(g, 400 + i * 100, 1060 + (i%2)*40, 46, 22, "rgba(255,255,255,.45)");
+  },
+  front(g){
+    fringe(g, HAIR.brown); sideLocks(g, HAIR.brown);
+    crownFlowers(g, "#FFC0D0", "#FFFDF8", "#FFD86B");
+    petals(g, 9, 10, ["#FFD0DC", "#FFE6EE"], 700);
+  }
+},
+{
+  id:"picnic", label:"소풍", emoji:"🧺", cat:"봄",
+  tags:["소풍","나들이","봄나들이","피크닉","도시락","김밥","운동장","봄","가방"],
+  band:"#5C8A57", bandText:"#FFFDF4",
+  back(g){
+    scPicnic(g);
+    basePerson(g, { c:"#FFF6E2", sleeve:true, hairBack:hairBobBack, hairC:HAIR.black, collar:"v", inner:"#FFF9EC" });
+    gOverall(g, "#FBF3E2", "#7FA8C9");
+    line(g, [[300,1000],[300,1500]], "rgba(0,0,0,.05)", 2);
+    rrect(g, 300, 930, 372, 1120, 18, "#7FA8C9");
+    line(g, [[334,932],[334,1118]], "#5E88AC", 4);
+  },
+  front(g){
+    fringe(g, HAIR.black); sideLocks(g, HAIR.black);
+    hatStraw(g);
+  }
+},
+{
+  id:"childrensday", label:"어린이날", emoji:"🎈", cat:"봄",
+  tags:["어린이날","5월","축제","풍선","선물","어린이","놀이","행사","봄"],
+  band:"#E2685E", bandText:"#FFFCF7",
+  back(g){
+    scParty(g, { c1:"#FFF1F3", c2:"#FFF8EA", c3:"#EDF7F5", seed:12 });
+    basePerson(g, { c:"#FFD9A8", sleeve:true, hairBack:hairPigtailsBack, hairC:HAIR.dark, collar:"round", inner:"#FFF3D9" });
+    rrect(g, 380, 1010, 820, 1060, 20, "#F6A94B");
+    rrect(g, 560, 1010, 640, 1180, 12, "#F6A94B");
+    star(g, 470, 1090, 22, "#FFF3D9");
+  },
+  front(g){
+    hairPigtailsFront(g, HAIR.dark);
+    fringe(g, HAIR.dark);
+    hatParty(g, "#FFC0D0", "#FFE27A");
+    balloonsSmall(g);
+  }
+},
+{
+  id:"carnation", label:"카네이션", emoji:"🌺", cat:"봄",
+  tags:["어버이날","카네이션","감사","효도","부모님","5월","꽃","사랑","스승의날","봄"],
+  band:"#D9576B", bandText:"#FFF8F4",
+  back(g){
+    linGrad(g, [0,0], [0,BASE_H], [[0,"#FFF6F4"],[.5,"#FFEFF1"],[1,"#FFF7EE"]]);
+    circ(g, 140, 220, 260, "rgba(255,214,220,.45)");
+    circ(g, 1080, 320, 250, "rgba(255,226,210,.45)");
+    circ(g, 120, 1280, 240, "rgba(255,222,230,.40)");
+    circ(g, 1100, 1200, 230, "rgba(255,236,214,.45)");
+    [[210,470],[1000,600],[150,880],[1060,900]].forEach(function(p, i){
+      heart(g, p[0], p[1], 26 + i * 4, i % 2 ? "#FFC2CC" : "#FFD8C2");
+    });
+    basePerson(g, { c:"#FFF8F0", sleeve:true, hairBack:hairLongBack, hairC:HAIR.dark, collar:"boat", inner:"#FFE3E8" });
+    gDress(g, "#FFF6EE", "#F4B8C4");
+  },
+  front(g){
+    fringe(g, HAIR.dark); sideLocks(g, HAIR.dark);
+    /* 카네이션 꽃다발 */
+    for (let i = 0; i < 5; i++){
+      const a = -1.9 + i * 0.42;
+      carnation(g, 470 + i * 62, 1130 + Math.sin(a) * 20, 46, i % 2 ? "#F06A80" : "#FF8FA3");
+    }
+    line(g, [[520,1180],[560,1240]], "#6FA86B", 10);
+    line(g, [[700,1180],[660,1240]], "#6FA86B", 10);
+    rrect(g, 544, 1230, 660, 1290, 12, "#9BD3C4");
+    /* 머리 꽃장식 */
+    carnation(g, 350, 520, 30, "#FF9BAE");
+  }
+},
+
+/* ---------------- 여름 ---------------- */
+{
+  id:"waterplay", label:"물놀이", emoji:"🏊", cat:"여름",
+  tags:["물놀이","여름","수영","튜브","워터파크","물총","수영장","바다"],
+  band:"#2E8FB0", bandText:"#F4FDFF",
+  back(g){
+    linGrad(g, [0,0], [0,BASE_H], [[0,"#CDF0F8"],[.45,"#7FD5E8"],[1,"#3FA9CE"]]);
+    radialGlow(g, 600, 260, 700, "255,255,255", .45, 0);
+    for (let i = 0; i < 9; i++){
+      arc(g, 60 + i * 150, 140 + (i % 3) * 150, 80, 24, 200, 340, "rgba(255,255,255,.30)", 8);
+    }
+    [[150,420,26],[1050,360,20],[220,760,14],[980,880,18],[420,200,12]].forEach(function(b){ bubble(g, b[0], b[1], b[2]); });
+    ell(g, 600, 1560, 900, 240, "#F6E6C0");
+    basePerson(g, { c:"#FFB3C1", hairBack:hairBobBack, hairC:HAIR.black, collar:"v", inner:"#FFD7DF" });
+  },
+  front(g){
+    fringe(g, HAIR.black);
+    g.beginPath(); g.ellipse(600, 1170, 300, 148, 0, 0, TAU);
+    g.strokeStyle = "#FF8A5C"; g.lineWidth = 112; g.stroke();
+    g.beginPath(); g.ellipse(600, 1170, 300, 148, 0, 0, TAU);
+    g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 34; g.stroke();
+    g.beginPath(); g.ellipse(600, 1170, 300, 148, 0, 0, TAU);
+    g.strokeStyle = "#FF8A5C"; g.lineWidth = 22; g.stroke();
+    circ(g, 860, 1120, 20, "rgba(255,255,255,.7)");
+  }
+},
+{
+  id:"melon", label:"수박", emoji:"🍉", cat:"여름",
+  tags:["수박","여름과일","과일","시원한","간식","수박화채","여름","여름음식"],
+  band:"#3F8F5A", bandText:"#FFFDF4",
+  back(g){
+    linGrad(g, [0,0], [0,BASE_H], [[0,"#F2FBF0"],[.5,"#E9F7E6"],[1,"#FDF5E8"]]);
+    g.save(); g.globalAlpha = .35;
+    for (let i = 0; i < 5; i++){
+      g.fillStyle = i % 2 ? "#A8DFA0" : "#C8EDC0";
+      g.fillRect(0, 120 + i * 300, BASE_W, 150);
+    }
+    g.restore();
+    confetti(g, 22, 26, ["#E8607A", "#3F8F5A", "#FFF3C4"], 0, 1500);
+    basePerson(g, { c:"#9BD89B", sleeve:true, hairBack:hairShortBack, hairC:HAIR.black, collar:"round", inner:"#F7F4E4" });
+    poly(g, [[392,1000],[808,1000],[840,1200],[360,1200]], "#6FBF6F");
+    for (let i = 0; i < 4; i++) ell(g, 470 + i * 90, 1100, 12, 20, "#33302E");
+  },
+  front(g){
+    fringe(g, HAIR.black); sideLocks(g, HAIR.black);
+    /* 수박 모자 */
+    g.beginPath();
+    g.arc(600, 420, 290, Math.PI, 0);
+    g.closePath();
+    g.fillStyle = "#3F8F5A"; g.fill();
+    g.beginPath();
+    g.arc(600, 420, 254, Math.PI, 0);
+    g.closePath();
+    g.fillStyle = "#F6F1DC"; g.fill();
+    g.beginPath();
+    g.arc(600, 420, 232, Math.PI, 0);
+    g.closePath();
+    g.fillStyle = "#F2607A"; g.fill();
+    [[480,360],[560,300],[640,300],[720,360],[600,380]].forEach(function(s){ ell(g, s[0], s[1], 9, 14, "#3A2E2C"); });
+    rrect(g, 300, 404, 900, 430, 14, "rgba(255,255,255,.25)");
+  }
+},
+{
+  id:"camping", label:"캠핑", emoji:"⛺", cat:"여름",
+  tags:["캠핑","야영","숲","텐트","불멍","여름밤","숲속","모닥불","별"],
+  band:"#C4652F", bandText:"#FFF6E8",
+  back(g){
+    scCamp(g);
+    basePerson(g, { c:"#E9A45E", sleeve:true, hairBack:hairBobBack, hairC:HAIR.brown, collar:"round", inner:"#FFF1D8" });
+    gSweater(g, "#E9A45E", "#F6D9AE");
+  },
+  front(g){
+    fringe(g, HAIR.brown); sideLocks(g, HAIR.brown);
+    hatBeanie(g, "#D9773F", "#F3C98A", "#F8E2BC");
+    scarf(g, "#F3C98A", "#D9773F");
+    rrect(g, 690, 1060, 790, 1140, 12, "#8A5A3B");
+    line(g, [[740,1060],[740,1140]], "#6E452C", 4);
+  }
+},
+{
+  id:"rainy", label:"장마", emoji:"☔", cat:"여름",
+  tags:["장마","비","우비","우산","장화","빗방울","여름비","날씨"],
+  band:"#3E6E8E", bandText:"#F6FCFF",
+  back(g){
+    scRainy(g);
+    basePerson(g, { c:"#F5C84B", hairBack:hairBobBack, hairC:HAIR.black, arms:true });
+    gRain(g, "#F5C84B");
+  },
+  front(g){
+    fringe(g, HAIR.black);
+    hatRainHood(g);
+    /* 우산 */
+    line(g, [[300, 1290],[300, 940]], "#8A7A6E", 10);
+    g.beginPath(); g.arc(300, 940, 210, Math.PI, 0); g.closePath();
+    g.fillStyle = "#7FC4D8"; g.fill();
+    for (let i = 0; i < 4; i++){
+      g.beginPath();
+      g.arc(300 + (i - 1.5) * 105, 940, 105, Math.PI, 0);
+      g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 4; g.stroke();
+    }
+    line(g, [[300, 940],[90, 940]], "#5E9EB4", 6);
+  }
+},
+
+/* ---------------- 가을 ---------------- */
+{
+  id:"chuseok", label:"추석", emoji:"🌕", cat:"가을",
+  tags:["추석","한복","명절","송편","보름달","강강술래","가을","한가위","차례"],
+  band:"#8A5A7A", bandText:"#FFF6EA",
+  back(g){
+    scHanok(g, { c1:"#2B2A55", c2:"#5A4A7A", c3:"#8A6E96" });
+    basePerson(g, { c:"#F7E7CE", hairBack:hairLongBack, hairC:HAIR.black, arms:true });
+    gHanbok(g, "#FBF3E2", "#E9708A", "#C4485A");
+  },
+  front(g){
+    fringe(g, HAIR.black); sideLocks(g, HAIR.black);
+    hanbokHead(g);
+    /* 송편 접시 */
+    ell(g, 250, 1240, 130, 40, "#FDF6E8", "#D9C8A8", 3);
+    [[210,1230],[280,1236],[246,1256]].forEach(function(p){ poly(g, [[p[0]-26,p[1]+12],[p[0],p[1]-18],[p[0]+26,p[1]+12]], "#F7FBEF"); });
+    line(g, [[180,1290],[330,1290]], "#C9A24E", 4);
+  }
+},
+{
+  id:"autumn", label:"단풍", emoji:"🍁", cat:"가을",
+  tags:["단풍","가을","낙엽","은행잎","가을나들이","나뭇잎","단풍잎","산책"],
+  band:"#C4703A", bandText:"#FFF8EC",
+  back(g){
+    scOutdoor(g, { sky1:"#FFF4DA", sky2:"#FFE6BF", sky3:"#F9E3C0", glow:"255,240,200", sunX:960, sunY:180, leaves:4, trees:true, tree1:"#E8A04B", tree2:"#F2BE5E", hill1:"#E7CE93", hill2:"#D9BB78" });
+    basePerson(g, { c:"#E8A04B", sleeve:true, hairBack:hairLongBack, hairC:HAIR.brown, collar:"round", inner:"#FFF3D8" });
+    gSweater(g, "#E8A04B", "#F7DDB0");
+  },
+  front(g){
+    fringe(g, HAIR.brown); sideLocks(g, HAIR.brown);
+    scarf(g, "#C4703A", "#F2C98E");
+    /* 단풍잎 머리핀 */
+    leaf(g, 810, 470, 90, 30, "#E4703A");
+    line(g, [[770, 500],[742, 470]], "#B4542C", 5);
+    leaf(g, 150, 900, 70, 200, "#F2BE5E");
+  }
+},
+{
+  id:"scarecrow", label:"허수아비", emoji:"🌾", cat:"가을",
+  tags:["허수아비","추수","가을걷이","농장","벼","곡식","가을","텃밭"],
+  band:"#8A6A3A", bandText:"#FFF9E8",
+  back(g){
+    scField(g);
+    basePerson(g, { c:"#C9D98E", sleeve:true, hairBack:hairShortBack, hairC:HAIR.brown, collar:"v", inner:"#F2E3BF" });
+    /* 짚으로 된 몸과 소매 */
+    for (let i = 0; i < 9; i++){
+      line(g, [[300 + i * 6, 1390],[280 + i * 6, 1480]], "#E4B95B", 6);
+      line(g, [[900 - i * 6, 1390],[920 - i * 6, 1480]], "#E4B95B", 6);
+    }
+    patch(g, 480, 1120, 62, "#F2C14E");
+    patch(g, 700, 1200, 56, "#E4707A");
+    patch(g, 420, 1240, 48, "#7FA8C9");
+    line(g, [[330,1180],[470,1180]], "#A98A5A", 6);
+  },
+  front(g){
+    fringe(g, HAIR.brown);
+    hatStraw(g);
+    for (let i = 0; i < 7; i++) line(g, [[420 + i * 60, 386],[400 + i * 60, 330]], "#E4B95B", 7);
+    for (let i = 0; i < 6; i++){
+      line(g, [[350 + i * 12, 452],[318 + i * 14, 530]], "#E4B95B", 6);
+      line(g, [[850 - i * 12, 452],[882 - i * 14, 530]], "#E4B95B", 6);
+    }
+    poly(g, [[560,1000],[640,1000],[600,1120]], "#F2C14E");
+    for (let i = 0; i < 5; i++){
+      line(g, [[300 + i * 10, 1360],[272 + i * 12, 1440]], "#E4B95B", 6);
+      line(g, [[900 - i * 10, 1360],[928 - i * 12, 1440]], "#E4B95B", 6);
+    }
+  }
+},
+{
+  id:"halloween", label:"할로윈", emoji:"🎃", cat:"가을",
+  tags:["할로윈","호박","유령","사탕","코스튬","10월","가을","파티"],
+  band:"#6B4A9E", bandText:"#FFF6E4",
+  back(g){
+    linGrad(g, [0,0], [0,BASE_H], [[0,"#2A1740"],[.5,"#412359"],[1,"#5E3A76"]]);
+    radialGlow(g, 600, 900, 700, "255,180,90", .22, 0);
+    stars(g, 19, 40, 800);
+    circ(g, 980, 200, 76, "#FFF2C8");
+    circ(g, 950, 186, 68, "#2A1740");
+    for (let i = 0; i < 4; i++){
+      const x = 120 + i * 320, y = 240 + (i % 2) * 160;
+      line(g, bez([[x-60,y],[x-20,y-40],[x,y]], 8), "#1E1030", 6);
+      line(g, bez([[x,y],[x+20,y-40],[x+60,y]], 8), "#1E1030", 6);
+    }
+    hill(g, 1120, 240, "#3A2050");
+    hatPumpkinBack(g);
+    basePerson(g, { c:"#4A2A5E", hairBack:hairBobBack, hairC:HAIR.black, arms:true });
+    poly(g, [[400,1000],[800,1000],[830,1200],[370,1200]], "#5E3A76");
+    confetti(g, 27, 22, ["#F2A03E", "#B58BE0", "#FFF3C4"], 900, 1500);
+  },
+  front(g){
+    fringe(g, HAIR.black);
+    hatPumpkin(g);
+    /* 사탕 바구니 */
+    ell(g, 860, 1240, 76, 60, "#F2A03E");
+    arc(g, 860, 1210, 60, 50, 180, 360, "#C97A22", 8);
+    circ(g, 860, 1230, 18, "#FFF3C4");
+  }
+},
+
+/* ---------------- 겨울 ---------------- */
+{
+  id:"christmas", label:"크리스마스", emoji:"🎅", cat:"겨울",
+  tags:["크리스마스","산타","성탄절","선물","트리","12월","겨울","루돌프","눈"],
+  band:"#C8342C", bandText:"#FFF6EC",
+  back(g){
+    scChristmas(g);
+    basePerson(g, { c:"#D6382C", sleeve:true, hairBack:hairBobBack, hairC:HAIR.brown, collar:"round", inner:"#FFF6EC" });
+    poly(g, [[360,1000],[840,1000],[850,1060],[350,1060]], "#FFF6EC");
+    rrect(g, 300, 1150, 900, 1240, 14, "#2C2428");
+    rrect(g, 540, 1140, 660, 1250, 16, "#F0C14E");
+    rrect(g, 566, 1168, 634, 1222, 8, "#2C2428");
+    for (let i = 0; i < 4; i++) circ(g, 470 + i * 20, 1060, 16, "#FFF6EC");
+  },
+  front(g){
+    fringe(g, HAIR.brown);
+    hatSanta(g);
+    circ(g, 400, 1178, 12, "#F7E6C4"); circ(g, 400, 1212, 12, "#F7E6C4");
+    rrect(g, 690, 1130, 800, 1240, 14, "#8A5A3B");
+    line(g, [[745,1130],[745,1240]], "#6E452C", 4);
+    line(g, [[690,1190],[800,1190]], "#E4705A", 6);
+  }
+},
+{
+  id:"rudolph", label:"루돌프", emoji:"🦌", cat:"겨울",
+  tags:["루돌프","순록","썰매","겨울","눈","산타","동물","12월"],
+  band:"#8A5A3B", bandText:"#FFF7EC",
+  back(g){
+    scSnow(g, { seed:7 });
+    basePerson(g, { c:"#A9764C", sleeve:true, hairBack:hairShortBack, hairC:HAIR.brown, collar:"round", inner:"#F7E3C8" });
+    gSweater(g, "#A9764C", "#F6E2C4");
+  },
+  front(g){
+    fringe(g, HAIR.brown);
+    rudolph(g, "#6E452C");
+    /* 방울 목걸이 */
+    rrect(g, 480, 930, 720, 986, 26, "#7A3F32");
+    circ(g, 600, 1000, 30, "#F0C14E", "#C99A2E", 3);
+    line(g, [[600,986],[600,972]], "#C99A2E", 4);
+  }
+},
+{
+  id:"snowman", label:"눈사람", emoji:"⛄", cat:"겨울",
+  tags:["눈사람","눈","눈싸움","겨울","눈꽃","겨울놀이","12월","1월"],
+  band:"#4C7FA8", bandText:"#F4FBFF", tint:"#EFF8FE",
+  back(g){
+    scSnow(g, { seed:3 });
+    ell(g, 600, 1320, 340, 300, "#F7FCFF", "rgba(180,210,230,.9)", 5);
+    ell(g, 600, 1320, 300, 262, "rgba(255,255,255,.55)");
+    line(g, [[300,1150],[150,1060]], "#8A6A52", 13);
+    line(g, [[150,1060],[100,1010]], "#8A6A52", 10);
+    line(g, [[150,1060],[170,990]], "#8A6A52", 10);
+    line(g, [[900,1150],[1050,1060]], "#8A6A52", 13);
+    line(g, [[1050,1060],[1100,1010]], "#8A6A52", 10);
+    line(g, [[1050,1060],[1030,990]], "#8A6A52", 10);
+    ell(g, 600, 642, 292, 316, "#F7FCFF", "rgba(180,210,230,.85)", 5);
+    ell(g, 600, 642, 270, 294, "#FDFEFF");
+  },
+  front(g){
+    hatBeanie(g, "#D9584C", "#FFF6EC", "#FFE1A8");
+    scarf(g, "#D9584C", "#FFF6EC");
+    [[600,1200],[600,1290],[600,1380]].forEach(function(p){ circ(g, p[0], p[1], 18, "#6B5D53"); });
+    /* 목도리 끝 */
+    poly(g, [[700,1010],[760,1050],[720,1090]], "#FFF6EC");
+  }
+},
+{
+  id:"seollal", label:"설날", emoji:"🧧", cat:"겨울",
+  tags:["설날","설빔","세배","떡국","한복","윷놀이","명절","복주머니","1월","겨울"],
+  band:"#B84A5A", bandText:"#FFF7EC",
+  back(g){
+    linGrad(g, [0,0], [0,BASE_H], [[0,"#FFF6E8"],[.5,"#FCEBD6"],[1,"#F6DFC4"]]);
+    g.save(); g.strokeStyle = "rgba(200,160,120,.35)"; g.lineWidth = 6;
+    for (let x = 0; x <= BASE_W; x += 88) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1060); g.stroke(); }
+    for (let y = 0; y <= 1060; y += 88) { g.beginPath(); g.moveTo(0, y); g.lineTo(BASE_W, y); g.stroke(); }
+    g.restore();
+    for (let x = 20; x < BASE_W; x += 176){
+      for (let y = 20; y < 1060; y += 176){
+        poly(g, [[x + 22, y], [x + 66, y], [x + 66, y + 44], [x + 22, y + 44]], "rgba(255,255,255,.45)");
+      }
+    }
+    [[130, 300],[1070, 340]].forEach(function(p){
+      line(g, [[p[0], 120],[p[0], 210]], "#B84A5A", 5);
+      ell(g, p[0], 300, 62, 74, "#E4705A");
+      ell(g, p[0], 300, 62, 20, "#F2C14E");
+      line(g, [[p[0]-40, 366],[p[0]-40, 440]], "#F2C14E", 6);
+      line(g, [[p[0]+40, 366],[p[0]+40, 440]], "#F2C14E", 6);
+    });
+    hill(g, 1120, 220, "#E8CDA8");
+    basePerson(g, { c:"#F7E7CE", hairBack:hairLongBack, hairC:HAIR.black, arms:true });
+    gHanbok(g, "#E98A96", "#F7E3C8");
+  },
+  front(g){
+    fringe(g, HAIR.black); sideLocks(g, HAIR.black);
+    hanbokHead(g);
+    /* 복주머니 */
+    ell(g, 880, 1250, 60, 66, "#D9584C");
+    rectKnot(g, 880, 1186, "#F2C14E");
+    line(g, [[880,1180],[880,1150]], "#B84A5A", 6);
+  }
+},
+{
+  id:"graduation", label:"수료·졸업", emoji:"🎓", cat:"겨울",
+  tags:["졸업","수료","학사모","졸업식","2월","마지막","초등학교","졸업사진","겨울"],
+  band:"#2F3C58", bandText:"#F7E8C4",
+  back(g){
+    linGrad(g, [0,0], [0,BASE_H], [[0,"#FFF9EC"],[.55,"#F8EFDC"],[1,"#EFE2C9"]]);
+    radialGlow(g, 600, 520, 620, "255,238,190", .55, 0);
+    poly(g, [[0,0],[320,0],[210,1500],[0,1500]], "#C9555A");
+    poly(g, [[1200,0],[880,0],[990,1500],[1200,1500]], "#C9555A");
+    for (let i = 0; i < 6; i++){
+      line(g, [[40 + i * 46, 0],[0 + i * 34, 1500]], "rgba(0,0,0,.08)", 10);
+      line(g, [[1160 - i * 46, 0],[1200 - i * 34, 1500]], "rgba(0,0,0,.08)", 10);
+    }
+    confetti(g, 31, 40, ["rgba(214,178,92,.8)","rgba(80,100,140,.6)","rgba(224,122,108,.6)"]);
+    basePerson(g, { c:"#2F3C58", hairBack:hairBobBack, hairC:HAIR.dark, arms:true });
+    gGown(g);
+  },
+  front(g){
+    fringe(g, HAIR.dark);
+    hatGradCap(g);
+    circ(g, 760, 1180, 16, "#C9A24E");
+  }
+},
+
+/* ---------------- 동물 · 공룡 ---------------- */
+{
+  id:"dino", label:"아기 공룡", emoji:"🦕", cat:"동물·공룡",
+  tags:["공룡","아기공룡","쥬라기","티라노","동물","숲","동물원","공룡놀이"],
+  band:"#3F8F6B", bandText:"#F4FBEE",
+  back(g){
+    scJungle(g);
+    poly(g, bez([[860,1210],[1010,1170],[1090,1050],[1016,1010],[944,1120],[846,1150],[860,1210]], 10), "#6FB86A");
+    hatDinoBack(g, "#7FC07A");
+    basePerson(g, { c:"#8FD08B", sleeve:true, arms:true, collar:"round", inner:"#EAF8DC" });
+    ell(g, 600, 1270, 200, 210, "#EAF8DC");
+    for (let i = 0; i < 3; i++) ell(g, 520 + i * 80, 1200 + (i % 2) * 40, 26, 16, "rgba(120,170,110,.35)");
+  },
+  front(g){
+    hatDinoFront(g, "#7FC07A");
+    for (let i = 0; i < 4; i++) poly(g, [[430 + i * 104, 1190], [468 + i * 104, 1190], [450 + i * 104, 1226]], "#F7FBEF");
+  }
+},
+{
+  id:"rabbit", label:"토끼", emoji:"🐰", cat:"동물·공룡",
+  tags:["토끼","동물","귀여운","당근","숲속","봄","토끼와거북이","동물원"],
+  band:"#E08A9A", bandText:"#FFFCF6",
+  back(g){
+    scOutdoor(g, { sky1:"#EAF8F0", sky2:"#FFF9EE", sky3:"#F2F7E4", sunX:920, sunY:190, flowers:true, trees:true });
+    for (let i = 0; i < 3; i++){
+      const x = 130 + i * 36, y = 1240 + i * 40;
+      poly(g, [[x, y], [x + 26, y - 76], [x + 52, y]], "#F2903E");
+      line(g, [[x + 12, y - 30],[x + 40, y - 34]], "#D9773F", 4);
+      leaf(g, x + 26, y - 82, 54, -60, "#7CBE70");
+    }
+    hatBunnyBack(g, "#FFFDF8");
+    basePerson(g, { c:"#FFF9F2", sleeve:true, hairBack:hairBobBack, hairC:HAIR.light, collar:"round", inner:"#FFE7EE" });
+    poly(g, [[560,1000],[640,1000],[600,1100]], "#FFC6D2");
+    circ(g, 600, 1130, 26, "#FFFDF8", "#FFC6D2", 4);
+  },
+  front(g){
+    fringe(g, HAIR.light); sideLocks(g, HAIR.light);
+    hatBunnyFront(g);
+    line(g, [[430, 1290],[470, 1190]], "#7CBE70", 8);
+    poly(g, [[470, 1160],[506, 1250],[434, 1250]], "#F2903E");
+    leaf(g, 452, 1160, 60, -60, "#7CBE70");
+  }
+},
+{
+  id:"lion", label:"사자", emoji:"🦁", cat:"동물·공룡",
+  tags:["사자","동물원","동물","사바나","용감","왕","정글","아프리카"],
+  band:"#C98A2E", bandText:"#FFF8E4",
+  back(g){
+    scSavanna(g);
+    maneLion(g, "#E08A44");
+    basePerson(g, { c:"#EFC074", sleeve:true, arms:true, collar:"round", inner:"#FFEFC8" });
+    ell(g, 600, 1270, 190, 200, "#FFEFC8");
+    poly(g, bez([[880,1260],[1000,1240],[1060,1160],[1030,1150],[980,1210],[862,1220],[880,1260]], 8), "#E08A44");
+    circ(g, 1056, 1156, 30, "#B4702F");
+  },
+  front(g){
+    fringe(g, HAIR.orange);
+    ell(g, 344, 480, 56, 64, "#E08A44");
+    ell(g, 856, 480, 56, 64, "#E08A44");
+    ell(g, 344, 480, 30, 38, "#F6C9A8");
+    ell(g, 856, 480, 30, 38, "#F6C9A8");
+  }
+},
+{
+  id:"bee", label:"꿀벌", emoji:"🐝", cat:"동물·공룡",
+  tags:["꿀벌","곤충","벌","꽃가루","벌집","꿀","봄","동물"],
+  band:"#C99A2E", bandText:"#3A3020",
+  back(g){
+    scHoney(g);
+    wingsBee(g);
+    basePerson(g, { c:"#F5C842", sleeve:true, arms:true, collar:"round", inner:"#FFF3C4" });
+    g.save();
+    clipTorso(g);
+    for (let i = 0; i < 3; i++) rrect(g, 200, 1074 + i * 90, 1000, 1124 + i * 90, 0, "#4A3A22");
+    g.restore();
+    ell(g, 600, 1250, 170, 190, "#FFF3C4");
+    ell(g, 600, 1250, 170, 190, null, "rgba(160,120,40,.25)", 3);
+  },
+  front(g){
+    fringe(g, HAIR.black);
+    hatBeeFront(g);
+  }
+},
+
+/* ---------------- 우주 · 로봇 ---------------- */
+{
+  id:"astronaut", label:"우주비행사", emoji:"🧑‍🚀", cat:"우주·로봇",
+  tags:["우주","우주인","우주비행사","별","달","지구","과학","우주놀이"],
+  band:"#2B4A7A", bandText:"#ECF5FF",
+  back(g){
+    scSpace(g);
+    basePerson(g, { c:"#F4F9FD", sleeve:true, hairBack:hairShortBack, hairC:HAIR.dark, arms:true });
+    rrect(g, 300, 1040, 900, 1090, 18, "#3F7ABE");
+    rrect(g, 430, 1130, 770, 1290, 24, "#DCE8F6");
+    rrect(g, 448, 1146, 600, 1210, 12, "#223E6A");
+    ["#7ED957","#FFD666","#EB5757"].forEach(function(c, i){ circ(g, 630 + i * 34, 1162, 11, c); });
+    rrect(g, 448, 1224, 600, 1256, 10, "#AABED8");
+    rrect(g, 620, 1214, 750, 1256, 12, "#AABED8");
+    rrect(g, 700, 1120, 790, 1160, 8, "#F2C14E");
+  },
+  front(g){
+    fringe(g, HAIR.dark);
+    hatSpaceHelmet(g);
+  }
+},
+{
+  id:"rocket", label:"로켓", emoji:"🚀", cat:"우주·로봇",
+  tags:["로켓","우주선","발사","우주","하늘","과학","우주놀이","탐험"],
+  band:"#C9503E", bandText:"#FFF7EC", tint:"#EAF2FA",
+  back(g){
+    scSpace(g);
+    /* 연소 불꾸 */
+    poly(g, bez([[420,1460],[500,1560],[600,1620],[700,1560],[780,1460]], 10), "#F7A23E");
+    poly(g, bez([[470,1460],[540,1540],[600,1580],[660,1540],[730,1460]], 10), "#FFE07A");
+    /* 로켓 몸통 */
+    poly(g, [[330,1460],[330,440],[600,120],[870,440],[870,1460]], "#F2F6FB");
+    poly(g, [[600,120],[700,270],[700,1460],[600,1460]], "#DCE6F2");
+    poly(g, [[330,440],[600,120],[700,270],[700,440]], "#E4574A");
+    poly(g, [[870,1460],[1010,1400],[960,1220],[870,1290]], "#E4574A");
+    poly(g, [[330,1460],[190,1400],[240,1220],[330,1290]], "#E4574A");
+    rrect(g, 330, 900, 870, 924, 10, "#E4574A");
+    /* 창가 테두리 */
+    g.beginPath(); g.ellipse(600, 642, 306, 316, 0, 0, TAU);
+    g.strokeStyle = "#C9D6E6"; g.lineWidth = 64; g.stroke();
+    g.beginPath(); g.ellipse(600, 642, 306, 316, 0, 0, TAU);
+    g.strokeStyle = "#FFFFFF"; g.lineWidth = 26; g.stroke();
+    for (let a = 0; a < 360; a += 45){
+      const r = a * Math.PI / 180;
+      circ(g, 600 + 306 * Math.cos(r), 642 + 316 * Math.sin(r), 10, "#AFC2D8");
+    }
+  },
+  front(g){
+    rrect(g, 480, 1330, 720, 1390, 14, "#E4574A");
+    rrect(g, 528, 1250, 672, 1290, 10, "#C9D6E6");
+    for (let i = 0; i < 4; i++) line(g, [[370, 1000 + i * 90],[830, 1000 + i * 90]], "rgba(0,0,0,.05)", 4);
+    arc(g, 600, 642, 250, 258, 205, 250, "rgba(255,255,255,.35)", 14);
+  }
+},
+{
+  id:"robot", label:"로봇", emoji:"🤖", cat:"우주·로봇",
+  tags:["로봇","기계","미래","인공지능","변신","과학","우주놀이"],
+  band:"#3E6E8E", bandText:"#EAF7FF", tint:"#EDF4FA",
+  back(g){
+    linGrad(g, [0,0], [0,BASE_H], [[0,"#E8F3FB"],[.5,"#D6E8F4"],[1,"#C4DCEB"]]);
+    g.save(); g.strokeStyle = "rgba(120,170,200,.25)"; g.lineWidth = 3;
+    for (let x = 0; x <= BASE_W; x += 60){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, BASE_H); g.stroke(); }
+    for (let y = 0; y <= BASE_H; y += 60){ g.beginPath(); g.moveTo(0, y); g.lineTo(BASE_W, y); g.stroke(); }
+    g.restore();
+    /* 몸통 */
+    rrect(g, 316, 926, 884, 1500, 54, "#AFC6D8");
+    rrect(g, 336, 946, 864, 1480, 44, "#D6E6F2");
+    rrect(g, 420, 1040, 780, 1250, 24, "#AFC6D8");
+    ["#7ED957","#FFD666","#EB5757","#6FAEE8"].forEach(function(c, i){ circ(g, 480 + i * 80, 1120, 26, c); });
+    for (let i = 0; i < 3; i++) rrect(g, 460, 1180 + i * 26, 740, 1194 + i * 26, 6, "rgba(90,130,160,.35)");
+    rrect(g, 240, 980, 300, 1220, 26, "#9DB4C8");
+    rrect(g, 900, 980, 960, 1220, 26, "#9DB4C8");
+    /* 머리 프레임 */
+    rrect(g, 322, 344, 878, 936, 62, "#AFC6D8");
+    rrect(g, 344, 366, 856, 914, 50, "#E7F1F9");
+    for (let i = 0; i < 4; i++){
+      circ(g, 372 + i * 152, 372, 8, "#8FA8BC");
+      circ(g, 372 + i * 152, 908, 8, "#8FA8BC");
+    }
+  },
+  front(g){
+    line(g, [[600,344],[600,250]], "#9DB4C8", 12);
+    circ(g, 600, 232, 26, "#E4574A");
+    circ(g, 600, 232, 12, "#FFE1A8");
+    ell(g, 600, 336, 40, 16, "#8FA8BC");
+    rrect(g, 370, 386, 830, 404, 8, "rgba(120,170,200,.35)");
+    rrect(g, 400, 1010, 460, 1030, 8, "#9DB4C8");
+    rrect(g, 740, 1010, 800, 1030, 8, "#9DB4C8");
+  }
+},
+
+/* ---------------- 바다 · 탐험 ---------------- */
+{
+  id:"mermaid", label:"인어", emoji:"🧜", cat:"바다·탐험",
+  tags:["인어","인어공주","바다","물고기","산호초","여름","동화","바다놀이"],
+  band:"#2E8F8F", bandText:"#EAFBF6",
+  back(g){
+    scUnderwater(g);
+    hairMermaid(g, "#8E72B8");
+    basePerson(g, { c:"#9BE0D2", arms:true, collar:"round", inner:"#D9F7EF" });
+    /* 인어 꼬리 */
+    poly(g, [[320,1130],[880,1130],[966,1400],[790,1430],[600,1424],[420,1430],[234,1400]], "#5FC9B8");
+    for (let i = 0; i < 4; i++){
+      for (let k = 0; k < 5; k++){
+        arc(g, 400 + k * 100, 1160 + i * 62, 52, 24, 200, 340, "rgba(255,255,255,.5)", 4);
+      }
+    }
+    poly(g, [[268,1400],[120,1500],[248,1500],[330,1450]], "#7FE0CE");
+    poly(g, [[900,1380],[1110,1470],[1010,1500],[880,1450]], "#7FE0CE");
+    /* 조개 옷 */
+    [[506,1030,-1],[694,1030,1]].forEach(function(s){
+      g.save(); g.translate(s[0], s[1]); g.rotate(s[2] * 0.12);
+      g.beginPath(); g.moveTo(0, 44); g.arc(0, 44, 72, Math.PI, 0); g.closePath();
+      g.fillStyle = "#F7C6D2"; g.fill();
+      for (let i = -2; i <= 2; i++) line(g, [[0, 40],[i * 26, -24]], "rgba(255,255,255,.55)", 3);
+      g.restore();
+    });
+    rrect(g, 486, 1058, 714, 1084, 12, "#E8A2B4");
+  },
+  front(g){
+    fringe(g, "#8E72B8"); sideLocks(g, "#8E72B8");
+    star(g, 806, 470, 30, "#FFB25C");
+    star(g, 806, 470, 12, "#FFD9A8");
+    for (let i = 0; i < 6; i++) bubble(g, 300 + i * 120, 800 - i * 40, 10 + (i % 3) * 4);
+  }
+},
+{
+  id:"captain", label:"선장", emoji:"⚓", cat:"바다·탐험",
+  tags:["선장","배","항해","뱃사람","바다","여객선","교통기관","모험"],
+  band:"#26456F", bandText:"#F4FAFF",
+  back(g){
+    scSea(g);
+    basePerson(g, { c:"#F7FAFD", sleeve:true, hairBack:hairShortBack, hairC:HAIR.dark, collar:"v", inner:"#FFFDF6" });
+    poly(g, [[300,1000],[900,1000],[930,1200],[910,1500],[290,1500],[270,1200]], "#28466F");
+    poly(g, [[520,1000],[680,1000],[600,1140]], "#F7FAFD");
+    poly(g, [[600,1000],[700,1040],[690,1150],[600,1110]], "#E7EDF4");
+    for (let i = 0; i < 3; i++){ circ(g, 560, 1180 + i * 78, 13, "#E7C25C"); }
+    rrect(g, 660, 1120, 800, 1200, 12, "#F2F8FF");
+    rrect(g, 676, 1136, 784, 1148, 5, "#C9D8E8");
+    rrect(g, 676, 1160, 760, 1172, 5, "#C9D8E8");
+    rrect(g, 676, 1184, 780, 1196, 5, "#C9D8E8");
+  },
+  front(g){
+    fringe(g, HAIR.dark); sideLocks(g, HAIR.dark);
+    hatSailor(g);
+    /* 앵커 */
+    rrect(g, 494, 1040, 506, 1090, 4, "#E7C25C");
+    circ(g, 500, 1036, 10, "#E7C25C");
+    arc(g, 500, 1070, 26, 22, 20, 160, "#E7C25C", 6);
+  }
+},
+{
+  id:"pirate", label:"해적", emoji:"🏴‍☠️", cat:"바다·탐험",
+  tags:["해적","보물","모험","지도","배","섬","바다","동화"],
+  band:"#5E3A4A", bandText:"#FFF6E4",
+  back(g){
+    scSea(g);
+    /* 보물상자 */
+    rrect(g, 880, 1250, 1120, 1400, 14, "#A9764C");
+    arc(g, 1000, 1250, 120, 70, 180, 360, "#C08A54", 16);
+    rrect(g, 880, 1300, 1120, 1320, 6, "#E7C25C");
+    rrect(g, 986, 1290, 1014, 1330, 6, "#E7C25C");
+    circ(g, 930, 1236, 16, "#F7D65C"); circ(g, 1064, 1230, 13, "#F7D65C");
+    basePerson(g, { c:"#FDF7EC", sleeve:true, hairBack:hairLongBack, hairC:HAIR.brown, collar:"v" });
+    gShirt(g);
+  },
+  front(g){
+    fringe(g, HAIR.brown); sideLocks(g, HAIR.brown);
+    hatPirate(g);
+    /* 앵무새 */
+    ell(g, 300, 1010, 44, 56, "#E4574A");
+    circ(g, 300, 962, 30, "#E4574A");
+    poly(g, [[316, 950],[352, 962],[316, 974]], "#F2C14E");
+    ell(g, 290, 950, 8, 10, "#2E2637");
+    ell(g, 320, 1050, 24, 40, "#6FAEE8");
+    line(g, [[282, 990],[266, 1030]], "#E4574A", 12);
+  }
+},
+
+/* ---------------- 직업 · 우리동네 ---------------- */
+{
+  id:"firefighter", label:"소방관", emoji:"🚒", cat:"직업·우리동네",
+  tags:["소방관","소방서","소방차","불","안전","우리동네","직업","119"],
+  band:"#B8382C", bandText:"#FFF6E8",
+  back(g){
+    linGrad(g, [0,0], [0,BASE_H], [[0,"#EAF2F6"],[.55,"#DCE8EE"],[1,"#CBDCE6"]]);
+    poly(g, [[0,1500],[0,1160],[150,1080],[290,1180],[330,1500]], "#F0902E");
+    poly(g, [[1200,1500],[1200,1160],[1050,1080],[910,1180],[870,1500]], "#F0902E");
+    poly(g, [[180,1300],[220,1240],[260,1300]], "#FFD166");
+    poly(g, [[940,1300],[980,1240],[1020,1300]], "#FFD166");
+    confetti(g, 34, 18, ["rgba(200,210,220,.6)"], 0, 900);
+    basePerson(g, { c:"#3A4A5E", sleeve:true, hairBack:hairShortBack, hairC:HAIR.dark, collar:"v", inner:"#F2D24E" });
+    rrect(g, 380, 990, 820, 1060, 14, "#F2D24E");
+    rrect(g, 300, 1150, 900, 1180, 10, "#F2D24E");
+    rrect(g, 300, 1290, 900, 1320, 10, "#F2D24E");
+    rrect(g, 300, 1430, 900, 1460, 10, "#F2D24E");
+    rrect(g, 650, 1080, 780, 1140, 10, "#2F3C4E");
+  },
+  front(g){
+    fringe(g, HAIR.dark);
+    hatFire(g);
+    badge(g, 720, 1100, 34, "#F7DA8C", "#B8382C");
+  }
+},
+{
+  id:"doctor", label:"의사", emoji:"🩺", cat:"직업·우리동네",
+  tags:["의사","병원","간호사","건강","우리동네","직업","의료","치과"],
+  band:"#2E7D74", bandText:"#F0FDFA",
+  back(g){
+    scRoom(g, { w1:"#F2FBFD", w2:"#DFF1F6", floor:"#E3EDF1", trim:"#C9E0E7", crosses:true, window:true });
+    basePerson(g, { c:"#FFFFFF", sleeve:true, hairBack:hairShortBack, hairC:HAIR.dark, collar:"v", inner:"#6CC2BA" });
+    gCoat(g);
+  },
+  front(g){
+    fringe(g, HAIR.dark); sideLocks(g, HAIR.dark);
+    /* 청잼 (가슴) */
+    line(g, bez([[740,1000],[830,1090],[812,1200],[742,1256]], 14), "#3E6E8E", 11);
+    circ(g, 742, 1256, 38, "#3E6E8E");
+    circ(g, 742, 1256, 24, "#EAF4FA");
+    circ(g, 746, 1256, 11, "#8FB6CC");
+    /* 머리 흰 띠 */
+    rrect(g, 470, 360, 730, 404, 18, "#FFFFFF");
+    rrect(g, 566, 330, 634, 400, 12, "#FFFFFF");
+  }
+},
+{
+  id:"police", label:"경찰관", emoji:"🚓", cat:"직업·우리동네",
+  tags:["경찰","경찰관","경찰서","우리동네","교통","안전","직업"],
+  band:"#2C3B62", bandText:"#F4F8FF",
+  back(g){
+    linGrad(g, [0,0], [0,900], [[0,"#CFE8FA"],[1,"#E8F4FB"]]);
+    for (let i = 0; i < 6; i++){
+      const x = 20 + i * 210, h = 300 + (i % 3) * 120;
+      rrect(g, x, 900 - h, x + 170, 940, 8, i % 2 ? "#B9D4E6" : "#C7DFEF");
+      for (let k = 0; k < 3; k++) rrect(g, x + 22, 900 - h + 40 + k * 60, x + 60, 940 - h + 74 + k * 60, 4, "rgba(255,255,255,.6)");
+    }
+    g.fillStyle = "#AFC7D8"; g.fillRect(0, 900, BASE_W, 60);
+    g.fillStyle = "#DCE6EC"; g.fillRect(0, 960, BASE_W, 540);
+    for (let x = 0; x < BASE_W; x += 140) rrect(g, x + 40, 1040, x + 100, 1070, 4, "rgba(255,255,255,.8)");
+    basePerson(g, { c:"#2C3B62", sleeve:true, hairBack:hairShortBack, hairC:HAIR.black, collar:"v", inner:"#F1F6FF" });
+    gUniform(g, "#2C3B62", "#E7C25C");
+    poly(g, [[560,900],[640,900],[620,1010],[600,1040],[580,1010]], "#1D2A48");
+  },
+  front(g){
+    fringe(g, HAIR.black);
+    hatPolice(g);
+    badge(g, 700, 1090, 32, "#E7C25C", "#2C3B62");
+    rrect(g, 240, 1150, 340, 1260, 12, "rgba(255,255,255,.25)");
+  }
+},
+{
+  id:"chef", label:"요리사", emoji:"👩‍🍳", cat:"직업·우리동네",
+  tags:["요리사","요리","빵","주방","음식","우리동네","직업","제과제빵"],
+  band:"#C0563E", bandText:"#FFF9F0",
+  back(g){
+    scRoom(g, { w1:"#FFF9F2", w2:"#F7E9D8", floor:"#E9D6C0", trim:"#E2C9AE", shelf:true, window:false });
+    /* 타일 */
+    g.save(); g.strokeStyle = "rgba(220,190,160,.4)"; g.lineWidth = 3;
+    for (let x = 0; x < BASE_W; x += 90){ g.beginPath(); g.moveTo(x, 220); g.lineTo(x, 1060); g.stroke(); }
+    for (let y = 220; y < 1060; y += 90){ g.beginPath(); g.moveTo(0, y); g.lineTo(BASE_W, y); g.stroke(); }
+    g.restore();
+    basePerson(g, { c:"#FFFFFF", sleeve:true, hairBack:hairBunBack, hairC:HAIR.dark, collar:"boat", inner:"#F8EDE0" });
+    gApron(g);
+  },
+  front(g){
+    fringe(g, HAIR.dark);
+    hatChef(g);
+    /* 밀대 */
+    rrect(g, 880, 1120, 940, 1300, 26, "#D9A05B");
+    rrect(g, 806, 1190, 1014, 1230, 18, "#C48B47");
+    /* 쿠키 */
+    circ(g, 300, 1250, 46, "#E8B871");
+    [[286,1238],[314,1244],[300,1266]].forEach(function(p){ circ(g, p[0], p[1], 6, "#8A5A3B"); });
+  }
+},
+{
+  id:"ballerina", label:"발레리나", emoji:"🩰", cat:"직업·우리동네",
+  tags:["발레리나","발레","춤","무용","공연","예술","직업","음악"],
+  band:"#D9709A", bandText:"#FFF8FB",
+  back(g){
+    scStudio(g);
+    basePerson(g, { c:"#F9C9DC", sleeve:true, hairBack:hairBunBack, hairC:HAIR.dark, collar:"boat", inner:"#FFF0F6" });
+    gTutu(g, "#F9C9DC", "#FFE3EF");
+  },
+  front(g){
+    fringe(g, HAIR.dark);
+    hairBun(g, HAIR.dark);
+    hatTiara(g, "#F7D98A", "#FFF6E0");
+    rrect(g, 470, 1110, 730, 1150, 16, "#E88AAE");
+    heart(g, 600, 1130, 16, "#FFF0F6");
+  }
+},
+
+/* ---------------- 동화 · 상상 ---------------- */
+{
+  id:"prince", label:"왕자", emoji:"🤴", cat:"동화·상상",
+  tags:["왕자","왕관","성","동화","공주","기사","이야기나누기"],
+  band:"#4E5F9E", bandText:"#FFF8E4",
+  back(g){
+    scCastle(g);
+    capeShape(g, "#E4707A");
+    basePerson(g, { c:"#6C8FD6", sleeve:true, hairBack:hairShortBack, hairC:HAIR.brown, collar:"v", inner:"#FFF9EC" });
+    poly(g, [[380,980],[820,980],[840,1120],[600,1160],[360,1120]], "#5F80C4");
+    line(g, [[600,1000],[600,1150]], "#E7C25C", 6);
+    for (let i = 0; i < 3; i++) circ(g, 600, 1010 + i * 42, 8, "#E7C25C");
+    rrect(g, 280, 1280, 920, 1340, 12, "#E7C25C");
+    rrect(g, 560, 1270, 640, 1350, 8, "#C9A24E");
+    /* 망토 깃 */
+    poly(g, [[420,920],[600,1010],[780,920],[800,980],[600,1080],[400,980]], "#E4707A");
+  },
+  front(g){
+    fringe(g, HAIR.brown); sideLocks(g, HAIR.brown);
+    hatCrown(g);
+    /* 검 */
+    line(g, [[930, 1000],[930, 1360]], "#DCE6F0", 14);
+    rrect(g, 880, 1350, 980, 1380, 8, "#C9A24E");
+    rrect(g, 918, 1380, 942, 1430, 6, "#8A5A3B");
+    circ(g, 930, 990, 14, "#E7C25C");
+  }
+},
+{
+  id:"princess", label:"공주", emoji:"👸", cat:"동화·상상",
+  tags:["공주","성","드레스","동화","왕관","티아라","이야기나누기","파티"],
+  band:"#C0608A", bandText:"#FFF8FB",
+  back(g){
+    scCastle(g);
+    petals(g, 5, 18, ["#FFD6E8", "#FFF3C4"], 1200);
+    basePerson(g, { c:"#F7C6DC", sleeve:true, hairBack:hairLongBack, hairC:HAIR.brown, collar:"boat", inner:"#FFF0F6" });
+    gDress(g, "#F7C6DC", "#F9B6D2");
+    for (let i = 0; i < 6; i++) ell(g, 300 + i * 120, 1380, 70, 40, "rgba(255,255,255,.35)");
+    circ(g, 600, 1230, 14, "#FFF6C4");
+    for (let i = 0; i < 5; i++) circ(g, 540 + i * 30, 1262 + Math.abs(i-2) * 10, 8, "#FFF6C4");
+  },
+  front(g){
+    fringe(g, HAIR.brown); sideLocks(g, HAIR.brown);
+    hatTiara(g, "#F7D98A", "#FFF6E0");
+    heart(g, 600, 1100, 20, "#FFE6B0");
+    for (let i = 0; i < 4; i++) sparkle(g, 240 + i * 240, 600 + (i % 2) * 260, 16, "rgba(255,255,255,.85)");
+  }
+},
+{
+  id:"fairy", label:"요정", emoji:"🧚", cat:"동화·상상",
+  tags:["요정","날개","마법","반짝","동화","별","상상","숲속"],
+  band:"#7A6AB8", bandText:"#F7F4FF",
+  back(g){
+    linGrad(g, [0,0], [0,BASE_H], [[0,"#E6E9FF"],[.5,"#EFE6FA"],[1,"#E4F4EC"]]);
+    radialGlow(g, 600, 520, 700, "255,255,255", .5, 0);
+    stars(g, 23, 40, 1200);
+    for (let i = 0; i < 16; i++) flower(g, 60 + (i * 137) % 1100, 100 + (i * 233) % 1300, 18, "rgba(255,255,255,.85)", "#FFE07A");
+    wingsFairy(g, "rgba(190,230,255,.65)");
+    basePerson(g, { c:"#B8E0C8", sleeve:true, hairBack:hairLongBack, hairC:HAIR.gold, collar:"boat", inner:"#F2FFF8" });
+    gDress(g, "#C9EBD6", "#A8DFC4");
+  },
+  front(g){
+    fringe(g, HAIR.gold); sideLocks(g, HAIR.gold);
+    hatTiara(g, "#F7D98A", "#FFF6E0");
+    /* 마법봉 */
+    line(g, [[260, 1350],[330, 1120]], "#E7C25C", 10);
+    star(g, 336, 1104, 40, "#FFE07A");
+    sparkle(g, 336, 1104, 62, "rgba(255,255,255,.55)");
+    for (let i = 0; i < 5; i++) sparkle(g, 380 + i * 90, 980 + (i % 2) * 60, 12, "rgba(255,240,180,.9)");
+  }
+},
+{
+  id:"hero", label:"슈퍼히어로", emoji:"🦸", cat:"동화·상상",
+  tags:["슈퍼히어로","히어로","망토","용감","상상","변신","동화","운동회"],
+  band:"#3E6FD0", bandText:"#FFF9EC",
+  back(g){
+    linGrad(g, [0,0], [0,900], [[0,"#7FB6E8"],[1,"#CFE7F7"]]);
+    for (let i = 0; i < 7; i++){
+      const x = -20 + i * 180, h = 260 + (i % 4) * 110;
+      rrect(g, x, 940 - h, x + 150, 960, 6, i % 2 ? "#9FBEDC" : "#AFCBE4");
+      for (let k = 0; k < 4; k++) rrect(g, x + 24 + (k % 2) * 56, 940 - h + 50 + Math.floor(k/2) * 70, x + 60 + (k % 2) * 56, 940 - h + 90 + Math.floor(k/2) * 70, 4, "rgba(255,255,255,.55)");
+    }
+    g.fillStyle = "#8FB2CE"; g.fillRect(0, 940, BASE_W, 60);
+    /* 망토 */
+    poly(g, bez([[420,920],[300,960],[230,1200],[200,1500],[1000,1500],[970,1200],[900,960],[780,920]], 14), "#E4574A");
+    basePerson(g, { c:"#3E6FD0", sleeve:true, hairBack:hairShortBack, hairC:HAIR.black, collar:"round", inner:"#EAF2FF" });
+    /* 가스 */
+    poly(g, [[360,1000],[840,1000],[860,1180],[600,1200],[340,1180]], "#3A66C4");
+    rrect(g, 300, 1270, 900, 1330, 14, "#F2C14E");
+    rrect(g, 540, 1260, 660, 1340, 10, "#E7A93E");
+    star(g, 600, 1090, 46, "#FFE07A");
+  },
+  front(g){
+    fringe(g, HAIR.black);
+    hatMask(g, "#E4574A");
+    star(g, 600, 388, 18, "#FFE27A");
+    /* 팔에 힘 */
+    rrect(g, 240, 1400, 320, 1430, 10, "#F2C14E");
+    rrect(g, 880, 1400, 960, 1430, 10, "#F2C14E");
+  }
+},
+
+/* ---------------- 환경 · 자연 ---------------- */
+{
+  id:"sprout", label:"새싹", emoji:"🌱", cat:"환경·자연",
+  tags:["새싹","식물","봄","텃밭","자연","환경","나무","씨앗"],
+  band:"#4E8F5A", bandText:"#F4FBEE",
+  back(g){
+    scGarden(g);
+    basePerson(g, { c:"#8FD08B", sleeve:true, hairBack:hairBobBack, hairC:HAIR.brown, collar:"round", inner:"#EAF8DC" });
+    poly(g, [[560,980],[640,980],[620,1140],[580,1140]], "#F2E3BF");
+    leaf(g, 480, 1120, 90, -40, "#7CC47A");
+    leaf(g, 720, 1130, 90, -140, "#8FD08B");
+  },
+  front(g){
+    fringe(g, HAIR.brown); sideLocks(g, HAIR.brown);
+    hatSprout(g);
+    butterfly(g, 900, 900, "#FFB3C8");
+    butterfly(g, 240, 1040, "#FFD37A");
+  }
+},
+{
+  id:"farmer", label:"꼬마농부", emoji:"🧑‍🌾", cat:"환경·자연",
+  tags:["농부","텃밭","농장","채소","당근","가을","자연","수확","환경"],
+  band:"#8A6A3A", bandText:"#FFF9E8",
+  back(g){
+    scGarden(g);
+    basePerson(g, { c:"#F6E7C9", sleeve:true, hairBack:hairShortBack, hairC:HAIR.brown, collar:"v", inner:"#FFF9EC" });
+    gOverall(g, "#FBF3E2", "#7FA8C9");
+    /* 새도랭이 */
+    rrect(g, 300, 1140, 380, 1200, 10, "#E9D6B8");
+    ell(g, 620, 1200, 30, 20, "#F2903E");
+  },
+  front(g){
+    fringe(g, HAIR.brown); sideLocks(g, HAIR.brown);
+    hatStraw(g);
+    /* 당근 */
+    line(g, [[250, 1300],[300, 1160]], "#7CBE70", 9);
+    poly(g, [[300, 1130],[352, 1240],[252, 1240]], "#F2903E");
+    line(g, [[272, 1190],[318, 1200]], "#D9773F", 4);
+    line(g, [[282, 1216],[330, 1222]], "#D9773F", 4);
+  }
+},
+{
+  id:"earthkeeper", label:"지구지킴이", emoji:"🌍", cat:"환경·자연",
+  tags:["지구","환경","분리수거","지구의날","자연","미래","초록","에너지절약"],
+  band:"#2F7A5E", bandText:"#F2FBF4",
+  back(g){
+    scEarth(g);
+    basePerson(g, { c:"#7CC27C", sleeve:true, hairBack:hairBobBack, hairC:HAIR.black, collar:"round", inner:"#EAF8EC" });
+    /* 지구 배지 */
+    circ(g, 700, 1090, 64, "#6FB4E8", "#FFFFFF", 6);
+    ell(g, 682, 1070, 30, 22, "#8FD08B");
+    ell(g, 730, 1110, 24, 18, "#8FD08B");
+    poly(g, [[300,1120],[380,1100],[400,1190],[318,1210]], "#FFFDF7");
+    leaf(g, 350, 1150, 46, -30, "#5AAF7E");
+  },
+  front(g){
+    fringe(g, HAIR.black); sideLocks(g, HAIR.black);
+    rrect(g, 360, 366, 840, 412, 20, "#5AAF7E");
+    leaf(g, 600, 366, 52, -90, "#7CC47A");
+    leaf(g, 560, 372, 44, -140, "#8FD08B");
+    leaf(g, 646, 370, 44, -46, "#8FD08B");
+    heart(g, 900, 940, 22, "#FFB3C0");
+  }
+},
+];
+
+/* ---------------- 도안 보조 그림 ---------------- */
+function hairBunBack(g, c){
+  ell(g, 600, 646, 312, 330, c);
+  ell(g, 306, 804, 58, 74, c);
+  ell(g, 894, 804, 58, 74, c);
+  circ(g, 600, 330, 88, c);
+}
+function hairPigtailsBack(g, c){
+  ell(g, 600, 646, 306, 326, c);
+  circ(g, 260, 700, 76, c);
+  circ(g, 940, 700, 76, c);
+}
+function hairPigtailsFront(g, c){
+  circ(g, 208, 726, 62, c);
+  circ(g, 992, 726, 62, c);
+  circ(g, 208, 726, 30, "rgba(255,255,255,.16)");
+  circ(g, 992, 726, 30, "rgba(255,255,255,.16)");
+  circ(g, 196, 676, 24, "#FF8FA8");
+  circ(g, 1004, 676, 24, "#FF8FA8");
+}
+function hairMermaid(g, c){
+  ell(g, 600, 650, 332, 354, c);
+  [[298, 640],[238, 700],[186, 780]].forEach(function(p, i){
+    g.beginPath();
+    g.moveTo(p[0], p[1]);
+    g.bezierCurveTo(p[0] - 46, p[1] + 150, p[0] + 46, p[1] + 250, p[0] - 12, p[1] + 370);
+    g.strokeStyle = c; g.lineWidth = 76 - i * 16; g.lineCap = "round"; g.stroke();
+  });
+  [[902, 640],[962, 700],[1014, 780]].forEach(function(p, i){
+    g.beginPath();
+    g.moveTo(p[0], p[1]);
+    g.bezierCurveTo(p[0] + 46, p[1] + 150, p[0] - 46, p[1] + 250, p[0] + 12, p[1] + 370);
+    g.strokeStyle = c; g.lineWidth = 76 - i * 16; g.lineCap = "round"; g.stroke();
+  });
+}
+function balloonsSmall(g){
+  balloon(g, 196, 760, 58, "#FF9FB4");
+  balloon(g, 1004, 690, 62, "#9BD8CC");
+  balloon(g, 1074, 930, 44, "#C6B6F2");
+}
+function carnation(g, cx, cy, r, c){
+  for (let i = 0; i < 9; i++){
+    const a = i * TAU / 9;
+    circ(g, cx + Math.cos(a) * r * .56, cy + Math.sin(a) * r * .56, r * .42, c);
+  }
+  circ(g, cx, cy, r * .52, c);
+  for (let i = 0; i < 7; i++){
+    const a = i * TAU / 7 + 0.5;
+    circ(g, cx + Math.cos(a) * r * .28, cy + Math.sin(a) * r * .28, r * .2, "rgba(255,255,255,.35)");
+  }
+  circ(g, cx, cy, r * .14, "#F7D2DA");
+}
+function rectKnot(g, x, y, c){
+  circ(g, x, y, 13, c);
+  poly(g, [[x - 4, y - 2],[x - 42, y - 22],[x - 38, y + 18]], c);
+  poly(g, [[x + 4, y - 2],[x + 42, y - 22],[x + 38, y + 18]], c);
+}
+function maneLion(g, c){
+  for (let i = 0; i < 14; i++){
+    const a = i * TAU / 14;
+    circ(g, 600 + 296 * Math.cos(a), 640 + 316 * Math.sin(a), 92, c);
+  }
+  ell(g, 600, 640, 318, 342, c);
+  ell(g, 600, 640, 318, 342, "rgba(150,80,20,.10)");
+}
+function wingsBee(g){
+  g.save();
+  g.translate(286, 1030); g.rotate(-0.5);
+  ell(g, 0, 0, 136, 78, "rgba(244,252,255,.78)", "rgba(255,255,255,.95)", 5);
+  g.restore();
+  g.save();
+  g.translate(914, 1030); g.rotate(0.5);
+  ell(g, 0, 0, 136, 78, "rgba(244,252,255,.78)", "rgba(255,255,255,.95)", 5);
+  g.restore();
+}
+function wingsFairy(g, c){
+  [[1, 330],[-1, 870]].forEach(function(w){
+    g.save();
+    g.translate(w[1], 1000);
+    g.rotate(w[0] * 0.42);
+    ell(g, -w[0] * 70, -90, 180, 116, c, "rgba(255,255,255,.75)", 5);
+    ell(g, -w[0] * 50, 60, 132, 82, c, "rgba(255,255,255,.6)", 4);
+    line(g, [[-w[0]*20, -20],[-w[0]*150, -140]], "rgba(255,255,255,.55)", 4);
+    g.restore();
+  });
+}
+function butterfly(g, x, y, c){
+  ell(g, x - 24, y - 14, 28, 22, c);
+  ell(g, x + 24, y - 14, 28, 22, c);
+  ell(g, x - 20, y + 18, 20, 15, c);
+  ell(g, x + 20, y + 18, 20, 15, c);
+  rrect(g, x - 4, y - 26, x + 4, y + 26, 4, "#6B5D53");
+}
+
+/* ============================================================
+   상태
+   ============================================================ */
+const state = {
+  tplId: lsGet(LS_TPL, "christmas"),
+  customImg: null, customName: "",
+  region: { cx:600, cy:642, rx:236, ry:246 },
+  photo: null, photoName: "",
+  zoom: 1, rot: 0, bright: 100, sat: 100,
+  offX: 0, offY: 0, shape: "ellipse", feather: 0.14,
+  name: "", showName: true,
+  org: lsGet(LS_ORG, ""), showOrg: lsGet(LS_SHOWORG, "1") !== "0",
+  placing: false, showGuide: false,
+  query: "", cat: "전체"
+};
+
+function tplById(id){ return TEMPLATES.find(function(t){ return t.id === id; }); }
+function activeTemplate(){ return state.tplId === "custom" ? null : (tplById(state.tplId) || TEMPLATES[0]); }
+function baseRegion(){ return state.tplId === "custom" ? state.region : { cx:FACE.cx, cy:FACE.cy, rx:FACE.rx, ry:FACE.ry }; }
+function activeRegion(){
+  const r = baseRegion();
+  if (state.shape !== "circle") return { cx:r.cx, cy:r.cy, rx:r.rx, ry:r.ry };
+  const rad = Math.min(r.rx, r.ry);
+  return { cx:r.cx, cy:r.cy + (r.ry - rad), rx:rad, ry:rad };
+}
+
+/* ============================================================
+   얼굴 합성
+   ============================================================ */
+function drawFaceLayer(g, s, r, tintC){
+  const rx = Math.max(4, r.rx * s), ry = Math.max(4, r.ry * s);
+  const w = Math.ceil(rx * 2), h = Math.ceil(ry * 2);
+
+  const tmp = document.createElement("canvas");
+  tmp.width = w; tmp.height = h;
+  const t = tmp.getContext("2d");
+
+  t.save();
+  t.beginPath();
+  t.ellipse(w/2, h/2, w/2, h/2, 0, 0, TAU);
+  t.clip();
+
+  const img = state.photo;
+  const cover = Math.max(w / img.width, h / img.height);
+  const sc = cover * state.zoom;
+
+  t.translate(w/2 + state.offX * s, h/2 + state.offY * s);
+  t.rotate(state.rot * Math.PI / 180);
+  if ("filter" in t) t.filter = "brightness(" + state.bright + "%) saturate(" + state.sat + "%)";
+  t.imageSmoothingQuality = "high";
+  t.drawImage(img, -img.width * sc / 2, -img.height * sc / 2, img.width * sc, img.height * sc);
+  if ("filter" in t) t.filter = "none";
+  t.restore();
+
+  /* 가장자리를 얼굴 피부색에 자연스럽게 섞어요 */
+  t.save();
+  t.globalCompositeOperation = "source-atop";
+  t.translate(w/2, h/2);
+  t.scale(1, h / w);
+  const RR = w / 2;
+  const gr2 = t.createRadialGradient(0, 0, RR * 0.54, 0, 0, RR);
+  gr2.addColorStop(0, rgba(tintC || SKIN, 0));
+  gr2.addColorStop(1, rgba(tintC || SKIN, 0.58));
+  t.fillStyle = gr2;
+  t.fillRect(-RR, -RR, 2*RR, 2*RR);
+  t.restore();
+
+  const f = Math.max(0, Math.min(0.55, state.feather));
+  if (f > 0.005){
+    t.save();
+    t.globalCompositeOperation = "destination-in";
+    t.translate(w/2, h/2);
+    t.scale(1, h / w);
+    const R = w / 2;
+    const gr = t.createRadialGradient(0, 0, 0, 0, 0, R);
+    gr.addColorStop(0, "rgba(0,0,0,1)");
+    gr.addColorStop(Math.max(0, 1 - f), "rgba(0,0,0,1)");
+    gr.addColorStop(1, "rgba(0,0,0,0)");
+    t.fillStyle = gr;
+    t.fillRect(-R, -R, 2*R, 2*R);
+    t.restore();
+  }
+
+  g.drawImage(tmp, r.cx * s - rx, r.cy * s - ry, w, h);
+}
+function drawEmptyFace(g, s, r){
+  const cx = r.cx * s, cy = r.cy * s, rx = r.rx * s, ry = r.ry * s;
+  g.save();
+  g.beginPath();
+  g.ellipse(cx, cy, rx, ry, 0, 0, TAU);
+  g.fillStyle = "rgba(255,255,255,.42)";
+  g.fill();
+  g.setLineDash([16 * s, 13 * s]);
+  g.lineWidth = 5 * s;
+  g.strokeStyle = "rgba(120,132,150,.5)";
+  g.stroke();
+  g.setLineDash([]);
+  const fs = Math.min(42 * s, rx * 0.28);
+  g.font = "800 " + fs + "px " + FONT;
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillStyle = "rgba(96,108,128,.62)";
+  g.fillText("아이 얼굴", cx, cy - fs * 0.55);
+  g.fillText("사진 넣기", cx, cy + fs * 0.55);
+  g.restore();
+}
+function drawSilhouette(g, s, r){
+  const cx = r.cx * s, cy = r.cy * s, rx = r.rx * s, ry = r.ry * s;
+  ell(g, cx, cy, rx, ry, "rgba(236,240,246,.95)", "rgba(200,208,220,.9)", 2.5 * s);
+  circ(g, cx - rx * .30, cy - ry * .12, rx * .085, "rgba(172,182,198,.9)");
+  circ(g, cx + rx * .30, cy - ry * .12, rx * .085, "rgba(172,182,198,.9)");
+  arc(g, cx, cy + ry * .12, rx * .34, ry * .24, 20, 160, "rgba(172,182,198,.9)", 4.5 * s);
+}
+function drawGuide(g, s){
+  const r = activeRegion();
+  g.save();
+  g.setLineDash([20, 14]);
+  g.lineWidth = 5;
+  g.strokeStyle = "rgba(255,110,90,.9)";
+  g.beginPath();
+  g.ellipse(r.cx * s, r.cy * s, r.rx * s, r.ry * s, 0, 0, TAU);
+  g.stroke();
+  g.setLineDash([]);
+  g.fillStyle = "rgba(255,110,90,.95)";
+  g.font = "800 " + (30 * s) + "px " + FONT;
+  g.textAlign = "center";
+  g.fillText("얼굴 자리", r.cx * s, (r.cy - r.ry) * s - 16 * s);
+  g.restore();
+}
+function drawNameBand(g, band, bandText){
+  const text = state.name.trim();
+  if (!text) return;
+  rrect(g, 342, 1336, 858, 1430, 46, band);
+  rrect(g, 342, 1336, 858, 1430, 46, null, "rgba(255,255,255,.34)", 3);
+  circ(g, 378, 1383, 7, "rgba(255,255,255,.45)");
+  circ(g, 822, 1383, 7, "rgba(255,255,255,.45)");
+  let size = 58;
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  do {
+    g.font = "800 " + size + "px " + FONT;
+    if (g.measureText(text).width <= 440) break;
+    size -= 2;
+  } while (size > 20);
+  g.fillStyle = bandText;
+  if ("shadowColor" in g){
+    g.shadowColor = "rgba(60,30,20,.18)";
+    g.shadowBlur = 5;
+    g.shadowOffsetY = 2;
+  }
+  g.fillText(text, 600, 1386);
+  if ("shadowColor" in g){
+    g.shadowColor = "transparent";
+    g.shadowBlur = 0;
+    g.shadowOffsetY = 0;
+  }
+}
+function drawOrgBand(g, band, bandText){
+  const text = state.org.trim();
+  if (!text) return;
+  const withName = !!(state.showName && state.name.trim());
+  const x0 = withName ? 404 : 342;
+  const x1 = withName ? 796 : 858;
+  const y0 = withName ? 1248 : 1336;
+  const y1 = withName ? 1320 : 1430;
+  const cy = (y0 + y1) / 2 + 1;
+  g.save();
+  g.globalAlpha = 0.92;
+  rrect(g, x0, y0, x1, y1, (y1 - y0) / 2, band);
+  g.restore();
+  rrect(g, x0, y0, x1, y1, (y1 - y0) / 2, null, "rgba(255,255,255,.32)", 2.5);
+  const maxW = (x1 - x0) - 52;
+  let size = withName ? 40 : 56;
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  do {
+    g.font = "800 " + size + "px " + FONT;
+    if (g.measureText(text).width <= maxW) break;
+    size -= 2;
+  } while (size > 14);
+  g.fillStyle = bandText;
+  g.fillText(text, 600, cy);
+}
+function drawCustomBase(g){
+  g.fillStyle = "#ffffff";
+  g.fillRect(0, 0, BASE_W, BASE_H);
+  const img = state.customImg;
+  if (!img){
+    g.fillStyle = "#f7f1ec";
+    g.fillRect(0, 0, BASE_W, BASE_H);
+    return;
+  }
+  const sc = Math.min(BASE_W / img.width, BASE_H / img.height);
+  const w = img.width * sc, h = img.height * sc;
+  g.drawImage(img, (BASE_W - w) / 2, (BASE_H - h) / 2, w, h);
+}
+const CUSTOM_BAND = { band:"#3F4A5A", bandText:"#F7F4EE" };
+
+function renderScene(g, W, H, opt){
+  opt = opt || {};
+  const s = W / BASE_W;
+  const tpl = opt.tpl || activeTemplate();
+  const isCustom = !tpl;
+  g.clearRect(0, 0, W, H);
+
+  g.save();
+  g.scale(s, s);
+  if (isCustom) drawCustomBase(g); else tpl.back(g);
+  g.restore();
+
+  const region = opt.region || activeRegion();
+  if (opt.thumb){
+    drawSilhouette(g, s, region);
+  } else if (state.photo){
+    drawFaceLayer(g, s, region, (tpl && tpl.tint) || SKIN);
+  } else {
+    drawEmptyFace(g, s, region);
+  }
+
+  g.save();
+  g.scale(s, s);
+  if (!isCustom && tpl.front) tpl.front(g);
+  if (!opt.thumb){
+    const band = isCustom ? CUSTOM_BAND.band : tpl.band;
+    const bt = isCustom ? CUSTOM_BAND.bandText : tpl.bandText;
+    if (state.showName && state.name.trim()) drawNameBand(g, band, bt);
+    if (state.showOrg && state.org.trim()) drawOrgBand(g, band, bt);
+  }
+  g.restore();
+
+  if (opt.guide) drawGuide(g, s);
+}
+
+let rafId = 0;
+function requestRender(){
+  if (rafId) return;
+  rafId = requestAnimationFrame(function(){
+    rafId = 0;
+    renderScene(pctx, preview.width, preview.height, { guide: state.showGuide });
+  });
+}
+
+/* ============================================================
+   도안 목록 · 검색
+   ============================================================ */
+const CARD_LIST = [];
+const CAT_ORDER = ["전체", "봄", "여름", "가을", "겨울", "동물·공룡", "우주·로봇", "바다·탐험", "직업·우리동네", "동화·상상", "환경·자연"];
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+  });
+}
+function searchTokens(q){
+  return String(q || "").toLowerCase().replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+}
+function tplHay(t){
+  /* 분류 이름은 칩으로 고르고, 검색은 이름·태그로만 매칭합니다. */
+  return [t.label, t.id, (t.tags || []).join(" ")].join(" ").toLowerCase();
+}
+function matchesTpl(t, tk){
+  if (!tk.length) return true;
+  const hay = tplHay(t), flat = hay.replace(/\s/g, "");
+  return tk.every(function(k){ return hay.indexOf(k) > -1 || flat.indexOf(k.replace(/\s/g, "")) > -1; });
+}
+function whyTpl(t, tk){
+  if (!tk.length) return "";
+  const pool = [t.label, t.cat].concat(t.tags || []);
+  for (let i = 0; i < pool.length; i++){
+    const lp = String(pool[i]).toLowerCase().replace(/\s/g, "");
+    for (let k = 0; k < tk.length; k++){
+      if (lp.indexOf(tk[k].replace(/\s/g, "")) > -1) return pool[i];
+    }
+  }
+  return "";
+}
+function labelHTML(label, tk){
+  let html = escapeHtml(label);
+  tk.forEach(function(k){
+    if (!k || html.indexOf("<mark>") > -1) return;
+    const idx = label.toLowerCase().indexOf(k);
+    if (idx < 0) return;
+    html = escapeHtml(label.slice(0, idx)) + "<mark>" + escapeHtml(label.slice(idx, idx + k.length)) + "</mark>" + escapeHtml(label.slice(idx + k.length));
+  });
+  return html;
+}
+
+function buildChips(){
+  const box = $("catChips");
+  box.innerHTML = "";
+  CAT_ORDER.forEach(function(name){
+    if (name !== "전체" && name !== "내 도안" && !TEMPLATES.some(function(t){ return t.cat === name; })) return;
+    const n = name === "전체" ? TEMPLATES.length : (name === "내 도안" ? 0 : TEMPLATES.filter(function(t){ return t.cat === name; }).length);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (state.cat === name ? " on" : "");
+    b.dataset.cat = name;
+    b.innerHTML = escapeHtml(name) + (name === "내 도안" ? "" : '<span class="c">' + n + "</span>");
+    b.addEventListener("click", function(){
+      state.cat = name;
+      if (name === "내 도안"){
+        if (state.customImg) selectTemplate("custom");
+        else $("tplInput").click();
+      }
+      syncChips();
+      applyFilter();
+    });
+    box.appendChild(b);
+  });
+}
+function syncChips(){
+  document.querySelectorAll("#catChips .chip").forEach(function(x){
+    x.classList.toggle("on", x.dataset.cat === state.cat);
+  });
+}
+
+function buildGrid(){
+  const grid = $("tplGrid");
+  grid.innerHTML = "";
+  CARD_LIST.length = 0;
+  TEMPLATES.forEach(function(t){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tbtn";
+    b.dataset.id = t.id;
+    b.title = t.label + " 도안";
+
+    const c = document.createElement("canvas");
+    c.width = 240; c.height = 300;
+    b.appendChild(c);
+
+    const tag = document.createElement("span");
+    tag.className = "cat";
+    tag.textContent = t.cat.split("·")[0];
+    b.appendChild(tag);
+
+    const nm = document.createElement("span");
+    nm.className = "nm";
+    nm.textContent = t.label;
+    b.appendChild(nm);
+
+    const why = document.createElement("span");
+    why.className = "why";
+    b.appendChild(why);
+
+    b.addEventListener("click", function(){ selectTemplate(t.id); });
+    grid.appendChild(b);
+    CARD_LIST.push({ el:b, tpl:t, cv:c, nm:nm, why:why });
+  });
+}
+function renderThumbInto(g, tpl){
+  const saveName = state.name, saveOrg = state.org;
+  state.name = ""; state.org = "";
+  renderScene(g, 240, 300, { tpl:tpl, thumb:true, region:{ cx:FACE.cx, cy:FACE.cy, rx:FACE.rx, ry:FACE.ry } });
+  state.name = saveName; state.org = saveOrg;
+}
+let thumbTick = 0;
+function renderThumbsChunk(){
+  const end = Math.min(CARD_LIST.length, thumbTick + 5);
+  for (; thumbTick < end; thumbTick++){
+    renderThumbInto(CARD_LIST[thumbTick].cv.getContext("2d"), CARD_LIST[thumbTick].tpl);
+  }
+  if (thumbTick < CARD_LIST.length) setTimeout(renderThumbsChunk, 8);
+}
+
+function applyFilter(){
+  const tk = searchTokens(state.query);
+  const q = state.query.trim();
+  const gw = $("gridWrap");
+  gw.classList.toggle("searching", !!q);
+  gw.scrollTop = 0;
+  let shown = 0;
+  CARD_LIST.forEach(function(c){
+    const catOK = state.cat === "전체" || (state.cat !== "내 도안" && c.tpl.cat === state.cat);
+    const hit = matchesTpl(c.tpl, tk);
+    const vis = catOK && hit;
+    c.el.hidden = !vis;
+    c.el.classList.toggle("hit", !!q && vis);
+    c.nm.innerHTML = q ? labelHTML(c.tpl.label, tk) : escapeHtml(c.tpl.label);
+    const w = whyTpl(c.tpl, tk);
+    c.why.textContent = (q && vis && w && w !== c.tpl.label) ? "✓ " + w : "";
+    if (vis) shown++;
+  });
+  const filtered = !!q || state.cat !== "전체";
+  $("resultCount").innerHTML = filtered
+    ? "<b>" + shown + "</b>개 도안 찾았어요"
+    : "도안 <b>" + TEMPLATES.length + "</b>개";
+  $("resultHint").textContent = filtered ? (q ? "‘" + q + "’ 검색" : state.cat) : "낱말로 바로 찾아보세요";
+  showEmpty(shown === 0 && filtered);
+}
+function showEmpty(on){
+  const box = $("emptyState");
+  box.classList.toggle("show", on);
+  if (!on) return;
+  const sug = $("sugBox");
+  if (sug.dataset.ready) return;
+  ["공룡", "크리스마스", "졸업", "소방관", "한복", "우주", "동물"].forEach(function(k){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = k;
+    b.addEventListener("click", function(){
+      $("searchInput").value = k;
+      state.query = k;
+      state.cat = "전체";
+      $("clearSearch").hidden = false;
+      syncChips();
+      applyFilter();
+    });
+    sug.appendChild(b);
+  });
+  sug.dataset.ready = "1";
+}
+
+function updateNow(){
+  const el = $("nowTpl");
+  if (state.tplId === "custom"){
+    el.textContent = "🖼️ " + (state.customName || "내 도안");
+    return;
+  }
+  const t = tplById(state.tplId) || TEMPLATES[0];
+  el.textContent = t.emoji + " " + t.label;
+}
+
+function selectTemplate(id){
+  if (id === "custom" && !state.customImg) return;
+  state.tplId = id;
+  lsSet(LS_TPL, id);
+  const isCustom = id === "custom";
+  $("customBox").style.display = isCustom ? "block" : "none";
+  $("customBtn").classList.toggle("on", isCustom);
+  state.showGuide = isCustom;
+  if (!isCustom){
+    state.placing = false;
+  } else {
+    if (!state.photo) state.placing = true;
+    $("regionSize").value = Math.round(state.region.rx);
+    $("regionSizeVal").textContent = Math.round(state.region.rx);
+  }
+  CARD_LIST.forEach(function(c){ c.el.classList.toggle("on", c.tpl.id === id); });
+  setPlacingUI();
+  updateNow();
+  requestRender();
+}
+
+/* ============================================================
+   사진 불러오기
+   ============================================================ */
+async function loadBitmap(file){
+  if (window.createImageBitmap){
+    try { return await createImageBitmap(file, { imageOrientation: "from-image" }); }
+    catch(e){ try { return await createImageBitmap(file); } catch(e2){} }
+  }
+  return await new Promise(function(res, rej){
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = function(){ URL.revokeObjectURL(url); res(img); };
+    img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error("이미지를 읽을 수 없어요")); };
+    img.src = url;
+  });
+}
+async function autoFrame(bmp){
+  try {
+    if (!("FaceDetector" in window)) return;
+    const fd = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 });
+    const faces = await fd.detect(bmp);
+    if (!faces || !faces.length) return;
+    const box = faces[0].boundingBox;
+    if (!box || !box.width) return;
+    const r = activeRegion();
+    const w = r.rx * 2, h = r.ry * 2;
+    const cover = Math.max(w / bmp.width, h / bmp.height);
+    let zoom = (h * 0.78) / (box.height * cover);
+    zoom = Math.min(2.4, Math.max(0.8, zoom));
+    const scale = cover * zoom;
+    const fx = box.x + box.width / 2;
+    const fy = box.y + box.height / 2;
+    state.zoom = zoom;
+    state.offX = -(fx - bmp.width / 2) * scale;
+    state.offY = -(fy - bmp.height / 2) * scale + h * 0.04;
+  } catch (e) { /* 미지원 브라우저는 그냥 넘어갑니다 */ }
+}
+async function setPhoto(file){
+  if (!file) return;
+  if (!/^image\//.test(file.type || "")){ toast("이미지 파일만 넣을 수 있어요"); return; }
+  try {
+    const bmp = await loadBitmap(file);
+    state.photo = bmp;
+    state.photoName = file.name || "아이 사진";
+    state.zoom = 1; state.rot = 0; state.bright = 100; state.sat = 100;
+    state.offX = 0; state.offY = 0;
+    state.placing = false;
+    state.showGuide = (state.tplId === "custom");
+    await autoFrame(bmp);
+    syncPhotoUI();
+    requestRender();
+    toast("사진을 넣었어요! 드래그해서 얼굴을 맞춰 보세요 🙂");
+  } catch(err){
+    toast("사진을 열 수 없어요. JPG나 PNG로 다시 시도해 주세요");
+  }
+}
+async function setCustomTemplate(file){
+  if (!file) return;
+  try {
+    const bmp = await loadBitmap(file);
+    state.customImg = bmp;
+    state.customName = file.name || "내 도안";
+    state.region = { cx:600, cy:642, rx:236, ry:246 };
+    state.cat = "내 도안";
+    syncChips();
+    applyFilter();
+    renderCustomBtn();
+    selectTemplate("custom");
+    toast("내 도안을 불러왔어요. 얼굴 자리를 맞춰 주세요!");
+  } catch(err){
+    toast("도안 이미지를 열 수 없어요");
+  }
+}
+function renderCustomBtn(){
+  const btn = $("customBtn");
+  if (!state.customImg){
+    btn.innerHTML = '<span class="plus">＋</span><span class="tx"><b>내 도안 올리기</b><small>배경 그림·컷아웃 PNG도 얼굴 합성 도안이 돼요</small></span>';
+    return;
+  }
+  const cs = document.createElement("canvas");
+  cs.width = 68; cs.height = 84;
+  const cg = cs.getContext("2d");
+  const sc = Math.min(cs.width / state.customImg.width, cs.height / state.customImg.height);
+  const w = state.customImg.width * sc, h = state.customImg.height * sc;
+  try { cg.drawImage(state.customImg, (cs.width - w)/2, (cs.height - h)/2, w, h); } catch(e){}
+  btn.innerHTML = '<img alt=""><span class="tx"><b>' + escapeHtml(state.customName) + '</b><small>누르면 이 도안을 써요 · 다른 그림으로 바꾸려면 다시 올려 주세요</small></span>';
+  const img = btn.querySelector("img");
+  if (img) img.src = cs.toDataURL("image/png");
+}
+
+/* ============================================================
+   사진 UI
+   ============================================================ */
+function featherWord(f){
+  if (f < 0.04) return "또렷";
+  if (f < 0.14) return "보통";
+  if (f < 0.3) return "부드럽게";
+  return "아주 부드럽게";
+}
+function syncPhotoUI(){
+  const drop = $("photoDrop");
+  preview.classList.toggle("draggable", !!state.photo || state.placing);
+  if (state.photo){
+    drop.classList.add("has");
+    drop.innerHTML = '<img class="thumb" id="photoThumb" alt="">' +
+      '<div class="meta"><b>' + escapeHtml(state.photoName) + '</b>' +
+      '<span>다른 사진을 넣으려면 눌러 주세요</span>' +
+      '<span style="color:#d9523f;font-weight:800;font-size:11.5px">사진 바꾸기</span></div>';
+    const cs = document.createElement("canvas");
+    cs.width = 104; cs.height = 130;
+    const cg = cs.getContext("2d");
+    const cover = Math.max(cs.width / state.photo.width, cs.height / state.photo.height);
+    const w = state.photo.width * cover, h = state.photo.height * cover;
+    try { cg.drawImage(state.photo, (cs.width - w)/2, (cs.height - h)/2, w, h); } catch(e){}
+    const th = $("photoThumb");
+    if (th) th.src = cs.toDataURL("image/jpeg", 0.8);
+    $("photoTools").style.display = "block";
+  } else {
+    drop.classList.remove("has");
+    drop.innerHTML = '<div class="ic">📷</div><b>사진 선택하기</b><span>탭하거나 파일을 끌어다 놓으세요</span>';
+    $("photoTools").style.display = "none";
+  }
+  $("zoom").value = Math.round(state.zoom * 100);
+  $("zoomVal").textContent = Math.round(state.zoom * 100) + "%";
+  $("rot").value = state.rot;
+  $("rotVal").textContent = state.rot + "°";
+  $("bright").value = state.bright;
+  $("brightVal").textContent = state.bright;
+  $("sat").value = state.sat;
+  $("satVal").textContent = state.sat;
+  $("feather").value = Math.round(state.feather * 100);
+  $("featherVal").textContent = featherWord(state.feather);
+  document.querySelectorAll("#shapeSeg button").forEach(function(b){
+    b.classList.toggle("on", b.dataset.shape === state.shape);
+  });
+}
+function setPlacingUI(){
+  const b = $("placingBtn");
+  if (!b) return;
+  b.textContent = state.placing ? "✅ 얼굴 자리 이동 중" : "👆 얼굴 자리 옮기기";
+  b.style.background = state.placing ? "#ffe8e1" : "#fff";
+  b.style.color = state.placing ? "#d9523f" : "#6b6570";
+  b.style.borderColor = state.placing ? "#ffc1b4" : "#f3e6db";
+  preview.classList.toggle("draggable", !!state.photo || state.placing);
+}
+
+/* ============================================================
+   드래그
+   ============================================================ */
+function toBase(e){
+  const r = preview.getBoundingClientRect();
+  return {
+    x: (e.clientX - r.left) * BASE_W / r.width,
+    y: (e.clientY - r.top) * BASE_H / r.height
+  };
+}
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+let drag = null;
+
+preview.addEventListener("pointerdown", function(e){
+  let mode = "none";
+  if (state.tplId === "custom") mode = (state.placing || !state.photo) ? "region" : "face";
+  else if (state.photo) mode = "face";
+  if (mode === "none") return;
+  const p = toBase(e);
+  drag = { mode:mode, px:p.x, py:p.y, ox:state.offX, oy:state.offY, cx:state.region.cx, cy:state.region.cy };
+  preview.classList.add("dragging");
+  try { preview.setPointerCapture(e.pointerId); } catch(err){}
+  if (mode === "region") state.showGuide = true;
+  e.preventDefault();
+});
+preview.addEventListener("pointermove", function(e){
+  if (!drag) return;
+  const p = toBase(e);
+  const dx = p.x - drag.px, dy = p.y - drag.py;
+  if (drag.mode === "face"){
+    state.offX = clamp(drag.ox + dx, -1400, 1400);
+    state.offY = clamp(drag.oy + dy, -1600, 1600);
+  } else {
+    state.region.cx = clamp(drag.cx + dx, 40, BASE_W - 40);
+    state.region.cy = clamp(drag.cy + dy, 40, BASE_H - 40);
+  }
+  requestRender();
+  e.preventDefault();
+});
+function endDrag(){
+  if (!drag) return;
+  drag = null;
+  preview.classList.remove("dragging");
+  requestRender();
+}
+preview.addEventListener("pointerup", endDrag);
+preview.addEventListener("pointercancel", endDrag);
+
+/* ============================================================
+   이벤트 연결
+   ============================================================ */
+$("searchInput").addEventListener("input", function(e){
+  state.query = e.target.value;
+  $("clearSearch").hidden = !state.query;
+  applyFilter();
+});
+$("searchInput").addEventListener("keydown", function(e){
+  if (e.key === "Escape"){ this.value = ""; state.query = ""; $("clearSearch").hidden = true; applyFilter(); }
+});
+$("clearSearch").addEventListener("click", function(){
+  $("searchInput").value = "";
+  state.query = "";
+  this.hidden = true;
+  applyFilter();
+  $("searchInput").focus();
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "/" && document.activeElement !== $("searchInput") && document.activeElement.tagName !== "INPUT"){
+    e.preventDefault();
+    $("searchInput").focus();
+  }
+});
+
+$("photoInput").addEventListener("change", function(e){
+  const f = e.target.files && e.target.files[0];
+  if (f) setPhoto(f);
+  e.target.value = "";
+});
+$("photoDrop").addEventListener("click", function(){ $("photoInput").click(); });
+$("customBtn").addEventListener("click", function(){
+  if (state.customImg) selectTemplate("custom");
+  else $("tplInput").click();
+});
+$("tplInput").addEventListener("change", function(e){
+  const f = e.target.files && e.target.files[0];
+  if (f) setCustomTemplate(f);
+  e.target.value = "";
+});
+
+["zoom","rot","bright","sat","feather"].forEach(function(id){
+  $(id).addEventListener("input", function(e){
+    const v = parseFloat(e.target.value);
+    if (id === "zoom"){ state.zoom = v / 100; $("zoomVal").textContent = Math.round(v) + "%"; }
+    else if (id === "rot"){ state.rot = v; $("rotVal").textContent = Math.round(v) + "°"; }
+    else if (id === "bright"){ state.bright = v; $("brightVal").textContent = Math.round(v); }
+    else if (id === "sat"){ state.sat = v; $("satVal").textContent = Math.round(v); }
+    else if (id === "feather"){ state.feather = v / 100; $("featherVal").textContent = featherWord(state.feather); }
+    requestRender();
+  });
+});
+document.querySelectorAll("#shapeSeg button").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.shape = b.dataset.shape;
+    document.querySelectorAll("#shapeSeg button").forEach(function(x){ x.classList.toggle("on", x === b); });
+    requestRender();
+  });
+});
+$("centerBtn").addEventListener("click", function(){
+  state.offX = 0; state.offY = 0;
+  requestRender();
+  toast("얼굴을 가운데로 맞췄어요");
+});
+$("resetAdjust").addEventListener("click", function(){
+  state.zoom = 1; state.rot = 0; state.bright = 100; state.sat = 100;
+  state.offX = 0; state.offY = 0; state.feather = 0.14;
+  syncPhotoUI();
+  requestRender();
+});
+$("nameInput").addEventListener("input", function(e){
+  state.name = e.target.value.slice(0, 18);
+  requestRender();
+});
+$("orgInput").addEventListener("input", function(e){
+  state.org = e.target.value.slice(0, 24);
+  lsSet(LS_ORG, state.org);
+  requestRender();
+});
+$("showOrg").addEventListener("change", function(e){
+  state.showOrg = e.target.checked;
+  lsSet(LS_SHOWORG, state.showOrg ? "1" : "0");
+  requestRender();
+});
+$("showName").addEventListener("change", function(e){
+  state.showName = e.target.checked;
+  requestRender();
+});
+$("fontSeg").addEventListener("click", function(e){
+  const b = e.target.closest("[data-font]");
+  if (!b) return;
+  FONT_KEY = b.dataset.font;
+  FONT = FONTS[FONT_KEY] || FONTS.jua;
+  lsSet(LS_FONT, FONT_KEY);
+  document.querySelectorAll("#fontSeg button").forEach(function(x){ x.classList.toggle("on", x === b); });
+  requestRender();
+});
+$("placingBtn").addEventListener("click", function(){
+  state.placing = !state.placing;
+  state.showGuide = state.placing || state.tplId === "custom";
+  setPlacingUI();
+  requestRender();
+});
+$("regionSize").addEventListener("input", function(e){
+  const v = parseFloat(e.target.value);
+  state.region.rx = v;
+  state.region.ry = Math.round(v * 1.04);
+  $("regionSizeVal").textContent = Math.round(v);
+  state.showGuide = true;
+  requestRender();
+});
+$("regionReset").addEventListener("click", function(){
+  state.region = { cx:600, cy:642, rx:236, ry:246 };
+  $("regionSize").value = 236;
+  $("regionSizeVal").textContent = "236";
+  requestRender();
+});
+["dragover","dragenter"].forEach(function(t){
+  document.addEventListener(t, function(e){ e.preventDefault(); });
+});
+document.addEventListener("drop", function(e){
+  e.preventDefault();
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) setPhoto(f);
+});
+
+/* ============================================================
+   다운로드
+   ============================================================ */
+$("downloadBtn").addEventListener("click", function(){
+  if (!state.photo){
+    toast("아이 사진을 먼저 넣어 주세요 🙂");
+    return;
+  }
+  const out = document.createElement("canvas");
+  out.width = 2400; out.height = 3000;
+  const g = out.getContext("2d");
+  renderScene(g, 2400, 3000, { guide:false });
+
+  const tpl = activeTemplate();
+  const orgPrefix = state.org.trim() ? state.org.trim() + "_" : "";
+  const baseName = (orgPrefix + (state.name.trim() || (tpl ? tpl.label : "내도안") + " 얼굴합성"));
+  const d = new Date();
+  const stamp = "" + d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+  const filename = baseName.replace(/[\\/:*?"<>|]/g, "").trim() + "_" + stamp + ".png";
+
+  function save(url, revoke){
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (revoke) setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+  }
+  if (out.toBlob){
+    out.toBlob(function(blob){
+      if (blob) save(URL.createObjectURL(blob), true);
+      else save(out.toDataURL("image/png"), false);
+      toast("인쇄용 PNG를 저장했어요 🖼️");
+    }, "image/png");
+  } else {
+    save(out.toDataURL("image/png"), false);
+    toast("인쇄용 PNG를 저장했어요 🖼️");
+  }
+});
+
+/* ============================================================
+   토스트
+   ============================================================ */
+let toastTimer = null;
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+
+/* ============================================================
+   시작
+   ============================================================ */
+if (state.tplId !== "custom" && !tplById(state.tplId)) state.tplId = "christmas";
+
+buildChips();
+buildGrid();
+renderThumbsChunk();
+auditTemplates();
+syncPhotoUI();
+setPlacingUI();
+$("orgInput").value = state.org;
+$("showOrg").checked = state.showOrg;
+document.querySelectorAll("#fontSeg button").forEach(function(b){
+  b.classList.toggle("on", b.dataset.font === FONT_KEY);
+});
+selectTemplate(state.tplId === "custom" ? "christmas" : state.tplId);
+applyFilter();
+requestRender();
+
+/* 검증용 헨들 (테스트에서만 읽음) */
+window.__fc = { TEMPLATES:TEMPLATES, state:state, FACE:FACE, renderScene:renderScene,
+                selectTemplate:selectTemplate, applyFilter:applyFilter, cards:CARD_LIST };
+function auditTemplates(){
+  const ids = {};
+  TEMPLATES.forEach(function(t){
+    if (ids[t.id]) console.warn("duplicate id", t.id);
+    ids[t.id] = 1;
+    if (!t.label || !t.cat) console.warn("missing label/cat", t.id);
+    if (!t.band || !t.bandText) console.warn("missing band", t.id);
+    if (typeof t.back !== "function" || typeof t.front !== "function") console.warn("missing painter", t.id);
+  });
+  if (TEMPLATES.length !== 40) console.warn("template count", TEMPLATES.length);
+}
+
+})();
+</script>
+</body>
+</html>

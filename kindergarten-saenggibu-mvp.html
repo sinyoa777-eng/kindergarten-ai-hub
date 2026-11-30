@@ -927,6 +927,14 @@ function observeText(dom, age, free, name){
 }
 
 /* 학부모 알림장 */
+/* 이름 뒤 조사: 받침이 있으면 '은' */
+function hasBatchim(s){
+  var t = String(s || '').trim();
+  if (!t) return false;
+  var c = t.charCodeAt(t.length - 1);
+  return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0;
+}
+function withEun(word){ return word + (hasBatchim(word) ? '은' : '는'); }
 var ALARM_WRAP = ['모습이 참 기특했어요','모습이 인상적이었어요','모습을 보였어요','모습이었어요'];
 function alarmText(){
   var doms = DOMAINS.filter(function(d){ return state.domains.indexOf(d.id) >= 0; });
@@ -940,7 +948,7 @@ function alarmText(){
     var acts = [k0.kw.act];
     if (k1) acts.push(k1.kw.act.replace(/며$/,'고'));
     var ctx = k0.kw.ctx ? k0.kw.ctx + ' ' : '';
-    var lead = di === 0 ? '오늘 ' + who + '는 ' : '또한 ';
+    var lead = di === 0 ? '오늘 ' + withEun(who) + ' ' : '또한 ';
     var attr = toAttributive(k0.kw.learn);
     var wrap = /보이는$/.test(attr) ? '모습이었어요' : rnd(ALARM_WRAP);
     sents.push(lead + ctx + acts.join(' ') + ' ' + attr + ' ' + wrap + '.');
@@ -949,7 +957,7 @@ function alarmText(){
     }
   });
 
-  if (!sents.length) sents.push('오늘 ' + who + '는 교실에서 친구들과 즐겁게 하루를 보냈어요.');
+  if (!sents.length) sents.push('오늘 ' + withEun(who) + ' 교실에서 친구들과 즐겁게 하루를 보냈어요.');
   if (state.traits.length && state.len !== 'short'){
     sents.push(who + '의 ' + state.traits[0].k + '이 잘 드러난 하루였어요.');
   }
