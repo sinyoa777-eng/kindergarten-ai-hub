@@ -1159,10 +1159,15 @@ function evoFront(evo) {
   if (d.ribbon) h += '<i class="d-ribbon">🎀</i>';
   return h;
 }
+/* 레벨이 오를수록 조금씩 더 자라요 (1Lv 0.96 → 365Lv 1.30) */
+function evoScale(level) {
+  const lv = clamp(Number(level) || 1, 1, MAX_LEVEL);
+  return 0.96 + (lv - 1) / (MAX_LEVEL - 1) * 0.34;
+}
 /* 레벨에 맞춰 진화한 모습의 캐릭터 */
 function charBlock(kind, level) {
   const evo = evoOf(level);
-  return '<span class="evo-box' + (evo.deco.max ? ' evo-max' : '') + '" style="--evs:' + evo.scale + '">' +
+  return '<span class="evo-box' + (evo.deco.max ? ' evo-max' : '') + '" style="--evs:' + evoScale(level).toFixed(3) + '">' +
     '<span class="evo-back">' + evoBack(evo) + '</span>' + charPic(kind) +
     '<span class="evo-front">' + evoFront(evo) + '</span></span>';
 }
