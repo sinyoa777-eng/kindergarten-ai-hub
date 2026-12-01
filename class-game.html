@@ -203,6 +203,52 @@
   .kid.pulse{animation:kidPulse .7s ease-out}
   @keyframes kidPulse{0%{transform:scale(1)}35%{transform:scale(1.07)}100%{transform:scale(1)}}
 
+  /* ── 레벨업 진화 장식 ─────────────────────── */
+  .evo-box{position:relative; display:block; width:100%; height:100%}
+  .evo-box .ch3d,.evo-box .ch-fb{position:relative; z-index:1; transform:scale(var(--evs,1)); transform-origin:50% 86%}
+  .evo-back,.evo-front{position:absolute; inset:0; pointer-events:none}
+  .evo-back{z-index:0}
+  .evo-front{z-index:2}
+  .evo-back i,.evo-front i{position:absolute; font-style:normal; line-height:1; display:block}
+  .d-aura{left:50%; top:54%; width:106%; height:94%; transform:translate(-50%,-50%); border-radius:50%; filter:blur(1px)}
+  .d-aura.a-green{background:radial-gradient(circle,rgba(155,217,190,.9),rgba(155,217,190,0) 66%)}
+  .d-aura.a-violet{background:radial-gradient(circle,rgba(199,170,246,.85),rgba(199,170,246,0) 66%)}
+  .d-aura.a-orange{background:radial-gradient(circle,rgba(255,196,140,.9),rgba(255,196,140,0) 66%)}
+  .d-aura.a-pink{background:radial-gradient(circle,rgba(255,190,210,.9),rgba(255,190,210,0) 66%)}
+  .d-aura.a-gold{background:radial-gradient(circle,rgba(255,226,140,.95),rgba(255,226,140,0) 68%)}
+  .d-rainbow{left:50%; top:56%; width:112%; height:100%; transform:translate(-50%,-50%); border-radius:50%; opacity:.34; filter:blur(5px)}
+
+  .d-rainbow{background:conic-gradient(from 210deg,#FFB3C1,#FFD9A0,#FFF0A8,#B7E7D2,#B6DDF3,#D9C4F7,#FFB3C1); animation:spinSlow 9s linear infinite}
+  @keyframes spinSlow{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .d-wing{top:28%; width:30%; height:42%; opacity:.92;
+    background:linear-gradient(150deg,#FFFFFF 8%,#EDF6FF 55%,#CFE7FF 100%);
+    clip-path:polygon(74% 2%, 100% 26%, 90% 62%, 62% 97%, 36% 74%, 28% 32%);
+    filter:drop-shadow(0 3px 7px rgba(140,190,240,.5))}
+  .d-wing.l{left:-9%; transform:rotate(-8deg)}
+  .d-wing.r{right:-9%; transform:rotate(8deg) scaleX(-1)}
+  .d-cape{left:50%; top:36%; width:80%; height:60%; transform:translateX(-50%); opacity:.82;
+    clip-path:polygon(40% 0, 60% 0, 100% 100%, 0 100%); filter:saturate(.95)}
+  .d-spark{top:-3%; right:2%; font-size:16px; animation:twinkle 2.6s ease-in-out infinite}
+  .d-star{top:-5%; left:1%; font-size:17px; animation:twinkle 3.2s ease-in-out infinite}
+  .d-ribbon{bottom:0; left:5%; font-size:15px; filter:drop-shadow(0 2px 3px rgba(160,110,80,.25))}
+  .d-halo{left:50%; top:-3%; width:52%; height:13%; transform:translateX(-50%) rotate(-4deg);
+    border:4px solid #F6C85C; border-radius:50%; box-shadow:0 0 12px rgba(246,200,92,.85), inset 0 0 8px rgba(255,236,170,.9)}
+  .d-crown{left:50%; top:-9%; width:44%; transform:translateX(-50%) rotate(-4deg); filter:drop-shadow(0 3px 6px rgba(170,125,40,.4))}
+  .d-crown svg{width:100%; height:auto; display:block}
+  @keyframes twinkle{0%,100%{opacity:.45; transform:scale(.9)}50%{opacity:1; transform:scale(1.12)}}
+  .evo-max .evo-front{animation:evoFloat 3.4s ease-in-out infinite}
+  @keyframes evoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .rm-char .d-spark,.rm-char .d-star{font-size:9px}
+  .rm-char .d-ribbon{font-size:8px}
+  .rm-char .d-halo{border-width:2px}
+  .lv-char .d-crown .crown{position:static; width:100%; transform:none; filter:none}
+  .lv-char .d-spark{font-size:24px}
+  .lv-char .d-star{font-size:26px}
+  .lv-char .d-ribbon{font-size:24px}
+  .lv-card.evolve .lv-char{animation:evolveGlow 1.4s ease-out}
+  @keyframes evolveGlow{0%{filter:drop-shadow(0 0 0 rgba(255,220,140,0))}35%{filter:drop-shadow(0 0 26px rgba(255,214,120,.95))}100%{filter:drop-shadow(0 12px 16px rgba(160,120,60,.25))}}
+  @media (prefers-reduced-motion:reduce){.d-spark,.d-star,.d-rainbow,.evo-max .evo-front{animation:none}}
+
   .add-kid{
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
     border:3px dashed var(--line-2); border-radius:24px; background:rgba(255,255,255,.55);
@@ -252,6 +298,7 @@
   }
   .dock-edit:hover{border-color:var(--mint-2); color:var(--green)}
   body.theater .dock-edit{display:none !important}
+  body.theater .minus-btn{display:none !important}
   .dock-btns{display:flex; gap:7px; flex-wrap:wrap}
   .praise{
     display:inline-flex; align-items:center; gap:5px; padding:9px 15px; border-radius:999px;
@@ -277,6 +324,18 @@
   .tag:hover{background:var(--mint); border-color:var(--mint-2); color:var(--green)}
   .tag em{font-style:normal; color:var(--muted); font-size:11px; margin-left:3px}
   .tag[disabled]{opacity:.45; cursor:not-allowed}
+  /* ── 차감 모드 ───────────────────────────── */
+  .praise.minus{background:linear-gradient(140deg,#F6B0A6,#E0705F); box-shadow:0 5px 14px rgba(224,112,95,.3)}
+  .praise.minus.p20{background:linear-gradient(140deg,#F09A8C,#D9574A)}
+  .praise.minus.p30{background:linear-gradient(140deg,#E58C7E,#C0463C)}
+  .minus-btn{
+    padding:9px 13px; border-radius:999px; font-family:var(--font-title); font-size:14.5px;
+    background:#fff; border:2px solid var(--line); color:var(--ink-soft); transition:.15s; white-space:nowrap;
+  }
+  .minus-btn:hover{border-color:#F3B3A6; color:var(--coral-deep)}
+  .minus-btn.on{background:linear-gradient(140deg,#F6B0A6,#E0705F); border-color:transparent; color:#fff}
+  .tag.minus em{color:#C0463C}
+  .tag.minus:hover{background:#FFEFEC; border-color:#F3B3A6; color:var(--coral-deep)}
 
   /* ── 소음 신호등 ────────────────────────── */
   .noise-view{position:relative}
@@ -346,6 +405,32 @@
   .dots i{width:13px; height:13px; border-radius:50%; background:#EFE6D8; transition:.2s}
   .dots i.on{background:linear-gradient(140deg,#9BD9BE,#5FAF8E); box-shadow:0 0 0 3px rgba(95,175,142,.15)}
   .quiet-txt{font-family:var(--font-title); font-size:14px; color:var(--green)}
+  /* ── 소음 신호등 고도화 ───────────────────── */
+  .preset-row{display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 2px}
+  .preset{font-size:12.5px; padding:7px 11px; border-radius:999px; border:2px solid var(--line); background:#fff; color:var(--ink-soft); transition:.15s}
+  .preset:hover{border-color:var(--mint-2); color:var(--green)}
+  .preset.on{background:var(--green); border-color:var(--green); color:#fff}
+  .zones{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; font-size:11px; color:var(--muted)}
+  .zones span{display:inline-flex; align-items:center; gap:5px; background:#FBF6EC; border-radius:999px; padding:3px 9px}
+  .zones i{width:8px; height:8px; border-radius:50%; display:block}
+  .zones .g i{background:#7CC9A9}
+  .zones .y i{background:#F5C052}
+  .zones .r i{background:#EF6B5E}
+  .warn-badge{display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:5px 12px; border-radius:999px;
+    background:#FFF0C8; color:#8A6320; font-family:var(--font-title); font-size:13px}
+  .warn-badge[hidden]{display:none}
+  .warn-badge b{font-size:15px}
+  .hist-wrap{margin-top:12px}
+  .hist{display:flex; align-items:flex-end; gap:2px; height:40px; padding:2px; border-radius:12px;
+    background:linear-gradient(180deg,#FBF8F1,#FFF); border:1.5px solid var(--line)}
+  .hist i{flex:1 1 0; min-height:2px; border-radius:3px 3px 0 0; background:#CFE9DB; transition:height .25s, background .25s}
+  .hist i.y{background:#F8D98A}
+  .hist i.r{background:#F2A19A}
+  .hist-foot{display:flex; justify-content:space-between; gap:8px; font-size:11.5px; color:var(--muted); margin-top:6px; flex-wrap:wrap}
+  .hist-foot b{font-family:var(--font-title); color:var(--green); font-weight:400}
+  body.is-warn .loud-frame{display:block; box-shadow:inset 0 0 0 12px rgba(245,204,106,.5), inset 0 0 60px rgba(245,204,106,.22); animation:loudPulse 1.8s ease-in-out infinite}
+  body.is-warn .meter-box{opacity:1}
+  .stage-card[data-state="warn"] .quiet-strip{display:none}
 
   .side-card{background:#fff; border:2px solid var(--line); border-radius:var(--r-lg); padding:16px 18px; box-shadow:var(--shadow)}
   .side-card h3{font-size:17px; display:flex; align-items:center; gap:8px; margin-bottom:4px}
@@ -610,9 +695,16 @@
   .rm-sheet-head{display:flex; align-items:center; justify-content:space-between; font-family:var(--font-title); font-size:19px; margin-bottom:10px}
   .rm-sheet-head button{font-size:18px; color:var(--muted); padding:2px 8px}
   .rm-btns{display:grid; grid-template-columns:repeat(3,1fr); gap:7px}
+  .rm-sheet.minus .rm-btns{grid-template-columns:repeat(4,1fr); gap:6px}
+  .rm-sheet.minus .rm-btns button{font-size:14px; padding:12px 4px}
   .rm-btns button{padding:13px 6px; border-radius:14px; font-family:var(--font-title); font-size:16px; background:var(--mint); color:var(--green); border:2px solid #BFE3D2}
   .rm-btns button:nth-child(2){background:var(--peach); color:#A8592F; border-color:#F3C3A3}
   .rm-btns button:nth-child(3){background:var(--lav); color:#6A4F9C; border-color:#D2BDEF}
+  .rm-minus{display:flex; justify-content:flex-end; margin:8px 0 0}
+  .rm-minus-btn{font-size:12.5px; padding:7px 13px; border-radius:999px; background:#fff; border:2px solid var(--line); color:var(--ink-soft)}
+  .rm-minus-btn.on{background:linear-gradient(140deg,#F6B0A6,#E0705F); border-color:transparent; color:#fff}
+  .rm-sheet.minus .rm-btns button{background:#FFEAE6; color:#B0413A; border-color:#F3B3A6}
+  .rm-sheet.minus .rm-tags button{background:#FFF3F0; border-color:#F5CFC6; color:#A8504A}
   .rm-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px}
   .rm-tags button{font-size:12.5px; padding:7px 11px; border-radius:999px; background:#FBF6EC; border:1.5px solid var(--line); color:var(--ink-soft)}
   .rm-tags button:active{background:var(--mint); border-color:var(--mint-2)}
@@ -715,11 +807,8 @@
     <div class="dock">
       <div class="dock-in">
         <div class="dock-who empty" id="dockWho"><span id="dockWhoTxt">아이 카드를 먼저 골라 주세요</span><button class="dock-edit" id="dockEdit" title="이 아이 이름·캐릭터 수정 / 삭제" hidden>✏️ 편집</button></div>
-        <div class="dock-btns">
-          <button class="praise" data-amt="10" disabled>⭐ +10</button>
-          <button class="praise p20" data-amt="20" disabled>🌟 +20</button>
-          <button class="praise p30" data-amt="30" disabled>💫 +30</button>
-        </div>
+        <div class="dock-btns" id="dockBtns"></div>
+        <button class="minus-btn" id="minusBtn" aria-pressed="false" title="차감 모드: 점수를 깎아 내릴 수 있어요">➖ 차감</button>
         <button class="dock-all" id="praiseAll">🎉 우리 반 전체 칭찬</button>
         <div class="tags" id="dockTags"></div>
       </div>
@@ -749,10 +838,23 @@
               <div class="thr-mark" id="thrMark"></div>
             </div>
             <div class="meter-foot"><span>조용함</span><span>보통</span><span>시끄러움</span></div>
+            <div class="zones">
+              <span class="g"><i></i>🟢 안정 0~<b id="zWarn">44</b></span>
+              <span class="y"><i></i>🟡 주의 <b id="zWarn2">44</b>~<b id="zThr">55</b></span>
+              <span class="r"><i></i>🔴 멈춤 <b id="zThr2">55</b>~</span>
+            </div>
           </div>
+          <div class="warn-badge" id="warnBadge" hidden>🟡 주의 · <b id="warnLeft">6</b>초 안에 조용히!</div>
           <div class="quiet-strip">
             <div class="dots" id="quietDots"><i></i><i></i><i></i><i></i><i></i></div>
             <div class="quiet-txt" id="quietTxt">조용히 5초를 채우면 초록불!</div>
+          </div>
+          <div class="hist-wrap">
+            <div class="hist" id="noiseHist" aria-label="최근 1분 소음 기록"></div>
+            <div class="hist-foot">
+              <span>🌿 초록 유지 <b id="calmRun">0초</b></span>
+              <span>🍀 연속 조용히 <b id="streakNow">0번</b> · 최고 <b id="streakBest">0번</b></span>
+            </div>
           </div>
           <div class="hush" id="hush">
             <div class="hush-card">
@@ -779,6 +881,8 @@
             <span style="font-size:12px;color:var(--muted);align-self:center">선생님이 직접 경고를 띄울 때</span>
           </div>
 
+          <label style="display:block; font-size:13.5px; color:var(--ink-soft); margin:14px 0 4px">활동 모드</label>
+          <div class="preset-row" id="presetRow"></div>
           <div class="row">
             <label for="simRange">테스트 소음</label>
             <input type="range" id="simRange" min="0" max="100" value="16" aria-label="테스트 소음 슬라이더">
@@ -788,6 +892,20 @@
             <label for="thrRange">경고 기준선</label>
             <input type="range" id="thrRange" min="20" max="90" value="55" aria-label="경고 기준선">
             <span class="val" id="thrVal">55</span>
+          </div>
+          <div class="row">
+            <label for="sensRange">민감도</label>
+            <input type="range" id="sensRange" min="60" max="140" value="100" aria-label="마이크 민감도">
+            <span class="val" id="sensVal">1.0</span>
+          </div>
+          <div class="row">
+            <label for="graceRange">유예 시간</label>
+            <input type="range" id="graceRange" min="0" max="15" value="6" aria-label="노랑 주의 유예 시간">
+            <span class="val" id="graceVal">6초</span>
+          </div>
+          <div class="btn-line" style="margin-top:10px">
+            <button class="btn" id="noiseMute">🔔 소리 켜짐</button>
+            <button class="btn solid" id="bonusToggle" title="초록불을 오래 지키면 우리 반 전체에게 칭찬을 줘요">🍀 자동 보너스 켜짐</button>
           </div>
           <div class="btn-line">
             <button class="btn" id="hideSettings">🙈 설정 접기</button>
@@ -799,6 +917,9 @@
           </div>
           <div class="note">
             오늘 조용히 성공 <b id="quietWins">0</b>번 · 가장 조용했던 소음 지수 <b id="quietBest">-</b>
+          </div>
+          <div class="note">
+            🟢 초록불에서 <b>1분</b>을 지키면 우리 반 전체 <b>+10</b>이 자동으로 쌓여요. (자동 보너스가 켜져 있을 때)
           </div>
         </div>
       </div>
@@ -844,8 +965,8 @@
         </div>
       </div>
       <div class="panel">
-        <h3>🌱 단계 안내</h3>
-        <p class="sub">칭찬을 모으면 단계가 바뀌고, 마지막은 우리 반의 왕 👑 365 마스터!</p>
+        <h3>🌱 진화 단계 안내</h3>
+        <p class="sub">칭찬을 모아 레벨이 오르면 캐릭터가 자라고 장식이 붙어요. 마지막은 왕관을 쓴 👑 365 마스터!</p>
         <div id="stageGuide" style="display:flex;flex-direction:column;gap:7px"></div>
         <div class="note">개정 누리과정의 격려·칭찬 흐름에 맞춰, 이유를 함께 말해 주는 칭찬 태그를 넣었어요.</div>
       </div>
@@ -926,11 +1047,12 @@
     <h3 id="helpTitle">🎮 이렇게 써요</h3>
     <div style="font-size:14px; line-height:1.85; color:var(--ink-soft)">
       <p style="margin:0 0 10px"><b>1. 아이 추가·삭제</b><br>칭찬 화면 위 <b>＋ 아이 추가</b>로 이름을 넣고 3D 캐릭터를 골라요. <b>30명까지</b>, 캐릭터 <b>30종</b>이 <b>겹치지 않게</b> 하나씩 붙어요. 지우거나 고칠 땐 <b>🧺 명단 관리</b>에서 아이 옆 <b>수정·삭제</b>를 누르거나, <b>아이 카드를 길게 누르면</b> 바로 수정 창이 열려요. 지운 아이는 <b>‘되돌리기’</b>로 살릴 수 있어요.</p>
-      <p style="margin:0 0 10px"><b>2. 칭찬하기</b><br>아이 카드를 누른 뒤 <b>+10 / +20 / +30</b> 또는 이유 태그(정리정돈·친구 배려·경청왕…)를 눌러요. 아무것도 고르지 않고 <b>우리 반 전체 칭찬</b>을 눌러도 돼요. 칭찬이 쌓이면 레벨이 오르고, Lv.365가 되면 👑 마스터!</p>
-      <p style="margin:0 0 10px"><b>3. 소음 신호등</b><br>‘소음 신호등’에서 마이크를 켜면 교실 소리를 지수로 보여 줘요. 기준선을 넘으면 화면 테두리가 빨갛게 맥박치고 <b>“쉿!”</b>이 떠요. 조용히 5초를 지키면 다시 초록불이 돼요. 마이크가 없어도 ‘테스트 모드’ 슬라이더로 미리 볼 수 있어요.</p>
-      <p style="margin:0 0 10px"><b>4. 교실 TV에 띄우기</b><br>오른쪽 위 <b>🎬 보드 모드</b>를 누르면 전체화면으로 커져요. (ESC로 나와요)</p>
-      <p style="margin:0 0 10px"><b>5. 백업</b><br>학기 말이나 기기를 바꿀 땐 <b>💾 백업</b>으로 파일을 저장해 두세요. 다음 기기에서 ‘파일 불러오기’로 그대로 이어서 쓸 수 있어요.</p>
-      <p style="margin:0"><b>6. 선생님 폰 리모컨</b><br>TV에서 <b>📱 폰 연동</b>을 눌러 QR을 띄우고, 핸드폰 카메라로 찍으면 폰이 리모컨이 돼요. 폰에서 아이를 눌러 칭찬하면 TV에 바로 반영되고, <b>“🤫 쉿!”</b> 신호도 보낼 수 있어요.</p>
+      <p style="margin:0 0 10px"><b>2. 칭찬하기 · 진화</b><br>아이 카드를 누른 뒤 <b>+10 / +20 / +30</b> 또는 이유 태그(정리정돈·친구 배려·경청왕…)를 눌러요. 칭찬이 쌓이면 레벨이 오르고, 레벨마다 캐릭터가 조금씩 자라며 <b>오라·리본·별·망토·날개·후광·왕관</b>이 차례로 붙어요. 카드의 <b>진화 이름</b>(새싹 → 싹틔우기 → 꼬마탐험가 → … → 365 마스터)이 지금 모습이에요. Lv.365가 되면 왕관을 쓴 👑 마스터!</p>
+      <p style="margin:0 0 10px"><b>3. 점수 깎기(차감)</b><br>아래 <b>➖ 차감</b>을 누르면 버튼이 <b>−1 / −10 / −20 / −30</b>으로 바뀌어요. 잘못 준 칭찬은 −1로 되돌리고, 레벨도 함께 내려가요. 1Lv·0XP 아래로는 내려가지 않아요. 폰 리모컨에서도 <b>➖ 차감 모드</b>로 똑같이 쓸 수 있어요.</p>
+      <p style="margin:0 0 10px"><b>4. 소음 신호등</b><br>활동 모드(<b>자유놀이·이야기나누기·낮잠·독서·급식</b>)를 고르면 기준선과 민감도가 한 번에 맞춰져요. 🟢 안정 → 🟡 주의(유예 카운트다운) → 🔴 멈춤 3단계로 바뀌고, 단계마다 안내 문구와 소리가 달라요. 아래 기록 막대에서 최근 1분 소음을 볼 수 있고, <b>초록불을 1분</b> 지키면 우리 반 전체 <b>+10</b> 보너스가 자동으로 쌓여요.</p>
+      <p style="margin:0 0 10px"><b>5. 교실 TV에 띄우기</b><br>오른쪽 위 <b>🎬 보드 모드</b>를 누르면 전체화면으로 커져요. (ESC로 나와요)</p>
+      <p style="margin:0 0 10px"><b>6. 백업</b><br>학기 말이나 기기를 바꿀 땐 <b>💾 백업</b>으로 파일을 저장해 두세요. 다음 기기에서 ‘파일 불러오기’로 그대로 이어서 쓸 수 있어요.</p>
+      <p style="margin:0"><b>7. 선생님 폰 리모컨</b><br>TV에서 <b>📱 폰 연동</b>을 눌러 QR을 띄우고, 핸드폰 카메라로 찍으면 폰이 리모컨이 돼요. 폰에서 아이를 눌러 칭찬하면 TV에 바로 반영되고, <b>“🤫 쉿!”</b> 신호도 보낼 수 있어요.</p>
     </div>
     <div class="sheet-actions"><button class="btn solid" id="helpClose">알겠어요!</button></div>
   </div>
@@ -955,18 +1077,9 @@
   <div class="rm-info" id="rmInfo"></div>
   <div class="rm-sheet" id="rmSheet" hidden>
     <div class="rm-sheet-head"><span id="rmWho">아이</span><button id="rmClose" aria-label="닫기">✕</button></div>
-    <div class="rm-btns">
-      <button data-amt="10" data-reason="">⭐ +10</button>
-      <button data-amt="20" data-reason="">🌟 +20</button>
-      <button data-amt="30" data-reason="">💫 +30</button>
-    </div>
-    <div class="rm-tags">
-      <button data-amt="10" data-reason="정리정돈">🧺 정리정돈 +10</button>
-      <button data-amt="20" data-reason="친구 배려">💛 친구 배려 +20</button>
-      <button data-amt="10" data-reason="골고루 냠냠">🍚 골고루 냠냠 +10</button>
-      <button data-amt="20" data-reason="경청왕">👂 경청왕 +20</button>
-      <button data-amt="30" data-reason="스스로 척척">🧩 스스로 척척 +30</button>
-    </div>
+    <div class="rm-btns" id="rmBtns"></div>
+    <div class="rm-minus"><button class="rm-minus-btn" id="rmMinus" aria-pressed="false">➖ 차감 모드</button></div>
+    <div class="rm-tags" id="rmTags"></div>
     <div class="rm-info">누르면 TV 화면에 바로 반영돼요</div>
   </div>
 </div>
@@ -1004,6 +1117,55 @@ function stageOf(level) {
   return STAGES[0];
 }
 function xpNeed(level) { return level >= MAX_LEVEL ? 0 : stageOf(level).xp; }
+
+/* ── 진화 단계: 레벨이 오를수록 캐릭터가 자라고 장식이 붙어요 ── */
+const EVO = [
+  { lv: 1,   name: '새싹',        emoji: '🌱', scale: 0.97, deco: {} },
+  { lv: 10,  name: '싹틔우기',     emoji: '🌿', scale: 1.00, deco: { spark: 1 } },
+  { lv: 25,  name: '꼬마탐험가',   emoji: '🧭', scale: 1.03, deco: { spark: 1, ribbon: 1 } },
+  { lv: 50,  name: '용감한 탐험가', emoji: '🗺️', scale: 1.06, deco: { aura: 'green', ribbon: 1, spark: 1 } },
+  { lv: 80,  name: '반짝별',       emoji: '⭐', scale: 1.09, deco: { aura: 'violet', star: 1, spark: 1 } },
+  { lv: 120, name: '별빛 요정',    emoji: '🧚', scale: 1.12, deco: { aura: 'violet', star: 1, cape: '#B79CF0', spark: 1 } },
+  { lv: 170, name: '무지개 히어로', emoji: '🌈', scale: 1.15, deco: { aura: 'orange', rainbow: 1, cape: '#F7A66E', star: 1 } },
+  { lv: 220, name: '전설의 천사',  emoji: '😇', scale: 1.18, deco: { aura: 'pink', rainbow: 1, wings: 1, cape: '#FFC2CF' } },
+  { lv: 270, name: '빛의 수호자',  emoji: '✨', scale: 1.21, deco: { aura: 'pink', wings: 1, halo: 1, cape: '#FFD9A8' } },
+  { lv: 320, name: '왕관의 주인',  emoji: '👑', scale: 1.24, deco: { aura: 'gold', wings: 1, halo: 1, crown: 1 } },
+  { lv: 365, name: '365 마스터',   emoji: '👑', scale: 1.28, deco: { aura: 'gold', rainbow: 1, wings: 1, halo: 1, crown: 1, max: 1 } }
+];
+function evoIndex(level) {
+  const lv = clamp(Number(level) || 1, 1, MAX_LEVEL);
+  let idx = 0;
+  for (let k = EVO.length - 1; k >= 0; k--) { if (lv >= EVO[k].lv) { idx = k; break; } }
+  return idx;
+}
+function evoOf(level) { return EVO[evoIndex(level)]; }
+function nextEvo(level) { const i = evoIndex(level); return i < EVO.length - 1 ? EVO[i + 1] : null; }
+function evoBack(evo) {
+  const d = evo.deco || {};
+  let h = '';
+  if (d.aura) h += '<i class="d-aura a-' + d.aura + '"></i>';
+  if (d.rainbow) h += '<i class="d-rainbow"></i>';
+  if (d.wings) h += '<i class="d-wing l"></i><i class="d-wing r"></i>';
+  if (d.cape) h += '<i class="d-cape" style="background:' + d.cape + '"></i>';
+  return h;
+}
+function evoFront(evo) {
+  const d = evo.deco || {};
+  let h = '';
+  if (d.halo) h += '<i class="d-halo"></i>';
+  if (d.crown) h += '<i class="d-crown">' + CROWN_SVG + '</i>';
+  if (d.star) h += '<i class="d-star">⭐</i>';
+  if (d.spark) h += '<i class="d-spark">✨</i>';
+  if (d.ribbon) h += '<i class="d-ribbon">🎀</i>';
+  return h;
+}
+/* 레벨에 맞춰 진화한 모습의 캐릭터 */
+function charBlock(kind, level) {
+  const evo = evoOf(level);
+  return '<span class="evo-box' + (evo.deco.max ? ' evo-max' : '') + '" style="--evs:' + evo.scale + '">' +
+    '<span class="evo-back">' + evoBack(evo) + '</span>' + charPic(kind) +
+    '<span class="evo-front">' + evoFront(evo) + '</span></span>';
+}
 
 /* ── 캐릭터 (손그림 느낌 SVG) ──────────────────────────────── */
 const eyes = (c1, c2, cy, col) => {
@@ -1213,7 +1375,14 @@ function freshState() {
     school: '행복한 유치원',
     klass: '새싹반',
     muted: false,
-    threshold: 55,
+    threshold: 62,
+    noisePreset: 'free',
+    sensitivity: 1,
+    grace: 6,
+    quietBonusAuto: true,
+    quietBonusMin: 60,
+    quietStreak: 0,
+    quietBestStreak: 0,
     day: todayKey(),
     todayCount: 0,
     totalPraises: 0,
@@ -1247,6 +1416,13 @@ function loadState() {
       xp: Math.max(0, parseInt(k.xp, 10) || 0),
       praises: Math.max(0, parseInt(k.praises, 10) || 0)
     }));
+    state.threshold = clamp(parseInt(state.threshold, 10) || 55, 20, 90);
+    state.sensitivity = clamp(Number(state.sensitivity) || 1, 0.6, 1.4);
+    state.grace = clamp(parseInt(state.grace, 10) || 0, 0, 15);
+    state.quietStreak = Math.max(0, parseInt(state.quietStreak, 10) || 0);
+    state.quietBestStreak = Math.max(0, parseInt(state.quietBestStreak, 10) || 0);
+    if (typeof state.quietBonusAuto !== 'boolean') state.quietBonusAuto = true;
+    if (s.noisePreset === undefined) state.noisePreset = '';
     if (state.day !== todayKey()) { state.day = todayKey(); state.todayCount = 0; }
     if (!Array.isArray(state.log)) state.log = [];
     dedupeKinds();   /* 예전 기록의 겁친 캐릭터만 바꾸고, 아이 기록은 지우지 않아요 */
@@ -1278,24 +1454,44 @@ function applyXP(student, amount) {
   return { from: from, to: student.level, max: student.level >= MAX_LEVEL };
 }
 
+/* 점수 깎기 — 레벨도 함께 내려가고 1Lv·0XP 아래로는 내려가지 않아요 */
+function deductXP(student, amount) {
+  const from = student.level;
+  let xp = (student.xp || 0) - Math.max(0, amount);
+  let lv = student.level;
+  let guard = 0;
+  while (xp < 0 && lv > 1 && guard++ < 400) { lv -= 1; xp += Math.max(1, xpNeed(lv)); }
+  if (xp < 0) xp = 0;
+  student.level = clamp(lv, 1, MAX_LEVEL);
+  student.xp = clamp(xp, 0, Math.max(0, xpNeed(student.level) - 1));
+  return { from: from, to: student.level };
+}
+
 function praiseKids(ids, amount, reason, opts) {
   opts = opts || {};
+  const n = Math.round(Number(amount) || 0);
+  if (!n) return;
+  const down = n < 0;
   const leveled = [];
+  const dropped = [];
   const touched = [];
   ids.forEach(function (id) {
     const s = state.students.find(x => x.id === id);
     if (!s) return;
-    const r = applyXP(s, amount);
-    s.praises = (s.praises || 0) + 1;
+    const r = down ? deductXP(s, -n) : applyXP(s, n);
+    s.praises = down ? Math.max(0, (s.praises || 0) - 1) : (s.praises || 0) + 1;
     touched.push(s);
     if (r.to > r.from) leveled.push({ s: s, from: r.from, to: r.to });
-    state.log.unshift({ t: Date.now(), name: s.name, amount: amount, reason: reason || '' });
+    if (r.to < r.from) dropped.push({ s: s, from: r.from, to: r.to });
+    state.log.unshift({ t: Date.now(), name: s.name, amount: n, reason: reason || '' });
   });
   if (!touched.length) return;
   state.log = state.log.slice(0, 40);
-  state.totalPraises += touched.length;
-  if (state.day !== todayKey()) { state.day = todayKey(); state.todayCount = 0; }
-  state.todayCount += touched.length;
+  if (!down) {
+    state.totalPraises += touched.length;
+    if (state.day !== todayKey()) { state.day = todayKey(); state.todayCount = 0; }
+    state.todayCount += touched.length;
+  }
 
   save();
   renderBoard();
@@ -1304,14 +1500,23 @@ function praiseKids(ids, amount, reason, opts) {
   renderDock();
   syncStateSoon();
 
+  if (down) {
+    if (ids.length === 1) floatXP(ids[0], '−' + Math.abs(n), false);
+    if (!state.muted) chimeDown();
+    if (ids.length === 1 && dropped.length) {
+      toast('↩️ ' + dropped[0].s.name + ' Lv.' + dropped[0].to + '로 내려갔어요');
+    }
+    return;
+  }
+
   if (ids.length === 1 && leveled.length) {
-    celebrate(leveled[0].s, leveled[0].from, leveled[0].to, amount, reason, opts.quiet ? 0 : 1);
+    celebrate(leveled[0].s, leveled[0].from, leveled[0].to, n, reason, opts.quiet ? 0 : 1);
   } else if (ids.length === 1) {
-    floatXP(ids[0], '+' + amount, opts.quiet ? false : true);
+    floatXP(ids[0], '+' + n, opts.quiet ? false : true);
     chimePraise();
   } else {
     chimePraise();
-    floatXP(ids[0], '+' + amount, false, true);
+    floatXP(ids[0], '+' + n, false, true);
     confetti(70, 0.9);
   }
 }
@@ -1329,15 +1534,18 @@ function renderBoard() {
   }
   kids.forEach(function (s) {
     const st = stageOf(s.level);
+    const evo = evoOf(s.level);
+    const nx = nextEvo(s.level);
     const need = xpNeed(s.level);
     const pct = s.level >= MAX_LEVEL ? 100 : clamp(Math.round(s.xp / Math.max(1, need) * 100), 0, 100);
+    const tip = 'Lv.' + s.level + ' · ' + evo.emoji + ' ' + evo.name + (nx ? ' · 다음 진화 Lv.' + nx.lv + '까지 ' + Math.max(0, nx.lv - s.level) + 'Lv' : ' · 최고 진화');
     html += '<button class="kid st-' + st.key + (sel === s.id ? ' sel' : '') + '" data-id="' + s.id + '"' +
-      ' aria-label="' + esc(s.name) + ' Lv.' + s.level + '" data-level="' + s.level + '">' +
+      ' aria-label="' + esc(s.name) + ' Lv.' + s.level + ' ' + evo.name + '" data-level="' + s.level + '" title="' + esc(tip) + '">' +
       '<span class="shine"></span>' +
-      '<span class="badge" aria-hidden="true">' + st.emoji + '</span>' +
-      '<span class="char">' + charPic(s.kind) + '</span>' +
+      '<span class="badge" aria-hidden="true">' + evo.emoji + '</span>' +
+      '<span class="char">' + charBlock(s.kind, s.level) + '</span>' +
       '<span class="name">' + esc(s.name) + '</span>' +
-      '<span class="stage">' + st.emoji + ' ' + st.name + '</span>' +
+      '<span class="stage">' + evo.emoji + ' ' + evo.name + '</span>' +
       '<span class="lv">Lv.<b>' + s.level + '</b></span>' +
       '<span class="xp"><i style="width:' + pct + '%"></i></span>' +
       '<span class="xp-num">' + (s.level >= MAX_LEVEL ? 'MAX 👑' : s.xp + ' / ' + need + ' XP') + '</span>' +
@@ -1379,7 +1587,7 @@ function renderLog() {
   ul.innerHTML = state.log.slice(0, 10).map(function (l) {
     const d = new Date(l.t);
     const hh = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-    return '<li><b>' + esc(l.name) + '</b> ' + (l.reason ? esc(l.reason) + ' ' : '') + '+' + l.amount + ' · ' + hh + '</li>';
+    return '<li><b>' + esc(l.name) + '</b> ' + (l.reason ? esc(l.reason) + ' ' : '') + (l.amount > 0 ? '+' : '') + l.amount + ' · ' + hh + '</li>';
   }).join('');
 }
 
@@ -1391,19 +1599,39 @@ const TAGS = [
   { r: '스스로 척척', amt: 30, e: '🧩' }
 ];
 
+let minusMode = false;
 function renderDock() {
   const who = $('#dockWho');
   const whoTxt = $('#dockWhoTxt');
   const editBtn = $('#dockEdit');
   const kid = state.students.find(s => s.id === sel);
+  const evo = kid ? evoOf(kid.level) : null;
   if (who) who.classList.toggle('empty', !kid);
-  if (whoTxt) whoTxt.textContent = kid ? '🎯 ' + kid.name + ' · Lv.' + kid.level : '아이 카드를 먼저 골라 주세요';
+  if (whoTxt) whoTxt.textContent = kid
+    ? '🎯 ' + kid.name + ' · Lv.' + kid.level + (evo ? ' · ' + evo.emoji + ' ' + evo.name : '')
+    : '아이 카드를 먼저 골라 주세요';
   if (editBtn) editBtn.hidden = !kid;
-  $$('#view-praise .dock .praise').forEach(b => { b.disabled = !kid; });
+  const btns = $('#dockBtns');
+  if (btns) {
+    const list = minusMode ? [-1, -10, -20, -30] : [10, 20, 30];
+    btns.innerHTML = list.map(function (n) {
+      const cls = 'praise' + (minusMode ? ' minus' : (n === 20 ? ' p20' : n === 30 ? ' p30' : ''));
+      const label = minusMode ? '−' + Math.abs(n) : (n === 10 ? '⭐ +10' : n === 20 ? '🌟 +20' : '💫 +30');
+      return '<button class="' + cls + '" data-amt="' + n + '"' + (kid ? '' : ' disabled') + '>' + label + '</button>';
+    }).join('');
+  }
+  const mb = $('#minusBtn');
+  if (mb) {
+    mb.classList.toggle('on', minusMode);
+    mb.setAttribute('aria-pressed', String(minusMode));
+    mb.textContent = minusMode ? '➖ 차감 중' : '➖ 차감';
+  }
   const tagBox = $('#dockTags');
   if (tagBox) {
     tagBox.innerHTML = TAGS.map(function (t) {
-      return '<button class="tag" data-reason="' + t.r + '" data-amt="' + t.amt + '"' + (kid ? '' : ' disabled') + '>' + t.e + ' ' + t.r + '<em>+' + t.amt + '</em></button>';
+      const amt = minusMode ? -t.amt : t.amt;
+      return '<button class="tag' + (minusMode ? ' minus' : '') + '" data-reason="' + t.r + '" data-amt="' + amt + '"' + (kid ? '' : ' disabled') + '>' +
+        t.e + ' ' + t.r + '<em>' + (minusMode ? '−' : '+') + t.amt + '</em></button>';
     }).join('');
   }
   const all = $('#praiseAll');
@@ -1418,10 +1646,11 @@ function renderManage() {
     } else {
       roster.innerHTML = state.students.map(function (s) {
         const st = stageOf(s.level);
+        const evo = evoOf(s.level);
         return '<div class="roster-row" data-id="' + s.id + '" title="누르면 이름·캐릭터·레벨 수정 / 삭제">' +
-          '<span class="mini">' + charPic(s.kind) + '</span>' +
+          '<span class="mini">' + charBlock(s.kind, s.level) + '</span>' +
           '<span class="nm">' + esc(s.name) + '</span>' +
-          '<span class="lv">' + st.emoji + ' Lv.' + s.level + '</span>' +
+          '<span class="lv">' + evo.emoji + ' Lv.' + s.level + '</span>' +
           '<button class="mini-btn" data-edit="' + s.id + '">수정</button>' +
           '<button class="mini-btn del" data-del="' + s.id + '">삭제</button>' +
           '</div>';
@@ -1430,11 +1659,14 @@ function renderManage() {
   }
   const guide = $('#stageGuide');
   if (guide) {
-    guide.innerHTML = STAGES.map(function (st) {
-      const range = st.min === st.max ? 'Lv.365' : 'Lv.' + st.min + '~' + st.max;
-      return '<div style="display:flex;align-items:center;gap:9px;font-size:13.5px;padding:6px 10px;border-radius:12px;background:' + st.bg + '">' +
-        '<span style="font-size:17px">' + st.emoji + '</span><b style="font-family:var(--font-title);font-weight:400;color:' + st.color + '">' + st.name + '</b>' +
-        '<span style="color:var(--muted);font-size:12px;margin-left:auto">' + range + (st.xp ? ' · 레벨업 ' + st.xp + ' XP' : '') + '</span></div>';
+    guide.innerHTML = EVO.map(function (ev, i) {
+      const next = EVO[i + 1];
+      const st = stageOf(ev.lv);
+      const range = next ? 'Lv.' + ev.lv + '~' + (next.lv - 1) : 'Lv.365';
+      return '<div style="display:flex;align-items:center;gap:9px;font-size:13px;padding:5px 10px;border-radius:12px;background:' + st.bg + '">' +
+        '<span style="font-size:16px">' + ev.emoji + '</span>' +
+        '<b style="font-family:var(--font-title);font-weight:400;color:' + st.color + '">' + ev.name + '</b>' +
+        '<span style="color:var(--muted);font-size:11.5px;margin-left:auto">' + range + '</span></div>';
     }).join('');
   }
   const note = $('#saveNote');
@@ -1538,6 +1770,14 @@ function chimeAlert() {
 }
 function chimeCalm() {
   [659.25, 783.99, 987.77].forEach((f, i) => tone(f, i * 0.1, 0.4, 'sine', 0.06));
+}
+function chimeDown() {
+  tone(392, 0, 0.18, 'sine', 0.06);
+  tone(311.13, 0.12, 0.26, 'sine', 0.05);
+}
+function chimeWarn() {
+  tone(587.33, 0, 0.16, 'triangle', 0.05);
+  tone(587.33, 0.22, 0.16, 'triangle', 0.045);
 }
 
 /* ── 색종이 ───────────────────────────────────────────────── */
@@ -1650,13 +1890,19 @@ function celebrate(student, from, to, amount, reason, sound) {
   const box = $('#levelup');
   if (!box) return;
   const st = stageOf(to);
-  $('#lvCard').className = 'lv-card st-' + st.key;
-  $('#lvChar').innerHTML = (to >= MAX_LEVEL ? CROWN_SVG : '') + charPic(student.kind);
+  const evo = evoOf(to);
+  const prevEvo = evoOf(from);
+  const evolved = evoIndex(to) > evoIndex(from);
+  $('#lvCard').className = 'lv-card st-' + st.key + (evolved ? ' evolve' : '');
+  $('#lvChar').innerHTML = charBlock(student.kind, to);
   $('#lvNum').textContent = to;
   $('#lvName').textContent = student.name + ' 어린이';
-  $('#lvStage').textContent = st.emoji + ' ' + st.name + (to >= MAX_LEVEL ? ' · 최고 단계!' : '');
+  $('#lvStage').textContent = evo.emoji + ' ' + evo.name + (evolved ? ' · 진화!' : '') + (to >= MAX_LEVEL ? ' · 최고 단계!' : '');
+  const kicker = $('#lvCard .lv-kicker');
+  if (kicker) kicker.textContent = evolved ? 'EVOLUTION!' : 'LEVEL UP!';
   let msg = (reason ? '“' + reason + '” 칭찬' : '칭찬') + ' +' + amount + ' XP';
   if (to >= MAX_LEVEL) msg = '👑 365단계 마스터! 우리 반의 자랑이에요!';
+  else if (evolved) msg = '✨ 진화! ' + prevEvo.name + ' → ' + evo.name + ' · ' + msg;
   else if (stageOf(from).key !== st.key) msg = '새로운 단계에 도착했어요! ' + st.emoji + ' ' + st.name + ' · ' + msg;
   $('#lvMsg').textContent = msg;
   box.classList.add('show');
@@ -1680,7 +1926,7 @@ function showView(v) {
   $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === v)));
   if (v === 'praise') { renderBoard(); renderStats(); renderDock(); }
   if (v === 'manage') renderManage();
-  if (v === 'noise') { ensureNoiseLoop(); }
+  if (v === 'noise') { syncNoiseControls(); renderNoiseHist(); ensureNoiseLoop(); }
 }
 
 /* ── 모달 ─────────────────────────────────────────────────── */
@@ -1872,6 +2118,7 @@ function toggleTheater() {
       document.exitFullscreen().catch(() => {});
     }
   } catch (e) { /* 전체화면이 막혀도 화면은 커져요 */ }
+  if (on) { minusMode = false; }
   const btn = $('#theaterBtn');
   if (btn) btn.textContent = on ? '✕ 보드 모드 끄기' : '🎬 보드 모드';
   toast(on ? '🎬 보드 모드 · ESC로 나올 수 있어요' : '보드 모드를 껐어요');
@@ -1881,11 +2128,22 @@ function toggleTheater() {
 /* ── 소리 켜기/끄기 ───────────────────────────────────────── */
 function applySoundUI() {
   const b = $('#soundBtn'), l = $('#soundLabel');
-  if (!b) return;
-  b.setAttribute('aria-pressed', String(!state.muted));
-  b.classList.toggle('on', !state.muted);
-  if (l) l.textContent = state.muted ? '소리 꺼짐' : '소리 켜짐';
-  b.firstChild && (b.firstChild.nodeValue = state.muted ? '🔇 ' : '🔔 ');
+  if (b) {
+    b.setAttribute('aria-pressed', String(!state.muted));
+    b.classList.toggle('on', !state.muted);
+    if (l) l.textContent = state.muted ? '소리 꺼짐' : '소리 켜짐';
+    b.firstChild && (b.firstChild.nodeValue = state.muted ? '🔇 ' : '🔔 ');
+  }
+  const nb = $('#noiseMute');
+  if (nb) {
+    nb.textContent = state.muted ? '🔇 소리 꺼짐' : '🔔 소리 켜짐';
+    nb.classList.toggle('solid', !state.muted);
+  }
+  const bt = $('#bonusToggle');
+  if (bt) {
+    bt.textContent = state.quietBonusAuto ? '🍀 자동 보너스 켜짐' : '🍀 자동 보너스 꺼짐';
+    bt.classList.toggle('solid', !!state.quietBonusAuto);
+  }
 }
 function toggleSound() {
   state.muted = !state.muted;
@@ -1957,11 +2215,16 @@ function initUI() {
     closeModal('editModal');
     if (id) deleteStudent(id);
   });
-  $$('#view-praise .dock .praise').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (!sel) { toast('아이 카드를 먼저 골라 주세요'); return; }
-      praiseKids([sel], parseInt(b.dataset.amt, 10), '');
-    });
+  $('#dockBtns').addEventListener('click', function (e) {
+    const b = e.target.closest('.praise');
+    if (!b || b.disabled) return;
+    if (!sel) { toast('아이 카드를 먼저 골라 주세요'); return; }
+    praiseKids([sel], parseInt(b.dataset.amt, 10) || 0, '');
+  });
+  $('#minusBtn').addEventListener('click', function () {
+    minusMode = !minusMode;
+    renderDock();
+    toast(minusMode ? '➖ 차감 모드 · 누르면 점수가 내려가요' : '➕ 칭찬 모드로 돌아왔어요');
   });
   $('#dockTags').addEventListener('click', function (e) {
     const t = e.target.closest('.tag');
@@ -2158,37 +2421,53 @@ function mascotImgFail(img) {
 }
 window.mascotImgFail = mascotImgFail;
 
+const NOISE_PRESETS = [
+  { key: 'free',   name: '자유놀이',    emoji: '🧸', thr: 62, sens: 1.0 },
+  { key: 'circle', name: '이야기나누기', emoji: '💬', thr: 50, sens: 1.05 },
+  { key: 'rest',   name: '낮잠·독서',   emoji: '🌙', thr: 34, sens: 1.15 },
+  { key: 'meal',   name: '급식·이동',   emoji: '🍚', thr: 70, sens: 0.9 }
+];
+
 const noise = {
   mode: 'sim',
   level: 16,
   sim: 16,
   threshold: 55,
-  mic: null,
-  micError: false,
+  sensitivity: 1,
+  grace: 6,
+  warnAt: 44,
+  warnSince: 0,
+  warnLeft: 6,
   state: '',
   quietRun: 0,
+  calmRun: 0,
   loudSince: 0,
   wins: 0,
   best: 100,
   raf: null,
   last: 0,
   textTick: 0,
+  histTick: 0,
   manual: false,
   manualUntil: 0,
-  bodyLoud: false
+  bodyLoud: false,
+  bodyWarn: false,
+  hist: []
 };
 
 function ensureNoiseLoop() {
   if (!noise.raf) { noise.last = performance.now(); noise.raf = requestAnimationFrame(noiseTick); }
 }
 
+/* 지금 단계에 맞는 안내 문구·토끼 표정·주의 카운트다운 */
 function setNoiseUI() {
   const card = $('#stageCard'), pill = $('#statusPill'), bub = $('#mascotBubble');
   if (!card) return;
+  const left = Math.max(0, Math.ceil(noise.warnLeft || 0));
   const texts = {
-    calm: { pill: '🌱 소리 요정이 좋아해요', bub: '조용조용~ 잘하고 있어요!' },
-    warn: { pill: '👀 조금만 작게 말해요', bub: '어? 소리가 조금 커졌어요' },
-    loud: { pill: '🤫 쉿! 조용히 해 주세요', bub: '토끼 선생님이 놀랐어요!' }
+    calm: { pill: '🟢 안정 · 소리 요정이 좋아해요', bub: '조용조용~ 잘하고 있어요!' },
+    warn: { pill: '🟡 주의 · ' + left + '초 안에 조용히!', bub: '소리가 커졌어요. ' + left + '초 안에 조용히!' },
+    loud: { pill: '🔴 멈춤 · 잠깐 쉬어요', bub: '토끼 선생님이 놀랐어요!' }
   };
   const st = noise.state || 'calm';
   if (card.dataset.state !== st) card.dataset.state = st;
@@ -2200,15 +2479,25 @@ function setNoiseUI() {
     m.innerHTML = mascotPic(st);
     m.className = 'mascot ' + (st === 'calm' ? 'calm' : st === 'loud' ? 'shake' : '');
   }
+  const wb = $('#warnBadge');
+  if (wb) {
+    wb.hidden = st !== 'warn';
+    const wl = $('#warnLeft');
+    if (wl && st === 'warn') wl.textContent = String(left);
+  }
 }
 
 function enterLoud() {
   noise.loudSince = performance.now();
   noise.quietRun = 0;
+  noise.calmRun = 0;
   noise.bodyLoud = true;
   document.body.classList.add('is-loud');
+  state.quietStreak = 0;
+  save();
   if (!state.muted) chimeAlert();
   if (currentView === 'noise') showHush();
+  updateQuietStats();
 }
 
 function showHush(manual) {
@@ -2229,14 +2518,17 @@ function quietWin() {
   noise.quietRun = 0;
   noise.wins += 1;
   state.quietWins += 1;
+  state.quietStreak = (state.quietStreak || 0) + 1;
+  state.quietBestStreak = Math.max(state.quietBestStreak || 0, state.quietStreak);
   save();
   hideHush();
   if (!state.muted) chimeCalm();
   confetti(60, 1);
-  toast('🍀 조용히 성공! 우리 반 최고예요');
+  toast('🍀 조용히 성공! ' + state.quietStreak + '번 연속 · 우리 반 최고예요');
   updateQuietStats();
   // 조용해진 것을 잠깐 초록으로 고정
   noise.state = 'calm';
+  noise.warnSince = 0;
   setNoiseUI();
 }
 
@@ -2244,12 +2536,52 @@ function updateQuietStats() {
   const w = $('#quietWins'), b = $('#quietBest');
   if (w) w.textContent = String(state.quietWins || 0);
   if (b) b.textContent = (noise.best < 100 ? String(Math.round(noise.best)) : '-');
+  const sn = $('#streakNow'), sb = $('#streakBest');
+  if (sn) sn.textContent = String(state.quietStreak || 0);
+  if (sb) sb.textContent = String(state.quietBestStreak || 0);
+}
+
+/* 최근 1분 소음 기록 막대 */
+function renderNoiseHist() {
+  const box = $('#noiseHist');
+  if (!box) return;
+  const thr = noise.threshold, warnAt = noise.warnAt;
+  const SAMPLE = 60;
+  const data = noise.hist.slice(-SAMPLE);
+  let html = '';
+  for (let i = 0; i < SAMPLE; i++) {
+    const v = data[data.length - SAMPLE + i];
+    if (v == null) { html += '<i style="height:2px;opacity:.25"></i>'; continue; }
+    const h = clamp(Math.round(v * 0.4) + 4, 4, 40);
+    const cls = v >= thr ? ' r' : v >= warnAt ? ' y' : '';
+    html += '<i class="' + cls.trim() + '" style="height:' + h + 'px"></i>';
+  }
+  box.innerHTML = html;
+}
+
+/* 초록불 1분 지키면 전체 보너스 */
+function quietBonus() {
+  if (!state.students.length) return;
+  const give = function () {
+    praiseKids(state.students.map(s => s.id), 10, '조용히 지킨 보너스', { quiet: true });
+    toast('🎉 1분 조용! 우리 반 전체 +10');
+    if (!state.muted) chimeCalm();
+  };
+  if (state.quietBonusAuto) give();
+  else toast('🍀 1분 조용! 전체 보너스를 줄까요?', 9000, { label: '전체 +10', fn: give });
+}
+
+function updateZones() {
+  const warnAt = noise.warnAt, thr = noise.threshold;
+  const set = function (id, v) { const el = $('#' + id); if (el) el.textContent = String(v); };
+  set('zWarn', warnAt); set('zWarn2', warnAt); set('zThr', thr); set('zThr2', thr);
 }
 
 function noiseTick(ts) {
   const dt = Math.min(0.25, (ts - noise.last) / 1000 || 0.016);
   noise.last = ts;
-  if (ts - noise.textTick > 90) noise.textTick = ts;
+  const tick = ts - noise.textTick > 90;
+  if (tick) noise.textTick = ts;
 
   let target = noise.sim;
   if (noise.mode === 'mic' && noise.mic) {
@@ -2258,28 +2590,46 @@ function noiseTick(ts) {
   }
   const k = Math.min(1, dt * 7);
   noise.level += (target - noise.level) * k;
-  const lv = clamp(Math.round(noise.level), 0, 100);
+  const raw = clamp(Math.round(noise.level), 0, 100);
+  const lv = clamp(Math.round(50 + (raw - 50) * noise.sensitivity), 0, 100);
 
   const thr = noise.threshold;
+  const warnAt = noise.warnAt;
   let st = 'calm';
   if (lv >= thr) st = 'loud';
-  else if (lv >= Math.round(thr * 0.75)) st = 'warn';
+  else if (lv >= warnAt) st = 'warn';
   if (noise.manual) st = 'loud';
 
-  const wasLoud = noise.state === 'loud';
-  if (st !== noise.state) {
+  // 노랑 주의 → 유예 카운트다운이 끝나면 빨강으로
+  if (st === 'warn') {
+    if (!noise.warnSince) { noise.warnSince = ts; noise.warnLeft = noise.grace; }
+    noise.warnLeft = Math.max(0, noise.grace - (ts - noise.warnSince) / 1000);
+    if (noise.grace <= 0 || noise.warnLeft <= 0) st = 'loud';
+  } else {
+    noise.warnSince = 0;
+    noise.warnLeft = noise.grace;
+  }
+
+  const prev = noise.state;
+  if (st !== prev) {
     noise.state = st;
     setNoiseUI();
-    if (st === 'loud' && !wasLoud && !noise.manual) enterLoud();
+    if (st === 'warn' && !state.muted) chimeWarn();
+    if (st === 'calm' && !state.muted) tone(880, 0, 0.14, 'sine', 0.035);
+    if (st === 'loud' && prev !== 'loud') enterLoud();
   }
-  const wantLoud = st === 'loud' || !!(noise.manual || ($('#hush') && $('#hush').classList.contains('show')));
+  const hushOn = $('#hush') && $('#hush').classList.contains('show');
+  const wantLoud = st === 'loud' || !!noise.manual;
   if (wantLoud !== noise.bodyLoud) {
     noise.bodyLoud = wantLoud;
     document.body.classList.toggle('is-loud', wantLoud);
   }
+  if ((st === 'warn') !== noise.bodyWarn) {
+    noise.bodyWarn = (st === 'warn');
+    document.body.classList.toggle('is-warn', st === 'warn');
+  }
 
   // 조용히 5초 챌린지
-  const hushOn = $('#hush') && $('#hush').classList.contains('show');
   if (hushOn) {
     if (lv < thr * 0.7) noise.quietRun += dt;
     else noise.quietRun = 0;
@@ -2304,15 +2654,29 @@ function noiseTick(ts) {
         : (lv < thr * 0.7 ? '조용히 ' + noise.quietRun.toFixed(1) + '초 · ' + Math.max(0, Math.ceil(5 - noise.quietRun)) + '초 더!' : '아직 소리가 커요 · 조용히!');
     }
   }
+
+  // 초록불 유지 시간 → 1분마다 우리 반 보너스
+  if (st === 'calm' && !hushOn && currentView === 'noise') noise.calmRun += dt;
+  else if (st === 'loud') noise.calmRun = 0;
+  if (noise.calmRun >= (state.quietBonusMin || 60)) { noise.calmRun = 0; quietBonus(); }
+
   if (noise.level < noise.best) noise.best = noise.level;
 
-  // 미터
-  if (ts - noise.textTick < 40) {
+  // 최근 기록(1초에 한 칸)
+  if (ts - noise.histTick > 1000) {
+    noise.histTick = ts;
+    noise.hist.push(lv);
+    if (noise.hist.length > 300) noise.hist.shift();
+    if (currentView === 'noise') renderNoiseHist();
+  }
+
+  if (tick) {
     const num = $('#noiseNum'), fill = $('#meterFill'), mark = $('#thrMark'), peak = $('#peakTxt');
     if (num) num.textContent = String(lv);
     if (fill) fill.style.width = lv + '%';
     if (mark) mark.style.left = thr + '%';
-    if (peak) peak.textContent = lv >= thr ? '기준 초과! 조용히 해 주세요' : '기준 ' + thr + ' 넘으면 신호등이 켜져요';
+    if (peak) peak.textContent = lv >= thr ? '기준 초과! 조용히 해 주세요' : (lv >= warnAt ? '주의 구간 · 조금만 작게 말해요' : '기준 ' + thr + ' 넘으면 신호등이 켜져요');
+    if (st === 'warn') setNoiseUI();
     const qd = $$('#quietDots i');
     const qn = Math.min(5, Math.floor(noise.quietRun));
     qd.forEach((d, i) => d.classList.toggle('on', i < qn));
@@ -2320,9 +2684,11 @@ function noiseTick(ts) {
     if (qt) {
       if (hushOn && !noise.manual) qt.textContent = lv < thr * 0.7 ? '조용히 ' + Math.max(0, Math.ceil(5 - noise.quietRun)) + '초 더!' : '쉿! 조용히 해 볼까요?';
       else if (st === 'calm') qt.textContent = '조용히 5초를 채우면 초록불!';
-      else if (st === 'warn') qt.textContent = '조금만 작게 말해요';
+      else if (st === 'warn') qt.textContent = '노랑불 · ' + Math.max(0, Math.ceil(noise.warnLeft)) + '초 안에 작게 말해요';
       else qt.textContent = '쉿! 조용히 해 볼까요?';
     }
+    const cr = $('#calmRun');
+    if (cr) cr.textContent = Math.floor(noise.calmRun) + '초';
   }
   noise.raf = requestAnimationFrame(noiseTick);
 }
@@ -2393,17 +2759,63 @@ function updateMicUI() {
   if (simBtn) { simBtn.classList.toggle('solid', !on); simBtn.textContent = on ? '🧪 테스트 모드' : '🧪 테스트 모드'; }
 }
 
+function clampThr(v) { return clamp(parseInt(v, 10) || 55, 20, 90); }
+function applyPreset(key) {
+  const p = NOISE_PRESETS.find(x => x.key === key) || NOISE_PRESETS[0];
+  if (!p) return;
+  state.noisePreset = p.key;
+  state.threshold = p.thr;
+  state.sensitivity = p.sens;
+  noise.threshold = p.thr;
+  noise.sensitivity = p.sens;
+  noise.warnAt = Math.round(p.thr * 0.8);
+  noise.warnSince = 0;
+  noise.warnLeft = noise.grace;
+  syncNoiseControls();
+  save(); notifyState();
+  toast(p.emoji + ' ' + p.name + ' 모드 · 기준 ' + p.thr);
+}
+function renderPresetRow() {
+  const box = $('#presetRow');
+  if (!box) return;
+  box.innerHTML = NOISE_PRESETS.map(function (p) {
+    return '<button class="preset' + (state.noisePreset === p.key ? ' on' : '') + '" data-preset="' + p.key + '" title="기준 ' + p.thr + '">' +
+      p.emoji + ' ' + p.name + '</button>';
+  }).join('');
+}
+function syncNoiseControls() {
+  const thr = $('#thrRange'), thrV = $('#thrVal'), sens = $('#sensRange'), sensV = $('#sensVal'), gr = $('#graceRange'), grV = $('#graceVal');
+  if (thr) thr.value = String(noise.threshold);
+  if (thrV) thrV.textContent = String(noise.threshold);
+  if (sens) sens.value = String(Math.round(noise.sensitivity * 100));
+  if (sensV) sensV.textContent = noise.sensitivity.toFixed(1);
+  if (gr) gr.value = String(noise.grace);
+  if (grV) grV.textContent = noise.grace + '초';
+  renderPresetRow();
+  updateZones();
+  const rt = $('#rmThr');
+  if (rt && document.activeElement !== rt) rt.value = String(noise.threshold);
+}
+
 function initNoise() {
-  noise.threshold = clamp(state.threshold || 55, 20, 90);
+  noise.threshold = clampThr(state.threshold || 55);
+  noise.sensitivity = clamp(Number(state.sensitivity) || 1, 0.6, 1.4);
+  noise.grace = clamp(parseInt(state.grace, 10) || 0, 0, 15);
+  noise.warnAt = Math.round(noise.threshold * 0.8);
   noise.sim = 16;
+  if (state.noisePreset === undefined) state.noisePreset = '';
+
   const thr = $('#thrRange'), thrV = $('#thrVal'), sim = $('#simRange'), simV = $('#simVal');
   if (thr) {
-    thr.value = String(noise.threshold);
-    if (thrV) thrV.textContent = String(noise.threshold);
     thr.addEventListener('input', function () {
-      noise.threshold = clamp(parseInt(thr.value, 10) || 55, 20, 90);
+      noise.threshold = clampThr(thr.value);
       state.threshold = noise.threshold;
+      noise.warnAt = Math.round(noise.threshold * 0.8);
+      noise.warnSince = 0;
       if (thrV) thrV.textContent = String(noise.threshold);
+      state.noisePreset = '';
+      renderPresetRow();
+      updateZones();
       save(); notifyState();
       const rt = $('#rmThr'); if (rt) rt.value = String(noise.threshold);
     });
@@ -2419,6 +2831,39 @@ function initNoise() {
       ensureNoiseLoop();
     });
   }
+  const presetRow = $('#presetRow');
+  if (presetRow) presetRow.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-preset]');
+    if (b) applyPreset(b.dataset.preset);
+  });
+  const sens = $('#sensRange'), sensV = $('#sensVal');
+  if (sens) {
+    sens.addEventListener('input', function () {
+      noise.sensitivity = clamp((parseInt(sens.value, 10) || 100) / 100, 0.6, 1.4);
+      state.sensitivity = noise.sensitivity;
+      if (sensV) sensV.textContent = noise.sensitivity.toFixed(1);
+      save(); notifyState();
+    });
+  }
+  const gr = $('#graceRange'), grV = $('#graceVal');
+  if (gr) {
+    gr.addEventListener('input', function () {
+      noise.grace = clamp(parseInt(gr.value, 10) || 0, 0, 15);
+      state.grace = noise.grace;
+      noise.warnLeft = noise.grace;
+      if (grV) grV.textContent = noise.grace + '초';
+      save(); notifyState();
+    });
+  }
+  const nb = $('#noiseMute');
+  if (nb) nb.addEventListener('click', toggleSound);
+  const bt = $('#bonusToggle');
+  if (bt) bt.addEventListener('click', function () {
+    state.quietBonusAuto = !state.quietBonusAuto;
+    applySoundUI();
+    save(); notifyState();
+    toast(state.quietBonusAuto ? '🍀 초록 1분이면 전체 +10 자동' : '🍀 자동 보너스를 껐어요 · 직접 줄 수 있어요');
+  });
   const micBtn = $('#micBtn');
   if (micBtn) micBtn.addEventListener('click', startMic);
   const simBtn = $('#simBtn');
@@ -2429,7 +2874,7 @@ function initNoise() {
   const hide = $('#hideSettings');
   if (hide) hide.addEventListener('click', function () {
     const card = hide.closest('.side-card');
-    const kids = $$('.row, .btn-line, .mic-state, .note', card);
+    const kids = $$('.row, .btn-line, .mic-state, .note, .preset-row, label', card);
     const hiddenNow = hide.dataset.hidden === '1';
     kids.forEach(el => { if (el !== hide.parentElement) el.style.display = hiddenNow ? '' : 'none'; });
     hide.dataset.hidden = hiddenNow ? '0' : '1';
@@ -2439,11 +2884,16 @@ function initNoise() {
   if (mh) mh.addEventListener('click', function () { manualHush(); });
   const rq = $('#resetQuiet');
   if (rq) rq.addEventListener('click', function () {
-    state.quietWins = 0; noise.best = 100; save(); updateQuietStats(); toast('조용히 기록을 초기화했어요');
+    state.quietWins = 0; state.quietStreak = 0; state.quietBestStreak = 0;
+    noise.best = 100; noise.hist = []; noise.calmRun = 0;
+    save(); updateQuietStats(); renderNoiseHist(); toast('조용히 기록을 초기화했어요');
   });
+  syncNoiseControls();
   setNoiseUI();
   updateMicUI();
   updateQuietStats();
+  applySoundUI();
+  renderNoiseHist();
   ensureNoiseLoop();
 }
 
@@ -2581,7 +3031,7 @@ function sendState() {
     id: uid(), from: 'tv', kind: 'tv-state', t: Date.now(),
     code: sync.code,
     school: state.school, klass: state.klass, threshold: state.threshold,
-    quietWins: state.quietWins || 0, todayCount: state.todayCount || 0,
+    quietWins: state.quietWins || 0, quietStreak: state.quietStreak || 0, todayCount: state.todayCount || 0,
     hush: $('#hush') ? $('#hush').classList.contains('show') : false,
     students: state.students.map(s => ({ id: s.id, name: s.name, kind: s.kind, level: s.level, xp: s.xp }))
   };
@@ -2623,7 +3073,10 @@ function handleRemoteCmd(msg) {
       break;
     case 'praise': {
       const s = state.students.find(x => x.id === msg.sid);
-      if (s) praiseKids([s.id], clamp(parseInt(msg.amount, 10) || 10, 1, 100), msg.reason || '');
+      let amt = parseInt(msg.amount, 10);
+      if (!amt) amt = 10;
+      amt = clamp(amt, -100, 100);
+      if (s && amt) praiseKids([s.id], amt, msg.reason || '');
       else sendState();
       break;
     }
@@ -2754,7 +3207,7 @@ function updateLinkUI() {
 }
 
 /* ── 폰(리모컨) 쪽 ───────────────────────────────────────── */
-const rm = { state: null, sel: null, levels: {}, thrTimer: null, hushTimer: null };
+const rm = { state: null, sel: null, levels: {}, thrTimer: null, hushTimer: null, minus: false };
 
 function initSyncRemote() {
   try {
@@ -2867,11 +3320,12 @@ function applyRemoteState(st) {
     const kids = st.students || [];
     grid.innerHTML = kids.map(function (k) {
       const s2 = stageOf(k.level);
+      const e2 = evoOf(k.level);
       return '<button class="rm-kid st-' + s2.key + '" data-id="' + k.id + '">' +
-        '<span class="rm-char">' + charPic(k.kind) + '</span>' +
+        '<span class="rm-char">' + charBlock(k.kind, k.level) + '</span>' +
         '<span class="rm-name">' + esc(k.name) + '</span>' +
         '<span class="rm-lv">Lv.' + k.level + '</span>' +
-        '<span class="rm-stage">' + s2.emoji + ' ' + s2.name + '</span>' +
+        '<span class="rm-stage">' + e2.emoji + ' ' + e2.name + '</span>' +
         '</button>';
     }).join('') || '<div class="rm-empty">TV 화면에 아이를 먼저 등록해 주세요</div>';
 
@@ -2886,7 +3340,7 @@ function applyRemoteState(st) {
     });
   }
   const info = $('#rmInfo');
-  if (info) info.textContent = '오늘 칭찬 ' + (st.todayCount || 0) + '번 · 조용히 성공 ' + (st.quietWins || 0) + '번';
+  if (info) info.textContent = '오늘 칭찬 ' + (st.todayCount || 0) + '번 · 조용히 성공 ' + (st.quietWins || 0) + '번' + (st.quietStreak ? ' · 연속 ' + st.quietStreak + '번' : '');
   renderRemoteSheet();
 }
 
@@ -2897,8 +3351,31 @@ function renderRemoteSheet() {
   const kid = (rm.state.students || []).find(k => k.id === rm.sel);
   if (!kid) { sheet.hidden = true; rm.sel = null; return; }
   sheet.hidden = false;
+  sheet.classList.toggle('minus', rm.minus);
+  const e2 = evoOf(kid.level);
   const who = $('#rmWho');
-  if (who) who.textContent = kid.name + ' · Lv.' + kid.level;
+  if (who) who.textContent = kid.name + ' · Lv.' + kid.level + ' · ' + e2.emoji + ' ' + e2.name;
+  const btns = $('#rmBtns');
+  if (btns) {
+    const list = rm.minus ? [-1, -10, -20, -30] : [10, 20, 30];
+    btns.innerHTML = list.map(function (n) {
+      const label = rm.minus ? '−' + Math.abs(n) : (n === 10 ? '⭐ +10' : n === 20 ? '🌟 +20' : '💫 +30');
+      return '<button data-amt="' + n + '" data-reason="">' + label + '</button>';
+    }).join('');
+  }
+  const tags = $('#rmTags');
+  if (tags) {
+    tags.innerHTML = TAGS.map(function (t) {
+      const amt = rm.minus ? -t.amt : t.amt;
+      return '<button data-amt="' + amt + '" data-reason="' + t.r + '">' + t.e + ' ' + t.r + ' ' + (rm.minus ? '−' : '+') + t.amt + '</button>';
+    }).join('');
+  }
+  const mb = $('#rmMinus');
+  if (mb) {
+    mb.classList.toggle('on', rm.minus);
+    mb.setAttribute('aria-pressed', String(rm.minus));
+    mb.textContent = rm.minus ? '➖ 차감 중' : '➖ 차감 모드';
+  }
 }
 
 function remoteMode() {
@@ -2928,17 +3405,26 @@ function bindRemoteUI() {
   }
   const close = $('#rmClose');
   if (close) close.addEventListener('click', function () { rm.sel = null; renderRemoteSheet(); });
+  const mb = $('#rmMinus');
+  if (mb) mb.addEventListener('click', function () {
+    rm.minus = !rm.minus;
+    renderRemoteSheet();
+    toast(rm.minus ? '➖ 차감 모드 · 누르면 점수가 내려가요' : '➕ 칭찬 모드');
+    if (navigator.vibrate) { try { navigator.vibrate(20); } catch (e) { /* 넘어감 */ } }
+  });
 
   const sheet = $('#rmSheet');
   if (sheet) {
     sheet.addEventListener('click', function (e) {
       const b = e.target.closest('[data-amt]');
       if (!b || !rm.sel) return;
-      const amt = parseInt(b.dataset.amt, 10) || 10;
+      let amt = parseInt(b.dataset.amt, 10) || 10;
+      amt = clamp(amt, -100, 100);
+      if (!amt) return;
       const reason = b.dataset.reason || '';
       sendCmd({ cmd: 'praise', sid: rm.sel, amount: amt, reason: reason });
       const kid = (rm.state && rm.state.students || []).find(k => k.id === rm.sel);
-      toast((kid ? kid.name + ' ' : '') + '+' + amt + (reason ? ' · ' + reason : '') + ' ✨', 1600);
+      toast((kid ? kid.name + ' ' : '') + (amt > 0 ? '+' : '−') + Math.abs(amt) + (reason ? ' · ' + reason : '') + (amt > 0 ? ' ✨' : ''), 1600);
       if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) { /* 넘어감 */ } }
       if (!state.muted) chimePraise();
       // 낙관적 레벨 표시
