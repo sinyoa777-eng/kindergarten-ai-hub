@@ -1747,6 +1747,9 @@ function saveEdit() {
     if (state.students.length >= MAX_STUDENTS) {
       toast('우리 반은 ' + MAX_STUDENTS + '명까지예요'); closeModal('editModal'); return;
     }
+    if (state.students.some(x => x.name === name)) {
+      if (!window.confirm('‘' + name + '’ 이름이 명단에 이미 있어요. 같은 이름으로 한 번 더 추가할까요?')) return;
+    }
     if (kindOwner(pickedKind, null)) pickedKind = pickFreeKind();
     const s = { id: uid(), name: name.slice(0, 12), kind: pickedKind, level: lv, xp: 0, praises: 0 };
     state.students.push(s);
