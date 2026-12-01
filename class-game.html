@@ -528,6 +528,7 @@
     opacity:0; pointer-events:none; transition:.28s; box-shadow:0 12px 30px rgba(0,0,0,.2); max-width:90vw; text-align:center;
   }
   .toast.show{opacity:1; transform:translate(-50%,0)}
+  .toast.with-act .toast-msg{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .toast.with-act{pointer-events:auto; display:flex; align-items:center; gap:10px; border-radius:20px; text-align:left; padding:10px 16px; word-break:keep-all; line-height:1.35}
   .toast-act{
     border:none; background:#FFF3C4; color:#6B4E14; font-family:var(--font-title); font-size:13.5px;
@@ -1469,7 +1470,10 @@ function toast(msg, ms, action) {
   if (!t) return;
   toastActFn = action ? action.fn : null;
   t.innerHTML = '';
-  t.appendChild(document.createTextNode(msg));
+  const msgEl = document.createElement('span');
+  msgEl.className = 'toast-msg';
+  msgEl.textContent = msg;
+  t.appendChild(msgEl);
   t.classList.toggle('with-act', !!action);
   if (action) {
     const b = document.createElement('button');
