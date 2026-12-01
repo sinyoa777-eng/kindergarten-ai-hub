@@ -1730,6 +1730,8 @@ function toast(msg, ms, action) {
 let audioCtx = null;
 function ac() {
   if (state.muted) return null;
+  /* 첫 터치 전에는 브라우저가 소리를 막아요 — 그전엔 조용히 넘어갑니다 */
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return null;
   try {
     if (!audioCtx) {
       const C = window.AudioContext || window.webkitAudioContext;
@@ -1755,6 +1757,13 @@ function tone(freq, delay, dur, type, vol) {
     osc.connect(g); g.connect(ctx.destination);
     osc.start(t0); osc.stop(t0 + (dur || 0.3) + 0.05);
   } catch (e) { /* 소리는 실패해도 괜찮아요 */ }
+}
+function buzz(ms) {
+  try {
+    if (!navigator.vibrate) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+    navigator.vibrate(ms);
+  } catch (e) { /* 넘어감 */ }
 }
 function chimePraise() {
   tone(659.25, 0, 0.28, 'sine', 0.07);
@@ -2187,7 +2196,7 @@ function initUI() {
     pressTimer = setTimeout(function () {
       pressTimer = null;
       pressFired = true;
-      try { if (navigator.vibrate) navigator.vibrate(15); } catch (err) {}
+      buzz(15);
       openEdit(pressTarget);
     }, 550);
   });
@@ -3333,7 +3342,7 @@ function applyRemoteState(st) {
       const prev = rm.levels[k.id];
       if (prev != null && k.level > prev) {
         toast('🎉 ' + k.name + ' Lv.' + k.level + '!', 1800);
-        try { if (navigator.vibrate) navigator.vibrate([18, 40, 18]); } catch (e) { /* 넘어감 */ }
+        buzz([18, 40, 18]);
         if (!state.muted) chimePraise();
       }
       rm.levels[k.id] = k.level;
@@ -3410,7 +3419,7 @@ function bindRemoteUI() {
     rm.minus = !rm.minus;
     renderRemoteSheet();
     toast(rm.minus ? '➖ 차감 모드 · 누르면 점수가 내려가요' : '➕ 칭찬 모드');
-    if (navigator.vibrate) { try { navigator.vibrate(20); } catch (e) { /* 넘어감 */ } }
+    buzz(20);
   });
 
   const sheet = $('#rmSheet');
@@ -3425,7 +3434,7 @@ function bindRemoteUI() {
       sendCmd({ cmd: 'praise', sid: rm.sel, amount: amt, reason: reason });
       const kid = (rm.state && rm.state.students || []).find(k => k.id === rm.sel);
       toast((kid ? kid.name + ' ' : '') + (amt > 0 ? '+' : '−') + Math.abs(amt) + (reason ? ' · ' + reason : '') + (amt > 0 ? ' ✨' : ''), 1600);
-      if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) { /* 넘어감 */ } }
+      buzz(25);
       if (!state.muted) chimePraise();
       // 낙관적 레벨 표시
       if (kid) { rm.levels[kid.id] = kid.level; }
@@ -3438,7 +3447,7 @@ function bindRemoteUI() {
   if (all) all.addEventListener('click', function () {
     sendCmd({ cmd: 'praiseAll', amount: 10, reason: '우리 반 전체' });
     toast('🎉 우리 반 전체 +10!', 1600);
-    if (navigator.vibrate) { try { navigator.vibrate([20, 30, 20]); } catch (e) { /* 넘어감 */ } }
+    buzz([20, 30, 20]);
   });
 
   const thr = $('#rmThr');
@@ -3457,7 +3466,7 @@ function bindRemoteUI() {
     hush.classList.toggle('on', !on);
     hush.textContent = on ? '🤫 쉿! 경고 띄우기' : '✅ 경고 끄기';
     toast(on ? '경고를 껐어요' : '🤫 교실 화면에 조용히 신호를 보냈어요');
-    if (navigator.vibrate) { try { navigator.vibrate(30); } catch (e) { /* 넘어감 */ } }
+    buzz(30);
     clearTimeout(rm.hushTimer);
     rm.hushTimer = setTimeout(function () {
       if (!rm.sel) { /* noop */ }
