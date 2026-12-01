@@ -2599,8 +2599,7 @@ function noiseTick(ts) {
   }
   const k = Math.min(1, dt * 7);
   noise.level += (target - noise.level) * k;
-  const raw = clamp(Math.round(noise.level), 0, 100);
-  const lv = clamp(Math.round(50 + (raw - 50) * noise.sensitivity), 0, 100);
+  const lv = clamp(Math.round(noise.level), 0, 100);
 
   const thr = noise.threshold;
   const warnAt = noise.warnAt;
@@ -2714,7 +2713,9 @@ function readMic() {
     }
     const rms = Math.sqrt(sum / m.buf.length);
     const db = 20 * Math.log10(rms + 1e-8);
-    return clamp(((db + 62) / 62) * 100, 0, 100);
+    const base = clamp(((db + 62) / 62) * 100, 0, 100);
+    /* 민감도는 마이크 입력에만 적용해요 (테스트 슬라이더 값은 그대로 보여요) */
+    return clamp(base * noise.sensitivity, 0, 100);
   } catch (e) { return null; }
 }
 
