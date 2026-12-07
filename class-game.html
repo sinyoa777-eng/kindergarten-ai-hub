@@ -418,7 +418,7 @@
     border-radius:999px; box-shadow:0 8px 18px rgba(217,111,76,.35); opacity:0; transition:.2s; pointer-events:none}
   .gg-verbal.show{opacity:1; animation:ggPop .3s}
 
-  /* 🎴 똑같은 그림 찾기 */
+  /* 🧩 똑같은 그림 찾기 */
   .gg-match-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px}
   .gg-match-hud{font-family:var(--font-title); font-size:15px; color:var(--ink-soft)}
   .gg-match-hud b{color:var(--green); font-size:18px}
@@ -1428,7 +1428,7 @@
               <p class="gg-note">카드마다 큰 <b>번호</b>가 적혀 있어요. 아이들이 “3번!” 하고 번호를 부르면 선생님이 눌러 주세요. 두 장이 같은 그림이면 짝!</p>
             </div>
           </div>
-          <div class="gg-btns"><button class="gg-btn primary big" id="gmStart">🎴 카드 섞기!</button></div>
+          <div class="gg-btns"><button class="gg-btn primary big" id="gmStart">🧩 카드 섞기!</button></div>
         </div>
         <div id="gmPlay" hidden>
           <div class="gg-match-head">
@@ -4141,7 +4141,7 @@ const GG_LIST = [
   { key: 'charades', panel: 'gcPanel',  ico: '🦁', title: '몸으로 말해요!',      desc: '동물·탈것·직업·음식을 몸으로 표현하고, 팀 점수를 쌓아요. 30·60·90초 선택.' },
   { key: 'race',     panel: 'grPanel',  ico: '🏃', title: '우리 반 응원 달리기', desc: '팀으로 나눠 응원 버튼이나 박수 소리로 캐릭터를 결승선까지 달리게 해요.' },
   { key: 'stop',     panel: 'gsPanel',  ico: '🚦', title: '펭귄 멈춰라!',        desc: '펭귄이 노래하다 돌아보면 얼음! 마이크로 움직인 친구를 잡아내요.' },
-  { key: 'match',    panel: 'gmPanel',  ico: '🎴', title: '똑같은 그림 찾기',    desc: '1번부터 번호를 부르며 짝을 맞혀요. 우리 반 3D 캐릭터 카드로도 할 수 있어요.' },
+  { key: 'match',    panel: 'gmPanel',  ico: '🧩', title: '똑같은 그림 찾기',    desc: '1번부터 번호를 부르며 짝을 맞혀요. 우리 반 3D 캐릭터 카드로도 할 수 있어요.' },
   { key: 'shadow',   panel: 'gshPanel', ico: '❓', title: '그림자 퀴즈',        desc: '까만 실루엣을 보고 무엇인지 맞혀요. 힌트 두 번, 그리고 정답 공개!' },
   { key: 'rhythm',   panel: 'gyPanel',  ico: '🎵', title: '박수 짝짝 리듬',      desc: '박수·발구르기·점프·만세 패턴을 다 같이 따라 쳐요. 쉬움·보통·빠름.' },
   { key: 'dice',     panel: 'gdPanel',  ico: '🎲', title: '우리 반 미션 주사위', desc: '주사위를 굴리면 재미있는 교실 미션과 미션 받을 친구가 정해져요.' },
@@ -5091,7 +5091,7 @@ function stgMicLoop() {
 }
 
 /* ══════════════════════════════════════════════════════════════
-   5) 🎴 똑같은 그림 찾기
+   5) 🧩 똑같은 그림 찾기
    ══════════════════════════════════════════════════════════════ */
 const MT_THEMES = [
   { key: 'animal', name: '귀여운 동물', emojis: ['🐶', '🐱', '🐰', '🐼', '🦊', '🐻', '🐸', '🐷', '🦁', '🐵', '🐧', '🦄'] },
@@ -5205,7 +5205,7 @@ function mtWin() {
   chimeLevelUp();
   const ids = state.students.map(s => s.id);
   ggShowWin({
-    kicker: '🎴 짝을 모두 찾았어요!',
+    kicker: '🧩 짝을 모두 찾았어요!',
     char: '<span class="ch-emo">🎉</span>',
     name: total + '쌍 완성!',
     sub: '뒤집기 ' + mt.moves + '번 · 다 같이 박수 👏',
