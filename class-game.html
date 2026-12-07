@@ -4429,6 +4429,7 @@ function gwProg() {
   el.innerHTML = '뽑기 <b>' + drawn + '</b>번째 · 참여 <b>' + on + '</b>명';
 }
 function gwRenderPicked() {
+  gwProg();
   const box = $('#gwPicked');
   if (!box) return;
   const picked = state.students.filter(s => gw.done[s.id]);
@@ -5542,6 +5543,7 @@ function shRender() {
   const item = sh.deck[sh.idx];
   if (!item) { shFinish(); return; }
   sh.revealed = false;
+  ggFlow('shadow', 1);
   const stage = $('#gshStage');
   stage.classList.remove('reveal');
   $('#gshSil').textContent = item[0];
