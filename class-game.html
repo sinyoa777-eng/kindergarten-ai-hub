@@ -407,6 +407,12 @@
   .gg-stop-sub{font-size:13px; color:var(--muted); text-align:center}
   .gg-caught{font-family:var(--font-title); font-size:16px; padding:6px 16px; border-radius:999px; background:#fff; color:var(--ink-soft); box-shadow:var(--shadow)}
   .gg-caught b{font-size:20px; color:var(--coral-deep)}
+  .gg-penguin::after{position:absolute; right:-2%; bottom:8%; font-family:var(--font-title); font-size:clamp(11px,1.5vw,13.5px);
+    background:#fff; color:var(--ink-soft); padding:4px 11px; border-radius:999px; box-shadow:var(--shadow); white-space:nowrap; transition:.2s}
+  .gg-stop[data-light="green"] .gg-penguin::after{content:"🎶 노래 중"}
+  .gg-stop[data-light="warn"] .gg-penguin::after{content:"🟡 돌아볼 거예요"}
+  .gg-stop[data-light="stop"] .gg-penguin::after{content:"👀 멈춰!"}
+  .gg-stop[data-light="idle"] .gg-penguin::after{content:""; display:none}
   .gg-verbal{position:absolute; top:-6px; left:50%; transform:translate(-50%,-100%); white-space:nowrap;
     font-family:var(--font-title); font-size:clamp(20px,3.4vw,30px); color:#fff; background:var(--coral); padding:6px 18px;
     border-radius:999px; box-shadow:0 8px 18px rgba(217,111,76,.35); opacity:0; transition:.2s; pointer-events:none}
@@ -426,9 +432,9 @@
   .gg-mcard .num{position:absolute; top:7%; left:50%; transform:translateX(-50%); font-family:var(--font-title);
     font-size:clamp(17px,3vw,28px); color:#B58A5E; line-height:1; transition:.2s}
   .gg-mcard .face{opacity:0; transform:scale(.55); transition:transform .22s, opacity .16s; display:grid; place-items:center; line-height:1}
-  .gg-mcard .face .emo{font-size:clamp(30px,5.6vw,54px)}
-  .gg-mcard .face .ch3d{width:clamp(42px,7.4vw,80px); height:clamp(42px,7.4vw,80px); object-fit:contain}
-  .gg-mcard .face .ch-fb{width:clamp(42px,7.4vw,80px); height:clamp(42px,7.4vw,80px)}
+  .gg-mcard .face .emo{font-size:clamp(34px,6.4vw,82px)}
+  .gg-mcard .face .ch3d{width:clamp(52px,8.4vw,116px); height:clamp(52px,8.4vw,116px); object-fit:contain}
+  .gg-mcard .face .ch-fb{width:clamp(52px,8.4vw,116px); height:clamp(52px,8.4vw,116px)}
   .gg-mcard .face .ch-emo{font-size:clamp(30px,5.6vw,52px)}
   .gg-mcard.flipped{background:linear-gradient(160deg,#fff,#FFFDF6); border-color:var(--peach-2)}
   .gg-mcard.flipped .num{opacity:.3; font-size:clamp(12px,2vw,16px); top:5%}
@@ -446,6 +452,9 @@
     background:linear-gradient(170deg,#FFFDF5,#FFF1DC); box-shadow:var(--shadow-lg); border:4px solid #FFE3C6}
   .gg-win-kicker{font-family:var(--font-title); font-size:18px; color:var(--coral-deep); letter-spacing:1px}
   .gg-win-char{width:132px; height:132px; margin:4px auto 0}
+  .gg-win-char .evo-box{width:100%; height:100%}
+  .gg-win-char img,.gg-win-char .ch3d{width:100%; height:100%; object-fit:contain}
+  .gg-win-char .ch-fb{width:100%; height:100%}
   .gg-win-char .ch-emo{font-size:86px}
   .gg-win-name{font-family:var(--font-title); font-size:clamp(36px,9vw,54px); line-height:1.1; margin-top:2px; color:var(--ink)}
   .gg-win-sub{font-size:13.5px; color:var(--muted); margin-top:4px}
@@ -479,8 +488,8 @@
     transition:filter .25s, opacity .25s; user-select:none}
   .gg-shadow-stage.reveal .gg-silhouette{filter:none; opacity:1; animation:ggPop .35s}
   .gg-shadow-name{font-family:var(--font-title); font-size:clamp(30px,6vw,52px); line-height:1.15; color:var(--ink);
-    opacity:0; transform:translateY(6px); transition:.25s}
-  .gg-shadow-stage.reveal .gg-shadow-name{opacity:1; transform:none}
+    opacity:0; visibility:hidden; transform:translateY(6px); transition:.25s}
+  .gg-shadow-stage.reveal .gg-shadow-name{opacity:1; visibility:visible; transform:none}
   .gg-hints{display:flex; flex-direction:column; gap:7px; width:100%; max-width:640px}
   .gg-hint{display:none; align-items:flex-start; gap:9px; padding:11px 16px; border-radius:16px; background:#fff;
     border:2px solid var(--line); font-size:15px; color:var(--ink-soft); box-shadow:0 4px 12px rgba(160,140,200,.12)}
@@ -505,9 +514,9 @@
 
   /* 🎲 미션 주사위 */
   .gg-dice-row{display:flex; gap:18px; flex-wrap:wrap; align-items:center; justify-content:center}
-  .gg-die{width:clamp(110px,18vw,168px); aspect-ratio:1/1; background:linear-gradient(150deg,#fff,#FFF7EC);
+  .gg-die{width:clamp(112px,18vw,168px); height:clamp(112px,18vw,168px); background:linear-gradient(150deg,#fff,#FFF7EC);
     border:4px solid #F0DCC4; border-radius:26px; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr);
-    padding:12%; gap:6%; box-shadow:0 14px 30px rgba(200,163,128,.26), inset 0 -4px 0 rgba(200,163,128,.14)}
+    padding:clamp(10px,1.6vw,16px); gap:clamp(6px,1vw,9px); box-shadow:0 14px 30px rgba(200,163,128,.26), inset 0 -4px 0 rgba(200,163,128,.14)}
   .gg-die i{border-radius:50%; background:transparent; box-shadow:none}
   .gg-die i.on{background:radial-gradient(circle at 35% 30%,#6B6055,#4A4038); box-shadow:inset 0 -1px 2px rgba(0,0,0,.25)}
   .gg-die.roll{animation:ggDiceRoll .16s linear infinite}
@@ -4381,9 +4390,9 @@ function gwDraw() {
   /* 위쪽 바늘 */
   const R = 336;
   ctx.beginPath();
-  ctx.moveTo(S / 2, -R + 34);
-  ctx.lineTo(S / 2 - 21, -R - 16);
-  ctx.lineTo(S / 2 + 21, -R - 16);
+  ctx.moveTo(S / 2, S / 2 - R + 30);
+  ctx.lineTo(S / 2 - 21, S / 2 - R - 18);
+  ctx.lineTo(S / 2 + 21, S / 2 - R - 18);
   ctx.closePath();
   ctx.fillStyle = '#EC8663'; ctx.fill();
   ctx.lineWidth = 4; ctx.strokeStyle = '#FFFDF8'; ctx.stroke();
@@ -4722,7 +4731,8 @@ function rcBuildTrack() {
       '<div class="gg-lane-top"><span>' + def.emoji + ' ' + def.name + '</span>' +
       '<span class="names">' + (kids.length ? kids.map(k => esc(k.name)).join(' · ') : '대표 캐릭터') + '</span>' +
       '<span class="steps"><b data-steps="' + t + '">0</b> / ' + rc.goal + '</span></div>' +
-      '<div class="gg-lane-run"><span class="gg-runner" data-run="' + t + '">' + runner + '</span></div></div>';
+      '<div class="gg-lane-run" style="background-size:calc(100% / ' + rc.goal + ') 100%">' +
+      '<span class="gg-runner" data-run="' + t + '">' + runner + '</span></div></div>';
   }
   wrap.innerHTML = html;
   rcCheerButtons();
