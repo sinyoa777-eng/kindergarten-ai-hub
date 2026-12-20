@@ -147,7 +147,7 @@
 
     /* Cover view */
     .hero-book { background: var(--page); border-radius: 26px; box-shadow: var(--shadow-book); padding: 16px 16px 20px; }
-    .hero-art svg { display: block; width: 100%; height: auto; border-radius: 18px; }
+    .hero-art svg, .hero-art img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 10px 24px rgba(38, 24, 10, 0.14); }
     .hero-copy { padding: 18px 4px 2px; }
     .hero-title { font-family: var(--font-display); font-weight: 400; font-size: 27px; line-height: 1.3; margin: 0 0 10px; text-wrap: balance; }
     .hero-title em { font-style: normal; color: var(--key); }
@@ -2302,7 +2302,7 @@
   function init() {
     loadSavedState();
     const heroArt = document.getElementById('heroArt');
-    if (heroArt) heroArt.innerHTML = heroArtSVG();
+    if (heroArt) heroArt.innerHTML = '<img src="hero-cover.png" alt="3D 팝업 동화책 일러스트" />';
     renderPresetRow();
     updateCoverHome();
     renderStep();
