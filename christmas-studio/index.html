@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>크리스마스 영화 스튜디오</title>
+  <meta name="description" content="두 사람의 이야기로 7단계 크리스마스 영화를 만들어 보는 무료 스튜디오. 4가지 화풍, 5컷 상세 스토리보드, 손편지와 엔딩곡 가사 초안까지." />
+  <meta property="og:title" content="크리스마스 영화 스튜디오" />
+  <meta property="og:description" content="우리 둘이 주인공인 크리스마스 영화 — 7단계 스토리보드와 맞춤 엔딩곡 가사를 무료로 완성해 보세요." />
+  <meta property="og:type" content="website" />
+  <style>
+    /*
+      Three things this page could be:
+      1. A candlelit winter cinema theater (deep midnight pine #111619, velvet crimson #C93B38, champagne gold #E6C27A, warm snowlight #F5EFE6)
+      2. A vintage red tin Christmas cookie box with gold embossing
+      3. A snowy wooden chalet window looking out at a lit Christmas tree
+
+      Chosen: #1 Candlelit winter cinema theater — fitting a personalized Christmas movie studio where two people's story becomes a film.
+      Ground: #111619 (midnight theater), elevated film-frame surfaces #192025, crisp warm cream text #F5EFE6, muted silver #B8C0C6, champagne gold #E6C27A, and velvet crimson #C93B38.
+    */
+
+    :root {
+      --bg: #111619;
+      --surface: #192025;
+      --surface-2: #212A31;
+      --border: rgba(230, 194, 122, 0.22);
+      --border-strong: rgba(230, 194, 122, 0.55);
+      --text: #F5EFE6;
+      --text-muted: #B8C0C6;
+      --gold: #E6C27A;
+      --gold-dim: rgba(230, 194, 122, 0.14);
+      --crimson: #C93B38;
+      --crimson-hover: #DC4946;
+      --pine: #2C5E4F;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --font-display: 'Hahmlet', serif;
+      --font-body: 'Pretendard', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      padding-bottom: calc(120px + env(safe-area-inset-bottom));
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(201, 59, 56, 0.14), transparent 36%),
+        radial-gradient(circle at 84% 14%, rgba(230, 194, 122, 0.11), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(44, 94, 79, 0.16), transparent 45%);
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--crimson), #7F1E1C);
+      border: 1px solid rgba(230, 194, 122, 0.45);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(201, 59, 56, 0.3);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-switch {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      min-height: 38px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .mode-btn.active {
+      background: var(--gold);
+      color: #111619;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+    .view.active {
+      display: block;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(160deg, #1D252C 0%, #14191D 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        padding: 8px 6px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(230, 194, 122, 0.35);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 1.32;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 20px;
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.12s, background 0.18s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-hover);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: rgba(25, 32, 37, 0.9);
+      color: var(--gold);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 16px;
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    /* Mini Poster Preview in Hero */
+    .poster-frame {
+      background: linear-gradient(170deg, #27171A 0%, #151C22 55%, #0F1418 100%);
+      border: 1px solid rgba(230, 194, 122, 0.45);
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .poster-frame::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(230, 194, 122, 0.18);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    .poster-tag {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .poster-art {
+      width: 100%;
+      height: 150px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 35%, rgba(230, 194, 122, 0.22), rgba(20, 26, 31, 0.95));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .poster-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+
+    .poster-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Feature comparison / Highlights */
+    .section-head {
+      margin: 24px 0 12px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      margin: 0 0 4px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .card-grid.two {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card-grid.four {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: var(--gold);
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Preset strip */
+    .preset-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      min-width: 0;
+    }
+
+    .preset-chip {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 44px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      max-width: 240px;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--border-strong);
+    }
+
+    .preset-chip strong {
+      display: block;
+      font-size: 14px;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .preset-chip span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Builder Stepper */
+    .stepper-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .stepper-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stepper-top .step-label {
+      color: var(--gold);
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .step-dots {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .step-dot {
+      flex: 1;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .step-dot.current {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .step-dot.done {
+      color: var(--text);
+      background: rgba(44, 94, 79, 0.45);
+    }
+
+    /* Step Panel */
+    .step-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+    }
+
+    .step-panel h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      margin: 0 0 6px;
+    }
+
+    .step-desc {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      padding: 12px 14px;
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Choice pills & cards */
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .pill-grid.three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .pill-grid.four {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .choice-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px;
+      min-height: 48px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .choice-btn small {
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      color: var(--gold);
+    }
+
+    .choice-btn.selected small {
+      color: var(--text);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .photo-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .photo-box {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 12px;
+      text-align: center;
+      background: var(--surface-2);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 110px;
+    }
+
+    .photo-box input {
+      display: none;
+    }
+
+    .photo-preview-img {
+      max-width: 100%;
+      max-height: 150px;
+      border-radius: 10px;
+      margin-top: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .photo-clear-btn {
+      margin-top: 6px;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(17, 22, 25, 0.7);
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .cast-thumbs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cast-thumb-item {
+      width: 56px;
+      text-align: center;
+    }
+
+    .cast-thumb-item img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+    }
+
+    .cast-thumb-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Toggle row */
+    .toggle-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      min-height: 58px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .toggle-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .toggle-info strong {
+      display: block;
+      font-size: 14.5px;
+    }
+
+    .toggle-info span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .toggle-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 700;
+      color: #111619;
+    }
+
+    .toggle-card.selected .toggle-check {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Navigation footer */
+    .step-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Preview / Result Studio */
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 760px) {
+      .result-grid {
+        grid-template-columns: 320px 1fr;
+        align-items: start;
+      }
+    }
+
+    .final-poster {
+      background: linear-gradient(175deg, #2D181B 0%, #151D24 58%, #0E1317 100%);
+      border: 1.5px solid rgba(230, 194, 122, 0.55);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .final-poster-img {
+      width: 100%;
+      height: 210px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .final-poster-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .storyboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scene-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .scene-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .scene-card p {
+      margin: 4px 0;
+      font-size: 13.5px;
+    }
+
+    .lyrics-box {
+      background: rgba(17, 22, 25, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      white-space: pre-line;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .notice-banner {
+      background: rgba(44, 94, 79, 0.25);
+      border: 1px solid rgba(230, 194, 122, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-top: 14px;
+    }
+    /* Export actions & toast (public web build) */
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .export-actions > .btn-primary,
+    .export-actions > .btn-secondary {
+      flex: 1 1 190px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      background: rgba(17, 22, 25, 0.96);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2Z" fill="#E6C27A"/>
+          </svg>
+        </div>
+        <div class="brand-title">크리스마스 영화 스튜디오</div>
+      </div>
+      <nav class="mode-switch" aria-label="화면 전환">
+        <button class="mode-btn active" id="tabShowcase" onclick="switchView('showcase')">스튜디오 소개</button>
+        <button class="mode-btn" id="tabBuilder" onclick="switchView('builder')">영화 만들기</button>
+      </nav>
+    </header>
+
+    <!-- VIEW 1: SHOWCASE -->
+    <section id="viewShowcase" class="view active">
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge">🎬 7단계 정교한 스토리보드 + 맞춤 엔딩곡</div>
+            <h1>우리 둘이 주인공인<br><em>크리스마스 영화.</em></h1>
+            <p>사진 한 장과 두 사람의 추억만 넣으면, 4가지 화풍·컷별 카메라 연출·성우 나레이션·이름이 들어간 엔딩곡 가사까지 무료 시사회로 먼저 완성해요.</p>
+            <div class="cta-row">
+              <button class="btn-primary" onclick="startFresh()">지금 영화 만들기 →</button>
+              <button class="btn-secondary" onclick="switchView('builder')">이어서 작업하기</button>
+            </div>
+          </div>
+          <div class="poster-frame">
+            <div class="poster-tag">2026 CHRISTMAS SPECIAL</div>
+            <div class="poster-art" style="padding:0;overflow:hidden;">
+              <img src="hero-poster.png" alt="3D 크리스마스 영화 포스터" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px;" />
+            </div>
+            <p class="poster-title" id="heroPosterTitle">눈 내리는 밤, 우리의 첫 번째 기적</p>
+            <p class="poster-sub" id="heroPosterSub">3D 애니메이션 · 60초 시네마 · 엔딩곡 포함</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>빠르게 예시로 채워보기</h2>
+        <p>누르면 실제 입력 예시가 채워지고 바로 7단계 스튜디오로 들어가요.</p>
+      </div>
+      <div class="preset-strip">
+        <button class="preset-chip" onclick="loadPreset('couple')">
+          <strong>연애 2년 · 눈밭의 약속</strong>
+          <span>스키장에서 같이 넘어졌던 추억</span>
+        </button>
+        <button class="preset-chip" onclick="loadPreset('newlywed')">
+          <strong>신혼 1년 · 책상 위 붕어빵</strong>
+          <span>야근하던 밤 몰래 두고 간 따뜻함</span>
+        </button>
+        <button class="preset-chip" onclick="loadPreset('family')">
+          <strong>엄마와 딸 · 첫 해외여행</strong>
+          <span>따뜻한 손편지 낭독이 중심인 영화</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2>기존 사이트보다 더 정교해진 점</h2>
+        <p>단순 설문이 아니라 실제 AI 영상·음성·자막 파이프라인에 맞춘 연출 설계</p>
+      </div>
+      <div class="card-grid four">
+        <div class="info-card">
+          <h3>4가지 화풍 선택</h3>
+          <p>3D 애니메이션, 감성 웹툰, 수채화 동화, 시네마틱 실사 중 분위기에 맞게 고를 수 있어요.</p>
+        </div>
+        <div class="info-card">
+          <h3>5컷 상세 콘티</h3>
+          <p>장면별 화면 구도, 조명, 나레이션 대사, 자막 타이밍까지 자동으로 구조화해요.</p>
+        </div>
+        <div class="info-card">
+          <h3>목소리·BGM 믹싱</h3>
+          <p>성우 톤과 캐롤·피아노 BGM 무드를 고르면 실제 제작 파이프라인에 그대로 연결돼요.</p>
+        </div>
+        <div class="info-card">
+          <h3>제작용 대본 내보내기</h3>
+          <p>미리보기가 마음에 들면 대본·스토리보드를 복사해 영상 제작에 바로 쓰거나, 요약 파일로 저장하고 메일로 제작을 요청할 수 있어요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 7-STEP BUILDER -->
+    <section id="viewBuilder" class="view">
+      <div class="stepper-header">
+        <div class="stepper-top">
+          <span class="step-label" id="stepLabelText">단계 1 / 7 · 관계 설정</span>
+          <span id="stepPercentText">14% 완료</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 14%;"></div>
+        </div>
+        <div class="step-dots" id="stepDots"></div>
+      </div>
+
+      <div id="stepContent" class="step-panel"></div>
+      <div id="step7Footer" class="step-panel" style="display:none; margin-top:12px; padding:16px 18px;">
+        <div class="export-actions">
+          <button type="button" class="btn-primary" id="btnCopyScript" onclick="copyScript()">📋 대본·스토리보드 복사</button>
+          <button type="button" class="btn-secondary" id="btnDownloadSummary" onclick="downloadSummary()">📄 요약 파일 저장</button>
+          <a class="btn-secondary" id="btnMailRequest" href="mailto:" onclick="updateMailLink();">📩 메일로 제작 요청하기</a>
+        </div>
+        <div class="step-nav" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+          <button type="button" class="btn-secondary" onclick="goStep(6)">← 구성 수정</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_PREFIX = 'xmas_studio_v1_';
+    const STEPS = [
+      { id: 1, name: '관계' },
+      { id: 2, name: '주인공·화풍' },
+      { id: 3, name: '추억·장면' },
+      { id: 4, name: '음성·BGM' },
+      { id: 5, name: '편지·엔딩곡' },
+      { id: 6, name: '구성·선물' },
+      { id: 7, name: '무료 시사회' }
+    ];
+
+    const DEFAULT_STATE = {
+      step: 1,
+      relation: '남자친구',
+      relationCustom: '',
+      withPetOrFamily: '',
+      senderName: '',
+      receiverName: '',
+      togetherPeriod: '',
+      artStyle: '3D 애니메이션',
+      photoDataUrl: '',
+      photoSender: '',
+      photoReceiver: '',
+      photoTogether: '',
+      photoNote: '',
+      movieTitle: '',
+      meetChannel: '지인·친구 소개',
+      meetStory: '',
+      storyBeats: '첫 만남 카페,반려견·일상,선물·손편지,눈 오는 창가',
+      keyMemory: '',
+      sceneMood: '눈 내리는 따뜻한 카페',
+      voiceTone: '따뜻한 여성 성우 (차분·감성)',
+      bgmMood: '오르골 & 캐롤 피아노',
+      duration: '60초 (쇼츠·릴스 최적화)',
+      cutPacing: '빠르게 톡톡 (4~5초 컷 전환)',
+      letterText: '',
+      songKeyword: '',
+      extraSong: true,
+      extraBook: true,
+      extraLetter: true,
+      extra4k: false,
+      deliveryEmail: ''
+    };
+
+    let state = { ...DEFAULT_STATE };
+
+    function loadSavedState() {
+      Object.keys(DEFAULT_STATE).forEach((k) => {
+        try {
+          const val = localStorage.getItem(STORAGE_PREFIX + k);
+          if (val !== null) {
+            if (typeof DEFAULT_STATE[k] === 'boolean') {
+              state[k] = val === 'true';
+            } else if (typeof DEFAULT_STATE[k] === 'number') {
+              const n = parseInt(val, 10);
+              if (!isNaN(n)) state[k] = n;
+            } else {
+              state[k] = val;
+            }
+          }
+        } catch (e) {}
+      });
+    }
+
+    function saveField(key, value) {
+      state[key] = value;
+      try {
+        localStorage.setItem(STORAGE_PREFIX + key, String(value));
+      } catch (e) {}
+    }
+
+    function switchView(name) {
+      document.getElementById('viewShowcase').classList.toggle('active', name === 'showcase');
+      document.getElementById('viewBuilder').classList.toggle('active', name === 'builder');
+      document.getElementById('tabShowcase').classList.toggle('active', name === 'showcase');
+      document.getElementById('tabBuilder').classList.toggle('active', name === 'builder');
+      if (name === 'builder') {
+        renderStep();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startFresh() {
+      saveField('step', 1);
+      switchView('builder');
+    }
+
+    function loadPreset(type) {
+      const presets = {
+        couple: {
+          relation: '남자친구',
+          senderName: '요아',
+          receiverName: '도윤',
+          togetherPeriod: '연애 2년',
+          artStyle: '3D 애니메이션',
+          movieTitle: '넘어져도 손잡고, 우리의 크리스마스',
+          meetStory: '2년 전 겨울 스키장 초급 코스에서 동시에 넘어지며 처음 말을 텄다.',
+          keyMemory: '매년 추운 날이면 핫팩 두 개를 내 주머니에 먼저 넣어 주던 기억.',
+          sceneMood: '눈 내리는 일본 온천 거리',
+          voiceTone: '따뜻한 여성 성우 (차분·감성)',
+          bgmMood: '오르골 & 캐롤 피아노',
+          duration: '60초 (쇼츠·릴스 최적화)',
+          letterText: '올해도 내 옆에서 가장 따뜻하게 웃어줘서 고마워. 다가올 새해도 같이 걷자.',
+          songKeyword: '첫눈, 핫팩, 스키장, 영원히',
+          step: 7
+        },
+        newlywed: {
+          relation: '남편',
+          senderName: '다은',
+          receiverName: '준혁',
+          togetherPeriod: '신혼 1년',
+          artStyle: '수채화 동화',
+          movieTitle: '책상 위 작은 붕어빵 하나',
+          meetStory: '같은 회사 옆 팀에서 야근하다가 자판기 커피를 나눠 마시며 가까워졌다.',
+          keyMemory: '밤 11시 지친 내 책상 위에 조용히 올려두고 간 따뜻한 슈크림 붕어빵.',
+          sceneMood: '트리 불빛이 켜진 아늑한 거실',
+          voiceTone: '다정한 남성 성우 (담백·로맨틱)',
+          bgmMood: '재즈 캐롤 & 어쿠스틱 기타',
+          duration: '90초 (영화 같은 여운)',
+          letterText: '평범한 하루도 당신 덕분에 늘 선물 같아. 이번 크리스마스도 사랑해.',
+          songKeyword: '붕어빵, 퇴근길, 불빛, 우리 집',
+          step: 7
+        },
+        family: {
+          relation: '엄마',
+          senderName: '서연',
+          receiverName: '엄마',
+          togetherPeriod: '평생의 단짝',
+          artStyle: '감성 웹툰',
+          movieTitle: '엄마와 함께 걷는 첫 겨울',
+          meetStory: '어릴 적부터 늘 내 편이 되어 주신 엄마와 올해 처음으로 둘만의 겨울 여행을 떠난다.',
+          keyMemory: '비 오는 날 우산 한쪽을 내 어깨 위로 끝까지 기울여 주셨던 모습.',
+          sceneMood: '눈 내리는 따뜻한 카페',
+          voiceTone: '따뜻한 여성 성우 (차분·감성)',
+          bgmMood: '웅장한 크리스마스 오케스트라',
+          duration: '90초 (영화 같은 여운)',
+          letterText: '엄마, 표현은 서툴지만 늘 존경하고 사랑해요. 건강하게 오래오래 함께해요.',
+          songKeyword: '우산, 겨울 여행, 고마움, 사랑',
+          step: 7
+        }
+      };
+      const p = presets[type];
+      if (!p) return;
+      Object.keys(p).forEach((k) => saveField(k, p[k]));
+      switchView('builder');
+    }
+
+    function goStep(n) {
+      const target = Math.max(1, Math.min(7, n));
+      saveField('step', target);
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStepDots() {
+      const dots = document.getElementById('stepDots');
+      dots.innerHTML = STEPS.map((s) => {
+        const cls = s.id === state.step ? 'current' : (s.id < state.step ? 'done' : '');
+        return `<button class="step-dot ${cls}" onclick="goStep(${s.id})" title="${s.name}">${s.id}</button>`;
+      }).join('');
+      const pct = Math.round((state.step / 7) * 100);
+      document.getElementById('stepLabelText').textContent = `단계 ${state.step} / 7 · ${STEPS[state.step - 1].name}`;
+      document.getElementById('stepPercentText').textContent = `${pct}% 완료`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderStep() {
+      renderStepDots();
+      const box = document.getElementById('stepContent');
+      const s = state.step;
+      const step7Footer = document.getElementById('step7Footer');
+      if (step7Footer) {
+        step7Footer.style.display = (s === 7) ? 'block' : 'none';
+      }
+
+      if (s === 1) {
+        const rels = ['여자친구', '남자친구', '아내', '남편', '썸 상대', '엄마', '아빠', '소중한 친구'];
+        box.innerHTML = `
+          <h2>누구에게 주는 선물인가요?</h2>
+          <p class="step-desc">영화 속 두 사람의 관계와 분위기를 결정하는 첫 번째 단계예요.</p>
+          <div class="field-group">
+            <span class="field-label">관계 선택</span>
+            <div class="pill-grid four">
+              ${rels.map(r => `
+                <button class="choice-btn ${state.relation === r ? 'selected' : ''}" onclick="saveField('relation','${r}'); saveField('relationCustom',''); renderStep();">
+                  <span>${r}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="relCustom">기타 관계 직접 쓰기 (선택)</label>
+            <input id="relCustom" type="text" placeholder="예: 언니, 할머니, 직장 동료" value="${esc(state.relationCustom)}" oninput="saveField('relationCustom', this.value)" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="petFamily">함께 등장할 가족·반려동물 (선택)</label>
+            <input id="petFamily" type="text" placeholder="예: 말티즈 몽이, 아기 하준이" value="${esc(state.withPetOrFamily)}" oninput="saveField('withPetOrFamily', this.value)" />
+          </div>
+          <div class="step-nav">
+            <button class="btn-secondary" onclick="switchView('showcase')">소개로</button>
+            <button class="btn-primary" onclick="goStep(2)">다음 단계 →</button>
+          </div>
+        `;
+      } else if (s === 2) {
+        const styles = [
+          { name: '3D 애니메이션', desc: '픽사풍 따뜻한 입체감과 눈빛' },
+          { name: '감성 웹툰', desc: '선명한 색감과 로맨틱한 선화' },
+          { name: '수채화 동화', desc: '포근한 겨울 그림책 같은 질감' },
+          { name: '시네마틱 실사', desc: '영화 필름 같은 사실적 인물 모션' }
+        ];
+        box.innerHTML = `
+          <h2>두 사람의 이름과 화풍을 골라주세요</h2>
+          <p class="step-desc">사진을 올리면 포스터와 캐릭터 기준 이미지로 바로 반영돼요. (사진 없이도 제작 가능)</p>
+          <div class="card-grid two">
+            <div class="field-group">
+              <label class="field-label" for="senderName">보내는 분 이름 (나)</label>
+              <input id="senderName" type="text" placeholder="예: 요아" value="${esc(state.senderName)}" oninput="saveField('senderName', this.value)" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="receiverName">받는 분 이름 (주인공)</label>
+              <input id="receiverName" type="text" placeholder="예: 도윤" value="${esc(state.receiverName)}" oninput="saveField('receiverName', this.value)" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="togetherPeriod">함께한 시간</label>
+            <input id="togetherPeriod" type="text" placeholder="예: 연애 2년, 결혼 5년, 썸 3개월" value="${esc(state.togetherPeriod)}" oninput="saveField('togetherPeriod', this.value)" />
+          </div>
+          <div class="field-group">
+            <span class="field-label">영상 화풍 (4가지)</span>
+            <div class="pill-grid">
+              ${styles.map(st => `
+                <button class="choice-btn ${state.artStyle === st.name ? 'selected' : ''}" onclick="saveField('artStyle','${st.name}'); renderStep();">
+                  <span>${st.name}</span>
+                  <small>${st.desc}</small>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">인물별 사진 첨부 (선택 · 얼굴/분위기 반영)</span>
+            <div class="photo-grid">
+              <div>
+                <label class="photo-box">
+                  <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'photoSender')" />
+                  <div>📸 보내는 분 (${esc(state.senderName.trim() || '나')})</div>
+                  ${state.photoSender ? `<img class="photo-preview-img" src="${state.photoSender}" alt="보내는 분 사진" />` : '<small style="color:var(--text-muted);margin-top:4px;">눌러서 선택</small>'}
+                </label>
+                ${state.photoSender ? `<div style="text-align:center;"><button class="photo-clear-btn" onclick="clearPhoto('photoSender')">사진 지우기</button></div>` : ''}
+              </div>
+              <div>
+                <label class="photo-box">
+                  <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'photoReceiver')" />
+                  <div>📸 받는 분 (${esc(state.receiverName.trim() || '주인공')})</div>
+                  ${state.photoReceiver ? `<img class="photo-preview-img" src="${state.photoReceiver}" alt="받는 분 사진" />` : '<small style="color:var(--text-muted);margin-top:4px;">눌러서 선택</small>'}
+                </label>
+                ${state.photoReceiver ? `<div style="text-align:center;"><button class="photo-clear-btn" onclick="clearPhoto('photoReceiver')">사진 지우기</button></div>` : ''}
+              </div>
+              <div>
+                <label class="photo-box">
+                  <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'photoTogether')" />
+                  <div>📸 함께 / 반려동물</div>
+                  ${(state.photoTogether || state.photoDataUrl) ? `<img class="photo-preview-img" src="${state.photoTogether || state.photoDataUrl}" alt="함께 찍은 사진" />` : '<small style="color:var(--text-muted);margin-top:4px;">눌러서 선택</small>'}
+                </label>
+                ${(state.photoTogether || state.photoDataUrl) ? `<div style="text-align:center;"><button class="photo-clear-btn" onclick="clearPhoto('photoTogether')">사진 지우기</button></div>` : ''}
+              </div>
+            </div>
+            ${(state.photoSender || state.photoReceiver || state.photoTogether || state.photoDataUrl) ? `
+              <div style="margin-top:14px; padding:12px 14px; border-radius:12px; background:rgba(230,194,122,0.08); border:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <div style="font-size:13px; color:var(--text);">
+                  <strong style="color:var(--gold);">🎨 AI 인물 참고 사진 준비 완료</strong><br>
+                  <span style="color:var(--text-muted); font-size:12px;">선택한 화풍(${esc(state.artStyle)})으로 캐릭터 제작 시 그대로 참고됩니다.</span>
+                </div>
+                <button type="button" class="btn-secondary" style="padding:8px 14px; font-size:12.5px;" onclick="exportCharacterSheet()">🖼️ 인물 참고 시트 출력</button>
+              </div>
+            ` : ''}
+          </div>
+          <div class="step-nav">
+            <button class="btn-secondary" onclick="goStep(1)">← 이전</button>
+            <button class="btn-primary" onclick="goStep(3)">다음 단계 →</button>
+          </div>
+        `;
+      } else if (s === 3) {
+        const moods = ['눈 내리는 따뜻한 카페', '트리 불빛이 켜진 아늑한 거실', '서울 야경이 보이는 남산', '눈 내리는 일본 온천 거리'];
+        const meetChannels = ['지인·친구 소개', '직장·학교', '우연한 첫 만남', '오랜 친구에서 연인으로', '동호회·모임', '소개팅·앱'];
+        const beatOptions = ['첫 만남 카페', '함께한 기념일', '반려견·일상', '선물·손편지', '눈 오는 창가', '여행 추억', '고마웠던 순간', '새해 약속'];
+        const selectedBeats = (state.storyBeats || '').split(',').map(x => x.trim()).filter(Boolean);
+        box.innerHTML = `
+          <h2>어떤 이야기가 영화가 될까요?</h2>
+          <p class="step-desc">선택지를 톡톡 누르기만 해도 스토리 흐름이 바로 잡혀요. 구체적인 한 줄을 더하면 감동이 배가 돼요.</p>
+          <div class="field-group">
+            <label class="field-label" for="movieTitle">영화 제목 (비워두면 자동 추천)</label>
+            <input id="movieTitle" type="text" placeholder="예: 눈 오는 밤, 우리만의 기적" value="${esc(state.movieTitle)}" oninput="saveField('movieTitle', this.value)" />
+          </div>
+          <div class="field-group">
+            <span class="field-label">어떻게 처음 만났나요? (선택지)</span>
+            <div class="pill-grid three">
+              ${meetChannels.map(mc => `
+                <button class="choice-btn ${state.meetChannel === mc ? 'selected' : ''}" onclick="saveField('meetChannel','${mc}'); renderStep();">
+                  <span>${mc}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="meetStory">첫 만남·관계 디테일 (선택)</label>
+            <textarea id="meetStory" placeholder="예: 요아의 직장동료이자 한얼이의 친구인 지우의 소개로 만나게 되었어요.">${esc(state.meetStory)}</textarea>
+          </div>
+          <div class="field-group">
+            <span class="field-label">영화에 꼭 담고 싶은 장면 (여러 개 선택 가능)</span>
+            <div class="pill-grid four">
+              ${beatOptions.map(bt => `
+                <button class="choice-btn ${selectedBeats.includes(bt) ? 'selected' : ''}" onclick="toggleStoryBeat('${bt}')">
+                  <span>${bt}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="keyMemory">꼭 넣고 싶은 추억·웃긴 에피소드 (선택)</label>
+            <textarea id="keyMemory" placeholder="예: 야근하던 밤 말없이 책상 위에 두고 간 따뜻한 붕어빵 하나.">${esc(state.keyMemory)}</textarea>
+          </div>
+          <div class="field-group">
+            <span class="field-label">대표 배경 공간</span>
+            <div class="pill-grid">
+              ${moods.map(m => `
+                <button class="choice-btn ${state.sceneMood === m ? 'selected' : ''}" onclick="saveField('sceneMood','${m}'); renderStep();">
+                  <span>${m}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn-secondary" onclick="goStep(2)">← 이전</button>
+            <button class="btn-primary" onclick="goStep(4)">다음 단계 →</button>
+          </div>
+        `;
+      } else if (s === 4) {
+        const voices = ['따뜻한 여성 성우 (차분·감성)', '다정한 남성 성우 (담백·로맨틱)', '밝고 경쾌한 듀엣 나레이션'];
+        const bgms = ['오르골 & 캐롤 피아노', '재즈 캐롤 & 어쿠스틱 기타', '웅장한 크리스마스 오케스트라'];
+        const durs = ['60초 (쇼츠·릴스 최적화)', '90초 (영화 같은 여운)'];
+        const pacings = ['빠르게 톡톡 (4~5초 컷 전환)', '부드러운 영화 템포 (7~8초)'];
+        box.innerHTML = `
+          <h2>목소리와 음악 무드를 정해주세요</h2>
+          <p class="step-desc">장면 전환 속도와 자막 템포가 이 설정에 맞춰 자동으로 조율돼요.</p>
+          <div class="field-group">
+            <span class="field-label">장면 전환 속도</span>
+            <div class="pill-grid">
+              ${pacings.map(pc => `
+                <button class="choice-btn ${state.cutPacing === pc ? 'selected' : ''}" onclick="saveField('cutPacing','${pc}'); renderStep();">
+                  <span>${pc}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">나레이션 성우 톤</span>
+            <div class="pill-grid three">
+              ${voices.map(v => `
+                <button class="choice-btn ${state.voiceTone === v ? 'selected' : ''}" onclick="saveField('voiceTone','${v}'); renderStep();">
+                  <span>${v}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">배경음악 (BGM) 스타일</span>
+            <div class="pill-grid three">
+              ${bgms.map(b => `
+                <button class="choice-btn ${state.bgmMood === b ? 'selected' : ''}" onclick="saveField('bgmMood','${b}'); renderStep();">
+                  <span>${b}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">영상 길이</span>
+            <div class="pill-grid">
+              ${durs.map(d => `
+                <button class="choice-btn ${state.duration === d ? 'selected' : ''}" onclick="saveField('duration','${d}'); renderStep();">
+                  <span>${d}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn-secondary" onclick="goStep(3)">← 이전</button>
+            <button class="btn-primary" onclick="goStep(5)">다음 단계 →</button>
+          </div>
+        `;
+      } else if (s === 5) {
+        box.innerHTML = `
+          <h2>마지막에 전할 손편지와 엔딩곡</h2>
+          <p class="step-desc">영화 클라이맥스에서 읽어줄 진심과 두 사람의 이름이 들어갈 노래 키워드를 적어주세요.</p>
+          <div class="field-group">
+            <label class="field-label" for="letterText">영화 속에서 낭독할 편지</label>
+            <textarea id="letterText" placeholder="예: 평소엔 쑥스러워서 말 못 했지만, 올 한 해 내 곁을 지켜줘서 정말 고마워.">${esc(state.letterText)}</textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="songKeyword">엔딩곡 가사에 꼭 들어갈 단어</label>
+            <input id="songKeyword" type="text" placeholder="예: 첫눈, 아메리카노, 하카타, 영원히" value="${esc(state.songKeyword)}" oninput="saveField('songKeyword', this.value)" />
+            <span class="field-hint">입력한 단어와 두 사람 이름으로 실제 보컬 엔딩곡 가사 초안이 만들어져요.</span>
+          </div>
+          <div class="step-nav">
+            <button class="btn-secondary" onclick="goStep(4)">← 이전</button>
+            <button class="btn-primary" onclick="goStep(6)">다음 단계 →</button>
+          </div>
+        `;
+      } else if (s === 6) {
+        const extras = [
+          { key: 'extraSong', title: '커스텀 엔딩곡 (MP3)', desc: '두 사람 이름과 추억이 가사로 들어간 보컬 곡' },
+          { key: 'extraBook', title: '영화 장면 그림책 (PDF 선물)', desc: '주요 컷과 대사를 담은 인쇄용 동화책 파일' },
+          { key: 'extraLetter', title: '손편지 감성 낭독', desc: '엔딩 직전 잔잔한 피아노 위에 얹히는 편지' },
+          { key: 'extra4k', title: '고화질 세로·가로 동시 출력', desc: '카톡 공유용 세로본 + TV 감상용 가로본' }
+        ];
+        box.innerHTML = `
+          <h2>함께 받을 구성을 선택하세요</h2>
+          <p class="step-desc">선택한 구성에 맞춰 시사회 리포트와 제작 사양이 정리돼요.</p>
+          ${extras.map(ex => `
+            <div class="toggle-card ${state[ex.key] ? 'selected' : ''}" onclick="saveField('${ex.key}', ${!state[ex.key]}); renderStep();">
+              <div class="toggle-info">
+                <strong>${ex.title}</strong>
+                <span>${ex.desc}</span>
+              </div>
+              <div class="toggle-check">${state[ex.key] ? '✓' : ''}</div>
+            </div>
+          `).join('')}
+          <div class="field-group" style="margin-top: 18px;">
+            <label class="field-label" for="deliveryEmail">완성본 받을 이메일 주소</label>
+            <input id="deliveryEmail" type="email" placeholder="예: example@naver.com" value="${esc(state.deliveryEmail)}" oninput="saveField('deliveryEmail', this.value)" />
+            <span class="field-hint">완성된 MP4 링크, 그림책 PDF, 엔딩곡 MP3를 이 주소로도 함께 보내드려요.</span>
+          </div>
+          <div class="step-nav">
+            <button class="btn-secondary" onclick="goStep(5)">← 이전</button>
+            <button class="btn-primary" onclick="goStep(7)">무료 시사회 보기 ✨</button>
+          </div>
+        `;
+      } else if (s === 7) {
+        const p1 = state.senderName.trim() || '나';
+        const p2 = state.receiverName.trim() || '소중한 그 사람';
+        const rel = state.relationCustom.trim() || state.relation;
+        const title = state.movieTitle.trim() || `${p1} ♥ ${p2}, 우리만의 크리스마스`;
+        const meet = state.meetStory.trim() || '추운 겨울날 우연히 마주친 첫 순간부터 시작된 두 사람의 이야기';
+        const mem = state.keyMemory.trim() || '바쁜 일상 속에서도 서로를 먼저 챙기던 작지만 확실한 따뜻함';
+        const letter = state.letterText.trim() || `${p2}, 올 한 해도 내 곁에 있어줘서 정말 고마워. 다가올 새해도 함께 걸어가자.`;
+        const kws = (state.songKeyword.trim() || '첫눈, 크리스마스, 약속').split(',').map(x => x.trim()).filter(Boolean);
+
+        const scenes = [
+          { time: '00:00 ~ 00:12', label: 'SCENE 1 · 오프닝', cam: `${state.sceneMood} · 슬로우 줌인`, text: `${p1}와 ${p2}의 첫 만남. "${meet}"` },
+          { time: '00:12 ~ 00:26', label: 'SCENE 2 · 추억의 한 컷', cam: `${state.artStyle} 톤 · 따뜻한 역광`, text: `가장 잊지 못할 순간 — ${mem}` },
+          { time: '00:26 ~ 00:40', label: 'SCENE 3 · 함께하는 오늘', cam: `눈발이 흩날리는 투샷 클로즈업`, text: `${state.togetherPeriod || rel}의 시간 속에서 단단해진 두 사람${state.withPetOrFamily ? `과 ${state.withPetOrFamily}` : ''}.` },
+          { time: '00:40 ~ 00:54', label: 'SCENE 4 · 손편지 낭독', cam: `오르골·피아노 덕킹 + 자막 강조`, text: `"${letter}"` },
+          { time: '00:54 ~ END', label: 'SCENE 5 · 엔딩 크레딧', cam: `엔딩곡 페이드인 · 이름 크레딧`, text: `Merry Christmas, ${p1} ♥ ${p2}` }
+        ];
+
+        const lyrics = `[1절]\n하얀 눈이 내려앉은 ${state.sceneMood}\n${kws[0] || '첫눈'}처럼 내 맘에 스며든 ${p2}\n서툴렀던 그날의 우리를 지나\n오늘도 이렇게 나란히 서 있어\n\n[후렴]\nMerry Christmas, 나의 ${p2}\n${kws[1] || '함께한 시간'}이 선물처럼 빛나\n세상 가장 따뜻한 이 겨울밤\n${p1}와 ${p2}의 영화는 계속될 거야`;
+
+        box.innerHTML = `
+          <h2>무료 시사회가 완성됐어요</h2>
+          <p class="step-desc">입력한 내용으로 포스터·5컷 콘티·엔딩곡 가사를 바로 구성했어요.</p>
+          <div class="result-grid">
+            <div>
+              <div class="final-poster">
+                <div class="poster-tag">CHRISTMAS FILM PREVIEW</div>
+                <div class="final-poster-img">
+                  ${(state.photoTogether || state.photoDataUrl || state.photoSender || state.photoReceiver)
+                    ? `<img src="${state.photoTogether || state.photoDataUrl || state.photoSender || state.photoReceiver}" alt="주인공 사진" />`
+                    : `<img src="hero-poster.png" alt="3D 크리스마스 영화 포스터" />`
+                  }
+                </div>
+                <p class="poster-title">${esc(title)}</p>
+                <p class="poster-sub">${esc(p1)} ♥ ${esc(p2)} · ${esc(state.artStyle)}</p>
+                <p class="poster-sub" style="margin-top:6px;">${esc(state.duration)} · ${esc(state.bgmMood)}</p>
+                ${(state.photoSender || state.photoReceiver || state.photoTogether || state.photoDataUrl) ? `
+                  <div class="cast-thumbs">
+                    ${state.photoSender ? `<div class="cast-thumb-item"><img src="${state.photoSender}" alt="${esc(p1)}" /><span>${esc(p1)}</span></div>` : ''}
+                    ${state.photoReceiver ? `<div class="cast-thumb-item"><img src="${state.photoReceiver}" alt="${esc(p2)}" /><span>${esc(p2)}</span></div>` : ''}
+                    ${(state.photoTogether || state.photoDataUrl) ? `<div class="cast-thumb-item"><img src="${state.photoTogether || state.photoDataUrl}" alt="함께" /><span>함께/가족</span></div>` : ''}
+                  </div>
+                  <div style="margin-top:10px; text-align:center;">
+                    <button type="button" class="photo-clear-btn" style="padding:6px 14px; color:var(--gold); border-color:var(--border-strong);" onclick="exportCharacterSheet()">🖼️ AI 인물 참고 시트 출력(PNG)</button>
+                  </div>
+                ` : ''}
+                ${state.deliveryEmail.trim() ? `<p class="poster-sub" style="margin-top:10px; color: var(--gold);">📩 발송 예정: ${esc(state.deliveryEmail.trim())}</p>` : ''}
+              </div>
+              <div class="notice-banner">
+                <strong>완성된 시사회를 저장하거나 제작을 요청해 보세요</strong><br>
+                아래 버튼으로 대본·스토리보드를 복사해 영상 제작에 바로 붙여넣거나, 요약 파일로 저장하고 메일로 제작을 요청할 수 있어요.
+              </div>
+            </div>
+
+            <div>
+              <div class="field-group">
+                <span class="field-label">🎬 5컷 상세 스토리보드 &amp; 대본</span>
+                <div class="storyboard-list">
+                  ${scenes.map(sc => `
+                    <div class="scene-card">
+                      <div class="scene-head">
+                        <span>${sc.label}</span>
+                        <span>${sc.time}</span>
+                      </div>
+                      <p style="color: var(--text-muted); font-size: 12.5px;">카메라·연출: ${esc(sc.cam)}</p>
+                      <p>${esc(sc.text)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              ${state.extraSong ? `
+                <div class="field-group">
+                  <span class="field-label">🎵 맞춤 엔딩곡 가사 초안</span>
+                  <div class="lyrics-box">${esc(lyrics)}</div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+      if (s === 7) {
+        updateMailLink();
+      }
+    }
+
+    function handlePhotoUpload(e, fieldKey) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxW = 360;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+          saveField(fieldKey || 'photoTogether', dataUrl);
+          renderStep();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleStoryBeat(beat) {
+      const cur = (state.storyBeats || '').split(',').map(x => x.trim()).filter(Boolean);
+      const idx = cur.indexOf(beat);
+      if (idx >= 0) cur.splice(idx, 1);
+      else cur.push(beat);
+      saveField('storyBeats', cur.join(','));
+      renderStep();
+    }
+
+    function exportCharacterSheet() {
+      const entries = [];
+      const p1 = state.senderName.trim() || '보내는 분';
+      const p2 = state.receiverName.trim() || '받는 분';
+      if (state.photoSender) entries.push({ label: p1 + ' (보내는 분)', src: state.photoSender });
+      if (state.photoReceiver) entries.push({ label: p2 + ' (받는 분)', src: state.photoReceiver });
+      if (state.photoTogether || state.photoDataUrl) entries.push({ label: state.withPetOrFamily.trim() || '함께 / 반려동물', src: state.photoTogether || state.photoDataUrl });
+      if (!entries.length) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 640;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#111619';
+      ctx.fillRect(0, 0, 1200, 640);
+      ctx.strokeStyle = '#E6C27A';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(20, 20, 1160, 600);
+
+      ctx.fillStyle = '#E6C27A';
+      ctx.font = 'bold 28px Pretendard, sans-serif';
+      ctx.fillText('AI 캐릭터 참고 시트 · ' + (state.movieTitle.trim() || '크리스마스 영화'), 52, 74);
+      ctx.fillStyle = '#B8C0C6';
+      ctx.font = '18px Pretendard, sans-serif';
+      ctx.fillText('화풍: ' + state.artStyle + '  |  주인공: ' + p1 + ' ♥ ' + p2, 52, 108);
+
+      let loaded = 0;
+      const cardW = Math.floor((1096 - (entries.length - 1) * 24) / entries.length);
+      entries.forEach((item, idx) => {
+        const img = new Image();
+        img.onload = function () {
+          const x = 52 + idx * (cardW + 24);
+          const y = 140;
+          const h = 410;
+          ctx.fillStyle = '#192025';
+          ctx.fillRect(x, y, cardW, h);
+          ctx.strokeStyle = 'rgba(230,194,122,0.45)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, y, cardW, h);
+
+          const scale = Math.min((cardW - 24) / img.width, (h - 70) / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          ctx.drawImage(img, x + (cardW - dw) / 2, y + 14 + (h - 70 - dh) / 2, dw, dh);
+
+          ctx.fillStyle = '#F5EFE6';
+          ctx.font = 'bold 20px Pretendard, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(item.label, x + cardW / 2, y + h - 22);
+          ctx.textAlign = 'left';
+
+          loaded += 1;
+          if (loaded === entries.length) {
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            a.download = 'AI_인물_참고_시트.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }
+        };
+        img.src = item.src;
+      });
+    }
+
+    function clearPhoto(fieldKey) {
+      saveField(fieldKey, '');
+      if (fieldKey === 'photoTogether') {
+        saveField('photoDataUrl', '');
+      }
+      renderStep();
+    }
+
+    /* ===== Public web export helpers (GitHub Pages build) ===== */
+    const REQUEST_EMAIL = 'sinyoa777@gmail.com';
+
+    function deriveProject() {
+      const p1 = state.senderName.trim() || '나';
+      const p2 = state.receiverName.trim() || '소중한 그 사람';
+      const rel = state.relationCustom.trim() || state.relation;
+      const title = state.movieTitle.trim() || `${p1} ♥ ${p2}, 우리만의 크리스마스`;
+      const meet = state.meetStory.trim() || '추운 겨울날 우연히 마주친 첫 순간부터 시작된 두 사람의 이야기';
+      const mem = state.keyMemory.trim() || '바쁜 일상 속에서도 서로를 먼저 챙기던 작지만 확실한 따뜻함';
+      const letter = state.letterText.trim() || `${p2}, 올 한 해도 내 곁에 있어줘서 정말 고마워. 다가올 새해도 함께 걸어가자.`;
+      const kws = (state.songKeyword.trim() || '첫눈, 크리스마스, 약속').split(',').map(x => x.trim()).filter(Boolean);
+      const scenes = [
+        { time: '00:00 ~ 00:12', label: 'SCENE 1 · 오프닝', cam: `${state.sceneMood} · 슬로우 줌인`, text: `${p1}와 ${p2}의 첫 만남. "${meet}"` },
+        { time: '00:12 ~ 00:26', label: 'SCENE 2 · 추억의 한 컷', cam: `${state.artStyle} 톤 · 따뜻한 역광`, text: `가장 잊지 못할 순간 — ${mem}` },
+        { time: '00:26 ~ 00:40', label: 'SCENE 3 · 함께하는 오늘', cam: '눈발이 흩날리는 투샷 클로즈업', text: `${state.togetherPeriod || rel}의 시간 속에서 단단해진 두 사람${state.withPetOrFamily ? `과 ${state.withPetOrFamily}` : ''}.` },
+        { time: '00:40 ~ 00:54', label: 'SCENE 4 · 손편지 낭독', cam: '오르골·피아노 덕킹 + 자막 강조', text: `"${letter}"` },
+        { time: '00:54 ~ END', label: 'SCENE 5 · 엔딩 크레딧', cam: '엔딩곡 페이드인 · 이름 크레딧', text: `Merry Christmas, ${p1} ♥ ${p2}` }
+      ];
+      const lyrics = `[1절]\n하얀 눈이 내려앉은 ${state.sceneMood}\n${kws[0] || '첫눈'}처럼 내 맘에 스며든 ${p2}\n서툴렀던 그날의 우리를 지나\n오늘도 이렇게 나란히 서 있어\n\n[후렴]\nMerry Christmas, 나의 ${p2}\n${kws[1] || '함께한 시간'}이 선물처럼 빛나\n세상 가장 따뜻한 이 겨울밤\n${p1}와 ${p2}의 영화는 계속될 거야`;
+      return { p1, p2, rel, title, meet, mem, letter, kws, scenes, lyrics };
+    }
+
+    function selectedExtras() {
+      const extras = [];
+      if (state.extraSong) extras.push('커스텀 엔딩곡 (MP3)');
+      if (state.extraBook) extras.push('영화 장면 그림책 (PDF 선물)');
+      if (state.extraLetter) extras.push('손편지 감성 낭독');
+      if (state.extra4k) extras.push('고화질 세로·가로 동시 출력');
+      return extras;
+    }
+
+    function buildSummaryText() {
+      const d = deriveProject();
+      const extras = selectedExtras();
+      const beats = (state.storyBeats || '').split(',').map(x => x.trim()).filter(Boolean);
+      const lines = [];
+      lines.push('🎬 크리스마스 영화 스튜디오 · 제작 대본 & 요약');
+      lines.push('');
+      lines.push(`■ 영화 제목: ${d.title}`);
+      lines.push(`■ 주인공: ${d.p1} ♥ ${d.p2}`);
+      lines.push(`■ 관계: ${d.rel}${state.togetherPeriod.trim() ? ` · 함께한 시간: ${state.togetherPeriod.trim()}` : ''}${state.withPetOrFamily.trim() ? ` · 함께 등장: ${state.withPetOrFamily.trim()}` : ''}`);
+      lines.push(`■ 화풍: ${state.artStyle} / 대표 배경: ${state.sceneMood}`);
+      lines.push(`■ 만난 계기: ${state.meetChannel}`);
+      lines.push(`■ 첫 만남·관계 디테일: ${state.meetStory.trim() || '(미입력)'}`);
+      if (beats.length) lines.push(`■ 꼭 담을 장면: ${beats.join(', ')}`);
+      lines.push(`■ 추억·에피소드: ${state.keyMemory.trim() || '(미입력)'}`);
+      lines.push(`■ 나레이션: ${state.voiceTone} / BGM: ${state.bgmMood}`);
+      lines.push(`■ 길이: ${state.duration} / 컷 전환: ${state.cutPacing}`);
+      lines.push(`■ 영상 속 손편지: ${state.letterText.trim() || d.letter}`);
+      lines.push(`■ 엔딩곡 키워드: ${state.songKeyword.trim() || '첫눈, 크리스마스, 약속'}`);
+      lines.push(`■ 함께 받을 구성: ${extras.length ? extras.join(', ') : '(기본 구성)'}`);
+      if (state.deliveryEmail.trim()) lines.push(`■ 완성본 받을 이메일: ${state.deliveryEmail.trim()}`);
+      lines.push('');
+      lines.push('🎬 5컷 상세 스토리보드 & 대본');
+      d.scenes.forEach(sc => {
+        lines.push('');
+        lines.push(`[${sc.label}] ${sc.time}`);
+        lines.push(`  · 카메라·연출: ${sc.cam}`);
+        lines.push(`  · 대사·내레이션: ${sc.text}`);
+      });
+      if (state.extraSong) {
+        lines.push('');
+        lines.push('🎵 맞춤 엔딩곡 가사 초안');
+        lines.push(d.lyrics);
+      }
+      lines.push('');
+      lines.push('— 크리스마스 영화 스튜디오');
+      return lines.join('\n');
+    }
+
+    function buildSummaryHtml() {
+      const d = deriveProject();
+      const extras = selectedExtras();
+      const beats = (state.storyBeats || '').split(',').map(x => x.trim()).filter(Boolean);
+      const rows = [
+        ['영화 제목', d.title],
+        ['주인공', `${d.p1} ♥ ${d.p2}`],
+        ['관계', `${d.rel}${state.togetherPeriod.trim() ? ` · 함께한 시간: ${state.togetherPeriod.trim()}` : ''}${state.withPetOrFamily.trim() ? ` · 함께 등장: ${state.withPetOrFamily.trim()}` : ''}`],
+        ['화풍 · 배경', `${state.artStyle} / ${state.sceneMood}`],
+        ['만난 계기', state.meetChannel],
+        ['첫 만남·관계 디테일', state.meetStory.trim() || '(미입력)'],
+        ['꼭 담을 장면', beats.length ? beats.join(', ') : '(선택 없음)'],
+        ['추억·에피소드', state.keyMemory.trim() || '(미입력)'],
+        ['나레이션 · BGM', `${state.voiceTone} / ${state.bgmMood}`],
+        ['길이 · 컷 전환', `${state.duration} / ${state.cutPacing}`],
+        ['영상 속 손편지', state.letterText.trim() || d.letter],
+        ['엔딩곡 키워드', state.songKeyword.trim() || '첫눈, 크리스마스, 약속'],
+        ['함께 받을 구성', extras.length ? extras.join(', ') : '(기본 구성)'],
+        ['완성본 받을 이메일', state.deliveryEmail.trim() || '(미입력)']
+      ];
+      const rowsHtml = rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('');
+      const scenesHtml = d.scenes.map(sc => `
+        <div class="scene">
+          <div class="scene-head"><strong>${esc(sc.label)}</strong><span>${esc(sc.time)}</span></div>
+          <p class="cam">카메라·연출: ${esc(sc.cam)}</p>
+          <p>${esc(sc.text)}</p>
+        </div>`).join('');
+      const lyricsHtml = state.extraSong ? `<h2>🎵 맞춤 엔딩곡 가사 초안</h2><pre>${esc(d.lyrics)}</pre>` : '';
+      return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${esc(d.title)} · 크리스마스 영화 제작 대본</title>
+<style>
+  body { margin: 0; padding: 28px 18px 48px; background: #111619; color: #F5EFE6; font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 24px; color: #E6C27A; margin: 0 0 4px; }
+  .sub { color: #B8C0C6; font-size: 13px; margin: 0 0 22px; }
+  h2 { font-size: 17px; color: #E6C27A; border-bottom: 1px solid rgba(230,194,122,0.25); padding-bottom: 8px; margin: 30px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; vertical-align: top; width: 150px; color: #E6C27A; font-weight: 600; padding: 7px 10px 7px 0; border-bottom: 1px solid rgba(230,194,122,0.12); }
+  td { padding: 7px 0; border-bottom: 1px solid rgba(230,194,122,0.12); white-space: pre-line; }
+  .scene { background: #192025; border: 1px solid rgba(230,194,122,0.22); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .scene-head { display: flex; justify-content: space-between; gap: 10px; color: #E6C27A; font-size: 13px; }
+  .scene p { margin: 5px 0; font-size: 14px; }
+  .scene .cam { color: #B8C0C6; font-size: 12.5px; }
+  pre { white-space: pre-wrap; background: #192025; border: 1px solid rgba(230,194,122,0.22); border-radius: 12px; padding: 14px; font-family: inherit; font-size: 14px; }
+  footer { margin-top: 34px; color: #B8C0C6; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>${esc(d.title)}</h1>
+  <p class="sub">${esc(d.p1)} ♥ ${esc(d.p2)} · ${esc(state.artStyle)} · 크리스마스 영화 스튜디오 제작 대본</p>
+  <h2>🎬 영화 설정 요약</h2>
+  <table>${rowsHtml}</table>
+  <h2>🎬 5컷 상세 스토리보드 &amp; 대본</h2>${scenesHtml}
+  ${lyricsHtml}
+  <footer>크리스마스 영화 스튜디오에서 만든 제작 대본입니다.</footer>
+</main>
+</body>
+</html>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function copyScript() {
+      const text = buildSummaryText();
+      const done = () => showToast('대본·스토리보드를 복사했어요 ✓');
+      const fallback = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          ta.remove();
+          if (ok) { done(); return; }
+        } catch (e) {}
+        showToast('복사가 막혔어요. [📄 요약 파일 저장]을 눌러 주세요.');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function downloadSummary() {
+      const d = deriveProject();
+      const safe = (str) => String(str).replace(/[\\/:*?"<>|\s]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 30) || '영화';
+      const filename = `크리스마스영화_대본_${safe(d.p1)}_${safe(d.p2)}.html`;
+      const blob = new Blob([buildSummaryHtml()], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('제작 대본 요약 파일을 저장했어요');
+    }
+
+    function buildMailtoUrl() {
+      const d = deriveProject();
+      const extras = selectedExtras();
+      const subject = `[크리스마스 영화 제작 요청] ${d.title}`;
+      const body = [
+        '안녕하세요! 크리스마스 영화 스튜디오에서 만든 설정으로 제작을 요청드립니다.',
+        '',
+        `■ 영화 제목: ${d.title}`,
+        `■ 주인공: ${d.p1} ♥ ${d.p2} (${d.rel}${state.togetherPeriod.trim() ? ` · ${state.togetherPeriod.trim()}` : ''})`,
+        `■ 화풍: ${state.artStyle} / 대표 배경: ${state.sceneMood}`,
+        `■ 길이: ${state.duration}`,
+        `■ 나레이션: ${state.voiceTone} / BGM: ${state.bgmMood}`,
+        `■ 함께 받을 구성: ${extras.length ? extras.join(', ') : '기본 구성'}`,
+        `■ 완성본 받을 이메일: ${state.deliveryEmail.trim() || '(메일로 회신)'}`,
+        '',
+        '※ 전체 대본·스토리보드와 가사는 사이트의 [📋 대본·스토리보드 복사] 버튼으로 복사해 함께 보내드립니다.'
+      ].join('\n');
+      return `mailto:${REQUEST_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function updateMailLink() {
+      const link = document.getElementById('btnMailRequest');
+      if (link) link.href = buildMailtoUrl();
+    }
+
+    loadSavedState();
+  </script>
+</body>
+</html>
