@@ -882,8 +882,8 @@ input[type='range']::-moz-range-thumb {
 }
 
 .chip {
-  min-height: 38px;
-  padding: 0 12px;
+  min-height: 44px;
+  padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--brass-faint);
   background: rgba(231, 193, 122, 0.06);
@@ -943,10 +943,18 @@ input[type='range']::-moz-range-thumb {
   flex: none;
   width: 56px;
   height: 32px;
+  margin: 6px 0;
   border-radius: 999px;
   border: 1px solid var(--brass-dim);
   background: #140a0c;
   transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+/* larger invisible hit area so the toggle meets the 44px touch target */
+.switch::before {
+  content: '';
+  position: absolute;
+  inset: -8px -6px;
 }
 
 .switch::after {
@@ -1368,7 +1376,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .link-btn {
-  min-height: 40px;
+  min-height: 44px;
   border: 0;
   background: transparent;
   color: var(--brass);
