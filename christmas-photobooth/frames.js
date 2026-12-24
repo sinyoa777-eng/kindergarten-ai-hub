@@ -136,19 +136,39 @@
     return out;
   }
 
+  /* YCbCr 피부색 마스크 — Cb/Cr 범위 + 밝기/채도 조건을 부드럽게 가중 (0~255) */
+  function skinMaskWeight(r, g, b) {
+    var y = 0.299 * r + 0.587 * g + 0.114 * b;
+    if (y < 42 || y > 250) return 0;
+    var cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+    var cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+    var wCb = ease.smooth(cb, 70, 84) * (1 - ease.smooth(cb, 122, 130));
+    var wCr = ease.smooth(cr, 131, 141) * (1 - ease.smooth(cr, 170, 180));
+    var wY = ease.smooth(y, 42, 70) * (1 - ease.smooth(y, 242, 253));
+    var w = wCb * wCr * wY;
+    if (w <= 0.01) return 0;
+    var sat = Math.max(r, g, b) - Math.min(r, g, b);
+    if (sat < 8) w *= ease.smooth(sat, 8, 20);
+    if (r < g || r < b) w *= 0.35;
+    return Math.max(0, Math.min(255, Math.round(w * 255)));
+  }
+
   CPB.getFiltered = function (photo, filter) {
     filter = filter || {};
     var presetId = filter.preset || 'none';
     var bh = filter.brightness || 0, ch = filter.contrast || 0, wh = filter.warmth || 0;
     var inten = filter.intensity == null ? 100 : filter.intensity;
     var butterV = filter.butter || 0, flashV = filter.flash || 0, clarity = filter.clarity || 0;
-    var sig = presetId + '|' + bh + '|' + ch + '|' + wh + '|' + inten + '|' + butterV + '|' + flashV + '|' + clarity;
+    var skSmooth = clamp(filter.skinSmooth || 0, 0, 100), skTone = clamp(filter.skinTone || 0, 0, 100);
+    var skClear = clamp(filter.skinClear || 0, 0, 100), skRosy = clamp(filter.skinRosy || 0, 0, 100);
+    var sig = presetId + '|' + bh + '|' + ch + '|' + wh + '|' + inten + '|' + butterV + '|' + flashV + '|' + clarity + '|' + skSmooth + '|' + skTone + '|' + skClear + '|' + skRosy;
     if (photo.fcanvas && photo.fsig === sig) return photo.fcanvas;
 
     var img = photo.img;
     if (!img) return img;
+    var skinOn = (skSmooth + skTone + skClear + skRosy) > 0;
     var plainPreset = (presetId === 'none' || !PRESET_PARAMS[presetId]);
-    if (plainPreset && bh === 0 && ch === 0 && wh === 0 && butterV === 0 && flashV === 0 && clarity === 0) {
+    if (plainPreset && bh === 0 && ch === 0 && wh === 0 && butterV === 0 && flashV === 0 && clarity === 0 && !skinOn) {
       photo.fsig = sig; photo.fcanvas = img;
       return img;
     }
@@ -181,6 +201,8 @@
     var glowA = Math.min(0.85, (P.bloom || 0) * k * 0.58 + (P.glow || 0) * k * 0.50 + bK * 0.42 + (cK < 0 ? -cK * 0.22 : 0));
     var strobe = Math.min(1, (P.flash || 0) * k + fK);
     var sharpAmt = Math.min(1.6, (P.sharp || 0) * k + (cK > 0 ? cK * 1.15 : 0));
+    var smK = skSmooth / 100, tnK = skTone / 100, clK = skClear / 100, rsK = skRosy / 100;
+    var skinMask = skinOn ? new Uint8Array(sw * sh) : null;
 
     var id = cx.getImageData(0, 0, sw, sh);
     var d = id.data;
@@ -194,6 +216,7 @@
       for (x = 0; x < sw; x++) {
         i = (y * sw + x) * 4;
         r = d[i]; g = d[i + 1]; b = d[i + 2];
+        if (skinMask) skinMask[y * sw + x] = skinMaskWeight(r, g, b);
         if (satF !== 1) {
           lum = 0.299 * r + 0.587 * g + 0.114 * b;
           r = lum + (r - lum) * satF;
@@ -241,12 +264,13 @@
     }
     cx.putImageData(id, 0, 0);
 
-    var needBlur = softA > 0.01 || glowA > 0.01 || sharpAmt > 0.01;
+    var skinBlurNeed = skinOn && (smK > 0.01 || clK > 0.01);
+    var needBlur = softA > 0.01 || glowA > 0.01 || sharpAmt > 0.01 || skinBlurNeed;
     var blur = needBlur ? blurCopy(cv, sw, sh, 7) : null;
+    var bd = (blur && (sharpAmt > 0.01 || skinBlurNeed)) ? blur.getContext('2d').getImageData(0, 0, sw, sh).data : null;
 
     if (blur && sharpAmt > 0.01) {
       /* unsharp mask — 선명도/화질 + */
-      var bd = blur.getContext('2d').getImageData(0, 0, sw, sh).data;
       var amt = sharpAmt;
       for (i = 0; i < d.length; i += 4) {
         var nr = d[i] + (d[i] - bd[i]) * amt;
@@ -255,6 +279,58 @@
         d[i] = nr < 0 ? 0 : nr > 255 ? 255 : nr;
         d[i + 1] = ng < 0 ? 0 : ng > 255 ? 255 : ng;
         d[i + 2] = nb < 0 ? 0 : nb > 255 ? 255 : nb;
+      }
+      cx.putImageData(id, 0, 0);
+    }
+    if (skinOn) {
+      /* 얼굴(피부) 보정 — YCbCr 마스크 + 에지 보존 가중 (미리보기·PNG·영상 동일) */
+      var useBlur = !!bd && (smK > 0.01 || clK > 0.01);
+      for (var py = 0; py < sh; py++) {
+        for (var px = 0; px < sw; px++) {
+          var pidx = py * sw + px;
+          var mw = skinMask[pidx] / 255;
+          if (mw < 0.02) continue;
+          var j4 = pidx * 4;
+          var rr0 = d[j4], gg0 = d[j4 + 1], bb0 = d[j4 + 2];
+          var l0 = 0.299 * rr0 + 0.587 * gg0 + 0.114 * bb0;
+          var ew = 1, bl0 = l0, br0 = rr0, bg0 = gg0, bbv = bb0;
+          if (useBlur) {
+            br0 = bd[j4]; bg0 = bd[j4 + 1]; bbv = bd[j4 + 2];
+            bl0 = 0.299 * br0 + 0.587 * bg0 + 0.114 * bbv;
+            var ed = Math.abs(l0 - bl0);
+            var e1 = 1 - Math.min(1, ed / 38);
+            ew = e1 * e1; /* 눈·머리카락·윤곽은 보존 */
+          }
+          var r1 = rr0, g1 = gg0, b1 = bb0;
+          /* 1) 피부결 매끈 */
+          if (useBlur && smK > 0.01) {
+            var sw1 = smK * mw * (0.10 + 0.90 * ew) * 0.85;
+            r1 += (br0 - r1) * sw1; g1 += (bg0 - g1) * sw1; b1 += (bbv - b1) * sw1;
+          }
+          /* 2) 잡티·그늘 완화 — 주변보다 어두운 피부만 끌어올림 */
+          if (useBlur && clK > 0.01) {
+            var l1 = 0.299 * r1 + 0.587 * g1 + 0.114 * b1;
+            if (l1 < bl0) {
+              var lift = (bl0 - l1) * clK * mw * 0.72;
+              r1 += lift * 1.02; g1 += lift * 0.99; b1 += lift * 0.94;
+            }
+          }
+          /* 3) 피부 톤업 — 맑고 화사하게 (과한 백탁 없이) */
+          if (tnK > 0.01) {
+            var tk = tnK * mw;
+            r1 += (255 - r1) * 0.115 * tk + 2.0 * tk;
+            g1 += (255 - g1) * 0.115 * tk + 1.5 * tk;
+            b1 += (255 - b1) * 0.125 * tk + 3.0 * tk;
+          }
+          /* 4) 생기(혈색) — 은은한 피치·핑크 */
+          if (rsK > 0.01) {
+            var rk = rsK * mw * (1 - Math.min(0.55, l0 / 470));
+            r1 += 12.0 * rk; g1 += 1.6 * rk; b1 += 4.6 * rk;
+          }
+          d[j4] = r1 < 0 ? 0 : r1 > 255 ? 255 : r1;
+          d[j4 + 1] = g1 < 0 ? 0 : g1 > 255 ? 255 : g1;
+          d[j4 + 2] = b1 < 0 ? 0 : b1 > 255 ? 255 : b1;
+        }
       }
       cx.putImageData(id, 0, 0);
     }
@@ -309,19 +385,23 @@
     var bK = clamp(filter.butter || 0, 0, 100) / 100;
     var fK = clamp(filter.flash || 0, 0, 100) / 100;
     var cK = clamp(filter.clarity || 0, -100, 100) / 100;
+    var skSmoothK = clamp(filter.skinSmooth || 0, 0, 100) / 100;
+    var skToneK = clamp(filter.skinTone || 0, 0, 100) / 100;
+    var skClearK = clamp(filter.skinClear || 0, 0, 100) / 100;
+    var skRosyK = clamp(filter.skinRosy || 0, 0, 100) / 100;
     var P = (presetId === 'none' || !PRESET_PARAMS[presetId]) ? {} : PRESET_PARAMS[presetId];
     k = (presetId === 'none' || !PRESET_PARAMS[presetId]) ? 0 : k;
-    var brF = 1 + (P.br || 0) * k + bh / 100 + fK * 0.02 + bK * 0.02;
+    var brF = 1 + (P.br || 0) * k + bh / 100 + fK * 0.02 + bK * 0.02 + skToneK * 0.04 + skRosyK * 0.01;
     var ctF = 1 + (P.ct || 0) * k + ch / 100 + fK * 0.20 + (cK > 0 ? cK * 0.06 : -cK * 0.05) - bK * 0.07;
-    var satF = Math.max(0, 1 + (P.sat || 0) * k + bK * 0.08 + (cK > 0 ? cK * 0.05 : 0));
-    var temp = (P.temp || 0) * k + wh / 100;
+    var satF = Math.max(0, 1 + (P.sat || 0) * k + bK * 0.08 + (cK > 0 ? cK * 0.05 : 0) + skRosyK * 0.04);
+    var temp = (P.temp || 0) * k + wh / 100 + skRosyK * 0.04;
     var sep = Math.min(0.8, (P.sepia || 0) * k);
-    var softA = Math.min(0.7, (P.soft || 0) * k * 0.35 + bK * 0.30 + (cK < 0 ? -cK * 0.55 : 0));
-    var glowA = Math.min(0.85, (P.bloom || 0) * k * 0.58 + (P.glow || 0) * k * 0.50 + bK * 0.42 + (cK < 0 ? -cK * 0.22 : 0));
+    var softA = Math.min(0.7, (P.soft || 0) * k * 0.35 + bK * 0.30 + (cK < 0 ? -cK * 0.55 : 0) + skSmoothK * 0.24 + skClearK * 0.10);
+    var glowA = Math.min(0.85, (P.bloom || 0) * k * 0.58 + (P.glow || 0) * k * 0.50 + bK * 0.42 + (cK < 0 ? -cK * 0.22 : 0) + skToneK * 0.10);
     var strobe = Math.min(1, (P.flash || 0) * k + fK);
     var css = 'brightness(' + brF.toFixed(3) + ') contrast(' + ctF.toFixed(3) + ') saturate(' + satF.toFixed(3) + ')';
     if (sep > 0.005) css += ' sepia(' + sep.toFixed(3) + ')';
-    return { css: css, temp: temp, softA: softA, glowA: glowA, strobe: strobe };
+    return { css: css, temp: temp, softA: softA, glowA: glowA, strobe: strobe, toneK: skToneK, rosyK: skRosyK, smoothK: skSmoothK };
   };
   /* ---------------------------------------------------------------
      Photo transform with cover-fit, pan, zoom, rotate, mirror

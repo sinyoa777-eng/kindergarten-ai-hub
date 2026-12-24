@@ -1822,3 +1822,25 @@ input[type='range']::-moz-range-thumb {
   .live-cta-ic { width: 32px; height: 32px; }
   .live-row .btn { min-height: 46px; font-size: 13.5px; }
 }
+
+/* 얼굴 보정 섹션 */
+.section-label .sl-sub {
+  margin-left: 6px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.chips.beauty-chips { margin: 0 0 6px; }
+.chip.active {
+  background: linear-gradient(180deg, #f5ecdc, #d6c5a4);
+  color: #1c1717;
+  border-color: rgba(255, 248, 236, 0.5);
+}
+.beauty-now {
+  margin: 2px 2px 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.beauty-now b { color: var(--brass-hi); font-weight: 600; }

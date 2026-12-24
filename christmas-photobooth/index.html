@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1c0b0f" />
   <title>크리스마스 인생네컷 · 포토부스 스튜디오</title>
-  <meta name="description" content="트렌드 프레임 12종 + 클래식 프레임 12종과 4가지 레이아웃, 라이브 부스 카메라 촬영, 버터·플래시 화질 보정 필터로 인생네컷을 만들고 고해상도 PNG와 촬영·인화 과정 영상으로 저장하는 포토부스 스튜디오." />
+  <meta name="description" content="트렌드 프레임 12종 + 클래식 프레임 12종과 4가지 레이아웃, 라이브 부스 카메라 촬영, 버터·플래시 화질 보정 필터, 피부 마스크 기반 얼굴 보정까지 — 인생네컷을 만들고 고해상도 PNG와 촬영·인화 과정 영상으로 저장하는 포토부스 스튜디오." />
   <meta property="og:title" content="크리스마스 인생네컷 · 포토부스 스튜디오" />
-  <meta property="og:description" content="프레임 속 내 얼굴을 보며 3·2·1 라이브 부스로 찍고, 버터·플래시 필터로 보정해 PNG와 과정 영상으로 저장하세요." />
+  <meta property="og:description" content="프레임 속 내 얼굴을 보며 3·2·1 라이브 부스로 찍고, 버터·플래시 필터와 얼굴 보정으로 다듬어 PNG와 과정 영상으로 저장하세요." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -175,6 +175,30 @@
               <output id="oClarity">0</output>
             </div>
             <div class="slider-legend"><span>← 뽀샤시 · 부드럽게</span><span>선명하게 →</span></div>
+
+            <div class="section-label">얼굴 보정 <span class="sl-sub">피부만 또렷하게 정돈</span></div>
+            <div class="chips beauty-chips" id="beautyChips" role="group" aria-label="얼굴 보정 프리셋"></div>
+            <div class="slider-row">
+              <label for="sSkinSmooth">피부결 매끈</label>
+              <input type="range" id="sSkinSmooth" min="0" max="100" value="0" step="1" />
+              <output id="oSkinSmooth">0%</output>
+            </div>
+            <div class="slider-row">
+              <label for="sSkinTone">피부 톤업</label>
+              <input type="range" id="sSkinTone" min="0" max="100" value="0" step="1" />
+              <output id="oSkinTone">0%</output>
+            </div>
+            <div class="slider-row">
+              <label for="sSkinClear">잡티·그늘</label>
+              <input type="range" id="sSkinClear" min="0" max="100" value="0" step="1" />
+              <output id="oSkinClear">0%</output>
+            </div>
+            <div class="slider-row">
+              <label for="sSkinRosy">생기(혈색)</label>
+              <input type="range" id="sSkinRosy" min="0" max="100" value="0" step="1" />
+              <output id="oSkinRosy">0%</output>
+            </div>
+            <div class="beauty-now">현재 얼굴 보정: <b id="beautyNow">끄기</b></div>
 
             <div class="section-label">기본 보정</div>
             <div class="slider-row">

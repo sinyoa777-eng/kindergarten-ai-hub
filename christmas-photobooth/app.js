@@ -33,7 +33,7 @@
     corner: 'sharp',
     snow: 'calm',
     countdown: true,
-    filter: { preset: 'none', brightness: 0, contrast: 0, warmth: 0, intensity: 100, butter: 0, flash: 0, clarity: 0 },
+    filter: { preset: 'none', brightness: 0, contrast: 0, warmth: 0, intensity: 100, butter: 0, flash: 0, clarity: 0, skinSmooth: 0, skinTone: 0, skinClear: 0, skinRosy: 0 },
     stickers: [],
     selCell: -1,
     selSticker: null,
@@ -99,6 +99,10 @@
     state.filter.butter = clamp(parseInt(loadSetting('butter', '0'), 10) || 0, 0, 100);
     state.filter.flash = clamp(parseInt(loadSetting('flash', '0'), 10) || 0, 0, 100);
     state.filter.clarity = clamp(parseInt(loadSetting('clarity', '0'), 10) || 0, -100, 100);
+    state.filter.skinSmooth = clamp(parseInt(loadSetting('skinSmooth', '0'), 10) || 0, 0, 100);
+    state.filter.skinTone = clamp(parseInt(loadSetting('skinTone', '0'), 10) || 0, 0, 100);
+    state.filter.skinClear = clamp(parseInt(loadSetting('skinClear', '0'), 10) || 0, 0, 100);
+    state.filter.skinRosy = clamp(parseInt(loadSetting('skinRosy', '0'), 10) || 0, 0, 100);
     var st = loadSetting('stickers', null);
     if (st) {
       try {
@@ -978,6 +982,14 @@
     $('oButter').textContent = state.filter.butter + '%';
     $('oFlash').textContent = state.filter.flash + '%';
     $('oClarity').textContent = fmtSigned(state.filter.clarity);
+    $('sSkinSmooth').value = String(state.filter.skinSmooth);
+    $('sSkinTone').value = String(state.filter.skinTone);
+    $('sSkinClear').value = String(state.filter.skinClear);
+    $('sSkinRosy').value = String(state.filter.skinRosy);
+    $('oSkinSmooth').textContent = state.filter.skinSmooth + '%';
+    $('oSkinTone').textContent = state.filter.skinTone + '%';
+    $('oSkinClear').textContent = state.filter.skinClear + '%';
+    $('oSkinRosy').textContent = state.filter.skinRosy + '%';
   }
   function fmtSigned(v) { return (v > 0 ? '+' : '') + v; }
   var SLIDER_DEFS = [
@@ -987,7 +999,11 @@
     ['sIntensity', 'intensity', 'oIntensity', 0, 100, 'pct'],
     ['sButter', 'butter', 'oButter', 0, 100, 'pct'],
     ['sFlash', 'flash', 'oFlash', 0, 100, 'pct'],
-    ['sClarity', 'clarity', 'oClarity', -100, 100, 'num']
+    ['sClarity', 'clarity', 'oClarity', -100, 100, 'num'],
+    ['sSkinSmooth', 'skinSmooth', 'oSkinSmooth', 0, 100, 'pct'],
+    ['sSkinTone', 'skinTone', 'oSkinTone', 0, 100, 'pct'],
+    ['sSkinClear', 'skinClear', 'oSkinClear', 0, 100, 'pct'],
+    ['sSkinRosy', 'skinRosy', 'oSkinRosy', 0, 100, 'pct']
   ];
   function fmtSlider(v, kind) { return kind === 'pct' ? v + '%' : fmtSigned(v); }
   SLIDER_DEFS.forEach(function (m) {
@@ -995,6 +1011,7 @@
     el.addEventListener('input', function () {
       state.filter[m[1]] = clamp(parseInt(el.value, 10) || 0, m[3], m[4]);
       $(m[2]).textContent = fmtSlider(state.filter[m[1]], m[5]);
+      syncBeautyChips();
       requestRender();
     });
     el.addEventListener('change', function () {
@@ -1003,14 +1020,71 @@
       if (live.open) syncLiveChips();
     });
   });
+  /* ---------- 얼굴 보정 프리셋 (피부 마스크 기반) ---------- */
+  var BEAUTY_PRESETS = {
+    off: { skinSmooth: 0, skinTone: 0, skinClear: 0, skinRosy: 0 },
+    natural: { skinSmooth: 35, skinTone: 30, skinClear: 25, skinRosy: 18 },
+    glow: { skinSmooth: 70, skinTone: 60, skinClear: 45, skinRosy: 25 },
+    bright: { skinSmooth: 45, skinTone: 75, skinClear: 35, skinRosy: 45 }
+  };
+  var BEAUTY_LABELS = { off: '끄기', natural: '자연스럽게', glow: '뽀샤시', bright: '화사하게' };
+  var BEAUTY_KEYS = ['skinSmooth', 'skinTone', 'skinClear', 'skinRosy'];
+  function applyBeauty(id) {
+    var p = BEAUTY_PRESETS[id] || BEAUTY_PRESETS.off;
+    BEAUTY_KEYS.forEach(function (k) {
+      state.filter[k] = p[k];
+      saveSetting(k, p[k]);
+    });
+    syncSliders(); syncBeautyChips(); requestRender(); scheduleThumbs();
+    if (live.open) syncLiveChips();
+  }
+  function currentBeautyId() {
+    for (var id in BEAUTY_PRESETS) {
+      var p = BEAUTY_PRESETS[id];
+      if (BEAUTY_KEYS.every(function (k) { return state.filter[k] === p[k]; })) return id;
+    }
+    return null;
+  }
+  function syncBeautyChips() {
+    var wrap = $('beautyChips');
+    if (!wrap) return;
+    var cur = currentBeautyId();
+    var label = cur ? BEAUTY_LABELS[cur] : '직접 조절';
+    wrap.querySelectorAll('.chip').forEach(function (b) {
+      var on = b.dataset.beauty === cur;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var now = $('beautyNow');
+    if (now) now.textContent = label;
+  }
+  function buildBeautyChips() {
+    var wrap = $('beautyChips');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    Object.keys(BEAUTY_PRESETS).forEach(function (id) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.dataset.beauty = id;
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = BEAUTY_LABELS[id];
+      b.addEventListener('click', function () { applyBeauty(id); });
+      wrap.appendChild(b);
+    });
+    syncBeautyChips();
+  }
+
   $('btnFilterReset').addEventListener('click', function () {
     state.filter.brightness = 0; state.filter.contrast = 0; state.filter.warmth = 0;
     state.filter.intensity = 100; state.filter.butter = 0; state.filter.flash = 0; state.filter.clarity = 0;
+    state.filter.skinSmooth = 0; state.filter.skinTone = 0; state.filter.skinClear = 0; state.filter.skinRosy = 0;
     state.filter.preset = 'none';
     saveSetting('brightness', 0); saveSetting('contrast', 0); saveSetting('warmth', 0);
     saveSetting('intensity', 100); saveSetting('butter', 0); saveSetting('flash', 0); saveSetting('clarity', 0);
+    saveSetting('skinSmooth', 0); saveSetting('skinTone', 0); saveSetting('skinClear', 0); saveSetting('skinRosy', 0);
     saveSetting('preset', 'none');
-    syncSliders(); syncFilterCards(); requestRender(); scheduleThumbs();
+    syncSliders(); syncFilterCards(); syncBeautyChips(); requestRender(); scheduleThumbs();
     if (live.open) syncLiveChips();
     toast('필터와 화질 보정을 모두 초기화했어요');
   });
@@ -1699,6 +1773,24 @@
       ctx.restore();
     }
 
+    /* 2-b) 얼굴 보정 근사 — 톤업(화사) + 생기(혈색) */
+    if (Lk.toneK > 0.01) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.globalAlpha = Math.min(0.5, Lk.toneK * 0.17);
+      ctx.fillStyle = 'rgb(255,241,226)';
+      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      ctx.restore();
+    }
+    if (Lk.rosyK > 0.01) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'soft-light';
+      ctx.globalAlpha = Math.min(0.85, Lk.rosyK * 0.55);
+      ctx.fillStyle = 'rgb(255,116,128)';
+      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      ctx.restore();
+    }
+
     /* 3) blur layer for soft & glow (butter / 뽀샤시) */
     if (Lk.softA > 0.01 || Lk.glowA > 0.01) {
       var sm = live.small;
@@ -1797,6 +1889,15 @@
       });
       qwrap.appendChild(b);
     });
+    var bb = document.createElement('button');
+    bb.type = 'button'; bb.className = 'live-lchip boost'; bb.dataset.boost = 'beauty';
+    bb.textContent = '얼굴 보정';
+    bb.addEventListener('click', function () {
+      var on = BEAUTY_KEYS.some(function (k) { return state.filter[k] > 0; });
+      applyBeauty(on ? 'off' : 'natural');
+      syncLiveChips();
+    });
+    qwrap.appendChild(bb);
     syncLiveChips();
   }
 
@@ -1811,7 +1912,11 @@
       el.classList.toggle('active', el.dataset.filter === state.filter.preset);
     });
     document.querySelectorAll('#liveFilterChips .live-lchip[data-boost]').forEach(function (el) {
-      el.classList.toggle('active', state.filter[el.dataset.boost] > 0);
+      if (el.dataset.boost === 'beauty') {
+        el.classList.toggle('active', BEAUTY_KEYS.some(function (k) { return state.filter[k] > 0; }));
+      } else {
+        el.classList.toggle('active', state.filter[el.dataset.boost] > 0);
+      }
     });
     var sub = $('liveSub');
     if (sub) {
@@ -2112,6 +2217,7 @@
     buildFrameGrid();
     buildLayoutGrid();
     buildFilterGrid();
+    buildBeautyChips();
     buildStickerGrid();
     buildCaptionChips();
     syncControlStates();
