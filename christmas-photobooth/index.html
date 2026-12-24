@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c0b0f" />
+  <title>크리스마스 인생네컷 · 포토부스 스튜디오</title>
+  <meta name="description" content="크리스마스 컨셉 프레임 12종과 4가지 레이아웃으로 인생네컷을 만들고, 필터·스티커·문구를 꾸며 고해상도 PNG와 촬영·인화 과정 영상으로 저장하는 크리스마스 포토부스 스튜디오." />
+  <meta property="og:title" content="크리스마스 인생네컷 · 포토부스 스튜디오" />
+  <meta property="og:description" content="사진을 넣고 프레임·필터·스티커를 골라 인생네컷을 완성하세요. PNG 저장과 촬영 과정 영상 저장까지." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&amp;family=Gaegu:wght@400;700&amp;family=Hahmlet:wght@400..900&amp;family=JetBrains+Mono:wght@400..800&amp;family=Jua&amp;display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="curtain" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8.5h3l1.4-2h7.2L17 8.5h3v10H4z" />
+            <circle cx="12" cy="13.2" r="3.1" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">크리스마스 인생네컷</h1>
+          <div class="brand-sub">Photobooth Studio · 2026</div>
+        </div>
+      </div>
+      <span class="badge-12">프레임 12종</span>
+    </header>
+
+    <main class="studio">
+      <!-- ============ Booth stage ============ -->
+      <section class="stage-col" aria-label="미리보기">
+        <div class="booth-frame">
+          <div class="marquee" aria-hidden="true"></div>
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="stage" aria-label="네컷 미리보기 캔버스"></canvas>
+          </div>
+          <div class="stage-foot">
+            <span class="frame-now" id="frameNow">클래식 레드 벨벳</span>
+            <span class="hint">칸을 탭하거나 드래그해 사진을 옮겨보세요</span>
+          </div>
+
+          <div class="cell-bar" id="cellBar" role="toolbar" aria-label="선택한 칸 도구">
+            <span class="cell-tag" id="cellBarTag">1번 칸</span>
+            <button class="cbtn" data-act="album">앨범</button>
+            <button class="cbtn" data-act="selfie">셀카</button>
+            <button class="cbtn" data-act="edit">크게 편집</button>
+            <button class="cbtn" data-act="rotate">90° 회전</button>
+            <button class="cbtn" data-act="mirror">좌우 반전</button>
+            <button class="cbtn" data-act="swap">순서 바꾸기</button>
+            <button class="cbtn danger" data-act="delete">삭제</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Console panel ============ -->
+      <section class="panel-col" aria-label="스튜디오 도구">
+        <nav class="tabs" role="tablist">
+          <button class="tab active" role="tab" data-tab="frames" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16"/></svg>
+            프레임
+          </button>
+          <button class="tab" role="tab" data-tab="layout" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+            레이아웃
+          </button>
+          <button class="tab" role="tab" data-tab="photos" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.6-4.2 3.6 3 2.7-2.4 4.1 3.6"/></svg>
+            사진
+          </button>
+          <button class="tab" role="tab" data-tab="filter" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
+            필터
+          </button>
+          <button class="tab" role="tab" data-tab="stickers" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.5 5.3 5.8.7-4.3 4 1.1 5.8L12 16.6l-5.1 2.8 1.1-5.8-4.3-4 5.8-.7z"/></svg>
+            스티커
+          </button>
+          <button class="tab" role="tab" data-tab="text" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></svg>
+            문구
+          </button>
+        </nav>
+
+        <div class="panes">
+          <!-- Frames -->
+          <div class="pane active" data-pane="frames">
+            <div class="pane-head">
+              <h2 class="pane-title">크리스마스 컨셉 프레임</h2>
+              <span class="pane-note">12가지 · 전부 직접 그린 장식</span>
+            </div>
+            <div class="frame-grid" id="frameGrid"></div>
+          </div>
+
+          <!-- Layouts -->
+          <div class="pane" data-pane="layout">
+            <div class="pane-head">
+              <h2 class="pane-title">네컷 배치</h2>
+              <span class="pane-note">4가지 레이아웃</span>
+            </div>
+            <div class="layout-grid" id="layoutGrid"></div>
+            <p class="empty-note">레이아웃을 바꾸면 칸 수(3칸·4칸)와 인화 비율이 함께 바뀝니다. 사진 위치와 스티커는 비율에 맞춰 그대로 따라 옵니다.</p>
+          </div>
+
+          <!-- Photos -->
+          <div class="pane" data-pane="photos">
+            <div class="pane-head">
+              <h2 class="pane-title">사진 넣기</h2>
+              <span class="pane-note">칸을 탭하면 그 칸만 편집</span>
+            </div>
+            <div class="btn-row">
+              <button class="btn" id="btnMulti">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>
+                여러 장 한 번에 채우기
+              </button>
+              <button class="btn ghost" id="btnSample">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>
+                샘플 데모 사진
+              </button>
+            </div>
+            <p class="empty-note">여러 장을 고르면 1번 칸부터 차례로 채워집니다. 한 칸을 탭해 <b>앨범</b>·<b>셀카</b>·<b>크게 편집</b>으로 그 칸의 구도와 표정을 잡아보세요.</p>
+            <div class="cell-list" id="cellList"></div>
+          </div>
+
+          <!-- Filters -->
+          <div class="pane" data-pane="filter">
+            <div class="pane-head">
+              <h2 class="pane-title">필터 &amp; 보정</h2>
+              <span class="pane-note">저장되는 PNG·영상에 똑같이 적용</span>
+            </div>
+            <div class="filter-grid" id="filterGrid"></div>
+            <div class="section-label">미세 보정</div>
+            <div class="slider-row">
+              <label for="sBright">밝기</label>
+              <input type="range" id="sBright" min="-35" max="35" value="0" step="1" />
+              <output id="oBright">0</output>
+            </div>
+            <div class="slider-row">
+              <label for="sContrast">대비</label>
+              <input type="range" id="sContrast" min="-35" max="35" value="0" step="1" />
+              <output id="oContrast">0</output>
+            </div>
+            <div class="slider-row">
+              <label for="sWarmth">따뜻한 정도</label>
+              <input type="range" id="sWarmth" min="-35" max="35" value="0" step="1" />
+              <output id="oWarmth">0</output>
+            </div>
+            <button class="btn ghost small" id="btnFilterReset">보정 초기화</button>
+          </div>
+
+          <!-- Stickers -->
+          <div class="pane" data-pane="stickers">
+            <div class="pane-head">
+              <h2 class="pane-title">스티커 꾸미기</h2>
+              <span class="pane-note">눌러서 추가 → 캔버스에서 드래그</span>
+            </div>
+            <div class="sticker-grid" id="stickerGrid"></div>
+
+            <div class="sticker-panel" id="stickerPanel" hidden>
+              <div class="sticker-panel-head">
+                <strong id="stickerName">스티커</strong>
+                <span>선택됨 · 캔버스에서 드래그 이동</span>
+              </div>
+              <div class="slider-row">
+                <label for="stSize">크기</label>
+                <input type="range" id="stSize" min="6" max="70" value="20" step="1" />
+                <output id="oStSize">20</output>
+              </div>
+              <div class="slider-row">
+                <label for="stRot">회전</label>
+                <input type="range" id="stRot" min="-180" max="180" value="0" step="1" />
+                <output id="oStRot">0°</output>
+              </div>
+              <div class="btn-row">
+                <button class="btn small" id="btnStDuplicate">복제</button>
+                <button class="btn small danger" id="btnStDelete">스티커 삭제</button>
+              </div>
+            </div>
+            <p class="empty-note" id="stickerEmpty">스티커를 누르면 캔버스 한가운데에 붙습니다. 추가한 스티커를 탭하면 크기와 회전을 조절할 수 있어요.</p>
+            <button class="btn ghost small" id="btnStClear" style="margin-top:12px">스티커 모두 지우기</button>
+          </div>
+
+          <!-- Text & options -->
+          <div class="pane" data-pane="text">
+            <div class="pane-head">
+              <h2 class="pane-title">문구 · 날짜 · 분위기</h2>
+              <span class="pane-note">인화지 하단에 새겨져요</span>
+            </div>
+
+            <label class="field-label" for="captionInput">캡션 문구</label>
+            <input class="text-input" id="captionInput" type="text" maxlength="28" value="MERRY CHRISTMAS" autocomplete="off" enterkeyhint="done" />
+            <div class="chips" id="captionChips"></div>
+
+            <div class="toggle-row">
+              <div class="tr-text">
+                <strong>날짜 표시</strong>
+                <span>날짜를 켜고 끌 수 있어요</span>
+              </div>
+              <button class="switch" id="swDate" role="switch" aria-checked="true" aria-label="날짜 표시"></button>
+            </div>
+            <input class="date-input" id="dateInput" type="date" value="2026-12-25" aria-label="날짜 선택" />
+
+            <label class="field-label">캡션 서체</label>
+            <div class="seg" id="segFont">
+              <button data-v="serif">세리프</button>
+              <button data-v="cute">귀여운</button>
+              <button data-v="hand">손글씨</button>
+              <button data-v="mono">모노</button>
+            </div>
+
+            <label class="field-label">사진 모서리</label>
+            <div class="seg" id="segCorner">
+              <button data-v="sharp">각지게</button>
+              <button data-v="round">둥글게</button>
+            </div>
+
+            <label class="field-label">눈 내리기</label>
+            <div class="seg" id="segSnow">
+              <button data-v="off">끄기</button>
+              <button data-v="calm">잔잔한 눈</button>
+              <button data-v="heavy">펑펑 눈</button>
+            </div>
+
+            <label class="field-label">셔터 연출</label>
+            <div class="toggle-row">
+              <div class="tr-text">
+                <strong>3 · 2 · 1 카운트다운 + 플래시</strong>
+                <span>사진을 넣을 때 부스처럼 찰칵</span>
+              </div>
+              <button class="switch" id="swCountdown" role="switch" aria-checked="true" aria-label="셔터 연출"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="actionbar">
+      <button class="btn primary" id="btnPng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>
+        사진 저장 (PNG)
+      </button>
+      <button class="btn" id="btnVideo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.2l5.5-3v9.6l-5.5-3z"/></svg>
+        과정 영상 저장
+      </button>
+    </footer>
+  </div>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="fileAlbum" accept="image/*" hidden />
+  <input type="file" id="fileSelfie" accept="image/*" capture="user" hidden />
+  <input type="file" id="fileMulti" accept="image/*" multiple hidden />
+
+  <!-- Cell editor overlay -->
+  <div class="editor" id="editor" aria-hidden="true">
+    <div class="editor-head">
+      <h2 id="editorTitle">1번 칸 사진 조정</h2>
+      <button class="icon-btn" id="editorClose" aria-label="편집 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="editor-stage"><canvas id="editorCanvas"></canvas></div>
+    <div class="editor-controls">
+      <div class="slider-row">
+        <label for="edZoom">확대</label>
+        <input type="range" id="edZoom" min="100" max="300" value="100" step="1" />
+        <output id="edZoomOut">1.0×</output>
+      </div>
+      <div class="btn-row">
+        <button class="btn small" id="edRotate">90° 회전</button>
+        <button class="btn small" id="edMirror">좌우 반전</button>
+        <button class="btn small" id="edReplace">다른 사진</button>
+        <button class="btn small danger" id="edDelete">삭제</button>
+      </div>
+      <button class="btn primary wide" id="edDone">적용 완료</button>
+      <div class="editor-hint">드래그로 위치 조정 · 두 손가락으로 확대 · 비율에 맞춰 빈 곳 없이 채워집니다</div>
+    </div>
+  </div>
+
+  <!-- Countdown / flash -->
+  <div class="countdown" id="countdown" aria-hidden="true">
+    <div class="cd-ring">
+      <div class="cd-num" id="cdNum">3</div>
+      <div class="cd-label">SAY CHEESE</div>
+    </div>
+  </div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <!-- Print / video modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">인화 완성<span class="sub" id="modalSub">부스 슬롯에서 사진이 나왔어요</span></h2>
+        <button class="icon-btn" id="modalClose" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="printer">
+        <div class="printer-slot" aria-hidden="true"></div>
+        <div class="print-viewport" id="printViewport">
+          <img class="print-sheet" id="printImg" alt="완성된 네컷 인화지" />
+        </div>
+        <div class="video-viewport" id="videoViewport" hidden>
+          <canvas id="videoCanvas" hidden></canvas>
+          <video class="video-result" id="videoEl" controls playsinline muted loop hidden></video>
+          <img class="video-result" id="gifImg" alt="촬영·인화 과정 GIF" hidden />
+          <div class="rec-badge" id="recBadge" hidden><i></i>REC</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="progress-bar"><i id="progressFill"></i></div>
+        <div class="progress-text">
+          <span id="progressText">과정 영상을 만드는 중…</span>
+          <b id="progressPct">0%</b>
+        </div>
+      </div>
+
+      <div class="modal-actions" id="modalActions">
+        <a class="btn primary" id="btnDownload" download="christmas-4cut.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>
+          <span id="btnDownloadLabel">사진 저장하기</span>
+        </a>
+        <div class="row">
+          <button class="btn" id="btnRecord">과정 영상 저장</button>
+          <button class="btn ghost" id="btnReprint">인화 사진 보기</button>
+        </div>
+        <button class="link-btn" id="btnDownloadPng2" hidden>PNG 사진으로 저장하기</button>
+      </div>
+
+      <p class="modal-tip" id="modalTip">아이폰은 저장 버튼을 누르면 열리는 공유 시트에서 ‘이미지 저장’을 선택하세요. 사진은 내 사진 앱에 저장돼요.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="art.js"></script>
+  <script src="frames.js"></script>
+  <script src="video.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
