@@ -83,9 +83,9 @@
 
     /* ---------- booth backdrop: velvet curtain + spotlight ---------- */
     var bg = DPR1.createLinearGradient(0, 0, 0, VH);
-    bg.addColorStop(0, '#37141d');
-    bg.addColorStop(0.45, '#1e0b10');
-    bg.addColorStop(1, '#0d0507');
+    bg.addColorStop(0, '#241c1e');
+    bg.addColorStop(0.45, '#151112');
+    bg.addColorStop(1, '#090708');
     DPR1.fillStyle = bg;
     DPR1.fillRect(0, 0, VW, VH);
     for (var f = 0; f < 12; f++) {
@@ -99,9 +99,9 @@
       DPR1.fillRect(fx - bw, 0, bw * 2, VH);
     }
     var sp = DPR1.createRadialGradient(VW / 2, 560, 40, VW / 2, 560, 640);
-    sp.addColorStop(0, 'rgba(255,198,124,0.24)');
-    sp.addColorStop(0.5, 'rgba(255,170,90,0.09)');
-    sp.addColorStop(1, 'rgba(255,170,90,0)');
+    sp.addColorStop(0, 'rgba(255,232,205,0.16)');
+    sp.addColorStop(0.5, 'rgba(255,224,190,0.06)');
+    sp.addColorStop(1, 'rgba(255,224,190,0)');
     DPR1.fillStyle = sp;
     DPR1.fillRect(0, 0, VW, VH);
     var vg = DPR1.createRadialGradient(VW / 2, VH * 0.45, 240, VW / 2, VH * 0.5, 900);
@@ -112,8 +112,8 @@
 
     /* warm floor glow at the very bottom */
     var fl = DPR1.createLinearGradient(0, VH - 130, 0, VH);
-    fl.addColorStop(0, 'rgba(255,180,100,0)');
-    fl.addColorStop(1, 'rgba(255,180,100,0.14)');
+    fl.addColorStop(0, 'rgba(255,226,190,0)');
+    fl.addColorStop(1, 'rgba(255,226,190,0.10)');
     DPR1.fillStyle = fl;
     DPR1.fillRect(0, VH - 130, VW, 130);
 
@@ -127,22 +127,22 @@
       var by = 46;
       var tw = 0.62 + 0.38 * Math.sin(t * 5.2 + b * 0.9);
       var gl = DPR1.createRadialGradient(bx, by, 0, bx, by, 30);
-      gl.addColorStop(0, 'rgba(255,226,160,' + (0.75 * tw) + ')');
-      gl.addColorStop(0.4, 'rgba(255,190,100,' + (0.28 * tw) + ')');
-      gl.addColorStop(1, 'rgba(255,190,100,0)');
+      gl.addColorStop(0, 'rgba(255,238,214,' + (0.68 * tw) + ')');
+      gl.addColorStop(0.4, 'rgba(255,222,190,' + (0.24 * tw) + ')');
+      gl.addColorStop(1, 'rgba(255,222,190,0)');
       DPR1.fillStyle = gl;
       DPR1.beginPath(); DPR1.arc(bx, by, 30, 0, TAU); DPR1.fill();
       var bg2 = DPR1.createRadialGradient(bx - 2, by - 3, 1, bx, by, 8);
-      bg2.addColorStop(0, '#fff7dd');
-      bg2.addColorStop(0.6, '#f4c979');
-      bg2.addColorStop(1, '#8a5f26');
+      bg2.addColorStop(0, '#fff8ea');
+      bg2.addColorStop(0.6, '#e6cfa8');
+      bg2.addColorStop(1, '#7d6544');
       DPR1.fillStyle = bg2;
       DPR1.beginPath(); DPR1.arc(bx, by, 7.5, 0, TAU); DPR1.fill();
     }
     var wire = DPR1.createLinearGradient(0, 0, VW, 0);
-    wire.addColorStop(0, 'rgba(231,193,122,0)');
-    wire.addColorStop(0.5, 'rgba(231,193,122,0.5)');
-    wire.addColorStop(1, 'rgba(231,193,122,0)');
+    wire.addColorStop(0, 'rgba(233,220,198,0)');
+    wire.addColorStop(0.5, 'rgba(233,220,198,0.45)');
+    wire.addColorStop(1, 'rgba(233,220,198,0)');
     DPR1.strokeStyle = wire;
     DPR1.lineWidth = 2;
     DPR1.beginPath(); DPR1.moveTo(20, 46); DPR1.lineTo(VW - 20, 46); DPR1.stroke();
@@ -301,7 +301,7 @@
         DPR1.textBaseline = 'alphabetic';
         DPR1.shadowColor = 'rgba(255,170,80,0.85)';
         DPR1.shadowBlur = fs * 0.35;
-        DPR1.fillStyle = '#ffe6b0';
+        DPR1.fillStyle = '#fff1da';
         DPR1.fillText(digit, 0, 0);
         DPR1.restore();
       }
@@ -327,7 +327,7 @@
       for (var pi = 0; pi < pts.length; pi++) {
         var tw2 = 0.5 + 0.5 * Math.sin(tEnd * 5.4 + pi * 1.3);
         var pr = pts[pi][2] * (0.65 + 0.35 * tw2) * env;
-        CPB.sparkle4(DPR1, pts[pi][0], pts[pi][1], pr, '#fff1c2', 0.5 + 0.5 * tw2);
+        CPB.sparkle4(DPR1, pts[pi][0], pts[pi][1], pr, '#f7efe2', 0.5 + 0.5 * tw2);
       }
     }
 
@@ -350,14 +350,14 @@
         var fy = Math.min(VH - 66, fit.y + fit.h + 62);
         var txt = String(snapshot.caption || 'MERRY CHRISTMAS').toUpperCase();
         DPR1.font = "700 27px 'Hahmlet', 'Bodoni Moda', serif";
-        DPR1.fillStyle = 'rgba(247,226,180,0.92)';
-        DPR1.shadowColor = 'rgba(255,180,90,0.55)';
+        DPR1.fillStyle = 'rgba(245,236,220,0.94)';
+        DPR1.shadowColor = 'rgba(255,230,200,0.4)';
         DPR1.shadowBlur = 18;
         CPB.drawSpaced(DPR1, txt, VW / 2, fy, 27 * 0.22, 'center', 'fill');
         DPR1.shadowBlur = 0;
         if (snapshot.dateOn) {
           DPR1.font = "600 17px 'JetBrains Mono', monospace";
-          DPR1.fillStyle = 'rgba(231,193,122,0.82)';
+          DPR1.fillStyle = 'rgba(233,220,198,0.85)';
           CPB.drawSpaced(DPR1, snapshot.dateStr || '', VW / 2, fy + 30, 17 * 0.34, 'center', 'fill');
         }
         DPR1.restore();

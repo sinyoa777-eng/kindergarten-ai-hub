@@ -17,6 +17,7 @@
      --------------------------------------------------------------- */
   CPB.FONTS = {
     serif: { label: '세리프', css: "'Hahmlet', 'Bodoni Moda', Georgia, serif", weight: 700, spacing: 0.08 },
+    sans: { label: '깔끔', css: "'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif", weight: 600, spacing: 0.1 },
     cute: { label: '귀여운', css: "'Jua', 'Pretendard', sans-serif", weight: 400, spacing: 0.03 },
     hand: { label: '손글씨', css: "'Gaegu', 'Nanum Pen', cursive", weight: 700, spacing: 0.0 },
     mono: { label: '모노', css: "'JetBrains Mono', 'Pretendard', monospace", weight: 600, spacing: 0.1 }
@@ -90,6 +91,8 @@
      Filters — pixels, identical for preview / PNG / video
      --------------------------------------------------------------- */
   CPB.FILTERS = [
+    { id: 'butter', name: '버터 필터', hot: true, css: 'brightness(1.08) contrast(.93) saturate(1.1) sepia(.1)', fx: 'radial-gradient(circle at 50% 36%, rgba(255,238,208,.62), rgba(255,228,190,.18) 52%, rgba(255,228,190,0) 80%)' },
+    { id: 'flash', name: '플래시 필터', hot: true, css: 'contrast(1.15) brightness(1.07) saturate(1.04)', fx: 'radial-gradient(circle at 50% 42%, rgba(255,255,255,.82), rgba(255,255,255,.22) 40%, rgba(16,22,44,.34) 100%)' },
     { id: 'none', name: '원본', css: 'none', fx: 'none' },
     { id: 'glow', name: '뽀샤시', css: 'brightness(1.1) contrast(.92) saturate(1.06)', fx: 'radial-gradient(circle at 42% 36%, rgba(255,246,228,.6), rgba(255,246,228,0) 68%)' },
     { id: 'cozy', name: '코지 웜', css: 'sepia(.18) saturate(1.15) brightness(1.05)', fx: 'linear-gradient(180deg, rgba(255,170,88,.30), rgba(255,140,60,.18))' },
@@ -100,8 +103,11 @@
     { id: 'vivid', name: '선명하게', css: 'saturate(1.32) contrast(1.12)', fx: 'linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.08))' }
   ];
 
+  /* 프리셋 파라미터 — 화질 보정(버터·플래시) 포함. intensity(0~100%)로 원본과 자연스럽게 믹스된다. */
   var PRESET_PARAMS = {
     none: {},
+    butter: { br: 0.03, ct: -0.055, sat: 0.12, temp: 0.12, bloom: 0.46, glow: 0.38, soft: 0.34, cream: 0.32, vig: 0.04, tint: [10, 5, -6] },
+    flash: { br: 0.04, ct: 0.20, sat: 0.05, temp: 0.02, flash: 0.85, sharp: 0.35, vig: 0.28, coolVig: true, bloom: 0.12 },
     glow: { br: 0.10, ct: -0.10, sat: 0.08, temp: 0.05, fade: 0.06, bloom: 0.5, vig: 0.06 },
     cozy: { br: 0.05, ct: 0.05, sat: 0.10, temp: 0.22, vig: 0.16, bloom: 0.12, fade: 0.02 },
     cool: { br: 0.07, ct: 0.08, sat: -0.15, temp: -0.20, vig: 0.1, tint: [0, 2, 10] },
@@ -114,16 +120,35 @@
 
   var FILTER_SRC_MAX = 1800;
 
+  /* blur layer for glow / smoothing / unsharp mask — downscale-upscale, fast on phones */
+  function blurCopy(src, sw, sh, down) {
+    var bw = Math.max(2, Math.round(sw / down)), bh2 = Math.max(2, Math.round(sh / down));
+    var small = document.createElement('canvas');
+    small.width = bw; small.height = bh2;
+    var sx = small.getContext('2d');
+    sx.imageSmoothingEnabled = true; sx.imageSmoothingQuality = 'high';
+    sx.drawImage(src, 0, 0, sw, sh, 0, 0, bw, bh2);
+    var out = document.createElement('canvas');
+    out.width = sw; out.height = sh;
+    var ox = out.getContext('2d');
+    ox.imageSmoothingEnabled = true; ox.imageSmoothingQuality = 'high';
+    ox.drawImage(small, 0, 0, bw, bh2, 0, 0, sw, sh);
+    return out;
+  }
+
   CPB.getFiltered = function (photo, filter) {
     filter = filter || {};
     var presetId = filter.preset || 'none';
     var bh = filter.brightness || 0, ch = filter.contrast || 0, wh = filter.warmth || 0;
-    var sig = presetId + '|' + bh + '|' + ch + '|' + wh;
+    var inten = filter.intensity == null ? 100 : filter.intensity;
+    var butterV = filter.butter || 0, flashV = filter.flash || 0, clarity = filter.clarity || 0;
+    var sig = presetId + '|' + bh + '|' + ch + '|' + wh + '|' + inten + '|' + butterV + '|' + flashV + '|' + clarity;
     if (photo.fcanvas && photo.fsig === sig) return photo.fcanvas;
 
     var img = photo.img;
     if (!img) return img;
-    if (presetId === 'none' && bh === 0 && ch === 0 && wh === 0) {
+    var plainPreset = (presetId === 'none' || !PRESET_PARAMS[presetId]);
+    if (plainPreset && bh === 0 && ch === 0 && wh === 0 && butterV === 0 && flashV === 0 && clarity === 0) {
       photo.fsig = sig; photo.fcanvas = img;
       return img;
     }
@@ -136,18 +161,29 @@
     var cx = cv.getContext('2d');
     cx.drawImage(img, 0, 0, sw, sh);
 
+    var k = plainPreset ? 0 : clamp(inten, 0, 100) / 100;
+    var P = plainPreset ? {} : (PRESET_PARAMS[presetId] || {});
+    var bK = clamp(butterV, 0, 100) / 100;
+    var fK = clamp(flashV, 0, 100) / 100;
+    var cK = clamp(clarity, -100, 100) / 100;
+
+    var brF = 1 + (P.br || 0) * k + bh / 100 + fK * 0.02 + bK * 0.02;
+    var ctF = 1 + (P.ct || 0) * k + ch / 100 + fK * 0.20 + (cK > 0 ? cK * 0.05 : -cK * 0.04) - bK * 0.08;
+    var temp = (P.temp || 0) * k + wh / 100;
+    var satF = Math.max(0, 1 + (P.sat || 0) * k + bK * 0.08 + (cK > 0 ? cK * 0.04 : 0));
+    var fade = (P.fade || 0) * k;
+    var sep = (P.sepia || 0) * k;
+    var vig = (P.vig || 0) * k + fK * 0.20 + bK * 0.03;
+    var grain = (P.grain || 0) * k;
+    var tintR = (P.tint ? P.tint[0] : 0) * k, tintG = (P.tint ? P.tint[1] : 0) * k, tintB = (P.tint ? P.tint[2] : 0) * k;
+    var cream = Math.min(1, (P.cream || 0) * k + bK * 0.85);
+    var softA = Math.min(0.72, (P.soft || 0) * k * 0.35 + bK * 0.30 + (cK < 0 ? -cK * 0.55 : 0));
+    var glowA = Math.min(0.85, (P.bloom || 0) * k * 0.58 + (P.glow || 0) * k * 0.50 + bK * 0.42 + (cK < 0 ? -cK * 0.22 : 0));
+    var strobe = Math.min(1, (P.flash || 0) * k + fK);
+    var sharpAmt = Math.min(1.6, (P.sharp || 0) * k + (cK > 0 ? cK * 1.15 : 0));
+
     var id = cx.getImageData(0, 0, sw, sh);
     var d = id.data;
-    var P = PRESET_PARAMS[presetId] || {};
-    var brF = 1 + ((P.br || 0) + bh);
-    var ctF = 1 + ((P.ct || 0) + ch);
-    var temp = (P.temp || 0) + wh;
-    var satF = Math.max(0, 1 + (P.sat || 0));
-    var fade = P.fade || 0;
-    var sep = P.sepia || 0;
-    var vig = P.vig || 0;
-    var grain = P.grain || 0;
-    var tintR = (P.tint ? P.tint[0] : 0), tintG = (P.tint ? P.tint[1] : 0), tintB = (P.tint ? P.tint[2] : 0);
     var tR = temp * 46, tG = temp * 5, tB = -temp * 44;
     var cx0 = sw / 2, cy0 = sh / 2, invR = 1 / Math.hypot(cx0, cy0);
     var rnd = CPB.mulberry32(1337);
@@ -181,6 +217,12 @@
           g = g * (1 - fade * 0.44) + fade * 34;
           b = b * (1 - fade * 0.44) + fade * 32;
         }
+        if (cream > 0) {
+          /* 밀키 크림 리프트 — 어두운 곳을 뽀얗게 올리고 하이라이트에 크림빛 온기 */
+          r += (255 - r) * 0.085 * cream + 6 * cream;
+          g += (255 - g) * 0.065 * cream + 2 * cream;
+          b += (255 - b) * 0.038 * cream - 5 * cream;
+        }
         if (vig > 0) {
           dx = (x - cx0) * invR;
           dist = Math.sqrt(dx * dx + dy * dy);
@@ -199,18 +241,58 @@
     }
     cx.putImageData(id, 0, 0);
 
-    if (P.bloom) {
-      var bw = Math.max(2, Math.round(sw / 9)), bh2 = Math.max(2, Math.round(sh / 9));
-      var bc = document.createElement('canvas');
-      bc.width = bw; bc.height = bh2;
-      var bx = bc.getContext('2d');
-      bx.imageSmoothingEnabled = true;
-      bx.drawImage(cv, 0, 0, bw, bh2);
+    var needBlur = softA > 0.01 || glowA > 0.01 || sharpAmt > 0.01;
+    var blur = needBlur ? blurCopy(cv, sw, sh, 7) : null;
+
+    if (blur && sharpAmt > 0.01) {
+      /* unsharp mask — 선명도/화질 + */
+      var bd = blur.getContext('2d').getImageData(0, 0, sw, sh).data;
+      var amt = sharpAmt;
+      for (i = 0; i < d.length; i += 4) {
+        var nr = d[i] + (d[i] - bd[i]) * amt;
+        var ng = d[i + 1] + (d[i + 1] - bd[i + 1]) * amt;
+        var nb = d[i + 2] + (d[i + 2] - bd[i + 2]) * amt;
+        d[i] = nr < 0 ? 0 : nr > 255 ? 255 : nr;
+        d[i + 1] = ng < 0 ? 0 : ng > 255 ? 255 : ng;
+        d[i + 2] = nb < 0 ? 0 : nb > 255 ? 255 : nb;
+      }
+      cx.putImageData(id, 0, 0);
+    }
+    if (blur && softA > 0.01) {
+      /* 부드러운 스무딩 / 뽀샤시 — 화질 - */
+      cx.save();
+      cx.globalAlpha = softA;
+      cx.drawImage(blur, 0, 0);
+      cx.restore();
+    }
+    if (blur && glowA > 0.01) {
+      /* 소프트 글로우 / 크림 블룸 */
       cx.save();
       cx.globalCompositeOperation = 'screen';
-      cx.globalAlpha = Math.min(0.62, P.bloom * 0.58);
-      cx.imageSmoothingEnabled = true;
-      cx.drawImage(bc, 0, 0, bw, bh2, 0, 0, sw, sh);
+      cx.globalAlpha = glowA;
+      cx.drawImage(blur, 0, 0);
+      cx.globalAlpha = Math.min(0.6, glowA * 0.34);
+      cx.fillStyle = 'rgb(255,226,188)';
+      cx.fillRect(0, 0, sw, sh);
+      cx.restore();
+    }
+    if (strobe > 0.01) {
+      /* 플래시 스트로보 — 중심부 하이라이트 팝 + 가장자리 쿨 비네트 */
+      cx.save();
+      var gg = cx.createRadialGradient(sw * 0.5, sh * 0.42, 0, sw * 0.5, sh * 0.5, Math.hypot(sw, sh) * 0.6);
+      gg.addColorStop(0, 'rgba(255,252,246,' + (0.60 * strobe).toFixed(3) + ')');
+      gg.addColorStop(0.3, 'rgba(255,248,236,' + (0.26 * strobe).toFixed(3) + ')');
+      gg.addColorStop(0.6, 'rgba(255,244,228,' + (0.05 * strobe).toFixed(3) + ')');
+      gg.addColorStop(1, 'rgba(255,244,228,0)');
+      cx.globalCompositeOperation = 'screen';
+      cx.fillStyle = gg;
+      cx.fillRect(0, 0, sw, sh);
+      var gv = cx.createRadialGradient(sw * 0.5, sh * 0.5, Math.min(sw, sh) * 0.36, sw * 0.5, sh * 0.5, Math.hypot(sw, sh) * 0.56);
+      gv.addColorStop(0, 'rgba(9,13,28,0)');
+      gv.addColorStop(1, 'rgba(9,13,28,' + (0.40 * strobe).toFixed(3) + ')');
+      cx.globalCompositeOperation = 'source-over';
+      cx.fillStyle = gv;
+      cx.fillRect(0, 0, sw, sh);
       cx.restore();
     }
     photo.fsig = sig;
@@ -218,6 +300,29 @@
     return cv;
   };
 
+  /* 라이브 부스 실시간 근사치 — 같은 파라미터를 CSS filter + 오버레이로 빠르게 */
+  CPB.liveLook = function (filter) {
+    filter = filter || {};
+    var presetId = filter.preset || 'none';
+    var bh = filter.brightness || 0, ch = filter.contrast || 0, wh = filter.warmth || 0;
+    var k = clamp(filter.intensity == null ? 100 : filter.intensity, 0, 100) / 100;
+    var bK = clamp(filter.butter || 0, 0, 100) / 100;
+    var fK = clamp(filter.flash || 0, 0, 100) / 100;
+    var cK = clamp(filter.clarity || 0, -100, 100) / 100;
+    var P = (presetId === 'none' || !PRESET_PARAMS[presetId]) ? {} : PRESET_PARAMS[presetId];
+    k = (presetId === 'none' || !PRESET_PARAMS[presetId]) ? 0 : k;
+    var brF = 1 + (P.br || 0) * k + bh / 100 + fK * 0.02 + bK * 0.02;
+    var ctF = 1 + (P.ct || 0) * k + ch / 100 + fK * 0.20 + (cK > 0 ? cK * 0.06 : -cK * 0.05) - bK * 0.07;
+    var satF = Math.max(0, 1 + (P.sat || 0) * k + bK * 0.08 + (cK > 0 ? cK * 0.05 : 0));
+    var temp = (P.temp || 0) * k + wh / 100;
+    var sep = Math.min(0.8, (P.sepia || 0) * k);
+    var softA = Math.min(0.7, (P.soft || 0) * k * 0.35 + bK * 0.30 + (cK < 0 ? -cK * 0.55 : 0));
+    var glowA = Math.min(0.85, (P.bloom || 0) * k * 0.58 + (P.glow || 0) * k * 0.50 + bK * 0.42 + (cK < 0 ? -cK * 0.22 : 0));
+    var strobe = Math.min(1, (P.flash || 0) * k + fK);
+    var css = 'brightness(' + brF.toFixed(3) + ') contrast(' + ctF.toFixed(3) + ') saturate(' + satF.toFixed(3) + ')';
+    if (sep > 0.005) css += ' sepia(' + sep.toFixed(3) + ')';
+    return { css: css, temp: temp, softA: softA, glowA: glowA, strobe: strobe };
+  };
   /* ---------------------------------------------------------------
      Photo transform with cover-fit, pan, zoom, rotate, mirror
      --------------------------------------------------------------- */
@@ -1801,9 +1906,459 @@
     cap: function () { return { color: '#eef0f5', sub: '#b9bfca', spacing: 0.22, size: 0.3, yFrac: 0.52, dateScale: 0.36, dateGap: -0.055, shadow: 'rgba(190,205,235,0.35)' }; }
   });
 
+  /* =====================================================================
+     12 TREND FRAMES — 2026 photobooth / magazine / y2k mood
+     절제된 컬러 · 얇은 헤어라인 · 넉넉한 여백 · 감각적 타이포그래피
+     ===================================================================== */
+  var TREND_FRAMES = [];
+  var TF = {
+    sans: "'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif",
+    serif: "'Bodoni Moda', 'Hahmlet', Georgia, serif",
+    mono: "'JetBrains Mono', ui-monospace, monospace",
+    hand: "'Gaegu', 'Nanum Pen', cursive"
+  };
+
+  function tHair(ctx, x1, y1, x2, y2, color, lw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.restore();
+  }
+  function tRect(ctx, x, y, w, h, r, color, lw) {
+    rr(ctx, x, y, w, h, r);
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = lw;
+    ctx.stroke();
+    ctx.restore();
+  }
+  function tText(ctx, text, x, y, o) {
+    ctx.save();
+    ctx.globalAlpha = o.alpha == null ? 1 : o.alpha;
+    ctx.font = (o.style ? o.style + ' ' : '') + (o.weight || 600) + ' ' + Math.round(o.size) + 'px ' + o.font;
+    ctx.fillStyle = o.color || '#222222';
+    ctx.textBaseline = 'alphabetic';
+    if (o.spacing) {
+      CPB.drawSpaced(ctx, text, x, y, o.size * o.spacing, o.align || 'left', o.mode || 'fill');
+    } else {
+      ctx.textAlign = o.align || 'left';
+      ctx.fillText(text, x, y);
+    }
+    ctx.restore();
+  }
+  function tPlus(ctx, x, y, s, color, lw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x - s, y); ctx.lineTo(x + s, y); ctx.moveTo(x, y - s); ctx.lineTo(x, y + s); ctx.stroke();
+    ctx.restore();
+  }
+  function tDots(ctx, x, y, w, h, gap, r, color) {
+    ctx.save(); ctx.fillStyle = color;
+    var row = 0;
+    for (var yy = y; yy <= y + h; yy += gap, row++) {
+      for (var xx = x + (row % 2 ? gap / 2 : 0); xx <= x + w; xx += gap) {
+        ctx.beginPath(); ctx.arc(xx, yy, r, 0, TAU); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  function tGingham(ctx, x, y, w, h, cell, col) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.fillStyle = col;
+    var n;
+    for (n = 0; n * cell <= w + cell; n++) ctx.fillRect(x + n * cell, y, cell / 2, h);
+    for (n = 0; n * cell <= h + cell; n++) ctx.fillRect(x, y + n * cell, w, cell / 2);
+    ctx.restore();
+  }
+  function tBow(ctx, cx, cy, s, rot, color, lw) {
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(rot || 0);
+    ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    function loop(sign) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(sign * s * 0.42, -s * 0.66, sign * s * 1.06, -s * 0.5, sign * s * 0.98, -s * 0.1);
+      ctx.bezierCurveTo(sign * s * 0.92, s * 0.2, sign * s * 0.36, s * 0.2, 0, 0);
+      ctx.stroke();
+    }
+    loop(1); loop(-1);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-s * 0.1, s * 0.45, -s * 0.3, s * 0.75, -s * 0.46, s * 1.02); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(s * 0.12, s * 0.4, s * 0.34, s * 0.72, s * 0.44, s * 0.94); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.09, s * 0.13, 0, 0, TAU); ctx.stroke();
+    ctx.restore();
+  }
+  function topBand(L) { return L.cells[0].y; }
+
+  /* ---------- T01. 미니멀 화이트 (하루필름 무드) ---------- */
+  TREND_FRAMES.push({
+    id: 'haru_white', name: '미니멀 화이트', num: '01', tab: 'trend', defaultFont: 'serif', swatch: '#f7f5ef',
+    bg: function (ctx, L) {
+      var W = L.W, H = L.H;
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#fcfbf8'); g.addColorStop(0.55, '#f8f6f1'); g.addColorStop(1, '#f1eee7');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      CPB.grainOverlay(ctx, 0, 0, W, H, 0.03, 41, 'overlay');
+    },
+    decor: function (ctx, L) {
+      var W = L.W, H = L.H, u = Math.min(W, H), top = topBand(L), m = L.margin;
+      tRect(ctx, 26, 26, W - 52, H - 52, u * 0.008, 'rgba(58,52,44,0.20)', Math.max(1, u * 0.0016));
+      tText(ctx, 'merry, 2026.', W / 2, top * 0.62, { font: TF.serif, weight: 500, size: top * 0.30, color: '#2b2722', spacing: 0.14, align: 'center' });
+      tHair(ctx, m, top * 0.86, W - m, top * 0.86, 'rgba(58,52,44,0.14)', Math.max(1, u * 0.0013));
+      tText(ctx, 'HARU FILM', m, H - 26, { font: TF.mono, weight: 500, size: Math.max(11, u * 0.016), color: 'rgba(58,52,44,0.52)', spacing: 0.34 });
+      tText(ctx, 'SEOUL', W - m, H - 26, { font: TF.mono, weight: 500, size: Math.max(11, u * 0.016), color: 'rgba(58,52,44,0.52)', spacing: 0.34, align: 'right' });
+    },
+    cellFrame: function (ctx, rect, i, L, st, radius) {
+      var u = Math.min(L.W, L.H);
+      tRect(ctx, rect.x - 1, rect.y - 1, rect.w + 2, rect.h + 2, radius, 'rgba(58,52,44,0.13)', Math.max(1, u * 0.0014));
+    },
+    cap: function () { return { color: '#26221d', sub: '#9a9387', spacing: 0.16, size: 0.24, yFrac: 0.42, dateScale: 0.42, dateGap: 0.02 }; }
+  });
+
+  /* ---------- T02. 다크 체리 (포토이즘 무드) ---------- */
+  TREND_FRAMES.push({
+    id: 'photoism_cherry', name: '다크 체리', num: '02', tab: 'trend', defaultFont: 'serif', swatch: '#4a1120',
+    bg: function (ctx, L) {
+      var W = L.W, H = L.H;
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#511424'); g.addColorStop(0.5, '#430f1d'); g.addColorStop(1, '#330a15');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      var rg = ctx.createRadialGradient(W / 2, H * 0.08, 10, W / 2, H * 0.08, Math.max(W, H) * 0.6);
+      rg.addColorStop(0, 'rgba(255,180,170,0.12)'); rg.addColorStop(1, 'rgba(255,180,170,0)');
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+      CPB.grainOverlay(ctx, 0, 0, W, H, 0.055, 52, 'overlay');
+      vignette(ctx, W, H, 0.34, '12,2,6');
+    },
+    decor: function (ctx, L) {
+      var W = L.W, H = L.H, u = Math.min(W, H), top = topBand(L), m = L.margin;
+      tRect(ctx, 24, 24, W - 48, H - 48, u * 0.008, 'rgba(244,231,214,0.24)', Math.max(1, u * 0.0016));
+      tText(ctx, 'DEC 25 · SEOUL', W / 2, top * 0.61, { font: TF.sans, weight: 600, size: top * 0.25, color: '#f3e5d3', spacing: 0.42, align: 'center' });
+      tHair(ctx, W / 2 - u * 0.05, top * 0.83, W / 2 + u * 0.05, top * 0.83, 'rgba(244,231,214,0.4)', Math.max(1, u * 0.0016));
+      tText(ctx, 'WINTER 2026', m, H - 26, { font: TF.mono, weight: 500, size: Math.max(11, u * 0.015), color: 'rgba(243,229,211,0.62)', spacing: 0.32 });
+      tText(ctx, 'PHOTO STUDIO', W - m, H - 26, { font: TF.mono, weight: 500, size: Math.max(11, u * 0.015), color: 'rgba(243,229,211,0.62)', spacing: 0.32, align: 'right' });
+    },
+    cellFrame: function (ctx, rect, i, L, st, radius) {
+      var u = Math.min(L.W, L.H);
+      tRect(ctx, rect.x, rect.y, rect.w, rect.h, radius, 'rgba(244,231,214,0.26)', Math.max(1.2, u * 0.002));
+    },
+    cap: function () { return { color: '#f6e8d6', sub: '#c9a78f', spacing: 0.24, size: 0.25, yFrac: 0.44, dateScale: 0.4, dateGap: 0.03 }; }
+  });
+
+  /* ---------- T03. 매트 세이지 ---------- */
+  TREND_FRAMES.push({
+    id: 'sage_matte', name: '매트 세이지', num: '03', tab: 'trend', defaultFont: 'serif', swatch: '#7c8a76',
+    bg: function (ctx, L) {
+      var W = L.W, H = L.H;
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#8b9984'); g.addColorStop(0.5, '#7c8a76'); g.addColorStop(1, '#6c7a67');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      CPB.grainOverlay(ctx, 0, 0, W, H, 0.05, 63, 'overlay');
+      vignette(ctx, W, H, 0.26, '12,18,12');
+    },
+    decor: function (ctx, L) {
+      var W = L.W, H = L.H, u = Math.min(W, H), top = topBand(L), m = L.margin;
+      tRect(ctx, 24, 24, W - 48, H - 48, u * 0.008, 'rgba(244,240,228,0.28)', Math.max(1, u * 0.0016));
+      tText(ctx, 'winter archive.', m, top * 0.63, { font: TF.serif, style: 'italic', weight: 500, size: top * 0.32, color: '#f4f0e3', spacing: 0.02 });
+      tText(ctx, 'N° 12', W - m, top * 0.60, { font: TF.mono, weight: 500, size: top * 0.22, color: 'rgba(244,240,228,0.75)', spacing: 0.2, align: 'right' });
+      tHair(ctx, m, top * 0.86, W - m, top * 0.86, 'rgba(244,240,228,0.22)', Math.max(1, u * 0.0013));
+    },
+    cellFrame: function (ctx, rect, i, L, st, radius) {
+      var u = Math.min(L.W, L.H);
+      tRect(ctx, rect.x, rect.y, rect.w, rect.h, radius, 'rgba(244,240,228,0.20)', Math.max(1.2, u * 0.0018));
+    },
+    cap: function () { return { color: '#f4f0e3', sub: '#d3d8c8', spacing: 0.16, size: 0.24, yFrac: 0.44, dateScale: 0.4, dateGap: 0.02 }; }
+  });
+
+  /* ---------- T04. 실버 크롬 (Y2K) ---------- */
+  TREND_FRAMES.push({
+    id: 'chrome_y2k', name: '실버 크롬', num: '04', tab: 'trend', defaultFont: 'mono', swatch: '#cfd5dd',
+    bg: function (ctx, L) {
+      var W = L.W, H = L.H;
+      var g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#f4f6f9'); g.addColorStop(0.16, '#c9d1da'); g.addColorStop(0.24, '#f8fafc');
+      g.addColorStop(0.33, '#cdd5de'); g.addColorStop(0.55, '#eef1f5'); g.addColorStop(0.7, '#b6c0cb');
+      g.addColorStop(0.79, '#e9edf2'); g.addColorStop(0.9, '#c4ccd6'); g.addColorStop(1, '#dde2e8');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      var b = ctx.createLinearGradient(0, 0, 0, H);
+      b.addColorStop(0, 'rgba(255,255,255,0.32)'); b.addColorStop(0.18, 'rgba(255,255,255,0)');
+      b.addColorStop(0.82, 'rgba(255,255,255,0)'); b.addColorStop(1, 'rgba(255,255,255,0.25)');
+      ctx.fillStyle = b; ctx.fillRect(0, 0, W, H);
+      CPB.grainOverlay(ctx, 0, 0, W, H, 0.03, 74, 'overlay');
+    },
+    decor: function (ctx, L) {
+      var W = L.W, H = L.H, u = Math.min(W, H), top = topBand(L), m = L.margin;
+      var ink = 'rgba(30,37,46,0.86)', soft = 'rgba(30,37,46,0.55)';
+      tRect(ctx, 22, 22, W - 44, H - 44, u * 0.008, 'rgba(30,37,46,0.30)', Math.max(1, u * 0.0016));
+      tPlus(ctx, m + u * 0.012, top * 0.5, u * 0.014, ink, Math.max(1.2, u * 0.002));
+      tPlus(ctx, W - m - u * 0.012, top * 0.5, u * 0.014, ink, Math.max(1.2, u * 0.002));
+      tPlus(ctx, m + u * 0.012, H - 30, u * 0.014, ink, Math.max(1.2, u * 0.002));
+      tText(ctx, '2026 WINTER', W / 2, top * 0.60, { font: TF.mono, weight: 600, size: top * 0.24, color: ink, spacing: 0.34, align: 'center' });
+      tHair(ctx, m + u * 0.05, top * 0.84, W - m - u * 0.05, top * 0.84, 'rgba(30,37,46,0.22)', Math.max(1, u * 0.0012));
+      var bw = u * 0.15, bh = Math.max(10, u * 0.022);
+      barcode(ctx, W - m - bw, H - 40, bw, bh, 77, ink);
+      tText(ctx, 'SEOUL / KR', m + u * 0.05, H - 27, { font: TF.mono, weight: 500, size: Math.max(11, u * 0.015), color: soft, spacing: 0.28 });
+    },
+    cellFrame: function (ctx, rect, i, L, st, radius) {
+      var u = Math.min(L.W, L.H);
+      tRect(ctx, rect.x - 2, rect.y - 2, rect.w + 4, rect.h + 4, radius + 1, 'rgba(255,255,255,0.72)', Math.max(1.2, u * 0.0022));
+      tRect(ctx, rect.x, rect.y, rect.w, rect.h, radius, 'rgba(30,37,46,0.42)', Math.max(1.2, u * 0.002));
+    },
+    cap: function () { return { color: '#1c232b', sub: '#4f5a66', spacing: 0.2, size: 0.22, yFrac: 0.42, dateScale: 0.44, dateGap: 0.02 }; }
+  });
+
+  /* ---------- T05. 코켓 리본 (발레코어) ---------- */
+  TREND_FRAMES.push({
+    id: 'coquette_bow', name: '코켓 리본', num: '05', tab: 'trend', defaultFont: 'serif', swatch: '#f8e6e8',
+    bg: function (ctx, L) {
+      var W = L.W, H = L.H;
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#fdf5f3'); g.addColorStop(0.5, '#f9e9ea'); g.addColorStop(1, '#f3dde1');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      CPB.grainOverlay(ctx, 0, 0, W, H, 0.028, 85, 'overlay');
+    },
+    decor: function (ctx, L) {
+      var W = L.W, H = L.H, u = Math.min(W, H), top = topBand(L), m = L.margin;
+      var rose = '#b8838f', deep = '#8d5a67';
+      tRect(ctx, 24, 24, W - 48, H - 48, u * 0.008, 'rgba(184,131,143,0.36)', Math.max(1, u * 0.0016));
+      tRect(ctx, 34, 34, W - 68, H - 68, u * 0.006, 'rgba(184,131,143,0.18)', Math.max(1, u * 0.0012));
+      tBow(ctx, m + u * 0.11, top * 0.5, top * 0.24, -0.25, rose, Math.max(1.4, u * 0.0022));
+      tBow(ctx, W - m - u * 0.11, top * 0.5, top * 0.24, 0.25, rose, Math.max(1.4, u * 0.0022));
+      tText(ctx, 'dear santa,', W / 2, top * 0.64, { font: TF.serif, style: 'italic', weight: 500, size: top * 0.38, color: deep, spacing: 0.02, align: 'center' });
+      tBow(ctx, W / 2, H - 22, u * 0.016, 0, rose, Math.max(1.2, u * 0.0018));
+    },
+    cellFrame: function (ctx, rect, i, L, st, radius) {
+      var u = Math.min(L.W, L.H);
+      tRect(ctx, rect.x, rect.y, rect.w, rect.h, radius, 'rgba(184,131,143,0.42)', Math.max(1.2, u * 0.0018));
+    },
+    cap: function () { return { color: '#7d4f5c', sub: '#b38893', spacing: 0.12, size: 0.25, yFrac: 0.42, dateScale: 0.38, dateGap: 0.02 }; }
+  });
+
+  /* ---------- T06. 윈터 매거진 (에디토리얼) ---------- */
+  TREND_FRAMES.push({
+    id: 'magazine_edit', name: '윈터 매거진', num: '06', tab: 'trend', defaultFont: 'sans', swatch: '#f3f1ea',
+    bg: function (ctx, L) {
+      var W = L.W, H = L.H;
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#f6f4ee'); g.addColorStop(0.5, '#f1eee7'); g.addColorStop(1, '#eae6dd');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      CPB.grainOverlay(ctx, 0, 0, W, H, 0.035, 67, 'overlay');
+    },
+    decor: function (ctx, L) {
+      var W = L.W, H = L.H, u = Math.min(W, H), top = topBand(L), m = L.margin, c = L.caption;
+      var ink = '#12110f', soft = 'rgba(18,17,15,0.55)';
+      tText(ctx, 'ISSUE 12', m, top * 0.68, { font: TF.sans, weight: 800, size: top * 0.34, color: ink });
+      tText(ctx, 'WINTER 2026 — SEOUL', W - m, top * 0.62, { font: TF.sans, weight: 600, size: top * 0.17, color: soft, spacing: 0.24, align: 'right' });
+      tHair(ctx, m, top * 0.88, W - m, top * 0.88, 'rgba(18,17,15,0.5)', Math.max(1.2, u * 0.002));
+      tHair(ctx, m, c.y - u * 0.008, W - m, c.y - u * 0.008, 'rgba(18,17,15,0.5)', Math.max(1.2, u * 0.002));
+      var bigSize = Math.round(c.h * 0.54);
+      ctx.save();
+      ctx.font = '800 ' + bigSize + 'px ' + TF.sans;
+      var wBase = ctx.measureText('WINTER').width || 1;
+      var sx = Math.max(0.85, Math.min(1.6, (c.w * 0.64) / wBase));
+      ctx.fillStyle = ink; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+      ctx.translate(m, c.y + c.h * 0.46); ctx.scale(sx, 1);
+      ctx.fillText('WINTER', 0, 0);
+      ctx.restore();
+      tText(ctx, 'DEC 25', W - m, c.y + c.h * 0.42, { font: TF.sans, weight: 700, size: c.h * 0.11, color: soft, spacing: 0.2, align: 'right' });
+    },
+    cellFrame: function (ctx, rect, i, L, st, radius) {
+      var u = Math.min(L.W, L.H);
+      tRect(ctx, rect.x, rect.y, rect.w, rect.h, radius, 'rgba(18,17,15,0.40)', Math.max(1, u * 0.002));
+    },
+    cap: function () { return { color: '#14130f', sub: '#6d6961', spacing: 0.16, size: 0.145, yFrac: 0.80, dateScale: 0.8, dateGap: 0.03 }; }
+  });
+
+  /* ---------- T07. 모노 블랙 ---------- */
+  TREND_FRAMES.push({
+    id: 'noir_mono', name: '모노 블랙', num: '07', tab: 'trend', defaultFont: 'mono', swatch: '#141416',
+    bg: function (ctx, L) {
+      var W = L.W, H = L.H;
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#18181b'); g.addColorStop(0.5, '#111113'); g.addColorStop(1, '#0c0c0e');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      CPB.grainOverlay(ctx, 0, 0, W, H, 0.05, 91, 'overlay');
+      vignette(ctx, W, H, 0.30, '0,0,0');
+    },
+    decor: function (ctx, L) {
+      var W = L.W, H = L.H, u = Math.min(W, H), top = topBand(L), m = L.margin;
+      var white = 'rgba(246,246,246,0.92)', dim = 'rgba(246,246,246,0.48)';
+      tRect(ctx, 24, 24, W - 48, H - 48, u * 0.008, 'rgba(246,246,246,0.34)', Math.max(1, u * 0.0016));
+      ctx.save();
+      ctx.beginPath(); ctx.arc(m + u * 0.014, top * 0.38, u * 0.006, 0, TAU); ctx.fillStyle = '#f2f2f2'; ctx.fill();
+      ctx.restore();
+      tText(ctx, 'REC', m + u * 0.03, top * 0.63, { font: TF.mono, weight: 600, size: top * 0.21, color: white, spacing: 0.26 });
+      tText(ctx, '12:25 · 2026', W / 2, top * 0.63, { font: TF.mono, weight: 600, size: top * 0.25, color: white, spacing: 0.3, align: 'center' });
+      tText(ctx, 'ISO 400', W - m, top * 0.62, { font: TF.mono, weight: 500, size: top * 0.21, color: dim, spacing: 0.24, align: 'right' });
+      tHair(ctx, m, top * 0.86, W - m, top * 0.86, 'rgba(246,246,246,0.2)', Math.max(1, u * 0.0013));
+      tText(ctx, 'MONOCHROME', m, H - 26, { font: TF.mono, weight: 500, size: Math.max(11, u * 0.015), color: dim, spacing: 0.3 });
+      tText(ctx, 'SEOUL', W - m, H - 26, { font: TF.mono, weight: 500, size: Math.max(11, u * 0.015), color: dim, spacing: 0.3, align: 'right' });
+    },
+    cellFrame: function (ctx, rect, i, L, st, radius) {
+      var u = Math.min(L.W, L.H);
+      tRect(ctx, rect.x, rect.y, rect.w, rect.h, radius, 'rgba(246,246,246,0.55)', Math.max(1.2, u * 0.002));
+    },
+    cap: function () { return { color: '#f5f5f5', sub: '#9a9a9a', spacing: 0.3, size: 0.22, yFrac: 0.42, dateScale: 0.42, dateGap: 0.02 }; }
+  });
+
+  /* ---------- T08. 버터 크림 ---------- */
+  TREND_FRAMES.push({
+    id: 'butter_cream', name: '버터 크림', num: '08', tab: 'trend', defaultFont: 'serif', swatch: '#f7e4a4',
+    bg: function (ctx, L) {
+      var W = L.W, H = L.H;
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#fcf1c8'); g.addColorStop(0.5, '#f8e4a3'); g.addColorStop(1, '#f1d98e');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      CPB.grainOverlay(ctx, 0, 0, W, H, 0.03, 103, 'overlay');
+    },
+    decor: function (ctx, L) {
+      var W = L.W, H = L.H, u = Math.min(W, H), top = topBand(L), m = L.margin;
+      var espresso = '#46311f', soft = 'rgba(70,49,31,0.62)';
+      tRect(ctx, 24, 24, W - 48, H - 48, u * 0.008, 'rgba(70,49,31,0.28)', Math.max(1, u * 0.0016));
+      tText(ctx, 'cozy holiday.', m, top * 0.66, { font: TF.serif, style: 'italic', weight: 600, size: top * 0.36, color: espresso, spacing: 0.02 });
+      tText(ctx, '2026 · CREAM', W - m, top * 0.61, { font: TF.mono, weight: 500, size: top * 0.21, color: soft, spacing: 0.26, align: 'right' });
+      tHair(ctx, m, top * 0.86, W - m, top * 0.86, 'rgba(70,49,31,0.22)', Math.max(1, u * 0.0013));
+      ctx.save(); ctx.fillStyle = 'rgba(70,49,31,0.55)';
+      for (var i = -1; i <= 1; i++) { ctx.beginPath(); ctx.arc(W / 2 + i * u * 0.018, H - 24, u * 0.0042, 0, TAU); ctx.fill(); }
+      ctx.restore();
+    },
+    cellFrame: function (ctx, rect, i, L, st, radius) {
+      var u = Math.min(L.W, L.H);
+      tRect(ctx, rect.x, rect.y, rect.w, rect.h, radius, 'rgba(70,49,31,0.30)', Math.max(1.2, u * 0.0018));
+    },
+    cap: function () { return { color: '#46311f', sub: '#8f6f50', spacing: 0.14, size: 0.26, yFrac: 0.42, dateScale: 0.4, dateGap: 0.02 }; }
+  });
+
+  /* ---------- T09. 아이시 스카이 ---------- */
+  TREND_FRAMES.push({
+    id: 'icy_sky', name: '아이시 스카이', num: '09', tab: 'trend', defaultFont: 'sans', swatch: '#e2eef9',
+    bg: function (ctx, L) {
+      var W = L.W, H = L.H;
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#f2f8fd'); g.addColorStop(0.5, '#e3eff9'); g.addColorStop(1, '#d5e5f5');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      CPB.grainOverlay(ctx, 0, 0, W, H, 0.02, 113, 'overlay');
+    },
+    decor: function (ctx, L) {
+      var W = L.W, H = L.H, u = Math.min(W, H), top = topBand(L), m = L.margin;
+      var ink = '#38526a';
+      tRect(ctx, 24, 24, W - 48, H - 48, u * 0.008, 'rgba(56,82,106,0.26)', Math.max(1, u * 0.0016));
+      tDots(ctx, m, top * 0.26, W - m * 2, 0, 18, Math.max(1.1, u * 0.002), 'rgba(56,82,106,0.34)');
+      tText(ctx, 'snowy day.', W / 2, top * 0.76, { font: TF.sans, weight: 500, size: top * 0.32, color: ink, spacing: 0.10, align: 'center' });
+      tHair(ctx, W / 2 - u * 0.03, H - 40, W / 2 + u * 0.03, H - 40, 'rgba(56,82,106,0.32)', Math.max(1, u * 0.0014));
+      tText(ctx, 'WINTER · 2026', W / 2, H - 20, { font: TF.mono, weight: 500, size: Math.max(11, u * 0.015), color: 'rgba(56,82,106,0.62)', spacing: 0.3, align: 'center' });
+    },
+    cellFrame: function (ctx, rect, i, L, st, radius) {
+      var u = Math.min(L.W, L.H);
+      tRect(ctx, rect.x, rect.y, rect.w, rect.h, radius, 'rgba(56,82,106,0.26)', Math.max(1.2, u * 0.0018));
+    },
+    cap: function () { return { color: '#2f495f', sub: '#7d97ad', spacing: 0.12, size: 0.25, yFrac: 0.44, dateScale: 0.4, dateGap: 0.02 }; }
+  });
+
+  /* ---------- T10. 클리어 글라스 ---------- */
+  TREND_FRAMES.push({
+    id: 'clear_film', name: '클리어 글라스', num: '10', tab: 'trend', defaultFont: 'sans', swatch: '#eef2f6',
+    bg: function (ctx, L) {
+      var W = L.W, H = L.H;
+      var g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#f8fafb'); g.addColorStop(0.5, '#eef2f6'); g.addColorStop(1, '#e4eaf0');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      var s1 = ctx.createRadialGradient(W * 0.18, H * 0.04, 10, W * 0.18, H * 0.04, W * 0.5);
+      s1.addColorStop(0, 'rgba(255,255,255,0.75)'); s1.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = s1; ctx.fillRect(0, 0, W, H);
+      CPB.grainOverlay(ctx, 0, 0, W, H, 0.02, 127, 'overlay');
+    },
+    decor: function (ctx, L, st) {
+      var W = L.W, H = L.H, u = Math.min(W, H), top = topBand(L), m = L.margin;
+      ctx.save();
+      ctx.lineJoin = 'round';
+      rr(ctx, 20, 20, W - 40, H - 40, u * 0.026);
+      ctx.strokeStyle = 'rgba(255,255,255,0.70)'; ctx.lineWidth = Math.max(6, u * 0.02); ctx.stroke();
+      rr(ctx, 20, 20, W - 40, H - 40, u * 0.026);
+      ctx.strokeStyle = 'rgba(120,140,160,0.42)'; ctx.lineWidth = Math.max(1, u * 0.0016); ctx.stroke();
+      rr(ctx, 31, 31, W - 62, H - 62, u * 0.018);
+      ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = Math.max(1, u * 0.0016); ctx.stroke();
+      ctx.restore();
+      ctx.save();
+      ctx.beginPath(); ctx.arc(m + u * 0.008, top * 0.46, u * 0.006, 0, TAU); ctx.fillStyle = '#3a4652'; ctx.fill();
+      ctx.restore();
+      tText(ctx, 'CLEAR', m + u * 0.022, top * 0.56, { font: TF.sans, weight: 700, size: top * 0.20, color: '#3a4652', spacing: 0.24 });
+      tText(ctx, st && st.dateStr ? st.dateStr : '2026.12.25', W - m, top * 0.56, { font: TF.mono, weight: 500, size: top * 0.20, color: 'rgba(58,70,82,0.75)', spacing: 0.14, align: 'right' });
+    },
+    cellFrame: function (ctx, rect, i, L, st, radius) {
+      var u = Math.min(L.W, L.H);
+      tRect(ctx, rect.x - 2.5, rect.y - 2.5, rect.w + 5, rect.h + 5, radius + 2, 'rgba(255,255,255,0.92)', Math.max(2, u * 0.005));
+      tRect(ctx, rect.x, rect.y, rect.w, rect.h, radius, 'rgba(112,132,152,0.34)', Math.max(1, u * 0.0014));
+    },
+    cap: function () { return { color: '#2b3238', sub: '#8b939b', spacing: 0.18, size: 0.22, yFrac: 0.44, dateScale: 0.4, dateGap: 0.02 }; }
+  });
+
+  /* ---------- T11. 미니멀 깅엄 ---------- */
+  TREND_FRAMES.push({
+    id: 'minimal_check', name: '미니멀 깅엄', num: '11', tab: 'trend', defaultFont: 'serif', swatch: '#f4efe4',
+    bg: function (ctx, L) {
+      var W = L.W, H = L.H, top = topBand(L);
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#faf7f1'); g.addColorStop(0.5, '#f6f2e9'); g.addColorStop(1, '#f0ebdf');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      var cell = Math.max(12, top * 0.42);
+      ctx.fillStyle = '#f1ebdf'; ctx.fillRect(0, 0, W, top * 0.40);
+      tGingham(ctx, 0, 0, W, top * 0.40, cell, 'rgba(150,137,110,0.20)');
+      tHair(ctx, 0, top * 0.40, W, top * 0.40, 'rgba(95,86,68,0.30)', Math.max(1, Math.min(W, H) * 0.0014));
+      ctx.fillStyle = '#f1ebdf'; ctx.fillRect(0, H - top * 0.16, W, top * 0.16);
+      tGingham(ctx, 0, H - top * 0.16, W, top * 0.16, cell * 0.6, 'rgba(150,137,110,0.18)');
+      CPB.grainOverlay(ctx, 0, 0, W, H, 0.025, 137, 'overlay');
+    },
+    decor: function (ctx, L) {
+      var W = L.W, top = topBand(L);
+      tText(ctx, 'winter, softly.', W / 2, top * 0.80, { font: TF.serif, weight: 600, size: top * 0.27, color: '#443c2f', spacing: 0.12, align: 'center' });
+    },
+    cellFrame: function (ctx, rect, i, L, st, radius) {
+      var u = Math.min(L.W, L.H);
+      tRect(ctx, rect.x, rect.y, rect.w, rect.h, radius, 'rgba(95,86,68,0.24)', Math.max(1, u * 0.0016));
+    },
+    cap: function () { return { color: '#423b2f', sub: '#8d8574', spacing: 0.14, size: 0.25, yFrac: 0.42, dateScale: 0.4, dateGap: 0.02 }; }
+  });
+
+  /* ---------- T12. 테이프 폴라로이드 ---------- */
+  TREND_FRAMES.push({
+    id: 'tape_minimal', name: '테이프 폴라로이드', num: '12', tab: 'trend', defaultFont: 'hand', swatch: '#f2eee6',
+    bg: function (ctx, L) {
+      var W = L.W, H = L.H;
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#f4f0e8'); g.addColorStop(0.5, '#efeae0'); g.addColorStop(1, '#e8e2d5');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      CPB.grainOverlay(ctx, 0, 0, W, H, 0.04, 149, 'overlay');
+    },
+    cellBack: function (ctx, rect, i, L) {
+      if (L.card) { ctxGlobal = ctx; polaCardOnly(L, rect, '#ffffff', 4, 0.26); return; }
+      var u = Math.min(L.W, L.H);
+      var pd = Math.max(7, u * 0.012);
+      ctx.save();
+      ctx.shadowColor = 'rgba(40,30,20,0.24)'; ctx.shadowBlur = pd * 1.4; ctx.shadowOffsetY = pd * 0.5;
+      ctx.fillStyle = '#ffffff';
+      rr(ctx, rect.x - pd, rect.y - pd, rect.w + pd * 2, rect.h + pd * 2 + pd * 0.9, 3);
+      ctx.fill();
+      ctx.restore();
+    },
+    decor: function (ctx, L) {
+      var W = L.W, H = L.H, u = Math.min(W, H), top = topBand(L), m = L.margin;
+      drawTape(ctx, W / 2, top * 0.54, u * 0.24, top * 0.60, -0.035, 'rgba(236,224,196,0.78)');
+      ctx.save();
+      ctx.translate(W - m, H - 30); ctx.rotate(-0.03);
+      tText(ctx, "xmas '26", 0, 0, { font: TF.hand, weight: 700, size: top * 0.40, color: '#554b3c', align: 'right' });
+      ctx.restore();
+      tText(ctx, 'POLAROID · 600', m, H - 28, { font: TF.mono, weight: 500, size: Math.max(10, u * 0.014), color: 'rgba(85,75,60,0.5)', spacing: 0.3 });
+    },
+    cellFrame: function () { /* white card edge is the frame */ },
+    cap: function () { return { color: '#4f4638', sub: '#8f8574', spacing: 0.0, size: 0.3, yFrac: 0.42, dateScale: 0.42, dateGap: 0.02 }; }
+  });
+
+  /* 트렌드 12종을 맨 앞(기본 탭)으로 배치하고 기존 12종은 클래식 탭으로 남긴다 */
+  FRAMES = TREND_FRAMES.concat(FRAMES);
+
+
   CPB.FRAMES = FRAMES;
   CPB.FRAMES_MAP = {};
-  FRAMES.forEach(function (f) { CPB.FRAMES_MAP[f.id] = f; });
+  FRAMES.forEach(function (f) { if (!f.tab) f.tab = 'classic'; CPB.FRAMES_MAP[f.id] = f; });
   CPB.frameDefaultFont = function (frameId) {
     var f = CPB.FRAMES_MAP[frameId];
     return (f && f.defaultFont) || 'serif';
@@ -1951,6 +2506,20 @@
     }
     for (j = 0; j < L.cells.length; j++) {
       var rect = L.cells[j];
+      /* 라이브 부스: 현재 찍을 칸에 실시간 카메라 프레임을 그린다 */
+      if (opts.liveCell === j && opts.liveDraw) {
+        ctx.save();
+        rr(ctx, rect.x, rect.y, rect.w, rect.h, radius);
+        ctx.clip();
+        ctx.fillStyle = '#120e10';
+        ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+        ctx.save();
+        opts.liveDraw(ctx, rect, j);
+        ctx.restore();
+        ctx.restore();
+        if (frame.cellFrame) frame.cellFrame(ctx, rect, j, L, st, radius);
+        continue;
+      }
       var ph = st.photos[j];
       var anim = opts.cellAnim ? opts.cellAnim(j) : null;
       var isShown = ph && ph.img && (!anim || anim.show === undefined || anim.show > 0);

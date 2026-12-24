@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1c0b0f" />
   <title>크리스마스 인생네컷 · 포토부스 스튜디오</title>
-  <meta name="description" content="크리스마스 컨셉 프레임 12종과 4가지 레이아웃으로 인생네컷을 만들고, 필터·스티커·문구를 꾸며 고해상도 PNG와 촬영·인화 과정 영상으로 저장하는 크리스마스 포토부스 스튜디오." />
+  <meta name="description" content="트렌드 프레임 12종 + 클래식 프레임 12종과 4가지 레이아웃, 라이브 부스 카메라 촬영, 버터·플래시 화질 보정 필터로 인생네컷을 만들고 고해상도 PNG와 촬영·인화 과정 영상으로 저장하는 포토부스 스튜디오." />
   <meta property="og:title" content="크리스마스 인생네컷 · 포토부스 스튜디오" />
-  <meta property="og:description" content="사진을 넣고 프레임·필터·스티커를 골라 인생네컷을 완성하세요. PNG 저장과 촬영 과정 영상 저장까지." />
+  <meta property="og:description" content="프레임 속 내 얼굴을 보며 3·2·1 라이브 부스로 찍고, 버터·플래시 필터로 보정해 PNG와 과정 영상으로 저장하세요." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,10 +29,10 @@
         </div>
         <div class="brand-text">
           <h1 class="brand-title">크리스마스 인생네컷</h1>
-          <div class="brand-sub">Photobooth Studio · 2026</div>
+          <div class="brand-sub">Photo Studio · 2026</div>
         </div>
       </div>
-      <span class="badge-12">프레임 12종</span>
+      <span class="badge-12">프레임 24종</span>
     </header>
 
     <main class="studio">
@@ -44,7 +44,7 @@
             <canvas id="stage" aria-label="네컷 미리보기 캔버스"></canvas>
           </div>
           <div class="stage-foot">
-            <span class="frame-now" id="frameNow">클래식 레드 벨벳</span>
+            <span class="frame-now" id="frameNow">트렌드 02 · 다크 체리</span>
             <span class="hint">칸을 탭하거나 드래그해 사진을 옮겨보세요</span>
           </div>
 
@@ -59,6 +59,17 @@
             <button class="cbtn danger" data-act="delete">삭제</button>
           </div>
         </div>
+
+        <button type="button" class="live-cta" id="btnLive" aria-label="라이브 부스 촬영 시작">
+          <span class="live-cta-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.4-2h7.2L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.1"/></svg>
+          </span>
+          <span class="live-cta-tx">
+            <strong>라이브 부스 촬영</strong>
+            <small>프레임 속 내 얼굴을 보며 3·2·1 찰칵</small>
+          </span>
+          <span class="live-cta-go">시작</span>
+        </button>
       </section>
 
       <!-- ============ Console panel ============ -->
@@ -94,8 +105,12 @@
           <!-- Frames -->
           <div class="pane active" data-pane="frames">
             <div class="pane-head">
-              <h2 class="pane-title">크리스마스 컨셉 프레임</h2>
-              <span class="pane-note">12가지 · 전부 직접 그린 장식</span>
+              <h2 class="pane-title">프레임 스타일</h2>
+              <span class="pane-note">트렌드 12종 · 클래식 12종</span>
+            </div>
+            <div class="seg frame-tabs" id="segFrameTab" role="tablist" aria-label="프레임 분류">
+              <button type="button" data-v="trend" class="active" role="tab" aria-selected="true">트렌드 12</button>
+              <button type="button" data-v="classic" role="tab" aria-selected="false">클래식 12</button>
             </div>
             <div class="frame-grid" id="frameGrid"></div>
           </div>
@@ -133,11 +148,35 @@
           <!-- Filters -->
           <div class="pane" data-pane="filter">
             <div class="pane-head">
-              <h2 class="pane-title">필터 &amp; 보정</h2>
-              <span class="pane-note">저장되는 PNG·영상에 똑같이 적용</span>
+              <h2 class="pane-title">필터 &amp; 화질 보정</h2>
+              <span class="pane-note">미리보기 · PNG · 영상에 똑같이 적용</span>
             </div>
             <div class="filter-grid" id="filterGrid"></div>
-            <div class="section-label">미세 보정</div>
+
+            <div class="section-label">화질 보정 디테일</div>
+            <div class="slider-row">
+              <label for="sIntensity">필터 강도</label>
+              <input type="range" id="sIntensity" min="0" max="100" value="100" step="1" />
+              <output id="oIntensity">100%</output>
+            </div>
+            <div class="slider-row">
+              <label for="sButter">버터 보정</label>
+              <input type="range" id="sButter" min="0" max="100" value="0" step="1" />
+              <output id="oButter">0%</output>
+            </div>
+            <div class="slider-row">
+              <label for="sFlash">플래시</label>
+              <input type="range" id="sFlash" min="0" max="100" value="0" step="1" />
+              <output id="oFlash">0%</output>
+            </div>
+            <div class="slider-row">
+              <label for="sClarity">화질</label>
+              <input type="range" id="sClarity" min="-100" max="100" value="0" step="1" />
+              <output id="oClarity">0</output>
+            </div>
+            <div class="slider-legend"><span>← 뽀샤시 · 부드럽게</span><span>선명하게 →</span></div>
+
+            <div class="section-label">기본 보정</div>
             <div class="slider-row">
               <label for="sBright">밝기</label>
               <input type="range" id="sBright" min="-35" max="35" value="0" step="1" />
@@ -211,6 +250,7 @@
             <label class="field-label">캡션 서체</label>
             <div class="seg" id="segFont">
               <button data-v="serif">세리프</button>
+              <button data-v="sans">깔끔</button>
               <button data-v="cute">귀여운</button>
               <button data-v="hand">손글씨</button>
               <button data-v="mono">모노</button>
@@ -338,6 +378,71 @@
       </div>
 
       <p class="modal-tip" id="modalTip">아이폰은 저장 버튼을 누르면 열리는 공유 시트에서 ‘이미지 저장’을 선택하세요. 사진은 내 사진 앱에 저장돼요.</p>
+    </div>
+  </div>
+
+  <!-- Live booth camera overlay -->
+  <div class="livebooth" id="liveBooth" aria-hidden="true">
+    <div class="live-shell" id="liveShell" role="dialog" aria-modal="true" aria-labelledby="liveTitle">
+      <div class="live-head">
+        <div class="live-head-text">
+          <h2 id="liveTitle">라이브 부스 촬영</h2>
+          <span class="live-sub" id="liveSub">프레임 속 내 얼굴을 보며 바로 찍어요</span>
+        </div>
+        <button class="icon-btn" id="liveClose" aria-label="라이브 부스 닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="live-stage" id="liveStageWrap">
+        <canvas id="liveStage" aria-label="라이브 부스 프리뷰"></canvas>
+        <div class="live-status" id="liveStatus">1 / 4컷</div>
+        <div class="live-countdown" id="liveCountdown" aria-hidden="true">
+          <span id="liveCdNum">3</span>
+          <small>SAY CHEESE</small>
+        </div>
+      </div>
+
+      <div class="live-controls">
+        <div class="live-row">
+          <button type="button" class="btn primary" id="btnLiveAuto">4컷 자동 촬영</button>
+          <button type="button" class="btn" id="btnLiveShot">한 컷 찍기</button>
+          <button type="button" class="btn ghost" id="btnLiveRetake" title="방금 찍은 한 컷 다시 찍기">다시 찍기</button>
+        </div>
+        <div class="live-row live-toggles">
+          <button type="button" class="live-chip" id="btnLiveSwitch">전면 → 후면</button>
+          <button type="button" class="live-chip on" id="btnLiveMirror" aria-pressed="true">거울 모드</button>
+          <button type="button" class="live-chip on" id="btnLiveSound" aria-pressed="true">셔터음</button>
+          <button type="button" class="live-chip on" id="btnLiveCd" aria-pressed="true">3초 카운트다운</button>
+          <button type="button" class="live-chip live-done" id="btnLiveDone">촬영 완료 → 인화</button>
+        </div>
+      </div>
+
+      <div class="live-strip">
+        <div class="live-strip-label">프레임</div>
+        <div class="live-scroll" id="liveFrameChips"></div>
+        <div class="live-strip-label">레이아웃 · 필터</div>
+        <div class="live-scroll" id="liveLayoutChips"></div>
+        <div class="live-scroll" id="liveFilterChips"></div>
+      </div>
+    </div>
+
+    <div class="live-fallback" id="liveFallback" hidden>
+      <div class="live-fallback-card" role="dialog" aria-modal="true" aria-labelledby="liveFallbackTitle">
+        <div class="live-fallback-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.4-2h7.2L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.1"/><path d="M4 4l16 16"/></svg>
+        </div>
+        <h2 id="liveFallbackTitle">실시간 카메라를 열 수 없어요</h2>
+        <p class="live-fallback-msg" id="liveFallbackMsg"><b>이 앱 안에서는 실시간 카메라가 제한돼요.</b> 공개 웹 링크(Safari/Chrome)에서 열면 프레임 안에 내 얼굴을 보면서 바로 찍을 수 있어요!</p>
+        <p class="live-fallback-reason" id="liveFallbackReason"></p>
+        <a class="btn primary wide" id="btnLivePublic" href="https://sinyoa777-eng.github.io/kindergarten-ai-hub/christmas-photobooth/" target="_blank" rel="noopener">공개 웹에서 라이브 부스 열기</a>
+        <code class="live-fallback-url" id="livePublicUrl">sinyoa777-eng.github.io/kindergarten-ai-hub/christmas-photobooth/</code>
+        <div class="row">
+          <button type="button" class="btn" id="btnFallbackSelfie">여기서 사진 찍기</button>
+          <button type="button" class="btn ghost" id="btnFallbackAlbum">앨범에서 고르기</button>
+        </div>
+        <button type="button" class="link-btn" id="btnFallbackClose">닫기</button>
+      </div>
     </div>
   </div>
 

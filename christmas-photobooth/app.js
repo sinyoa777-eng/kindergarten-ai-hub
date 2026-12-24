@@ -22,7 +22,8 @@
   var MAX_CELLS = 4;
   var state = {
     layout: 'strip',
-    frame: 'classic-red',
+    frame: 'photoism_cherry',
+    frameTab: 'trend',
     caption: 'MERRY CHRISTMAS',
     dateOn: true,
     dateISO: '2026-12-25',
@@ -32,7 +33,7 @@
     corner: 'sharp',
     snow: 'calm',
     countdown: true,
-    filter: { preset: 'none', brightness: 0, contrast: 0, warmth: 0 },
+    filter: { preset: 'none', brightness: 0, contrast: 0, warmth: 0, intensity: 100, butter: 0, flash: 0, clarity: 0 },
     stickers: [],
     selCell: -1,
     selSticker: null,
@@ -69,6 +70,8 @@
   function loadSettings() {
     var f = loadSetting('frame', state.frame);
     if (CPB.FRAMES_MAP[f]) state.frame = f;
+    var ft = loadSetting('frameTab', state.frameTab);
+    if (ft === 'trend' || ft === 'classic') state.frameTab = ft;
     var l = loadSetting('layout', state.layout);
     if (CPB.LAYOUTS[l]) state.layout = l;
     var cap = loadSetting('caption', null);
@@ -91,6 +94,11 @@
     state.filter.brightness = clamp(parseInt(loadSetting('brightness', '0'), 10) || 0, -35, 35);
     state.filter.contrast = clamp(parseInt(loadSetting('contrast', '0'), 10) || 0, -35, 35);
     state.filter.warmth = clamp(parseInt(loadSetting('warmth', '0'), 10) || 0, -35, 35);
+    state.filter.intensity = clamp(parseInt(loadSetting('intensity', '100'), 10), 0, 100);
+    if (isNaN(state.filter.intensity)) state.filter.intensity = 100;
+    state.filter.butter = clamp(parseInt(loadSetting('butter', '0'), 10) || 0, 0, 100);
+    state.filter.flash = clamp(parseInt(loadSetting('flash', '0'), 10) || 0, 0, 100);
+    state.filter.clarity = clamp(parseInt(loadSetting('clarity', '0'), 10) || 0, -100, 100);
     var st = loadSetting('stickers', null);
     if (st) {
       try {
@@ -561,7 +569,7 @@
         nm.textContent = (i + 1) + '번 칸';
         var desc = document.createElement('div');
         desc.className = 'cell-desc';
-        desc.textContent = (!ph || !ph.img) ? '빈 칸 — 사진을 넣어주세요' : (ph.kind === 'sample' ? '샘플 일러스트' : ('내 사진' + (ph.name ? ' · ' + ph.name : '')));
+        desc.textContent = (!ph || !ph.img) ? '빈 칸 — 사진을 넣어주세요' : (ph.kind === 'sample' ? '샘플 일러스트' : (ph.kind === 'live' ? ('라이브 촬영' + (ph.name ? ' · ' + ph.name : '')) : ('내 사진' + (ph.name ? ' · ' + ph.name : ''))));
         meta.appendChild(nm); meta.appendChild(desc);
         var acts = document.createElement('div');
         acts.className = 'cell-actions';
@@ -749,7 +757,7 @@
   function buildFrameGrid() {
     var grid = $('frameGrid');
     grid.innerHTML = '';
-    CPB.FRAMES.forEach(function (f) {
+    CPB.FRAMES.filter(function (f) { return (f.tab || 'classic') === state.frameTab; }).forEach(function (f) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'frame-card';
@@ -767,6 +775,7 @@
       btn.addEventListener('click', function () { selectFrame(f.id); });
       grid.appendChild(btn);
     });
+    syncFrameCards();
   }
   function buildLayoutGrid() {
     var grid = $('layoutGrid');
@@ -807,7 +816,16 @@
   }
   function updateStageFoot() {
     var f = CPB.FRAMES_MAP[state.frame];
-    $('frameNow').textContent = (f ? f.num + ' · ' + f.name : '');
+    $('frameNow').textContent = (f ? (f.tab === 'classic' ? '클래식' : '트렌드') + ' ' + f.num + ' · ' + f.name : '');
+  }
+  function syncFrameTab() {
+    var seg = $('segFrameTab');
+    if (!seg) return;
+    seg.querySelectorAll('button').forEach(function (b) {
+      var on = b.dataset.v === state.frameTab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
   }
   function selectFrame(id) {
     if (!CPB.FRAMES_MAP[id]) return;
@@ -821,6 +839,7 @@
     updateStageFoot();
     requestRender();
     scheduleThumbs();
+    if (live.open) updateLiveUI();
   }
   function selectLayout(id) {
     if (!CPB.LAYOUTS[id] || state.layout === id) return;
@@ -831,9 +850,14 @@
     updateCellBar();
     rebuildCellList();
     layoutStage();
+    if (live.open) {
+      live.shotCount = Math.min(live.shotCount, CPB.LAYOUTS[id].cells.length);
+      layoutLiveStage();
+      updateLiveUI();
+    }
     scheduleThumbs();
     var L = CPB.LAYOUTS[id];
-    toast(L.name + ' · ' + L.cells.length + '칸으로 바꿨어요');
+    if (!live.open) toast(L.name + ' · ' + L.cells.length + '칸으로 바꿨어요');
   }
 
   /* ---------------- thumbnails ---------------- */
@@ -907,13 +931,19 @@
     CPB.FILTERS.forEach(function (f) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'filter-card';
+      btn.className = 'filter-card' + (f.hot ? ' hot' : '');
       btn.dataset.filter = f.id;
       var sw = document.createElement('div');
       sw.className = 'filter-swatch';
       sw.style.backgroundImage = 'url("' + swatchUrl + '")';
       sw.style.filter = f.css;
       sw.style.setProperty('--fx', f.fx);
+      if (f.hot) {
+        var badge = document.createElement('em');
+        badge.className = 'fc-hot';
+        badge.textContent = '화질';
+        sw.appendChild(badge);
+      }
       var sp = document.createElement('span');
       sp.textContent = f.name;
       btn.appendChild(sw); btn.appendChild(sp);
@@ -923,6 +953,7 @@
         syncFilterCards();
         requestRender();
         scheduleThumbs();
+        if (live.open) syncLiveChips();
       });
       grid.appendChild(btn);
     });
@@ -939,25 +970,49 @@
     $('oBright').textContent = fmtSigned(state.filter.brightness);
     $('oContrast').textContent = fmtSigned(state.filter.contrast);
     $('oWarmth').textContent = fmtSigned(state.filter.warmth);
+    $('sIntensity').value = String(state.filter.intensity);
+    $('sButter').value = String(state.filter.butter);
+    $('sFlash').value = String(state.filter.flash);
+    $('sClarity').value = String(state.filter.clarity);
+    $('oIntensity').textContent = state.filter.intensity + '%';
+    $('oButter').textContent = state.filter.butter + '%';
+    $('oFlash').textContent = state.filter.flash + '%';
+    $('oClarity').textContent = fmtSigned(state.filter.clarity);
   }
   function fmtSigned(v) { return (v > 0 ? '+' : '') + v; }
-  [['sBright', 'brightness', 'oBright'], ['sContrast', 'contrast', 'oContrast'], ['sWarmth', 'warmth', 'oWarmth']].forEach(function (m) {
+  var SLIDER_DEFS = [
+    ['sBright', 'brightness', 'oBright', -35, 35, 'num'],
+    ['sContrast', 'contrast', 'oContrast', -35, 35, 'num'],
+    ['sWarmth', 'warmth', 'oWarmth', -35, 35, 'num'],
+    ['sIntensity', 'intensity', 'oIntensity', 0, 100, 'pct'],
+    ['sButter', 'butter', 'oButter', 0, 100, 'pct'],
+    ['sFlash', 'flash', 'oFlash', 0, 100, 'pct'],
+    ['sClarity', 'clarity', 'oClarity', -100, 100, 'num']
+  ];
+  function fmtSlider(v, kind) { return kind === 'pct' ? v + '%' : fmtSigned(v); }
+  SLIDER_DEFS.forEach(function (m) {
     var el = $(m[0]);
     el.addEventListener('input', function () {
-      state.filter[m[1]] = clamp(parseInt(el.value, 10) || 0, -35, 35);
-      $(m[2]).textContent = fmtSigned(state.filter[m[1]]);
+      state.filter[m[1]] = clamp(parseInt(el.value, 10) || 0, m[3], m[4]);
+      $(m[2]).textContent = fmtSlider(state.filter[m[1]], m[5]);
       requestRender();
     });
     el.addEventListener('change', function () {
       saveSetting(m[1], state.filter[m[1]]);
       scheduleThumbs();
+      if (live.open) syncLiveChips();
     });
   });
   $('btnFilterReset').addEventListener('click', function () {
-    state.filter.brightness = 0; state.filter.contrast = 0; state.filter.warmth = 0; state.filter.preset = 'none';
-    saveSetting('brightness', 0); saveSetting('contrast', 0); saveSetting('warmth', 0); saveSetting('preset', 'none');
+    state.filter.brightness = 0; state.filter.contrast = 0; state.filter.warmth = 0;
+    state.filter.intensity = 100; state.filter.butter = 0; state.filter.flash = 0; state.filter.clarity = 0;
+    state.filter.preset = 'none';
+    saveSetting('brightness', 0); saveSetting('contrast', 0); saveSetting('warmth', 0);
+    saveSetting('intensity', 100); saveSetting('butter', 0); saveSetting('flash', 0); saveSetting('clarity', 0);
+    saveSetting('preset', 'none');
     syncSliders(); syncFilterCards(); requestRender(); scheduleThumbs();
-    toast('필터와 보정을 원본으로 되돌렸어요');
+    if (live.open) syncLiveChips();
+    toast('필터와 화질 보정을 모두 초기화했어요');
   });
 
   /* ---------------- sticker UI ---------------- */
@@ -1061,7 +1116,7 @@
   });
 
   /* ---------------- text & options UI ---------------- */
-  var CAPTION_CHIPS = ['MERRY CHRISTMAS', 'HAPPY HOLIDAYS', 'MERRY & BRIGHT', 'HO HO HO', '우리의 크리스마스', '즐거운 성탄절', '2026 CHRISTMAS'];
+  var CAPTION_CHIPS = ['MERRY CHRISTMAS', 'HAPPY HOLIDAYS', 'MERRY & BRIGHT', 'HO HO HO', '우리의 크리스마스', '즐거운 성탄절', '2026 CHRISTMAS', 'merry, 2026.', 'cozy holiday.', 'snowy day.', 'winter archive.', "xmas '26"];
   function buildCaptionChips() {
     var wrap = $('captionChips');
     wrap.innerHTML = '';
@@ -1136,10 +1191,19 @@
     syncSwitch($('swCountdown'), state.countdown);
     syncSliders();
     syncFilterCards();
+    syncFrameTab();
     syncFrameCards();
     syncLayoutCards();
     updateStageFoot();
   }
+  bindSeg('segFrameTab', null, function (v) {
+    if (v !== 'trend' && v !== 'classic') return;
+    state.frameTab = v;
+    saveSetting('frameTab', v);
+    syncFrameTab();
+    buildFrameGrid();
+    scheduleThumbs();
+  });
   bindSeg('segFont', null, function (v) {
     if (!CPB.FONTS[v]) return;
     state.font = v; state.fontTouched = true;
@@ -1432,6 +1496,613 @@
   $('btnPng').addEventListener('click', function () { openPrintFlow(); });
   $('btnVideo').addEventListener('click', function () { startRecording(false); });
 
+  /* =====================================================================
+     라이브 부스 카메라 모드
+     - 공개 웹(Safari/Chrome): getUserMedia로 프레임 칸 안에 실시간 얼굴 미리보기
+     - Pickle 미니앱(WebView) 등 차단 환경: 깔끔한 폴백 안내 + 공개 링크/사진 선택
+     ===================================================================== */
+  var PUBLIC_URL = 'https://sinyoa777-eng.github.io/kindergarten-ai-hub/christmas-photobooth/';
+  var live = {
+    open: false, busy: false, closing: false,
+    stream: null, video: null, facing: 'user', mirror: true, sound: true, cd3: true,
+    shotCount: 0, raf: 0, cdTimer: null, audioCtx: null,
+    canvas: null, ctx: null, scale: 1, small: null
+  };
+
+  function stopStream(s) {
+    if (!s) return;
+    try { s.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* ignore */ }
+  }
+
+  function requestCamera(facing) {
+    var constraints = { video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false };
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        reject(new Error('timeout'));
+      }, 12000);
+      var call;
+      try { call = navigator.mediaDevices.getUserMedia(constraints); } catch (e) { clearTimeout(timer); settled = true; reject(e); return; }
+      call.then(function (s) {
+        if (settled) { stopStream(s); return; }
+        settled = true; clearTimeout(timer); resolve(s);
+      }, function (e) {
+        if (settled) return;
+        settled = true; clearTimeout(timer); reject(e);
+      });
+    });
+  }
+
+  function reasonFromError(err) {
+    var n = (err && err.name) ? String(err.name) : '';
+    var m = (err && err.message) ? String(err.message) : '';
+    if (m === 'timeout') return 'timeout';
+    if (n === 'NotAllowedError' || n === 'PermissionDeniedError' || n === 'SecurityError') return 'denied';
+    if (n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError') return 'notfound';
+    if (n === 'NotReadableError' || n === 'TrackStartError') return 'busy';
+    return 'unsupported';
+  }
+
+  function fallbackReasonText(reason) {
+    if (reason === 'denied') return '카메라 권한이 거부됐어요. 브라우저 주소창에서 카메라를 허용하거나, 공개 웹 링크에서 다시 열어 보세요.';
+    if (reason === 'notfound') return '이 기기에서 카메라를 찾지 못했어요. 앨범의 사진으로 채워 보세요.';
+    if (reason === 'busy') return '다른 앱이 카메라를 쓰고 있어요. 잠시 후 다시 시도해 주세요.';
+    if (reason === 'timeout') return '카메라를 여는 데 시간이 오래 걸려요. 공개 웹 링크에서 다시 시도해 보세요.';
+    if (reason === 'insecure') return '보안 연결(HTTPS)이 아니라서 카메라를 열 수 없어요.';
+    return '이 앱(웹뷰)에서는 카메라 기능이 막혀 있을 수 있어요.';
+  }
+
+  function showLiveFallback(reason) {
+    live.busy = false;
+    var wrap = $('liveBooth');
+    $('liveShell').style.display = 'none';
+    $('liveFallback').hidden = false;
+    $('liveFallbackReason').textContent = fallbackReasonText(reason);
+    var a = $('btnLivePublic');
+    if (a) a.href = PUBLIC_URL;
+    var u = $('livePublicUrl');
+    if (u) u.textContent = PUBLIC_URL.replace(/^https?:\/\//, '');
+    wrap.classList.add('show');
+    wrap.setAttribute('aria-hidden', 'false');
+    wrap.setAttribute('data-fallback', reason || 'unsupported');
+    live.open = false;
+  }
+
+  function hideLiveOverlay() {
+    var wrap = $('liveBooth');
+    wrap.classList.remove('show');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.removeAttribute('data-fallback');
+    $('liveShell').style.display = '';
+    $('liveFallback').hidden = true;
+    $('liveCountdown').classList.remove('show');
+  }
+
+  async function openLiveBooth() {
+    if (live.open || live.busy) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showLiveFallback(window.isSecureContext === false ? 'insecure' : 'unsupported');
+      return;
+    }
+    live.busy = true;
+    try {
+      var s = await requestCamera(live.facing);
+      startLive(s);
+    } catch (err) {
+      live.busy = false;
+      showLiveFallback(reasonFromError(err));
+    }
+  }
+
+  function startLive(stream) {
+    live.busy = false;
+    live.open = true;
+    live.stream = stream;
+    live.shotCount = 0;
+    var wrap = $('liveBooth');
+    $('liveShell').style.display = '';
+    $('liveFallback').hidden = true;
+    wrap.removeAttribute('data-fallback');
+    wrap.classList.add('show');
+    wrap.setAttribute('aria-hidden', 'false');
+    var v = document.createElement('video');
+    v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.playsInline = true; v.muted = true; v.autoplay = true;
+    v.srcObject = stream;
+    live.video = v;
+    try { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) { /* ignore */ }
+    live.canvas = $('liveStage');
+    live.ctx = live.canvas.getContext('2d');
+    if (!live.small) live.small = document.createElement('canvas');
+    buildLiveChips();
+    updateLiveUI();
+    layoutLiveStage();
+    requestAnimationFrame(function () { if (live.open) layoutLiveStage(); });
+    if (!live.raf) live.raf = requestAnimationFrame(liveLoop);
+  }
+
+  function layoutLiveStage() {
+    if (!live.canvas) return;
+    var wrap = $('liveStageWrap');
+    var L = CPB.LAYOUTS[state.layout];
+    var availW = wrap.clientWidth || 340, availH = wrap.clientHeight || 460;
+    var s = Math.min(availW / L.W, availH / L.H);
+    var cssW = Math.max(80, Math.floor(L.W * s));
+    var cssH = Math.max(80, Math.floor(L.H * s));
+    live.canvas.style.width = cssW + 'px';
+    live.canvas.style.height = cssH + 'px';
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var sc = Math.min((cssW * dpr) / L.W, (cssH * dpr) / L.H, 1400 / Math.max(L.W, L.H));
+    sc = Math.max(0.12, sc);
+    live.canvas.width = Math.round(L.W * sc);
+    live.canvas.height = Math.round(L.H * sc);
+    live.scale = sc;
+  }
+
+  function liveLoop() {
+    if (!live.open) { live.raf = 0; return; }
+    live.raf = requestAnimationFrame(liveLoop);
+    if (!live.video || live.video.readyState < 2 || !live.video.videoWidth) return;
+    drawLiveFrame();
+  }
+
+  function drawLiveFrame() {
+    var L = CPB.LAYOUTS[state.layout];
+    var ctx = live.ctx, sc = live.scale;
+    if (!ctx) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, live.canvas.width, live.canvas.height);
+    ctx.setTransform(sc, 0, 0, sc, 0, 0);
+    var st = snapshot();
+    st.selCell = -1; st.selSticker = null; st.swapFrom = null;
+    var opts = { selection: false, placeholder: true, snowAlpha: 0.85 };
+    if (live.shotCount < L.cells.length) {
+      opts.liveCell = live.shotCount;
+      opts.liveDraw = function (c, rect) { drawLiveCell(c, rect); };
+    }
+    CPB.renderComposite(ctx, L, st, opts);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  function drawLiveCell(ctx, rect) {
+    var v = live.video;
+    if (!v || v.readyState < 2 || !v.videoWidth) return;
+    var vw = v.videoWidth, vh = v.videoHeight;
+    var Lk = CPB.liveLook(state.filter);
+    var k = Math.max(rect.w / vw, rect.h / vh);
+    var dw = vw * k, dh = vh * k;
+    var dx = rect.x + (rect.w - dw) / 2, dy = rect.y + (rect.h - dh) / 2;
+
+    /* 1) base frame — mirror + fast css filter */
+    ctx.save();
+    if (live.mirror) {
+      ctx.translate(rect.x + rect.w, rect.y);
+      ctx.scale(-1, 1);
+      ctx.translate(-rect.x, -rect.y);
+    }
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    try { ctx.filter = Lk.css; } catch (e) { /* older webviews */ }
+    ctx.drawImage(v, dx, dy, dw, dh);
+    try { ctx.filter = 'none'; } catch (e2) { /* ignore */ }
+    ctx.restore();
+
+    /* 2) warm / cool wash */
+    if (Math.abs(Lk.temp) > 0.01) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'soft-light';
+      ctx.globalAlpha = Math.min(0.9, Math.abs(Lk.temp) * 1.15);
+      ctx.fillStyle = Lk.temp > 0 ? 'rgb(255,170,92)' : 'rgb(86,148,255)';
+      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      ctx.restore();
+    }
+
+    /* 3) blur layer for soft & glow (butter / 뽀샤시) */
+    if (Lk.softA > 0.01 || Lk.glowA > 0.01) {
+      var sm = live.small;
+      var sw = 96, sh = Math.max(8, Math.round(96 * vh / vw));
+      if (sm.width !== sw || sm.height !== sh) { sm.width = sw; sm.height = sh; }
+      var sx = sm.getContext('2d');
+      sx.setTransform(1, 0, 0, 1, 0, 0);
+      sx.drawImage(v, 0, 0, vw, vh, 0, 0, sw, sh);
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      if (Lk.softA > 0.01) {
+        ctx.globalAlpha = Lk.softA;
+        ctx.drawImage(sm, 0, 0, sw, sh, dx, dy, dw, dh);
+        ctx.globalAlpha = 1;
+      }
+      if (Lk.glowA > 0.01) {
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = Lk.glowA;
+        ctx.drawImage(sm, 0, 0, sw, sh, dx, dy, dw, dh);
+        ctx.globalAlpha = Math.min(0.6, Lk.glowA * 0.34);
+        ctx.fillStyle = 'rgb(255,226,188)';
+        ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      }
+      ctx.restore();
+    }
+
+    /* 4) strobe flash (플래시 필터) */
+    if (Lk.strobe > 0.01) {
+      ctx.save();
+      var cx = rect.x + rect.w * 0.5, cy = rect.y + rect.h * 0.45;
+      var rad = Math.hypot(rect.w, rect.h) * 0.62;
+      var gg = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      gg.addColorStop(0, 'rgba(255,252,246,' + (0.60 * Lk.strobe).toFixed(3) + ')');
+      gg.addColorStop(0.3, 'rgba(255,248,236,' + (0.26 * Lk.strobe).toFixed(3) + ')');
+      gg.addColorStop(0.6, 'rgba(255,244,228,' + (0.05 * Lk.strobe).toFixed(3) + ')');
+      gg.addColorStop(1, 'rgba(255,244,228,0)');
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = gg;
+      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      var gv = ctx.createRadialGradient(cx, rect.y + rect.h * 0.5, Math.min(rect.w, rect.h) * 0.36, cx, rect.y + rect.h * 0.5, rad);
+      gv.addColorStop(0, 'rgba(9,13,28,0)');
+      gv.addColorStop(1, 'rgba(9,13,28,' + (0.40 * Lk.strobe).toFixed(3) + ')');
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = gv;
+      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      ctx.restore();
+    }
+  }
+
+  /* ---------- live chips (frame / layout / filter) ---------- */
+  function buildLiveChips() {
+    var fwrap = $('liveFrameChips');
+    fwrap.innerHTML = '';
+    CPB.FRAMES.forEach(function (f) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'live-fchip'; b.dataset.frame = f.id;
+      var dot = document.createElement('i'); dot.style.background = f.swatch || '#6b4a52';
+      b.appendChild(dot);
+      var t = document.createElement('span'); t.textContent = f.name;
+      b.appendChild(t);
+      b.addEventListener('click', function () { selectFrame(f.id); syncLiveChips(); });
+      fwrap.appendChild(b);
+    });
+    var lwrap = $('liveLayoutChips');
+    lwrap.innerHTML = '';
+    CPB.LAYOUT_IDS.forEach(function (lid) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'live-lchip'; b.dataset.layout = lid;
+      b.textContent = CPB.LAYOUTS[lid].name;
+      b.addEventListener('click', function () { selectLayout(lid); syncLiveChips(); });
+      lwrap.appendChild(b);
+    });
+    var qwrap = $('liveFilterChips');
+    qwrap.innerHTML = '';
+    CPB.FILTERS.forEach(function (f) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'live-lchip'; b.dataset.filter = f.id;
+      b.textContent = f.name;
+      b.addEventListener('click', function () {
+        state.filter.preset = f.id;
+        saveSetting('preset', f.id);
+        syncFilterCards(); syncLiveChips(); requestRender(); scheduleThumbs();
+      });
+      qwrap.appendChild(b);
+    });
+    [['butter', '버터 +'], ['flash', '플래시 +']].forEach(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'live-lchip boost'; b.dataset.boost = d[0];
+      b.textContent = d[1];
+      b.addEventListener('click', function () {
+        var key = d[0];
+        state.filter[key] = state.filter[key] > 0 ? 0 : (key === 'butter' ? 55 : 65);
+        saveSetting(key, state.filter[key]);
+        syncSliders(); syncLiveChips(); requestRender(); scheduleThumbs();
+      });
+      qwrap.appendChild(b);
+    });
+    syncLiveChips();
+  }
+
+  function syncLiveChips() {
+    document.querySelectorAll('#liveFrameChips .live-fchip').forEach(function (el) {
+      el.classList.toggle('active', el.dataset.frame === state.frame);
+    });
+    document.querySelectorAll('#liveLayoutChips .live-lchip').forEach(function (el) {
+      el.classList.toggle('active', el.dataset.layout === state.layout);
+    });
+    document.querySelectorAll('#liveFilterChips .live-lchip[data-filter]').forEach(function (el) {
+      el.classList.toggle('active', el.dataset.filter === state.filter.preset);
+    });
+    document.querySelectorAll('#liveFilterChips .live-lchip[data-boost]').forEach(function (el) {
+      el.classList.toggle('active', state.filter[el.dataset.boost] > 0);
+    });
+    var sub = $('liveSub');
+    if (sub) {
+      var f = CPB.FRAMES_MAP[state.frame], L = CPB.LAYOUTS[state.layout];
+      sub.textContent = (f ? f.name : '') + ' · ' + (L ? L.name : '') + ' · 실시간 프리뷰';
+    }
+  }
+
+  function updateLiveUI() {
+    var L = CPB.LAYOUTS[state.layout];
+    var n = L.cells.length;
+    $('btnLiveAuto').textContent = n + '컷 자동 촬영';
+    $('btnLiveShot').textContent = live.cd3 ? '한 컷 찍기 · 3초' : '한 컷 찍기';
+    $('btnLiveRetake').disabled = live.busy || live.shotCount <= 0;
+    $('btnLiveMirror').classList.toggle('on', live.mirror);
+    $('btnLiveMirror').setAttribute('aria-pressed', live.mirror ? 'true' : 'false');
+    $('btnLiveSound').classList.toggle('on', live.sound);
+    $('btnLiveSound').setAttribute('aria-pressed', live.sound ? 'true' : 'false');
+    $('btnLiveCd').classList.toggle('on', live.cd3);
+    $('btnLiveCd').setAttribute('aria-pressed', live.cd3 ? 'true' : 'false');
+    $('btnLiveSwitch').textContent = live.facing === 'user' ? '전면 → 후면' : '후면 → 전면';
+    $('liveStatus').textContent = live.shotCount >= n ? (n + '컷 촬영 완료!') : ((live.shotCount + 1) + '번 칸 대기 · ' + live.shotCount + '/' + n + '컷');
+    $('btnLiveDone').textContent = live.shotCount > 0 ? '촬영 완료 → 인화' : '촬영 종료';
+    syncLiveChips();
+  }
+
+  /* ---------- shutter sounds (Web Audio, 선택 가능) ---------- */
+  function getAudio() {
+    if (!live.audioCtx) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) live.audioCtx = new AC();
+      } catch (e) { /* ignore */ }
+    }
+    if (live.audioCtx && live.audioCtx.state === 'suspended') {
+      try { live.audioCtx.resume(); } catch (e2) { /* ignore */ }
+    }
+    return live.audioCtx;
+  }
+  function playTick(last) {
+    if (!live.sound) return;
+    var ac = getAudio();
+    if (!ac) return;
+    try {
+      var t = ac.currentTime;
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(last ? 920 : 680, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t); o.stop(t + 0.15);
+    } catch (e) { /* ignore */ }
+  }
+  function playShutter() {
+    if (!live.sound) return;
+    var ac = getAudio();
+    if (!ac) return;
+    try {
+      var t = ac.currentTime;
+      var len = Math.floor(ac.sampleRate * 0.05);
+      var buf = ac.createBuffer(1, len, ac.sampleRate);
+      var ch = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+      var bp = ac.createBiquadFilter();
+      bp.type = 'highpass'; bp.frequency.value = 1700;
+      var g1 = ac.createGain(); g1.gain.value = 0.34;
+      var s1 = ac.createBufferSource(); s1.buffer = buf;
+      s1.connect(bp); bp.connect(g1); g1.connect(ac.destination); s1.start(t);
+      var g2 = ac.createGain(); g2.gain.value = 0.26;
+      var s2 = ac.createBufferSource(); s2.buffer = buf;
+      s2.connect(bp); bp.connect(g2); g2.connect(ac.destination); s2.start(t + 0.075);
+      var o = ac.createOscillator(); o.type = 'square';
+      o.frequency.setValueAtTime(150, t);
+      o.frequency.exponentialRampToValueAtTime(60, t + 0.06);
+      var og = ac.createGain();
+      og.gain.setValueAtTime(0.14, t);
+      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      o.connect(og); og.connect(ac.destination);
+      o.start(t); o.stop(t + 0.1);
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- capture & flow ---------- */
+  function liveCountdown(n) {
+    return new Promise(function (resolve) {
+      var box = $('liveCountdown'), num = $('liveCdNum');
+      box.classList.add('show');
+      box.setAttribute('aria-hidden', 'false');
+      var i = n;
+      function step() {
+        if (!live.open || i <= 0) {
+          box.classList.remove('show');
+          box.setAttribute('aria-hidden', 'true');
+          resolve();
+          return;
+        }
+        num.textContent = String(i);
+        num.style.animation = 'none';
+        void num.offsetWidth;
+        num.style.animation = '';
+        playTick(i === 1);
+        i--;
+        live.cdTimer = setTimeout(step, 620);
+      }
+      step();
+    });
+  }
+
+  function captureLiveFrame() {
+    var v = live.video;
+    if (!v || v.readyState < 2 || !v.videoWidth) return null;
+    var vw = v.videoWidth, vh = v.videoHeight;
+    var k = Math.min(1, 1600 / Math.max(vw, vh));
+    var cw = Math.max(2, Math.round(vw * k)), chh = Math.max(2, Math.round(vh * k));
+    var cv = document.createElement('canvas');
+    cv.width = cw; cv.height = chh;
+    var cx = cv.getContext('2d');
+    cx.imageSmoothingEnabled = true;
+    cx.imageSmoothingQuality = 'high';
+    cx.drawImage(v, 0, 0, cw, chh);
+    return cv;
+  }
+
+  async function liveTakeShot(auto) {
+    if (!live.open || live.busy) return;
+    var L = CPB.LAYOUTS[state.layout];
+    if (live.shotCount >= L.cells.length) {
+      toast('모든 칸을 찍었어요 · 촬영 완료를 눌러 인화하세요');
+      return;
+    }
+    live.busy = true;
+    updateLiveUI();
+    try {
+      if (auto || live.cd3) await liveCountdown(3);
+      if (!live.open) { live.busy = false; return; }
+      var idx = live.shotCount;
+      playFlash();
+      playShutter();
+      await sleep(70);
+      var frame = captureLiveFrame();
+      if (!frame) throw new Error('no-frame');
+      var ph = makePhoto(frame, 'live', '라이브 ' + (idx + 1) + '컷');
+      ph.mirror = live.mirror;
+      state.photos[idx] = ph;
+      state.selCell = -1; state.selSticker = null; state.swapFrom = null;
+      live.shotCount = idx + 1;
+      rebuildCellList(); updateCellBar();
+      if (live.shotCount >= L.cells.length) {
+        $('liveStatus').textContent = L.cells.length + '컷 촬영 완료! 인화지로 만드는 중…';
+        live.busy = false;
+        updateLiveUI();
+        await sleep(780);
+        if (live.open) finishLiveBooth();
+        return;
+      }
+      live.busy = false;
+      updateLiveUI();
+    } catch (err) {
+      console.warn('[live] capture failed', err);
+      live.busy = false;
+      updateLiveUI();
+      toast('촬영에 실패했어요. 다시 시도해 주세요.');
+    }
+  }
+
+  async function liveAutoSequence() {
+    if (!live.open || live.busy) return;
+    var L = CPB.LAYOUTS[state.layout];
+    if (live.shotCount > 0) {
+      live.shotCount = 0;
+      rebuildCellList(); updateCellBar(); updateLiveUI();
+    }
+    for (var i = 0; i < L.cells.length; i++) {
+      if (!live.open) break;
+      await liveTakeShot(true);
+      if (!live.open) break;
+      if (live.shotCount < L.cells.length) await sleep(700);
+    }
+  }
+
+  function liveRetake() {
+    if (!live.open || live.busy) return;
+    if (live.shotCount <= 0) { toast('다시 찍을 컷이 없어요'); return; }
+    live.shotCount -= 1;
+    state.photos[live.shotCount] = null;
+    rebuildCellList(); updateCellBar(); updateLiveUI();
+    toast((live.shotCount + 1) + '번 칸을 다시 찍을 준비가 됐어요');
+  }
+
+  async function liveSwitchCamera() {
+    if (!live.open || live.busy) return;
+    var next = live.facing === 'user' ? 'environment' : 'user';
+    live.busy = true;
+    updateLiveUI();
+    try {
+      var s = await requestCamera(next);
+      stopStream(live.stream);
+      live.stream = s;
+      live.video.srcObject = s;
+      try { var pr = live.video.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) { /* ignore */ }
+      live.facing = next;
+      live.mirror = (next === 'user');
+      toast(next === 'environment' ? '후면 카메라로 전환했어요' : '전면 카메라로 전환했어요');
+    } catch (err) {
+      toast('카메라를 전환하지 못했어요');
+    }
+    live.busy = false;
+    updateLiveUI();
+  }
+
+  function closeLiveBooth() {
+    if (!live.open && !live.busy) { hideLiveOverlay(); return; }
+    live.open = false;
+    live.busy = false;
+    if (live.raf) { try { cancelAnimationFrame(live.raf); } catch (e) { /* ignore */ } live.raf = 0; }
+    if (live.cdTimer) { clearTimeout(live.cdTimer); live.cdTimer = null; }
+    stopStream(live.stream);
+    live.stream = null;
+    if (live.video) {
+      try { live.video.pause(); live.video.srcObject = null; } catch (e2) { /* ignore */ }
+      live.video = null;
+    }
+    hideLiveOverlay();
+    live.shotCount = 0;
+    state.selCell = -1;
+    rebuildCellList(); updateCellBar(); requestRender(); scheduleThumbs();
+  }
+
+  function finishLiveBooth() {
+    if (!live.open) return;
+    if (live.busy) return;
+    var n = live.shotCount;
+    closeLiveBooth();
+    if (n > 0) {
+      openPrintFlow();
+    } else {
+      toast('아직 찍은 컷이 없어요');
+    }
+  }
+
+  function hideLiveFallback() {
+    hideLiveOverlay();
+    live.busy = false;
+  }
+
+  function fallbackPick(useSelfie) {
+    hideLiveFallback();
+    var L = CPB.LAYOUTS[state.layout];
+    var idx = -1;
+    for (var i = 0; i < L.cells.length; i++) { if (!state.photos[i]) { idx = i; break; } }
+    if (idx < 0) idx = 0;
+    pendingCell = idx;
+    state.selCell = idx;
+    state.selSticker = null;
+    updateCellBar();
+    requestRender();
+    var inp = $(useSelfie ? 'fileSelfie' : 'fileAlbum');
+    inp.value = '';
+    inp.click();
+  }
+
+  /* live booth wiring */
+  $('btnLive').addEventListener('click', function () { openLiveBooth(); });
+  $('liveClose').addEventListener('click', function () { closeLiveBooth(); });
+  $('btnLiveAuto').addEventListener('click', function () { liveAutoSequence(); });
+  $('btnLiveShot').addEventListener('click', function () { liveTakeShot(false); });
+  $('btnLiveRetake').addEventListener('click', function () { liveRetake(); });
+  $('btnLiveSwitch').addEventListener('click', function () { liveSwitchCamera(); });
+  $('btnLiveMirror').addEventListener('click', function () {
+    if (!live.open) return;
+    live.mirror = !live.mirror;
+    updateLiveUI();
+  });
+  $('btnLiveSound').addEventListener('click', function () {
+    if (!live.open) return;
+    live.sound = !live.sound;
+    if (live.sound) playTick(false);
+    updateLiveUI();
+  });
+  $('btnLiveCd').addEventListener('click', function () {
+    if (!live.open) return;
+    live.cd3 = !live.cd3;
+    updateLiveUI();
+  });
+  $('btnLiveDone').addEventListener('click', function () { finishLiveBooth(); });
+  $('btnFallbackSelfie').addEventListener('click', function () { fallbackPick(true); });
+  $('btnFallbackAlbum').addEventListener('click', function () { fallbackPick(false); });
+  $('btnFallbackClose').addEventListener('click', function () { hideLiveFallback(); });
+
   /* ---------------- init ---------------- */
   function init() {
     loadSettings();
@@ -1452,10 +2123,14 @@
       try {
         new ResizeObserver(function () { layoutStage(); }).observe($('canvasWrap'));
       } catch (e) { /* ignore */ }
+      try {
+        new ResizeObserver(function () { if (live.open) layoutLiveStage(); }).observe($('liveStageWrap'));
+      } catch (e2) { /* ignore */ }
     }
     window.addEventListener('resize', function () {
       layoutStage();
       if (ed.open) { layoutEditorCanvas(); renderEditor(); }
+      if (live.open) layoutLiveStage();
     });
     layoutStage();
     /* fonts may settle slightly after first paint — refresh once */
@@ -1492,7 +2167,16 @@
     applySamplePhotos: applySamplePhotos,
     afterCellsChanged: function () { rebuildCellList(); updateCellBar(); updateStickerPanel(); syncCellRowSelection(); requestRender(); scheduleThumbs(); },
     layoutStage: layoutStage,
-    renderThumbs: renderThumbs
+    renderThumbs: renderThumbs,
+    live: live,
+    openLiveBooth: openLiveBooth,
+    closeLiveBooth: closeLiveBooth,
+    liveTakeShot: liveTakeShot,
+    liveAutoSequence: liveAutoSequence,
+    liveRetake: liveRetake,
+    finishLiveBooth: finishLiveBooth,
+    showLiveFallback: showLiveFallback,
+    PUBLIC_URL: PUBLIC_URL
   };
 
   if (document.readyState === 'loading') {
