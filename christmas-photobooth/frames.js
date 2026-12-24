@@ -2569,6 +2569,14 @@
    *         stickerAnim(j) -> {scale, alpha, wobble}, captionChars, dateAlpha,
    *         snowAlpha, snowT, placeholder }
    */
+  /* 필터·혼합 상태가 사진 칸 밖(프레임·캡션·장식)으로 절대 새지 않도록 매 단계 초기화 */
+  function resetPaintState(ctx) {
+    try { if ('filter' in ctx) ctx.filter = 'none'; } catch (e) { /* older webviews */ }
+    try { ctx.globalCompositeOperation = 'source-over'; } catch (e2) { /* ignore */ }
+    try { ctx.globalAlpha = 1; } catch (e3) { /* ignore */ }
+  }
+  CPB._resetPaintState = resetPaintState;
+
   CPB.renderComposite = function (ctx, L, st, opts) {
     opts = opts || {};
     var W = L.W, H = L.H;
@@ -2577,12 +2585,15 @@
     var i, j;
     ctx.save();
     ctx.lineJoin = 'round';
+    resetPaintState(ctx);
     frame.bg(ctx, L, st);
     if (st.corner === 'round') {
       /* keep layout ground corners tidy on export */
     }
+    resetPaintState(ctx);
     for (i = 0; i < L.cells.length; i++) {
       if (frame.cellBack) frame.cellBack(ctx, L.cells[i], i, L, st, radius);
+      resetPaintState(ctx);
     }
     for (j = 0; j < L.cells.length; j++) {
       var rect = L.cells[j];
@@ -2594,10 +2605,14 @@
         ctx.fillStyle = '#120e10';
         ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
         ctx.save();
+        resetPaintState(ctx);
         opts.liveDraw(ctx, rect, j);
         ctx.restore();
+        resetPaintState(ctx);
         ctx.restore();
+        resetPaintState(ctx);
         if (frame.cellFrame) frame.cellFrame(ctx, rect, j, L, st, radius);
+        resetPaintState(ctx);
         continue;
       }
       var ph = st.photos[j];
@@ -2605,7 +2620,9 @@
       var isShown = ph && ph.img && (!anim || anim.show === undefined || anim.show > 0);
       if (!isShown) {
         if (opts.placeholder !== false) emptyCellPlaceholder(ctx, rect, radius, frame, anim);
+        resetPaintState(ctx);
         if (frame.cellFrame) frame.cellFrame(ctx, rect, j, L, st, radius);
+        resetPaintState(ctx);
         continue;
       }
       ctx.save();
@@ -2617,18 +2634,25 @@
       var zBoost = anim && anim.zoomBoost ? anim.zoomBoost : 1;
       var alpha = anim && anim.alpha != null ? anim.alpha : 1;
       ctx.save();
+      resetPaintState(ctx);
       if (alpha < 1) ctx.globalAlpha = alpha;
       CPB.drawPhoto(ctx, rect, src, ph, (ph.zoom || 1) * zBoost);
       ctx.restore();
+      resetPaintState(ctx);
       if (anim && anim.settle) {
         ctx.fillStyle = 'rgba(255,255,255,' + (0.72 * anim.settle) + ')';
         ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
       }
       ctx.restore();
+      resetPaintState(ctx);
       if (frame.cellFrame) frame.cellFrame(ctx, rect, j, L, st, radius);
+      resetPaintState(ctx);
     }
+    resetPaintState(ctx);
     frame.decor(ctx, L, st, opts);
+    resetPaintState(ctx);
     drawCaption(ctx, L, frame, st, opts);
+    resetPaintState(ctx);
     /* stickers (after frame so they sit on top, like stuck on the print) */
     for (var k = 0; k < st.stickers.length; k++) {
       var sk = st.stickers[k];

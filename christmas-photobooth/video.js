@@ -256,25 +256,32 @@
     DPR1.restore();
     DPR1.restore();
 
-    /* ---------- filter sweep shine during decorating ---------- */
+    /* ---------- filter sweep shine during decorating (사진 칸 내부에만) ---------- */
     if (t >= tl.decoStart && t < tl.decoStart + 0.6) {
       var pd = (t - tl.decoStart) / 0.6;
       var shx = fit.x - fit.w * 0.4 + pd * fit.w * 1.9;
-      DPR1.save();
-      DPR1.beginPath();
-      CPB.roundRectPath(DPR1, fit.x, fit.y, fit.w, fit.h, 8);
-      DPR1.clip();
-      var sg = DPR1.createLinearGradient(shx - 90, 0, shx + 90, 0);
-      sg.addColorStop(0, 'rgba(255,255,255,0)');
-      sg.addColorStop(0.5, 'rgba(255,248,225,' + (0.42 * Math.sin(pd * Math.PI)) + ')');
-      sg.addColorStop(1, 'rgba(255,255,255,0)');
-      DPR1.fillStyle = sg;
-      DPR1.save();
-      DPR1.translate(shx, fit.y + fit.h / 2);
-      DPR1.rotate(0.22);
-      DPR1.fillRect(-180, -fit.h, 360, fit.h * 2);
-      DPR1.restore();
-      DPR1.restore();
+      var shA = 0.42 * Math.sin(pd * Math.PI);
+      if (shA > 0.004) {
+        var shRad = CPB.cellRadius(L, snapshot.corner) * fit.scale;
+        var sg = DPR1.createLinearGradient(shx - 90, 0, shx + 90, 0);
+        sg.addColorStop(0, 'rgba(255,255,255,0)');
+        sg.addColorStop(0.5, 'rgba(255,248,225,' + shA.toFixed(3) + ')');
+        sg.addColorStop(1, 'rgba(255,255,255,0)');
+        for (var shc = 0; shc < L.cells.length; shc++) {
+          var shr = L.cells[shc];
+          var shcx = fit.x + shr.x * fit.scale, shcy = fit.y + shr.y * fit.scale;
+          var shcw = shr.w * fit.scale, shch = shr.h * fit.scale;
+          DPR1.save();
+          DPR1.beginPath();
+          CPB.roundRectPath(DPR1, shcx, shcy, shcw, shch, shRad);
+          DPR1.clip();
+          DPR1.fillStyle = sg;
+          DPR1.translate(shx, shcy + shch / 2);
+          DPR1.rotate(0.22);
+          DPR1.fillRect(-180, -fit.h, 360, fit.h * 2);
+          DPR1.restore();
+        }
+      }
     }
 
     /* ---------- big countdown digit over the cell being shot ---------- */

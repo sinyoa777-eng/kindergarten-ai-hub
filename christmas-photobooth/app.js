@@ -877,6 +877,10 @@
   function renderThumbs() {
     if (!$('frameGrid').children.length) return;
     var st = snapshotForExport();
+    /* 프레임 고유 색감이 필터에 가려지지 않도록 썸네일은 필터 없음(원본)으로 그린다 */
+    var stFrame = Object.assign({}, st, {
+      filter: { preset: 'none', brightness: 0, contrast: 0, warmth: 0, intensity: 100, butter: 0, flash: 0, clarity: 0, skinSmooth: 0, skinTone: 0, skinClear: 0, skinRosy: 0 }
+    });
     var Lg = CPB.LAYOUTS.grid;
     document.querySelectorAll('#frameGrid .frame-card').forEach(function (card) {
       var cv = card.querySelector('canvas');
@@ -885,7 +889,7 @@
       x.clearRect(0, 0, cv.width, cv.height);
       var sc = cv.width / Lg.W;
       x.setTransform(sc, 0, 0, sc, 0, 0);
-      var st2 = Object.assign({}, st, { frame: card.dataset.frame });
+      var st2 = Object.assign({}, stFrame, { frame: card.dataset.frame });
       try {
         CPB.renderComposite(x, Lg, st2, { selection: false, placeholder: true, snowAlpha: 0.7 });
       } catch (e) { /* 개별 썸네일 오류는 전체 앱을 막지 않는다 */ }
@@ -1580,7 +1584,7 @@
     open: false, busy: false, closing: false,
     stream: null, video: null, facing: 'user', mirror: true, sound: true, cd3: true,
     shotCount: 0, raf: 0, cdTimer: null, audioCtx: null,
-    canvas: null, ctx: null, scale: 1, small: null
+    canvas: null, ctx: null, scale: 1, small: null, cellBuf: null
   };
 
   function stopStream(s) {
@@ -1745,100 +1749,124 @@
     if (!v || v.readyState < 2 || !v.videoWidth) return;
     var vw = v.videoWidth, vh = v.videoHeight;
     var Lk = CPB.liveLook(state.filter);
+
+    /* 사진 칸 전용 오프스크린 버퍼 — 필터·혼합 연산이 프레임으로 번지지 않도록 완전 격리 */
+    var bs = Math.max(0.2, live.scale || 1);
+    var bw = Math.max(2, Math.round(rect.w * bs)), bh = Math.max(2, Math.round(rect.h * bs));
+    if (!live.cellBuf) live.cellBuf = document.createElement('canvas');
+    var buf = live.cellBuf;
+    if (buf.width !== bw || buf.height !== bh) { buf.width = bw; buf.height = bh; }
+    var bx = buf.getContext('2d');
+    bx.setTransform(1, 0, 0, 1, 0, 0);
+    bx.clearRect(0, 0, bw, bh);
+    /* 메인 캔버스와 같은 논리 좌표(rect)를 버퍼 픽셀에 매핑 */
+    bx.setTransform(bs, 0, 0, bs, -rect.x * bs, -rect.y * bs);
+    bx.imageSmoothingEnabled = true;
+    bx.imageSmoothingQuality = 'high';
+
     var k = Math.max(rect.w / vw, rect.h / vh);
     var dw = vw * k, dh = vh * k;
     var dx = rect.x + (rect.w - dw) / 2, dy = rect.y + (rect.h - dh) / 2;
 
-    /* 1) base frame — mirror + fast css filter */
-    ctx.save();
+    /* 1) base frame — mirror + fast css filter (버퍼 안에서만) */
+    bx.save();
     if (live.mirror) {
-      ctx.translate(rect.x + rect.w, rect.y);
-      ctx.scale(-1, 1);
-      ctx.translate(-rect.x, -rect.y);
+      bx.translate(rect.x + rect.w, rect.y);
+      bx.scale(-1, 1);
+      bx.translate(-rect.x, -rect.y);
     }
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    try { ctx.filter = Lk.css; } catch (e) { /* older webviews */ }
-    ctx.drawImage(v, dx, dy, dw, dh);
-    try { ctx.filter = 'none'; } catch (e2) { /* ignore */ }
-    ctx.restore();
+    try { bx.filter = Lk.css; } catch (e) { /* older webviews */ }
+    bx.drawImage(v, dx, dy, dw, dh);
+    try { bx.filter = 'none'; } catch (e2) { /* ignore */ }
+    bx.restore();
 
     /* 2) warm / cool wash */
     if (Math.abs(Lk.temp) > 0.01) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'soft-light';
-      ctx.globalAlpha = Math.min(0.9, Math.abs(Lk.temp) * 1.15);
-      ctx.fillStyle = Lk.temp > 0 ? 'rgb(255,170,92)' : 'rgb(86,148,255)';
-      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
-      ctx.restore();
+      bx.save();
+      bx.globalCompositeOperation = 'soft-light';
+      bx.globalAlpha = Math.min(0.9, Math.abs(Lk.temp) * 1.15);
+      bx.fillStyle = Lk.temp > 0 ? 'rgb(255,170,92)' : 'rgb(86,148,255)';
+      bx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      bx.restore();
     }
 
     /* 2-b) 얼굴 보정 근사 — 톤업(화사) + 생기(혈색) */
     if (Lk.toneK > 0.01) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.globalAlpha = Math.min(0.5, Lk.toneK * 0.17);
-      ctx.fillStyle = 'rgb(255,241,226)';
-      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
-      ctx.restore();
+      bx.save();
+      bx.globalCompositeOperation = 'screen';
+      bx.globalAlpha = Math.min(0.5, Lk.toneK * 0.17);
+      bx.fillStyle = 'rgb(255,241,226)';
+      bx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      bx.restore();
     }
     if (Lk.rosyK > 0.01) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'soft-light';
-      ctx.globalAlpha = Math.min(0.85, Lk.rosyK * 0.55);
-      ctx.fillStyle = 'rgb(255,116,128)';
-      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
-      ctx.restore();
+      bx.save();
+      bx.globalCompositeOperation = 'soft-light';
+      bx.globalAlpha = Math.min(0.85, Lk.rosyK * 0.55);
+      bx.fillStyle = 'rgb(255,116,128)';
+      bx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      bx.restore();
     }
 
     /* 3) blur layer for soft & glow (butter / 뽀샤시) */
     if (Lk.softA > 0.01 || Lk.glowA > 0.01) {
       var sm = live.small;
+      if (!sm) { sm = live.small = document.createElement('canvas'); }
       var sw = 96, sh = Math.max(8, Math.round(96 * vh / vw));
       if (sm.width !== sw || sm.height !== sh) { sm.width = sw; sm.height = sh; }
       var sx = sm.getContext('2d');
       sx.setTransform(1, 0, 0, 1, 0, 0);
       sx.drawImage(v, 0, 0, vw, vh, 0, 0, sw, sh);
-      ctx.save();
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
+      bx.save();
+      bx.imageSmoothingEnabled = true;
+      bx.imageSmoothingQuality = 'high';
       if (Lk.softA > 0.01) {
-        ctx.globalAlpha = Lk.softA;
-        ctx.drawImage(sm, 0, 0, sw, sh, dx, dy, dw, dh);
-        ctx.globalAlpha = 1;
+        bx.globalAlpha = Lk.softA;
+        bx.drawImage(sm, 0, 0, sw, sh, dx, dy, dw, dh);
+        bx.globalAlpha = 1;
       }
       if (Lk.glowA > 0.01) {
-        ctx.globalCompositeOperation = 'screen';
-        ctx.globalAlpha = Lk.glowA;
-        ctx.drawImage(sm, 0, 0, sw, sh, dx, dy, dw, dh);
-        ctx.globalAlpha = Math.min(0.6, Lk.glowA * 0.34);
-        ctx.fillStyle = 'rgb(255,226,188)';
-        ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+        bx.globalCompositeOperation = 'screen';
+        bx.globalAlpha = Lk.glowA;
+        bx.drawImage(sm, 0, 0, sw, sh, dx, dy, dw, dh);
+        bx.globalAlpha = Math.min(0.6, Lk.glowA * 0.34);
+        bx.fillStyle = 'rgb(255,226,188)';
+        bx.fillRect(rect.x, rect.y, rect.w, rect.h);
       }
-      ctx.restore();
+      bx.restore();
     }
 
     /* 4) strobe flash (플래시 필터) */
     if (Lk.strobe > 0.01) {
-      ctx.save();
+      bx.save();
       var cx = rect.x + rect.w * 0.5, cy = rect.y + rect.h * 0.45;
       var rad = Math.hypot(rect.w, rect.h) * 0.62;
-      var gg = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      var gg = bx.createRadialGradient(cx, cy, 0, cx, cy, rad);
       gg.addColorStop(0, 'rgba(255,252,246,' + (0.60 * Lk.strobe).toFixed(3) + ')');
       gg.addColorStop(0.3, 'rgba(255,248,236,' + (0.26 * Lk.strobe).toFixed(3) + ')');
       gg.addColorStop(0.6, 'rgba(255,244,228,' + (0.05 * Lk.strobe).toFixed(3) + ')');
       gg.addColorStop(1, 'rgba(255,244,228,0)');
-      ctx.globalCompositeOperation = 'screen';
-      ctx.fillStyle = gg;
-      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
-      var gv = ctx.createRadialGradient(cx, rect.y + rect.h * 0.5, Math.min(rect.w, rect.h) * 0.36, cx, rect.y + rect.h * 0.5, rad);
+      bx.globalCompositeOperation = 'screen';
+      bx.fillStyle = gg;
+      bx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      var gv = bx.createRadialGradient(cx, rect.y + rect.h * 0.5, Math.min(rect.w, rect.h) * 0.36, cx, rect.y + rect.h * 0.5, rad);
       gv.addColorStop(0, 'rgba(9,13,28,0)');
       gv.addColorStop(1, 'rgba(9,13,28,' + (0.40 * Lk.strobe).toFixed(3) + ')');
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = gv;
-      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
-      ctx.restore();
+      bx.globalCompositeOperation = 'source-over';
+      bx.fillStyle = gv;
+      bx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      bx.restore();
     }
+
+    /* 메인 캔버스에는 필터 없는 단색 합성으로 버퍼 한 장만 — 프레임으로 번질 경로 없음 */
+    ctx.save();
+    try { if ('filter' in ctx) ctx.filter = 'none'; } catch (e0) { /* ignore */ }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(buf, rect.x, rect.y, rect.w, rect.h);
+    ctx.restore();
   }
 
   /* ---------- live chips (frame / layout / filter) ---------- */
