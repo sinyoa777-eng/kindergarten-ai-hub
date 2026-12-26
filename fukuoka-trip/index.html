@@ -1,0 +1,4634 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>한얼이와 요아의 후쿠오카 여행</title>
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#FCF8F4" />
+<meta property="og:title" content="한얼이와 요아의 후쿠오카 여행" />
+<meta property="og:description" content="12/31~1/4 후쿠오카 신정 여행 맛집·카페·일정 지도 (62곳)" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root {
+  color-scheme: light;
+  --bg: #FCF8F4;
+  --surface: #FFFFFF;
+  --surface-2: #F5EFE8;
+  --ink: #2C2621;
+  --ink-2: #766B60;
+  --line: #EFE0D8;
+  --noren: #FFFDF9;
+  --noren-deep: #FDF1EE;
+  --noren-ink: #2C2621;
+  --accent: #C96F6E;
+  --accent-soft: #FAECEA;
+  --accent-deep: #B25B5E;
+  --rose: #D46A6A;
+  --cocoa: #8C5E58;
+  --cocoa-soft: #B56B63;
+  --champagne: #E6C4BE;
+  --open: #356E55;
+  --open-bg: #E6F0EA;
+  --closed: #A3473D;
+  --closed-bg: #F6E9E7;
+  --check: #8D6A2E;
+  --check-bg: #F7F0DF;
+  --star: #B58332;
+  --map-bg: #F8F4ED;
+  --map-land: #F1ECE3;
+  --river: #D6E3E8;
+  --river-ink: #8CA3AE;
+  --station: #6B6157;
+  --district: #8C8175;
+  --hotel: #2C2621;
+  --hotel-ink: #FCF9F4;
+  --pin-stroke: #FFFFFF;
+  --shadow: 0 3px 12px rgba(44, 38, 33, 0.05);
+  --shadow-lg: 0 18px 42px rgba(44, 38, 33, 0.14);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 10% 6%, rgba(246, 206, 202, 0.22) 0, rgba(246, 206, 202, 0) 42%),
+    radial-gradient(circle at 90% 16%, rgba(255, 236, 205, 0.26) 0, rgba(255, 236, 205, 0) 40%),
+    radial-gradient(circle at 50% 96%, rgba(210, 232, 245, 0.16) 0, rgba(210, 232, 245, 0) 45%),
+    radial-gradient(rgba(201, 111, 110, 0.07) 1px, transparent 1.2px);
+  background-size: auto, auto, auto, 18px 18px;
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+button, input, select, textarea, a { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; padding: 0; }
+button:active { transform: scale(0.98); }
+a { text-decoration: none; }
+img { display: block; }
+
+.app-wrap { max-width: 1080px; margin: 0 auto; }
+main { padding: 0 14px; }
+
+/* ───────── 상단 아이보리 감성 헤더 ───────── */
+.hero {
+  background: linear-gradient(155deg, #FFFBF7 0%, #FDF1EE 55%, #F9F2EC 100%);
+  color: var(--noren-ink);
+  padding: calc(20px + env(safe-area-inset-top)) 18px 18px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #EFE0D8;
+}
+.hero-deco {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+}
+.hero-top { display: flex; align-items: flex-end; gap: 8px; }
+.hero-copy { flex: 1; min-width: 0; }
+.hero-chorongi {
+  flex: 0 0 auto;
+  width: clamp(68px, 19vw, 108px);
+  height: auto;
+  transform: rotate(4deg);
+  transform-origin: bottom center;
+  filter: drop-shadow(0 6px 12px rgba(44, 38, 33, 0.12));
+  margin: 0 2px 2px 0;
+  pointer-events: none;
+  user-select: none;
+}
+.boarding-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #F1E1DA;
+  color: #7E675F;
+  font-family: "Gaegu", "Pretendard", cursive;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+.boarding-pill .plane { font-size: 11.5px; letter-spacing: 0; color: var(--accent); }
+.boarding-pill .dot-sep { opacity: 0.45; }
+.hero-inner { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; }
+.hero-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: clamp(23px, 6.2vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.26;
+  word-break: keep-all;
+  color: #3A2E2A;
+}
+.hero-sub {
+  margin: 7px 0 0;
+  font-family: "Gaegu", "Pretendard", cursive;
+  font-weight: 700;
+  font-size: clamp(14.5px, 4vw, 16px);
+  color: #8A6E66;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.hero-sub .mini-heart { color: var(--rose); font-family: "Pretendard", sans-serif; font-size: 0.85em; }
+
+.stats-row {
+  margin-top: 15px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+.stat-box {
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 4px;
+  text-align: center;
+  min-width: 0;
+}
+.stat-num { display: block; font-size: 18px; font-weight: 700; line-height: 1.15; color: var(--ink); }
+.stat-label { display: block; margin-top: 2px; font-size: 10.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.date-strip {
+  margin-top: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 2px;
+}
+.date-strip::-webkit-scrollbar { display: none; }
+.date-btn {
+  flex: 1 1 calc(33.333% - 6px);
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 720px) { .date-btn { flex: 1 1 auto; font-size: 12.5px; } }
+.date-btn.active { background: var(--cocoa); border-color: var(--cocoa); color: #FFF8F4; box-shadow: 0 4px 12px rgba(140, 94, 88, 0.24); }
+.date-btn.bday-btn { border-color: var(--champagne); background: linear-gradient(180deg, #FFFDF9 0%, #FDEFEF 100%); color: #A65456; font-weight: 750; }
+.date-btn.bday-btn.active { background: linear-gradient(135deg, #C96F6E 0%, #A65456 100%); border-color: #B2625F; color: #FFF9F6; box-shadow: 0 4px 14px rgba(201, 111, 110, 0.3); }
+
+/* ───────── 필터 영역 ───────── */
+.filter-zone { padding: 13px 0 6px; display: flex; flex-direction: column; gap: 7px; }
+.search-wrap { position: relative; }
+.search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--ink-2); pointer-events: none; }
+.search-input {
+  width: 100%; height: 46px; border-radius: 14px;
+  border: 1.5px solid var(--line); background: var(--surface);
+  padding: 0 46px 0 40px; font-size: 14.5px; color: var(--ink); outline: none;
+  appearance: none; -webkit-appearance: none;
+}
+.search-input::placeholder { color: var(--ink-2); opacity: 0.75; }
+.search-input:focus { border-color: var(--accent); }
+.search-clear {
+  position: absolute; right: 2px; top: 1px; width: 44px; height: 44px;
+  display: grid; place-items: center; font-size: 21px; color: var(--ink-2);
+  opacity: 0; pointer-events: none;
+}
+.search-clear.show { opacity: 1; pointer-events: auto; }
+
+.chip-row { display: flex; gap: 7px; overflow-x: auto; padding: 2px 1px 3px; scrollbar-width: none; min-width: 0; }
+.chip-row::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; min-height: 44px; padding: 0 13px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface);
+  font-size: 13px; font-weight: 650; color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.chip .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+.chip.active { background: var(--cocoa); border-color: var(--cocoa); color: #FFF8F4; }
+.chip.active .dot { box-shadow: 0 0 0 2px #FFF8F4; }
+.chip.sm { min-height: 40px; padding: 0 11px; font-size: 12.5px; }
+
+.result-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--ink-2); padding: 0 2px; }
+.reset-link { min-height: 44px; padding: 0 8px; color: var(--accent-deep); font-weight: 700; font-size: 12.5px; }
+
+/* ───────── 탭 패널 ───────── */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ───────── 카드 피드 ───────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  padding: 4px 0 8px;
+}
+@media (min-width: 620px) { .card-grid { grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 14px; } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  min-width: 0;
+}
+.card:active { transform: scale(0.985); }
+.card.is-closed .card-media img { filter: saturate(0.55) brightness(0.86); }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.card-media { position: relative; aspect-ratio: 4 / 3; background: var(--surface-2); overflow: hidden; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; }
+.card-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(12, 16, 22, 0.34) 0%, rgba(12, 16, 22, 0) 30%, rgba(12, 16, 22, 0) 62%, rgba(12, 16, 22, 0.5) 100%);
+}
+.state-badge {
+  position: absolute; left: 8px; top: 8px; z-index: 2;
+  font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em;
+  padding: 3px 8px; border-radius: 999px; line-height: 1.35;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  white-space: nowrap;
+}
+.state-badge.st-open { background: var(--open); color: #F4FFF9; }
+.state-badge.st-closed { background: var(--closed); color: #FFF4F2; }
+.state-badge.st-check { background: var(--check); color: #FFF9EA; }
+.heart {
+  position: absolute; right: 6px; top: 6px; z-index: 3;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(16, 20, 28, 0.42); color: #FFFDF8;
+  font-size: 20px; line-height: 1; display: grid; place-items: center;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+.heart.on { background: var(--rose); color: #FFFDF8; }
+.heart:active { transform: scale(0.9); }
+.visited-flag {
+  position: absolute; right: 8px; top: 52px; z-index: 2;
+  font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+  background: var(--open); color: #F4FFF9;
+}
+.cat-tag {
+  position: absolute; left: 8px; bottom: 8px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10.5px; font-weight: 700; color: #1C1B18;
+  background: rgba(255, 253, 248, 0.93); padding: 3px 8px; border-radius: 999px;
+}
+.cat-tag i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+.card-body { padding: 9px 10px 11px; display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.card-name {
+  margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  word-break: keep-all;
+}
+.card-jp { margin: 0; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 12.5px; line-height: 1.25; color: #8A756C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-tip {
+  margin: 2px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--ink); opacity: 0.86;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  word-break: keep-all;
+}
+.card-meta { display: flex; flex-wrap: wrap; gap: 2px 7px; align-items: center; font-size: 10.5px; color: var(--ink-2); margin-top: 4px; }
+.rating-chip { color: var(--star); font-weight: 800; }
+.card-foot { margin-top: auto; padding-top: 6px; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; }
+.state-line { font-size: 10.5px; font-weight: 700; line-height: 1.35; color: var(--ink-2); }
+.state-line.st-open { color: var(--open); }
+.state-line.st-closed { color: var(--closed); }
+.state-line.st-check { color: var(--check); }
+.card-note {
+  margin: 4px 0 0; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 12.5px; line-height: 1.35; color: #7A655D;
+  background: var(--surface-2); border-radius: 8px; padding: 4px 7px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.bday-tag {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; margin-bottom: 1px;
+  font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 12.5px; line-height: 1.45;
+  color: #A65456; background: linear-gradient(90deg, #FFF3EC, #FDE6E4); border: 1px solid #F0D3CC;
+  border-radius: 999px; padding: 0 8px; white-space: nowrap;
+}
+
+/* ───────── 1/3 한얼이 생일 배너 ───────── */
+.bday-banner {
+  position: relative; margin: 12px 0 6px; padding: 15px 16px 14px;
+  border-radius: 20px; border: 1px solid #F0DCD2;
+  background: linear-gradient(135deg, #FFFBF4 0%, #FDF0EC 100%);
+  box-shadow: 0 8px 22px rgba(201, 111, 110, 0.13);
+  overflow: hidden;
+  animation: bdayPop 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes bdayPop {
+  0% { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  65% { opacity: 1; transform: translateY(2px) scale(1.015); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.confetti-layer {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden;
+}
+.confetti-piece {
+  position: fixed; top: -20px; left: 0; will-change: transform, opacity;
+  pointer-events: none;
+  animation: confettiFall var(--dur, 2.8s) cubic-bezier(0.2, 0.65, 0.35, 1) var(--delay, 0s) forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+  78% { opacity: 1; }
+  100% { transform: translate3d(var(--dx, 40px), 108vh, 0) rotate(var(--rot, 540deg)) scale(0.92); opacity: 0; }
+}
+.bday-banner[hidden] { display: none; }
+.bday-banner .bday-deco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bday-banner-inner { position: relative; z-index: 1; padding-right: 82px; }
+.bday-kicker { font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 14px; color: #B4766E; letter-spacing: 0.02em; }
+.bday-title { margin: 1px 0 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: clamp(20px, 5.6vw, 25px); color: #A65456; letter-spacing: -0.01em; line-height: 1.25; word-break: keep-all; }
+.bday-sub { margin: 4px 0 0; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 15.5px; color: #7A6158; line-height: 1.35; word-break: keep-all; }
+.bday-only-btn { margin-top: 9px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #E9C9C2; background: rgba(255, 255, 255, 0.82); color: #A65456; font-family: "Pretendard", sans-serif; font-size: 12.5px; font-weight: 750; }
+.bday-only-btn.active { background: #B85F62; border-color: #B85F62; color: #FFF9F6; }
+.bday-chorongi { position: absolute; right: 8px; bottom: 4px; z-index: 1; width: 70px; height: auto; transform: rotate(-4deg); filter: drop-shadow(0 5px 10px rgba(44, 38, 33, 0.1)); pointer-events: none; }
+.empty-dog { width: 64px; height: auto; margin: 0 auto 6px; transform: rotate(-3deg); filter: drop-shadow(0 5px 10px rgba(44, 38, 33, 0.1)); }
+
+.empty-state {
+  grid-column: 1 / -1; text-align: center; padding: 36px 18px; color: var(--ink-2);
+  background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius);
+}
+.empty-state strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
+.empty-state p { margin: 0; font-size: 12.5px; }
+
+/* ───────── 지도 탭 ───────── */
+.map-card {
+  margin-top: 8px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 12px 10px; box-shadow: var(--shadow);
+}
+.map-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.sec-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-size: 19px; font-weight: 400; letter-spacing: -0.01em; color: #3A2E2A; }
+.map-views { display: flex; gap: 5px; }
+.view-btn {
+  min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--line);
+  font-size: 12px; font-weight: 700; color: var(--ink-2); background: var(--surface); white-space: nowrap;
+}
+.view-btn.active { background: var(--cocoa); color: #FFF8F4; border-color: var(--cocoa); }
+
+.svgmap-wrap { width: 100%; aspect-ratio: 800 / 522; border-radius: 12px; overflow: hidden; background: var(--map-bg); border: 1px solid var(--line); }
+#svgMap { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+#svgMap .river { fill: none; stroke: var(--river); stroke-linecap: round; stroke-linejoin: round; }
+#svgMap .river-main { stroke-width: 13; }
+#svgMap .river-sub { stroke-width: 8; }
+#svgMap .district { font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; fill: var(--district); opacity: 0.55; letter-spacing: 0.02em; pointer-events: none; user-select: none; }
+#svgMap .station-dot { fill: var(--surface); stroke: var(--station); stroke-width: 2.5; }
+#svgMap .station-label { font-weight: 700; fill: var(--station); pointer-events: none; user-select: none; }
+#svgMap .pin { cursor: pointer; }
+#svgMap .pin-hit { fill: transparent; }
+#svgMap .pin-dot { stroke: var(--pin-stroke); stroke-width: 2.6; }
+#svgMap .pin.dim .pin-dot { opacity: 0.4; }
+#svgMap .pin-ring { fill: none; stroke: var(--accent); stroke-width: 3.5; }
+#svgMap .hotel .pin-dot { stroke: var(--pin-stroke); stroke-width: 3; }
+#svgMap .hotel text { font-weight: 800; fill: var(--hotel-ink); pointer-events: none; }
+#svgMap .hotel .hotel-label { fill: var(--ink); font-weight: 800; paint-order: stroke; stroke: var(--map-bg); stroke-width: 5px; stroke-linejoin: round; }
+
+.map-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.legend-btn {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 9px;
+  border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface);
+  font-size: 11.5px; font-weight: 650; color: var(--ink-2);
+}
+.legend-btn i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.legend-btn.active { border-color: var(--ink); color: var(--ink); font-weight: 800; }
+.map-hint { margin: 7px 2px 0; font-size: 11.5px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
+.map-filter-note { margin: 8px 0 0; padding: 7px 10px; border-radius: 10px; background: var(--accent-soft); color: #9C4E51; font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.map-filter-note button { min-height: 34px; padding: 0 8px; font-size: 11.5px; font-weight: 800; text-decoration: underline; color: #9C4E51; }
+
+.selected-card {
+  margin-top: 11px; display: flex; gap: 11px; padding: 10px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.sel-media { width: 108px; flex: 0 0 108px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+.sel-media img { width: 100%; height: 100%; object-fit: cover; }
+.sel-body { flex: 1; min-width: 0; }
+.sel-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+.pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; line-height: 1.5; white-space: nowrap; }
+.pill.st-open { background: var(--open-bg); color: var(--open); }
+.pill.st-closed { background: var(--closed-bg); color: var(--closed); }
+.pill.st-check { background: var(--check-bg); color: var(--check); }
+.pill.plain { background: var(--surface-2); color: var(--ink-2); }
+.sel-name { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; word-break: keep-all; }
+.sel-sub { margin: 2px 0 0; font-size: 11.5px; color: var(--ink-2); }
+.sel-tip { margin: 5px 0 0; font-size: 12.5px; color: var(--ink); opacity: 0.9; }
+.sel-actions { display: flex; gap: 7px; margin-top: 9px; flex-wrap: wrap; }
+
+.action-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px; padding: 0 14px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--surface);
+  font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap;
+}
+.action-btn.primary { background: #B85F62; border-color: #B85F62; color: #FFFDF8; }
+.action-btn.accent { background: var(--noren); border-color: var(--noren); color: var(--noren-ink); }
+.action-btn.active-fav { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.action-btn.active-open { background: var(--open-bg); border-color: var(--open); color: var(--open); }
+.action-btn[disabled] { opacity: 0.45; pointer-events: none; }
+
+.gmap-card {
+  margin-top: 11px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 11px; box-shadow: var(--shadow);
+}
+.gmap-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.gmap-name { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+.gmap-addr { font-size: 12px; color: var(--ink-2); word-break: keep-all; }
+.gmap-frame { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
+.gmap-frame iframe { display: block; width: 100%; height: 260px; border: 0; }
+.gmap-actions { display: flex; gap: 7px; margin-top: 9px; flex-wrap: wrap; }
+.gmap-actions .action-btn { flex: 1 1 auto; }
+
+/* ───────── 휴무표 탭 / 공통 섹션 카드 ───────── */
+.section-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 15px 14px; margin-top: 11px; box-shadow: var(--shadow);
+}
+.section-sub { margin: 5px 0 10px; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
+.mall-list { display: flex; flex-direction: column; gap: 7px; }
+.mall-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line);
+}
+.mall-name { font-size: 13px; font-weight: 750; line-height: 1.35; }
+.mall-note { font-size: 11.5px; color: var(--ink-2); margin-top: 1px; line-height: 1.4; }
+.info-list { display: flex; flex-direction: column; gap: 8px; }
+.info-row { display: flex; gap: 9px; font-size: 12.5px; line-height: 1.5; word-break: keep-all; }
+.info-label { flex: 0 0 62px; font-size: 11px; font-weight: 800; color: var(--ink-2); padding-top: 2px; letter-spacing: 0.01em; }
+.info-val { flex: 1; min-width: 0; }
+.info-val strong { font-weight: 800; }
+
+.toggle-row { display: flex; gap: 7px; margin-top: 11px; }
+.toggle-row .action-btn { flex: 1; }
+
+.disclaimer { margin: 16px 4px 8px; font-size: 11.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+
+/* ───────── 하단 탭바 ───────── */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4px 18px rgba(18, 26, 38, 0.08);
+}
+.nav-btn {
+  min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 11px; font-weight: 700; color: var(--ink-2); position: relative;
+}
+.nav-btn svg { width: 22px; height: 22px; }
+.nav-btn.active { color: var(--accent-deep); }
+.nav-btn.active::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--rose);
+}
+
+/* ───────── 상세 모달 ───────── */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(10, 14, 20, 0.6);
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.18s ease;
+}
+.modal-backdrop.open { opacity: 1; pointer-events: auto; }
+.modal-sheet {
+  width: 100%; max-width: 620px; max-height: 92vh;
+  background: var(--bg); border-radius: 22px 22px 0 0; box-shadow: var(--shadow-lg);
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  transform: translateY(22px); transition: transform 0.22s ease;
+}
+.modal-backdrop.open .modal-sheet { transform: none; }
+.sheet-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+.sheet-close {
+  position: absolute; top: 12px; right: 12px; z-index: 5;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(15, 20, 28, 0.58); color: #fff; font-size: 26px; line-height: 1; display: grid; place-items: center;
+}
+.sheet-grip { position: absolute; top: 7px; left: 50%; transform: translateX(-50%); width: 40px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); z-index: 5; }
+
+.modal-hero { position: relative; aspect-ratio: 16 / 10; background: var(--surface-2); }
+.modal-hero img { width: 100%; height: 100%; object-fit: cover; }
+.modal-hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 14, 20, 0.4) 0%, rgba(10, 14, 20, 0) 32%, rgba(10, 14, 20, 0.05) 52%, rgba(10, 14, 20, 0.82) 100%);
+}
+.modal-hero-badges { position: absolute; left: 14px; top: 14px; z-index: 2; display: flex; gap: 5px; flex-wrap: wrap; max-width: calc(100% - 76px); }
+.modal-hero-title { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 2; color: #fff; }
+.modal-hero-title h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); word-break: keep-all; }
+.modal-hero-title p { margin: 3px 0 0; font-size: 12.5px; opacity: 0.92; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6); }
+
+.sheet-body { padding: 13px 14px 0; }
+.modal-tip {
+  margin: 0 0 11px; font-family: "Jua", "Pretendard", sans-serif; font-size: 16px; font-weight: 400; line-height: 1.45; letter-spacing: -0.01em; word-break: keep-all;
+}
+.schedule-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.schedule-cell { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 7px 5px; min-width: 0; }
+.schedule-cell.is-target { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.schedule-day { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 10.5px; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+.schedule-time { margin-top: 5px; font-size: 10.5px; line-height: 1.38; color: var(--ink-2); word-break: keep-all; }
+
+.sheet-section-title { margin: 16px 0 7px; font-size: 12px; font-weight: 800; color: var(--ink-2); letter-spacing: 0.02em; }
+.modal-info { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+
+.gmap-block { margin-top: 13px; }
+.gmap-block .gmap-addr-row { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; margin: 8px 2px 8px; font-size: 12.5px; color: var(--ink-2); }
+.gmap-block .gmap-addr-row strong { color: var(--ink); font-weight: 750; }
+
+.link-grid { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 11px; }
+.link-grid .action-btn { flex: 1 1 140px; }
+
+.memo-label { display: block; margin: 14px 0 5px; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 15px; color: #8A6E66; }
+.memo-area {
+  width: 100%; min-height: 76px; resize: vertical; border-radius: 12px; border: 1.5px solid var(--line);
+  background: var(--surface); padding: 10px 11px; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 16px; line-height: 1.45; color: var(--ink); outline: none;
+}
+.memo-area:focus { border-color: var(--accent); }
+.ask-link {
+  display: flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 7px;
+  border-radius: 12px; border: 1.5px dashed var(--accent); color: var(--accent-deep); font-size: 12.5px; font-weight: 750; text-align: center; padding: 6px 10px;
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translate(-50%, 10px);
+  background: var(--ink); color: var(--bg); font-size: 12.5px; font-weight: 700;
+  padding: 9px 15px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 200; white-space: nowrap; box-shadow: var(--shadow-lg);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (min-width: 720px) {
+  .sel-media { width: 150px; flex-basis: 150px; }
+  .sel-name { font-size: 18px; }
+  .modal-sheet { border-radius: 24px; margin-bottom: 24px; }
+  .modal-backdrop { align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero-deco" viewBox="0 0 390 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-12 132 C 52 86, 108 40, 186 56 C 258 71, 318 108, 404 34" fill="none" stroke="#EAC8C1" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.5 7" opacity="0.75"/>
+    <path d="M338 30 l13 -7 -4 14 z" fill="#E7BDB8" opacity="0.6"/>
+    <path d="M24 34 c -7 -8 -19 1 -8 10 l 8 7 8 -7 c 11 -9 -1 -18 -8 -10 z" fill="#F2CBC8" opacity="0.55"/>
+    <path d="M322 126 c -5 -6 -14 1 -6 7 l 6 5 6 -5 c 8 -6 -1 -13 -6 -7 z" fill="#F2CBC8" opacity="0.5"/>
+    <path d="M268 18 l2.2 6.4 6.4 2.2 -6.4 2.2 -2.2 6.4 -2.2 -6.4 -6.4 -2.2 6.4 -2.2 z" fill="#E9CDA9" opacity="0.6"/>
+    <path d="M46 108 l1.7 4.8 4.8 1.7 -4.8 1.7 -1.7 4.8 -1.7 -4.8 -4.8 -1.7 4.8 -1.7 z" fill="#E9CDA9" opacity="0.55"/>
+    <path d="M356 84 l1.5 4.2 4.2 1.5 -4.2 1.5 -1.5 4.2 -1.5 -4.2 -4.2 -1.5 4.2 -1.5 z" fill="#E9CDA9" opacity="0.5"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="boarding-pill"><span>ICN</span><span class="plane">✈</span><span>FUK</span><span class="dot-sep">·</span><span>2026.12.31 — 2027.01.04</span></div>
+    <div class="hero-top">
+      <div class="hero-copy">
+        <h1 class="hero-title">한얼이와 요아의 후쿠오카 여행</h1>
+        <p class="hero-sub">한얼이 <span class="mini-heart">♥</span> 요아 · 4박 5일 맛집·디저트·지도 가이드</p>
+      </div>
+      <img class="hero-chorongi" src="images/chorongi.png" alt="초롱이" />
+    </div>
+
+    <div class="stats-row" aria-label="영업 현황 요약">
+      <div class="stat-box"><span class="stat-num" id="statOpen">0</span><span class="stat-label" id="statOpenLabel">1/1 영업</span></div>
+      <div class="stat-box"><span class="stat-num" id="statClosed">0</span><span class="stat-label">휴무 확정</span></div>
+      <div class="stat-box"><span class="stat-num" id="statCheck">0</span><span class="stat-label">확인 필요</span></div>
+      <div class="stat-box"><span class="stat-num" id="statFav">0</span><span class="stat-label">우리 찜</span></div>
+    </div>
+
+    <div class="date-strip" role="tablist" aria-label="날짜 선택">
+      <button class="date-btn" data-date="all" role="tab">연휴 전체</button>
+      <button class="date-btn" data-date="d31" role="tab">12/31(목)</button>
+      <button class="date-btn" data-date="d01" role="tab">1/1(금)</button>
+      <button class="date-btn" data-date="d02" role="tab">1/2(토)</button>
+      <button class="date-btn bday-btn" data-date="d03" role="tab">🎂 1/3(일)</button>
+      <button class="date-btn" data-date="d04" role="tab">1/4(월)</button>
+    </div>
+  </div>
+</header>
+
+<div class="app-wrap">
+  <main>
+    <!-- 탐색 필터 (맛집·지도 탭 공통) -->
+    <section class="filter-zone" id="filterZone" aria-label="검색과 필터">
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="가게명·메뉴·역 이름 검색 (예: 도넛, 명란, 나카스)" aria-label="가게 검색" />
+        <button id="searchClear" class="search-clear" aria-label="검색어 지우기">×</button>
+      </div>
+
+      <div class="chip-row" id="catChips" role="group" aria-label="카테고리 필터"></div>
+      <div class="chip-row" id="zoneChips" role="group" aria-label="지역 필터"></div>
+      <div class="chip-row" id="statusChips" role="group" aria-label="영업 상태 필터">
+        <button class="chip active" data-status="all">전체</button>
+        <button class="chip" data-status="open">영업</button>
+        <button class="chip" data-status="check">확인 필요</button>
+        <button class="chip" data-status="closed">휴무</button>
+        <button class="chip" data-status="fav">♥ 찜한 곳</button>
+      </div>
+
+      <div class="result-bar">
+        <span id="resultCount">총 62곳</span>
+        <button class="reset-link" id="resetFilters">필터 초기화</button>
+      </div>
+    </section>
+
+    <!-- 탭 1: 맛집·디저트 피드 -->
+    <section class="tab-panel active" id="panel-feed" aria-label="맛집·디저트">
+      <div class="bday-banner" id="bdayBanner" hidden>
+        <svg class="bday-deco" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-8 118 C 60 70, 128 38, 212 54 C 278 66, 320 92, 372 48" fill="none" stroke="#ECC9C1" stroke-width="1.5" stroke-dasharray="1.5 7" stroke-linecap="round" opacity="0.7"/>
+          <path d="M26 28 c -6 -7 -16 1 -7 9 l 7 6 7 -6 c 9 -8 -1 -16 -7 -9 z" fill="#F2C4C0" opacity="0.55"/>
+          <path d="M300 22 l2.1 6 6 2.1 -6 2.1 -2.1 6 -2.1 -6 -6 -2.1 6 -2.1 z" fill="#EACB9E" opacity="0.65"/>
+          <path d="M196 108 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8 z" fill="#EACB9E" opacity="0.6"/>
+        </svg>
+        <img class="bday-chorongi" src="images/chorongi.png" alt="초롱이" />
+        <div class="bday-banner-inner">
+          <div class="bday-kicker">🎂 1월 3일 · 한얼이의 날</div>
+          <h2 class="bday-title">생일축하해 한얼아 사랑해♥️</h2>
+          <p class="bday-sub">1월 3일, 둘만의 가장 달콤한 저녁과 기념일 디저트 추천</p>
+          <button type="button" class="bday-only-btn" id="bdayOnlyBtn" aria-pressed="false">🎂 생일·기념일 추천만 보기</button>
+        </div>
+      </div>
+      <div class="card-grid" id="shopGrid"></div>
+    </section>
+
+    <!-- 탭 2: 지도 -->
+    <section class="tab-panel" id="panel-map" aria-label="지도">
+      <div class="map-card">
+        <div class="map-head">
+          <h2 class="sec-title">후쿠오카 한눈에 보기</h2>
+          <div class="map-views" role="group" aria-label="지도 구역">
+            <button class="view-btn active" data-view="all">전체</button>
+            <button class="view-btn" data-view="hakata">하카타·나카스</button>
+            <button class="view-btn" data-view="tenjin">텐진·다이묘·약원</button>
+          </div>
+        </div>
+        <div class="svgmap-wrap" id="svgMapWrap">
+          <svg id="svgMap" viewBox="0 0 800 522" preserveAspectRatio="xMidYMid slice" role="img" aria-label="후쿠오카 맛집·디저트 구역 지도. 핀을 누르면 아래에 상세 위치가 열려요."></svg>
+        </div>
+        <div class="map-legend" id="mapLegend" aria-label="카테고리 범례"></div>
+        <p class="map-hint">핀을 누르면 아래 카드와 구글 지도가 그 가게로 바뀌어요 · 남색 ‘숙’ 핀은 우리 숙소(리졸 트리니티 하카타). 날짜는 위 날짜 버튼, 카테고리는 이 범례로 바꿔요. 공항 맛집은 시내 지도 범위 밖(하카타역에서 지하철 2정거장)이라 핀 대신 카드의 구글 지도를 봐 주세요.</p>
+        <p class="map-filter-note" id="mapFilterNote" style="display:none;"></p>
+      </div>
+
+      <div class="selected-card" id="mapSelected" aria-live="polite">
+        <div class="sel-media"><img id="selImg" alt="" /></div>
+        <div class="sel-body">
+          <div class="sel-badges" id="selBadges"></div>
+          <h3 class="sel-name" id="selName"></h3>
+          <p class="sel-sub" id="selSub"></p>
+          <p class="sel-tip" id="selTip"></p>
+          <div class="sel-actions">
+            <button class="action-btn primary" id="selDetail">상세 보기</button>
+            <button class="action-btn" id="selFav">♡ 찜하기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gmap-card">
+        <div class="gmap-head">
+          <span class="gmap-name" id="gmapName"></span>
+          <span class="gmap-addr" id="gmapAddr"></span>
+        </div>
+        <div class="gmap-frame">
+          <iframe id="gmapFrame" title="선택한 장소 구글 지도" style="width:100%;height:260px;border:0"></iframe>
+        </div>
+        <div class="gmap-actions">
+          <a class="action-btn primary" id="gmapOpen" href="https://maps.google.com/" target="_blank" rel="noopener">구글 지도 열기</a>
+          <button class="action-btn" id="gmapDetail">가게 상세 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 탭 3: 휴무표 -->
+    <section class="tab-panel" id="panel-hours" aria-label="연말연시 휴무표">
+      <div class="section-card">
+        <h2 class="sec-title">1월 1일 쇼핑몰 · 식당가 휴무표</h2>
+        <p class="section-sub">건물 안에 입점한 맛집은 건물 휴관일을 따라가요. 헛걸음 전에 꼭 확인하세요!</p>
+        <div class="mall-list" id="mallList"></div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="sec-title">1/1 저녁 확실히 열리는 추천 루트</h2>
+        <p class="section-sub">2026~2027 공식 공지 기준 · 숙소(리졸 트리니티 하카타) 기준 동선</p>
+        <div class="info-list">
+          <div class="info-row"><span class="info-label">1순위</span><span class="info-val"><strong>하카타역 데이토스</strong> (11:00~20:00) — 타케노야, 오오야마, 카이센동 히노데, 신신 라멘(18시 마감)이 한 건물에 모여 있어요.</span></div>
+          <div class="info-row"><span class="info-label">2순위</span><span class="info-val"><strong>나카스 도보권</strong> — 이치란 본사 총본점(24시간), 쿠라스시 Gate's점(23시까지), 캐널시티 5층 라멘 스타디움(22시까지).</span></div>
+          <div class="info-row"><span class="info-label">디저트</span><span class="info-val"><strong>1/1에 여는 곳</strong> — FUK COFFEE 기온점(8:00~20:00), 이토킹 하카타 잇핀도리(8:00~21:00). 아임 도넛·마누커피 다이묘·스즈카케·히라오는 1/1 휴무, 1/2~1/3에 다시 열려요.</span></div>
+          <div class="info-row"><span class="info-label">저녁 한잔</span><span class="info-val"><strong>하루요시·이마이즈미·우라텐진</strong> — 바쿠후 야키니쿠(1/1~4 15:00~22:00), 라쿠텐치 텐진 총본점(365일 무휴), 무사시자(12:00 오픈·1/1 17시 예약 진행 중).</span></div>
+        </div>
+        <a class="action-btn primary" style="width:100%;margin-top:12px;" href="prompt:한얼이와 요아의 후쿠오카 여행 앱에 있는 '확인 필요' 맛집들의 1/1 영업 여부 확인해 줘">얼얼이에게 영업 여부 확인 부탁하기</a>
+      </div>
+
+      <div class="section-card">
+        <h2 class="sec-title">1/4(월) 귀국날 오픈 포인트</h2>
+        <p class="section-sub">15:00 출국편 · 12:30까지 공항 도착 기준 · 공식 공지 확인분</p>
+        <div class="info-list">
+          <div class="info-row"><span class="info-label">정상 오픈</span><span class="info-val"><strong>아맘 다코탄</strong>(8:00~17:00)·<strong>더 풀풀 하카타</strong>(10:00~19:00)가 1/4(월)부터 정상 영업! 마누커피 다이묘(9:00~24:00), 다코멧카(7:00~19:00), 아임 도넛(10:00~19:00)도 평일 정상.</span></div>
+          <div class="info-row"><span class="info-label">공항 점심</span><span class="info-val"><strong>국제선 3F 출국심사 후 HAKATA FOOD HALL</strong> — 楽天地 공항 한정 모츠짬뽕, 釜喜利 우동, 우미노쇼쿠도 해산물덮밥. 15:00편이면 체크인·심사 후 여유 있게 먹기 좋아요.</span></div>
+          <div class="info-row"><span class="info-label">공항 디저트</span><span class="info-val"><strong>국내선 2F SWEETS HALL</strong> — 伊都きんぐ 아마오 도라야키(1월 시즌), PRESS BUTTER SAND 아마오 버터샌드, 三日月屋 크루아상. 하카타역에서 지하철 2정거장(5분).</span></div>
+          <div class="info-row"><span class="info-label">주의</span><span class="info-val">쿠라스시 나카스점은 1/4까지 런치 특선 미판매. 카드에 ‘확인 필요’로 표시된 곳은 당일 구글 지도로 한 번 더 확인!</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 탭 4: 찜·다녀옴 -->
+    <section class="tab-panel" id="panel-saved" aria-label="찜·다녀옴">
+      <div class="section-card" style="margin-top:4px;">
+        <h2 class="sec-title">우리의 찜 리스트 · 다녀온 곳</h2>
+        <p class="section-sub">카드의 ♥를 누르거나 상세 화면에서 메모를 적으면 여기 자동으로 모여요.</p>
+        <div class="toggle-row">
+          <button class="action-btn active-fav" id="savedModeFav">♥ 찜한 곳</button>
+          <button class="action-btn" id="savedModeVisited">✓ 다녀온 곳</button>
+        </div>
+      </div>
+      <div class="card-grid" id="savedGrid"></div>
+      <div class="section-card">
+        <h2 class="sec-title">찜한 가게 예약·일정 정리</h2>
+        <p class="section-sub">찜한 곳 중에 예약이 필요한 가게가 있으면 아래 버튼으로 바로 맡겨 주세요.</p>
+        <a class="action-btn accent" style="width:100%;" href="prompt:한얼이와 요아의 후쿠오카 여행 앱에서 내가 찜한 맛집들 보고 예약이랑 동선 잡아 줘">찜한 맛집 예약·동선 얼얼이에게 맡기기</a>
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      ※ 영업 상태는 2026년 12월 26일 기준 각 가게·시설 공식 공지와 구글 지도 정보를 바탕으로 정리했어요. 1/1에는 임시 휴무·재료 소진이 많으니 출발 전 구글 지도 링크를 한 번 더 확인하세요. 대표 사진은 Google Maps 사진을 미니앱용으로 압축해 담았어요.
+    </p>
+  </main>
+</div>
+
+<nav class="bottom-nav" aria-label="하단 메뉴">
+  <button class="nav-btn active" data-tab="feed">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"></path><path d="M9 7c0-1.4 1-1.8 1-3M13 7c0-1.4 1-1.8 1-3"></path><path d="M5 20h14"></path></svg>
+    <span>맛집·디저트</span>
+  </button>
+  <button class="nav-btn" data-tab="map">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
+    <span>지도</span>
+  </button>
+  <button class="nav-btn" data-tab="hours">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3.5v3M16 3.5v3"></path></svg>
+    <span>휴무표</span>
+  </button>
+  <button class="nav-btn" data-tab="saved">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.8c0 5.7-7.5 10.3-7.5 10.3z"></path></svg>
+    <span>찜·다녀옴</span>
+  </button>
+</nav>
+
+<!-- 상세 모달 시트 -->
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-sheet" id="modalSheet">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <button class="sheet-close" id="modalClose" aria-label="닫기">×</button>
+    <div class="sheet-scroll" id="sheetScroll">
+      <div class="modal-hero">
+        <img id="modalImg" alt="" />
+        <div class="modal-hero-badges" id="modalBadges"></div>
+        <div class="modal-hero-title">
+          <h2 id="modalTitle"></h2>
+          <p id="modalJp"></p>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <p class="modal-tip" id="modalTip"></p>
+        <div class="schedule-grid" id="modalSchedule"></div>
+
+        <h3 class="sheet-section-title">가게 정보</h3>
+        <div class="modal-info" id="modalInfo"></div>
+
+        <div class="gmap-block">
+          <div class="gmap-frame">
+            <iframe id="modalMapFrame" title="가게 위치 구글 지도" style="width:100%;height:240px;border:0"></iframe>
+          </div>
+          <div class="gmap-addr-row">
+            <span id="modalAddr"></span>
+            <strong id="modalArea"></strong>
+          </div>
+          <a class="action-btn primary" id="modalMapLink" style="width:100%;" href="https://maps.google.com/" target="_blank" rel="noopener">구글 지도에서 열기</a>
+        </div>
+
+        <div class="toggle-row">
+          <button class="action-btn" id="modalFavBtn">♡ 찜하기</button>
+          <button class="action-btn" id="modalVisitBtn">○ 다녀옴 체크</button>
+        </div>
+
+        <label class="memo-label" for="modalMemo">우리만의 메모</label>
+        <textarea id="modalMemo" class="memo-area" placeholder="예: 1/1 아침 후보, 줄 길면 스킵, 딸기 다이후쿠 꼭 사기"></textarea>
+
+        <div class="link-grid" id="modalLinks"></div>
+        <a class="ask-link" href="prompt:한얼이와 요아의 후쿠오카 여행 앱에서 지금 연 가게의 영업 확인·예약 도와줘">얼얼이에게 이 가게 영업·예약 확인 부탁하기</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">저장했어요</div>
+
+<script>
+const DATE_LABELS = {
+  all: "연휴 전체",
+  d31: "12/31(목)",
+  d01: "1/1(금)",
+  d02: "1/2(토)",
+  d03: "🎂 1/3(일) 한얼이 생일",
+  d04: "1/4(월)"
+};
+const DATE_SHORT = { all: "연휴 중", d31: "12/31", d01: "1/1", d02: "1/2", d03: "1/3", d04: "1/4" };
+const DAY_KEYS = ["d31", "d01", "d02", "d03", "d04"];
+const BIRTHDAY_IDS = ["hakata-ouka", "trattoria-kikuya", "bakufu", "musasiza", "prince-of-the-fruits", "suzukake-honten", "shiawase-pancake-tenjin", "hanamidori-hakataekimae", "campbell-early-hakata"];
+
+const CATS = ["디저트·카페", "베이커리", "라멘·우동", "모츠나베", "이자카야·야키토리", "야키니쿠", "스시·해산물", "기념일·기타"];
+const CAT_COLOR = {
+  "디저트·카페": "#D64F7E",
+  "베이커리": "#C9831A",
+  "라멘·우동": "#C13A2B",
+  "모츠나베": "#8A5A34",
+  "이자카야·야키토리": "#6A4C9C",
+  "야키니쿠": "#8E2438",
+  "스시·해산물": "#1E6E8C",
+  "기념일·기타": "#2E7D5B"
+};
+const ZONES = ["하카타", "텐진", "나카스", "다이묘", "야쿠인", "기타", "공항"];
+
+const SHOPS = [
+ {
+  "id": "musasiza",
+  "name": "스미게키죠우 무사시자",
+  "jp": "すみ劇場 むさし坐",
+  "area": "텐진·이마이즈미",
+  "station": "텐진미나미역",
+  "genre": "이자카야",
+  "price": "약 4,000~6,000엔",
+  "rating": "인기 예약점",
+  "local": true,
+  "badge": "이로리 감성",
+  "menu": "이로리 생선구이, 숯불 야키토리",
+  "note": "2인 카운터석 · 이용 2~2.5시간 · 1인 차지 400엔. 전화 예약 전용(본점은 DM 예약 불가, 계열점 @iroha_sumigekijyo는 DM 가능).",
+  "reserve": "전화 예약 전용",
+  "phone": "092-791-4866",
+  "address": "福岡市中央区渡辺通5-5-12",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "12:00~ (신정 무휴)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "12:00~ (신정 무휴)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "12:00~ (신정 무휴)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "12:00~ (신정 무휴)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "12:00~ (신정 무휴)"
+   }
+  },
+  "zone": "텐진",
+  "cat": "이자카야·야키토리",
+  "tip": "이로리 생선구이·숯불 야키토리 · 2인 카운터",
+  "lat": 33.58779,
+  "lng": 130.403946,
+  "maps_url": "https://maps.google.com/?cid=9813857364385995459&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/musasiza.jpg"
+ },
+ {
+  "id": "takenoya-deitos",
+  "name": "타케노야 하카타 데이토스점",
+  "jp": "竹乃屋 博多デイトス店",
+  "area": "하카타역",
+  "station": "하카타역 B1F",
+  "genre": "이자카야",
+  "price": "약 3,000~5,000엔",
+  "rating": "구글 ★4.3(304)",
+  "local": true,
+  "badge": "1/1 공식 영업",
+  "menu": "구루구루 토리카와(10개 1,760엔), 고마사바(759엔), 스시·모츠나베",
+  "note": "오토시 385엔(거절 가능). 좌석만 웹 예약은 방문 2일 전 22시 마감. 버스터미널점도 1/1 정상 영업.",
+  "reserve": "핫페퍼 웹 예약 가능",
+  "phone": "092-260-3795",
+  "address": "福岡市博多区博多駅中央街1-1 博多デイトス B1F",
+  "url": "https://www.hotpepper.jp/strJ001284012/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "11:00~20:00"
+   },
+   "d01": {
+    "s": "open",
+    "t": "11:00~20:00"
+   },
+   "d02": {
+    "s": "open",
+    "t": "11:00~23:00 (정상)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "11:00~23:00 (정상)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "11:00~23:00 (정상)"
+   }
+  },
+  "zone": "하카타",
+  "cat": "이자카야·야키토리",
+  "tip": "하카타역 B1 모츠나베·구루구루 토리카와",
+  "lat": 33.590878,
+  "lng": 130.421626,
+  "maps_url": "https://maps.google.com/?cid=17967535635758282026&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/takenoya-deitos.jpg"
+ },
+ {
+  "id": "bakufu",
+  "name": "와규 야키니쿠 BAKUFU",
+  "jp": "和牛焼肉 BAKUFU 春吉",
+  "area": "야쿠인·하루요시",
+  "station": "텐진미나미역 도보 5분",
+  "genre": "야키니쿠",
+  "price": "약 6,000~9,000엔",
+  "rating": "구글 ★4.8(399)",
+  "local": true,
+  "badge": "완전 개인실",
+  "menu": "아부리 레어 육회(1,900엔), 특선 하라미·사가리·극상 우설 모둠(6,000엔)",
+  "note": "규슈 흑모와규 전문. 1/1~4는 연말연시 특별 영업(15:00~22:00). 코스는 1/5 이후 웹 접수라 신정은 단품/사전 문의 권장.",
+  "reserve": "타베로그 웹 예약 가능",
+  "phone": "092-753-5735",
+  "address": "福岡市中央区春吉3-12-26 JOJOビル 2F",
+  "url": "https://tabelog.com/fukuoka/A4001/A400103/40069528/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "연말연시 무휴"
+   },
+   "d01": {
+    "s": "open",
+    "t": "15:00~22:00"
+   },
+   "d02": {
+    "s": "open",
+    "t": "15:00~22:00"
+   },
+   "d03": {
+    "s": "open",
+    "t": "15:00~22:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "15:00~22:00 (신정 영업)"
+   }
+  },
+  "zone": "야쿠인",
+  "cat": "야키니쿠",
+  "tip": "규슈 흑모와규 · 완전 개인실 야키니쿠",
+  "lat": 33.58961,
+  "lng": 130.405986,
+  "maps_url": "https://maps.google.com/?cid=8066164059155352985&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/bakufu.jpg"
+ },
+ {
+  "id": "ooyama-miyako",
+  "name": "오오야마 미야코 호텔점",
+  "jp": "博多もつ鍋 おおやま 都ホテル店",
+  "area": "하카타역",
+  "station": "하카타역 치쿠시구치 2F",
+  "genre": "모츠나베",
+  "price": "약 3,500~5,000엔",
+  "rating": "유명 체인",
+  "local": false,
+  "badge": "1/1 늦은 저녁",
+  "menu": "미소 모츠나베, 간장 모츠나베, 말고기 사시미",
+  "note": "1/1은 점심 없이 16시 오픈, 마지막 입장·주문 마감 22:30. 본점·KITTE점은 1/1 휴무!",
+  "reserve": "웹·전화 예약 가능",
+  "phone": "092-411-5071",
+  "address": "福岡市博多区博多駅東2-1-1 都ホテル博多 2F",
+  "url": "https://www.motu-ooyama.com/news/6720/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "11:00~21:00"
+   },
+   "d01": {
+    "s": "open",
+    "t": "16:00~23:00 (L.O.22:30)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "정상 영업"
+   },
+   "d03": {
+    "s": "open",
+    "t": "정상 영업"
+   },
+   "d04": {
+    "s": "open",
+    "t": "정상 영업 (11:00~21:00)"
+   }
+  },
+  "zone": "하카타",
+  "cat": "모츠나베",
+  "tip": "하카타역 치쿠시구치 2분 · 1/1 16시 오픈",
+  "lat": 33.589715,
+  "lng": 130.422842,
+  "maps_url": "https://maps.google.com/?cid=13488995158863071125&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/ooyama-miyako.jpg"
+ },
+ {
+  "id": "ooyama-deitos",
+  "name": "오오야마 데이토스점",
+  "jp": "博多もつ鍋 おおやま デイトス店",
+  "area": "하카타역",
+  "station": "하카타역 데이토스 B1F",
+  "genre": "모츠나베",
+  "price": "약 3,000~4,500엔",
+  "rating": "유명 체인",
+  "local": false,
+  "badge": "1/1 공식 영업",
+  "menu": "미소 모츠나베, 런치 정식",
+  "note": "1/1 11:00~20:00 (L.O. 19:30). 하카타 1번가점도 1/1 정상 영업.",
+  "reserve": "매장 확인",
+  "phone": "",
+  "address": "福岡市博多区博多駅中央街1-1 博多デイトス B1F",
+  "url": "https://www.motu-ooyama.com/news/6671/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "11:00~20:00 (L.O.19:30)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "11:00~20:00 (L.O.19:30)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "정상 영업"
+   },
+   "d03": {
+    "s": "open",
+    "t": "정상 영업"
+   },
+   "d04": {
+    "s": "open",
+    "t": "정상 영업"
+   }
+  },
+  "zone": "하카타",
+  "cat": "모츠나베",
+  "tip": "하카타역 지하 모츠나베 대표주자",
+  "lat": 33.590878,
+  "lng": 130.421626,
+  "maps_url": "https://maps.google.com/?cid=15727058165972822859&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/ooyama-deitos.jpg"
+ },
+ {
+  "id": "rakutenti-souhonten",
+  "name": "라쿠텐치 후쿠오카 텐진 총본점",
+  "jp": "もつ鍋 楽天地 福岡天神総本店",
+  "area": "텐진·이마이즈미",
+  "station": "니시테츠 텐진역 도보 3분",
+  "genre": "모츠나베",
+  "price": "약 2,500~4,000엔",
+  "rating": "창업 50년 노포",
+  "local": true,
+  "badge": "365일 무휴",
+  "menu": "원조 간장 모츠나베, 짬뽕면 마무리",
+  "note": "공식 홈페이지에 '설날에도 365일 영업' 명시. (텐진 다이묘점은 1/1 휴무니 꼭 총본점으로!)",
+  "reserve": "웹 예약 가능",
+  "phone": "092-738-1767",
+  "address": "福岡市中央区今泉1-19-18 楽天地ビル 2F",
+  "url": "https://rakutenti.com/shop/nishidori/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "17:00~22:00"
+   },
+   "d01": {
+    "s": "open",
+    "t": "17:00~24:00 (L.O.23:30)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "17:00~24:00"
+   },
+   "d03": {
+    "s": "open",
+    "t": "17:00~24:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "17:00~24:00 (365일 영업)"
+   }
+  },
+  "zone": "텐진",
+  "cat": "모츠나베",
+  "tip": "창업 50년 간장 모츠나베 원조 · 365일 무휴",
+  "lat": 33.586285,
+  "lng": 130.397322,
+  "maps_url": "https://maps.google.com/?cid=12025926133850561941&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/rakutenti-souhonten.jpg"
+ },
+ {
+  "id": "ichitaka-ekimae",
+  "name": "이치타카 하카타역앞 거리점",
+  "jp": "博多もつ鍋 いちたか 博多駅前通り店",
+  "area": "하카타역",
+  "station": "구시다신사앞역 1분",
+  "genre": "모츠나베",
+  "price": "약 4,000~5,500엔",
+  "rating": "현지 인기",
+  "local": true,
+  "badge": "1/1 공식 영업",
+  "menu": "된장·간장 모츠나베, 가고시마 흑우 곱창",
+  "note": "12/31~1/3 신정 특별 영업: 총액의 15% 추가요금, 좌석 90분 제한. (본점·이치후지 전 지점은 휴무!)",
+  "reserve": "웹 예약 가능",
+  "phone": "092-627-7007",
+  "address": "福岡市博多区祇園町8-13 第一プリンスビル 2F",
+  "url": "https://ichitaka-f.jp/hakataekimae/ko/news/newyear-open",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "영업 (+15% · 90분)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "영업 (+15% · 90분)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "영업 (+15% · 90분)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "영업 (+15% · 90분)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "정상 영업"
+   }
+  },
+  "zone": "하카타",
+  "cat": "모츠나베",
+  "tip": "현지인 줄 서는 모츠나베 · 신정 특별영업",
+  "lat": 33.591293,
+  "lng": 130.411371,
+  "maps_url": "https://maps.google.com/?cid=14090410130192157493&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/ichitaka-ekimae.jpg"
+ },
+ {
+  "id": "ichiran-honten",
+  "name": "이치란 본사 총본점",
+  "jp": "一蘭 本社総本店",
+  "area": "나카스·캐널",
+  "station": "나카스카와바타역 2번 출구 1분",
+  "genre": "라멘",
+  "price": "약 1,000~1,500엔",
+  "rating": "대표 명소",
+  "local": false,
+  "badge": "24시간 무휴",
+  "menu": "천연 돈코츠 라멘",
+  "note": "숙소(리졸 트리니티 하카타) 도보권. 1층 야타이석 24시간, 2층 집중 카운터 10:00~05:00. 심야 추가요금 주의.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-262-0433",
+  "address": "福岡市博多区中洲5-3-2",
+  "url": "https://ichiran.com/shop/kyushu/souhonten/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "24시간 영업"
+   },
+   "d01": {
+    "s": "open",
+    "t": "24시간 영업"
+   },
+   "d02": {
+    "s": "open",
+    "t": "24시간 영업"
+   },
+   "d03": {
+    "s": "open",
+    "t": "24시간 영업"
+   },
+   "d04": {
+    "s": "open",
+    "t": "24시간 영업"
+   }
+  },
+  "zone": "나카스",
+  "cat": "라멘·우동",
+  "tip": "숙소 도보권 · 24시간 본사 총본점",
+  "lat": 33.593241,
+  "lng": 130.404597,
+  "maps_url": "https://maps.google.com/?cid=7524611293723795643&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/ichiran-honten.jpg"
+ },
+ {
+  "id": "shinshin-deitos",
+  "name": "신신 하카타 데이토스점",
+  "jp": "博多らーめん Shin-Shin デイトス店",
+  "area": "하카타역",
+  "station": "하카타역 데이토스 2F",
+  "genre": "라멘",
+  "price": "약 800~1,300엔",
+  "rating": "타베로그 3.57",
+  "local": true,
+  "badge": "1/1 공식 영업",
+  "menu": "하카타 순정 돈코츠 라멘, 한입 교자",
+  "note": "1/1 멘카이도 층 오픈이 11시라 11시 이후 방문 권장(주문 마감 17:30). 신신 텐진 본점·KITTE점은 1/1 휴무!",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "",
+  "address": "福岡市博多区博多駅中央街1-1 博多デイトス 2F",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "11:00~18:00 (L.O.17:30)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "11:00~18:00 (L.O.17:30)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "정상 영업"
+   },
+   "d03": {
+    "s": "open",
+    "t": "정상 영업"
+   },
+   "d04": {
+    "s": "open",
+    "t": "정상 영업"
+   }
+  },
+  "zone": "하카타",
+  "cat": "라멘·우동",
+  "tip": "하카타 순정 돈코츠 라멘 · 데이토스 2F",
+  "lat": 33.590963,
+  "lng": 130.421103,
+  "maps_url": "https://maps.google.com/?cid=17258737682248166217&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/shinshin-deitos.jpg"
+ },
+ {
+  "id": "canal-ramen-stadium",
+  "name": "캐널시티 5층 라멘 스타디움",
+  "jp": "ラーメンスタジアム",
+  "area": "나카스·캐널",
+  "station": "캐널시티 하카타 5F",
+  "genre": "라멘",
+  "price": "약 900~1,500엔",
+  "rating": "8개 명점 집합",
+  "local": false,
+  "badge": "1/1 공식 영업",
+  "menu": "하카타 잇코쿠마루, 로쿠데나시, 니시키 닭육수 라멘 등",
+  "note": "캐널시티 자체가 1/1 정상 영업(쇼핑 10~21시, 식당 11~23시). 라멘 스타디움 주문 마감 21:30.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "",
+  "address": "福岡市博多区住吉1-2-22 キャナルシティ博多 5F",
+  "url": "https://canalcity.co.jp/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "11:00~21:00"
+   },
+   "d01": {
+    "s": "open",
+    "t": "11:00~22:00 (L.O.21:30)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "11:00~23:00"
+   },
+   "d03": {
+    "s": "open",
+    "t": "11:00~23:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "11:00~23:00"
+   }
+  },
+  "zone": "나카스",
+  "cat": "라멘·우동",
+  "tip": "캐널시티 5층 · 라멘 명점 8곳 한곳에",
+  "lat": 33.589816,
+  "lng": 130.411275,
+  "maps_url": "https://maps.google.com/?cid=12356211171101932075&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/canal-ramen-stadium.jpg"
+ },
+ {
+  "id": "kurasushi-nakasu",
+  "name": "쿠라스시 하카타 나카스점",
+  "jp": "くら寿司 博多中洲店",
+  "area": "나카스·캐널",
+  "station": "나카스카와바타역 1분",
+  "genre": "스시",
+  "price": "1접시 145엔~",
+  "rating": "가성비 회전초밥",
+  "local": false,
+  "badge": "1/1 공식 영업",
+  "menu": "각종 회전초밥, 우동·디저트",
+  "note": "Gate's 3F. 12/24~1/4 런치 특선 미판매. 입장 마감은 종료 30분 전(22:30). 앱/EPARK 예약 가능.",
+  "reserve": "공식 앱·웹 예약 가능",
+  "phone": "092-409-9552",
+  "address": "福岡市博多区中洲3-7-24 Gate’s 3F",
+  "url": "https://shop.kurasushi.co.jp/detail/482",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "10:20~23:00"
+   },
+   "d01": {
+    "s": "open",
+    "t": "11:00~23:00 (입장 22:30)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "10:20~24:00"
+   },
+   "d03": {
+    "s": "open",
+    "t": "10:20~24:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "10:20~23:00 · 런치 특선 미판매(1/4까지)"
+   }
+  },
+  "zone": "나카스",
+  "cat": "스시·해산물",
+  "tip": "1접시 145엔~ 가성비 회전초밥",
+  "lat": 33.593705,
+  "lng": 130.406052,
+  "maps_url": "https://maps.google.com/?cid=1245574763235952719&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/kurasushi-nakasu.jpg"
+ },
+ {
+  "id": "hinode-deitos",
+  "name": "카이센동 히노데 데이토스점",
+  "jp": "海鮮丼 日の出 博多デイトス店",
+  "area": "하카타역",
+  "station": "하카타역 데이토스 B1F",
+  "genre": "스시",
+  "price": "약 2,000~3,000엔",
+  "rating": "시장 직송 해산물",
+  "local": true,
+  "badge": "연중무휴 공지",
+  "menu": "히노데 스페셜동, 고마캄파치동(2,080엔)",
+  "note": "공식 사이트 연중무휴. 단, 1/1 데이토스 지하 식당가 마감(20:00)에 맞춰 단축 영업할 수 있음.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-412-3003",
+  "address": "福岡市博多区博多駅中央街1-1 博多デイトス B1F",
+  "url": "https://tabelog.com/fukuoka/A4001/A400101/40045521/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "11:00~20:00 (층 기준)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "11:00~20:00 (층 기준)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "11:00~22:00"
+   },
+   "d03": {
+    "s": "open",
+    "t": "11:00~22:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "11:00~22:00"
+   }
+  },
+  "zone": "하카타",
+  "cat": "스시·해산물",
+  "tip": "시장 직송 해산물 카이센동 · 데이토스 B1",
+  "lat": 33.590639,
+  "lng": 130.421129,
+  "maps_url": "https://maps.google.com/?cid=13026979825031665366&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/hinode-deitos.jpg"
+ },
+ {
+  "id": "hakata-ouka",
+  "name": "하카타노 오우카 나카스 본점",
+  "jp": "博多の桜華 中洲本店",
+  "area": "나카스·캐널",
+  "station": "리졸 트리니티 도보 3분",
+  "genre": "레터링",
+  "price": "기념일 코스 8,800엔+",
+  "rating": "구글 ★4.6(1,601)",
+  "local": true,
+  "badge": "1/3 생일 추천",
+  "menu": "A5 랭크 기념일 코스, 메시지 디저트 플레이트",
+  "note": "공식 사이트에 12/31~1/3 영업·서비스료 10% 명시. 개인실 무료 선착순(12/29~1/4 홀케이크/꽃다발 별도 주문 불가).",
+  "reserve": "사전 예약 권장",
+  "phone": "",
+  "address": "福岡市博多区中洲 (リソル近く)",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "영업 (공식 명시)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "영업 (공식 명시)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "영업 (공식 명시)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "영업 (공식 명시)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "정상 영업"
+   }
+  },
+  "zone": "나카스",
+  "cat": "기념일·기타",
+  "tip": "A5 와규 기념일 코스 · 1/3 생일 후보 1순위",
+  "lat": 33.593701,
+  "lng": 130.407811,
+  "maps_url": "https://maps.google.com/?cid=2711512192072423710&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/hakata-ouka.jpg"
+ },
+ {
+  "id": "trattoria-kikuya",
+  "name": "TRATTORIA KIKUYA",
+  "jp": "トラットリア キクヤ",
+  "area": "나카스·캐널",
+  "station": "리졸 트리니티 도보 6분",
+  "genre": "레터링",
+  "price": "디너 5,000~7,000엔",
+  "rating": "핫페퍼 ★4.5(209)",
+  "local": true,
+  "badge": "생일 케이크 플레이트",
+  "menu": "이탈리안 코스, 메시지 수제 케이크 플레이트",
+  "note": "핫페퍼에 1/1~1/3 낮 12시부터 영업 명시. 예약 시 메시지 문구 요청.",
+  "reserve": "예약 권장",
+  "phone": "",
+  "address": "福岡市博多区中洲周辺",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "예약 시 확인"
+   },
+   "d01": {
+    "s": "open",
+    "t": "12:00~ 영업 명시"
+   },
+   "d02": {
+    "s": "open",
+    "t": "12:00~ 영업 명시"
+   },
+   "d03": {
+    "s": "open",
+    "t": "12:00~ 영업 명시"
+   },
+   "d04": {
+    "s": "open",
+    "t": "정상 영업 (12:00~)"
+   }
+  },
+  "zone": "나카스",
+  "cat": "기념일·기타",
+  "tip": "숙소 도보 6분 · 생일 케이크 플레이트 가능",
+  "lat": 33.589372,
+  "lng": 130.408057,
+  "maps_url": "https://maps.google.com/?cid=1310226120700096453&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/trattoria-kikuya.jpg"
+ },
+ {
+  "id": "sashisu-ming",
+  "name": "사카바 사시스 하카타 마잉구점",
+  "jp": "すし酒場 さしす 博多マイング店",
+  "area": "하카타역",
+  "station": "하카타역 마잉구 요코초",
+  "genre": "스시",
+  "price": "약 2,000~3,500엔",
+  "rating": "구글 ★4.3(1,093)",
+  "local": false,
+  "badge": "1/1 휴무 확정",
+  "menu": "토로텟카마키, 에비7, 우니쿠",
+  "note": "마잉구 공식 공지(12/22 기준)로 1/1 휴무 확정! 1/2부터 정상 영업.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-432-5005",
+  "address": "福岡市博多区博多駅中央街1-1 博多マイング横丁",
+  "url": "https://ming.or.jp/news/detail395.html",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "11:00~20:00 (단축)"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "전관 휴관 · 휴무"
+   },
+   "d02": {
+    "s": "open",
+    "t": "11:00~22:00"
+   },
+   "d03": {
+    "s": "open",
+    "t": "11:00~22:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "11:00~22:00"
+   }
+  },
+  "zone": "하카타",
+  "cat": "스시·해산물",
+  "tip": "하카타 명물 스시 이자카야 · 마잉구 요코초",
+  "lat": 33.590668,
+  "lng": 130.420718,
+  "maps_url": "https://maps.google.com/?cid=14599265820375716946&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/sashisu-ming.jpg"
+ },
+ {
+  "id": "sashisu-kitte",
+  "name": "사카바 사시스 KITTE 하카타점",
+  "jp": "すし酒場 さしす KITTE博多店",
+  "area": "하카타역",
+  "station": "KITTE 하카타 B1F",
+  "genre": "스시",
+  "price": "약 2,000~3,500엔",
+  "rating": "구글 ★4.2(1,098)",
+  "local": false,
+  "badge": "1/1 휴무 확정",
+  "menu": "토로텟카마키, 참치 김밥, 하이볼",
+  "note": "KITTE 하카타 공식 공지로 1/1 전관 휴관. 12/31 21시까지, 1/2 정상 영업.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-477-3950",
+  "address": "福岡市博多区博多駅中央街9-1 KITTE博多 B1F",
+  "url": "https://hakata.jp-kitte.jp/event/item_eventnews.jsp?id=211",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "11:00~21:00"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "전관 휴관 · 휴무"
+   },
+   "d02": {
+    "s": "open",
+    "t": "11:00~23:00"
+   },
+   "d03": {
+    "s": "open",
+    "t": "11:00~23:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "11:00~23:00"
+   }
+  },
+  "zone": "하카타",
+  "cat": "스시·해산물",
+  "tip": "KITTE 하카타 B1F · 스시 이자카야",
+  "lat": 33.588883,
+  "lng": 130.419151,
+  "maps_url": "https://maps.google.com/?cid=1764538690753860584&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/sashisu-kitte.jpg"
+ },
+ {
+  "id": "sashisu-onebldg",
+  "name": "사카바 사시스 원빌딩점",
+  "jp": "すし酒場 さしす ワンビル店",
+  "area": "텐진·이마이즈미",
+  "station": "텐진역 직결 B1F",
+  "genre": "스시",
+  "price": "약 2,000~3,500엔",
+  "rating": "타베로그 3.63",
+  "local": false,
+  "badge": "1/1 휴무 확정",
+  "menu": "토로텟카마키, 우니쿠, 사시미",
+  "note": "니시테츠 공식 발표(12/25)로 ONE FUKUOKA BLDG. 1/1 휴관일 확정.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-401-8875",
+  "address": "福岡市中央区天神1-11-1 ONE FUKUOKA BLDG B1F",
+  "url": "https://joujou.co.jp/shop/%e3%81%99%e3%81%97%e9%85%92%e5%a0%b4%e3%81%95%e3%81%97%e3%81%99%e3%83%af%e3%83%b3%e3%83%93%e3%83%ab%e5%ba%97/",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "단축 영업 확인"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "전관 휴관 · 휴무"
+   },
+   "d02": {
+    "s": "open",
+    "t": "11:00~23:00"
+   },
+   "d03": {
+    "s": "open",
+    "t": "11:00~23:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "11:00~23:00"
+   }
+  },
+  "zone": "텐진",
+  "cat": "스시·해산물",
+  "tip": "텐진역 직결 ONE FUKUOKA B1F",
+  "lat": 33.591008,
+  "lng": 130.39979,
+  "maps_url": "https://maps.google.com/?cid=6105187242181779488&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/sashisu-onebldg.jpg"
+ },
+ {
+  "id": "sashisu-sashimi",
+  "name": "사시미노사시스 (텐진 BC II)",
+  "jp": "すし酒場 さしみのさしす",
+  "area": "텐진·이마이즈미",
+  "station": "텐진역 B2F",
+  "genre": "스시",
+  "price": "약 2,000~3,500엔",
+  "rating": "텐진 신상 지점",
+  "local": false,
+  "badge": "1/1 휴무 확정",
+  "menu": "사시미·스시 안주 세트",
+  "note": "텐진 비즈니스센터 II 공식 공지로 1/1 전관 휴업.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-406-2338",
+  "address": "福岡市中央区天神1-10-10 天神ビジネスセンターII B2F",
+  "url": "https://tenjinbc-shops.jp/shop/detail/70000501",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "11:00~20:00"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "전관 휴업 · 휴무"
+   },
+   "d02": {
+    "s": "check",
+    "t": "공식 안내 확인"
+   },
+   "d03": {
+    "s": "check",
+    "t": "공식 안내 확인"
+   },
+   "d04": {
+    "s": "check",
+    "t": "공식 안내 확인"
+   }
+  },
+  "zone": "텐진",
+  "cat": "스시·해산물",
+  "tip": "텐진 비즈니스센터 II 지하 · 신상 사시스",
+  "lat": 33.590718,
+  "lng": 130.400572,
+  "maps_url": "https://maps.google.com/?cid=7605662264153696815&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/sashisu-sashimi.jpg"
+ },
+ {
+  "id": "sashisu-tenjin",
+  "name": "사카바 사시스 텐진점",
+  "jp": "すし酒場 さしす 天神店",
+  "area": "텐진·이마이즈미",
+  "station": "니시테츠 텐진역",
+  "genre": "스시",
+  "price": "약 2,000~3,500엔",
+  "rating": "로드사이드 본점급",
+  "local": false,
+  "badge": "사전 확인 필요",
+  "menu": "에비7 seven, 우나카츠 산도, 토로텟카마키",
+  "note": "올해 연말연시 공지 없음(작년 12/31~1/1 휴무). 평소 17:00~23:00, 수·목 휴무. 1/4(월)은 평소 수·목 휴무와 무관해 정상 영업 예상(신정 공지 없음).",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-718-7605",
+  "address": "福岡市中央区今泉1-13-21 1F",
+  "url": "https://joujou.co.jp/shop/sashisu_tenjin/",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "작년 휴무 · 확인 필요"
+   },
+   "d01": {
+    "s": "check",
+    "t": "작년 휴무 · 확인 필요"
+   },
+   "d02": {
+    "s": "open",
+    "t": "평소 17:00~23:00"
+   },
+   "d03": {
+    "s": "open",
+    "t": "평소 17:00~23:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "17:00~23:00 (월요일 정상 · 신정 공지 없음)"
+   }
+  },
+  "zone": "텐진",
+  "cat": "스시·해산물",
+  "tip": "텐진 로드사이드 지점 · 인기 사시스",
+  "lat": 33.586658,
+  "lng": 130.399997,
+  "maps_url": "https://maps.google.com/?cid=4279946394902354458&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/sashisu-tenjin.jpg"
+ },
+ {
+  "id": "hakata-issou",
+  "name": "하카타 잇소우 하카타역 동쪽 본점",
+  "jp": "博多一双 博多駅東本店",
+  "area": "하카타역",
+  "station": "하카타역 도보 7분",
+  "genre": "라멘",
+  "price": "~999엔",
+  "rating": "타베로그 ★3.72(백명점)",
+  "local": true,
+  "badge": "라멘 백명점 2026",
+  "menu": "돈코츠 카푸치노 라멘, 한입 교자",
+  "note": "현지인·관광객 모두 극찬하는 거품계 진한 돈코츠. 카에다마(면 리필) 비율 80%. 신정 휴무 여부 사전 확인 권장.",
+  "reserve": "예약 불가 (대기 필수)",
+  "phone": "092-472-7739",
+  "address": "福岡市博多区博多駅東3-1-6",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d01": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d02": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d03": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d04": {
+    "s": "check",
+    "t": "신정·월요일 영업 확인"
+   }
+  },
+  "zone": "하카타",
+  "cat": "라멘·우동",
+  "tip": "에스프레소 돈코츠 · 타베로그 백명점 2026",
+  "lat": 33.586378,
+  "lng": 130.4251,
+  "maps_url": "https://maps.google.com/?cid=14997510692567609889&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/hakata-issou.jpg"
+ },
+ {
+  "id": "genki-ippai",
+  "name": "하카타 겐키잇파이!!",
+  "jp": "博多元気一杯!!",
+  "area": "나카스·캐널",
+  "station": "고후쿠마치역 도보 5분",
+  "genre": "라멘",
+  "price": "1,000~1,500엔",
+  "rating": "타베로그 ★3.74(백명점)",
+  "local": true,
+  "badge": "후쿠오카 1위급",
+  "menu": "포타주 같은 초진한 돈코츠 라멘",
+  "note": "간판 없이 문 앞 파란 양동이가 영업 중 표시! 후쿠오카 현지인 사이 전설적인 '양동이 라멘'.",
+  "reserve": "예약 불가",
+  "phone": "",
+  "address": "福岡市博多区下呉服町4-31-1",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "파란 양동이/SNS 확인"
+   },
+   "d01": {
+    "s": "check",
+    "t": "파란 양동이/SNS 확인"
+   },
+   "d02": {
+    "s": "check",
+    "t": "파란 양동이/SNS 확인"
+   },
+   "d03": {
+    "s": "check",
+    "t": "파란 양동이/SNS 확인"
+   },
+   "d04": {
+    "s": "check",
+    "t": "파란 양동이/SNS 확인"
+   }
+  },
+  "zone": "나카스",
+  "cat": "라멘·우동",
+  "tip": "후쿠오카 1위급 라멘 · 문 열자마자 줄",
+  "lat": 33.600831,
+  "lng": 130.407344,
+  "maps_url": "https://maps.google.com/?cid=4563141796542890085&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/genki-ippai.jpg"
+ },
+ {
+  "id": "hattyan-ramen",
+  "name": "핫짱 라멘 (야쿠인)",
+  "jp": "八ちゃんラーメン",
+  "area": "야쿠인·하루요시",
+  "station": "야쿠인역 도보 3분",
+  "genre": "라멘",
+  "price": "~999엔",
+  "rating": "타베로그 ★3.72(백명점)",
+  "local": true,
+  "badge": "60년 노포 심야",
+  "menu": "농후 돈코츠 라멘, 오뎅, 교자",
+  "note": "60년 넘게 사랑받은 밤 영업 노포(평소 21:00~02:00, 일·공휴일 휴무). 1/1은 공휴일이라 휴무 가능성이 높음. 월요일인 1/4(월)은 평소 영업일이지만 연말 공지 없음.",
+  "reserve": "예약 불가",
+  "phone": "092-521-1834",
+  "address": "福岡市中央区白金1-1-27",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "노포 연말 휴무 확인"
+   },
+   "d01": {
+    "s": "check",
+    "t": "공휴일 휴무 가능"
+   },
+   "d02": {
+    "s": "check",
+    "t": "연시 공지 확인"
+   },
+   "d03": {
+    "s": "closed",
+    "t": "정기휴일(일요일)"
+   },
+   "d04": {
+    "s": "check",
+    "t": "21:00~翌2:00 (월요일 정상 · 연말 공지 없음)"
+   }
+  },
+  "zone": "야쿠인",
+  "cat": "라멘·우동",
+  "tip": "60년 노포 심야 라멘 · 야쿠인역 3분",
+  "lat": 33.581561,
+  "lng": 130.403683,
+  "maps_url": "https://maps.google.com/?cid=16264884938268282037&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/hattyan-ramen.jpg"
+ },
+ {
+  "id": "akanoren-tenjin",
+  "name": "원조 아카노렌 셋짱 라멘 본점",
+  "jp": "元祖赤のれん 節ちゃんラーメン 天神本店",
+  "area": "다이묘·아카사카",
+  "station": "텐진역 도보 5분",
+  "genre": "라멘",
+  "price": "~999엔",
+  "rating": "타베로그 ★3.68(백명점)",
+  "local": true,
+  "badge": "가성비 로컬",
+  "menu": "하카타 라멘, 야키메시(볶음밥), 교자",
+  "note": "텐진 라멘 랭킹 1위. 현지 직장인들이 점심·해장으로 줄 서는 곳(평소 화요일 휴무).",
+  "reserve": "예약 불가",
+  "phone": "092-741-0267",
+  "address": "福岡市中央区大名2-6-4",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d01": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d02": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d03": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d04": {
+    "s": "check",
+    "t": "확인 필요 · 평소 월요일 영업"
+   }
+  },
+  "zone": "다이묘",
+  "cat": "라멘·우동",
+  "tip": "텐진 가성비 로컬 셋짱 라멘",
+  "lat": 33.589182,
+  "lng": 130.395793,
+  "maps_url": "https://maps.google.com/?cid=14676902590179524907&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/akanoren-tenjin.jpg"
+ },
+ {
+  "id": "hagakure-udon",
+  "name": "하가쿠레 우동",
+  "jp": "葉隠うどん",
+  "area": "하카타역",
+  "station": "하카타역 남쪽",
+  "genre": "우동",
+  "price": "~999엔",
+  "rating": "타베로그 ★3.74(백명점)",
+  "local": true,
+  "badge": "우동 1위",
+  "menu": "니쿠고보(소고기 우엉튀김), 카시와메시(닭밥)",
+  "note": "1986년 창업, 부드러운 하카타 우동의 정점. 평소 일·공휴일 휴무. 월요일인 1/4(월)은 평소 영업일이지만 연말 공지 없음.",
+  "reserve": "예약 불가",
+  "phone": "092-431-3889",
+  "address": "福岡市博多区博多駅南2-3-32",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "신정 휴무 확인 필요"
+   },
+   "d01": {
+    "s": "check",
+    "t": "공휴일 휴무 가능"
+   },
+   "d02": {
+    "s": "check",
+    "t": "신정 휴무 확인 필요"
+   },
+   "d03": {
+    "s": "closed",
+    "t": "정기휴일(일요일)"
+   },
+   "d04": {
+    "s": "check",
+    "t": "평소 월요일 영업 (연말 공지 없음)"
+   }
+  },
+  "zone": "하카타",
+  "cat": "라멘·우동",
+  "tip": "타베로그 3.74 우동 1위 · 고보텐 우동",
+  "lat": 33.583601,
+  "lng": 130.424646,
+  "maps_url": "https://maps.google.com/?cid=4181118908731132815&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/hagakure-udon.jpg"
+ },
+ {
+  "id": "yataro-udon",
+  "name": "야타로 우동",
+  "jp": "弥太郎うどん",
+  "area": "텐진·이마이즈미",
+  "station": "텐진미나미역 도보 3분",
+  "genre": "우동",
+  "price": "600~900엔",
+  "rating": "타베로그 ★3.60(로컬)",
+  "local": true,
+  "badge": "24시간 노포",
+  "menu": "고기 우동(620엔), 고보텐(우엉튀김) 우동",
+  "note": "1966년 창업 24시간 하카타 우동. 아침·해장 모두 현지인 단골 천지!",
+  "reserve": "예약 불가",
+  "phone": "",
+  "address": "福岡市中央区渡辺通5-1-18",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "24시간(신정 확인)"
+   },
+   "d01": {
+    "s": "check",
+    "t": "24시간(신정 확인)"
+   },
+   "d02": {
+    "s": "check",
+    "t": "24시간(신정 확인)"
+   },
+   "d03": {
+    "s": "check",
+    "t": "24시간(신정 확인)"
+   },
+   "d04": {
+    "s": "check",
+    "t": "24시간 (신정 확인)"
+   }
+  },
+  "zone": "텐진",
+  "cat": "라멘·우동",
+  "tip": "텐진 24시간 노포 우동 · 600엔대",
+  "lat": 33.589115,
+  "lng": 130.404038,
+  "maps_url": "https://maps.google.com/?cid=9723435691804107909&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/yataro-udon.jpg"
+ },
+ {
+  "id": "daimyo-hete",
+  "name": "본격 야키토리 다이묘 헤테 이치",
+  "jp": "本格焼鳥 大名へて 壱",
+  "area": "다이묘·아카사카",
+  "station": "아카사카역/텐진역",
+  "genre": "이자카야",
+  "price": "약 3,000~4,000엔",
+  "rating": "예약 난이도 상",
+  "local": true,
+  "badge": "로컬 이자카야",
+  "menu": "사쓰마 닭 꼬치, 특선 회 3종 모둠(참깨 고등어·말고기)",
+  "note": "다이묘 4개 지점 운영 인기 야키토리. 현지 젊은 층·직장인 모임 성지.",
+  "reserve": "사전 예약 권장",
+  "phone": "050-3174-6749",
+  "address": "福岡市中央区大名1-10-6 1F",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d01": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d02": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d03": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d04": {
+    "s": "check",
+    "t": "신정·월요일 영업 확인"
+   }
+  },
+  "zone": "다이묘",
+  "cat": "이자카야·야키토리",
+  "tip": "예약 난이도 상 로컬 야키토리 · 다이묘",
+  "lat": 33.586684,
+  "lng": 130.393571,
+  "maps_url": "https://maps.google.com/?cid=2484081203143074813&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/daimyo-hete.jpg"
+ },
+ {
+  "id": "kawako-daimyo",
+  "name": "도리카와 하카타 카와코 다이묘점",
+  "jp": "とりかわ 博多かわっこ 福岡大名店",
+  "area": "다이묘·아카사카",
+  "station": "텐진역 도보 8분",
+  "genre": "이자카야",
+  "price": "약 3,000~4,000엔",
+  "rating": "수량 한정 명물",
+  "local": true,
+  "badge": "토리카와 맛집",
+  "menu": "비법 양념 타레카와, 소금 시오카와, 야채말이",
+  "note": "산초를 뿌려 먹는 바삭한 닭껍질 꼬치. 나무 인테리어라 데이트 분위기로도 좋아요.",
+  "reserve": "사전 예약 권장",
+  "phone": "092-707-3058",
+  "address": "福岡市中央区大名1-8-35 OSビル 1F",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d01": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d02": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d03": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d04": {
+    "s": "check",
+    "t": "신정·월요일 영업 확인"
+   }
+  },
+  "zone": "다이묘",
+  "cat": "이자카야·야키토리",
+  "tip": "수량 한정 도리카와 명물 · 다이묘",
+  "lat": 33.586878,
+  "lng": 130.392617,
+  "maps_url": "https://maps.google.com/?cid=15063674286518634623&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/kawako-daimyo.jpg"
+ },
+ {
+  "id": "hanayoshi",
+  "name": "하카타 하나요시",
+  "jp": "博多 華吉",
+  "area": "텐진·이마이즈미",
+  "station": "텐진역 도보 5분",
+  "genre": "이자카야",
+  "price": "약 3,000~4,000엔",
+  "rating": "현지 해산물",
+  "local": true,
+  "badge": "제철 회·뚝배기밥",
+  "menu": "참깨 고등어, 모듬회 4종, 토종닭 숯불구이, 뚝배기밥",
+  "note": "나가하마 시장 직송 신선한 회와 훈제 간장이 일품인 로컬 이자카야.",
+  "reserve": "사전 예약 권장",
+  "phone": "092-753-9027",
+  "address": "福岡市中央区渡辺通5-1-18 2・3F",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d01": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d02": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d03": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d04": {
+    "s": "check",
+    "t": "신정·월요일 영업 확인"
+   }
+  },
+  "zone": "텐진",
+  "cat": "이자카야·야키토리",
+  "tip": "제철 회·뚝배기밥 현지 해산물 · 텐진 5분",
+  "lat": 33.589088,
+  "lng": 130.404023,
+  "maps_url": "https://maps.google.com/?cid=6790045624224201835&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/hanayoshi.jpg"
+ },
+ {
+  "id": "udon-kimura",
+  "name": "우동 키무라",
+  "jp": "うどん木村",
+  "area": "야쿠인·하루요시",
+  "station": "야쿠인역",
+  "genre": "우동",
+  "price": "800~1,200엔",
+  "rating": "미슐랭 게재 이력",
+  "local": true,
+  "badge": "관광객 거의 없음",
+  "menu": "고마미소(참깨된장) 우동, 스태미너 츠케멘",
+  "note": "현금 결제 전용 · 일본어 메뉴만 제공되는 찐 로컬 우동집.",
+  "reserve": "예약 불가",
+  "phone": "",
+  "address": "福岡市中央区薬院エリア",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d01": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d02": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d03": {
+    "s": "check",
+    "t": "신정 공지 확인 필요"
+   },
+   "d04": {
+    "s": "check",
+    "t": "신정·월요일 영업 확인"
+   }
+  },
+  "zone": "야쿠인",
+  "cat": "라멘·우동",
+  "tip": "미슐랭 게재 이력 우동 · 관광객 거의 없음",
+  "lat": 33.582243,
+  "lng": 130.395656,
+  "maps_url": "https://maps.google.com/?cid=10883550507037055538&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/udon-kimura.jpg"
+ },
+ {
+  "id": "kissa-tomohiro",
+  "name": "킷사 토모히로 (喫茶 友拓)",
+  "jp": "喫茶 友拓",
+  "area": "하카타·고쿠쇼마치",
+  "station": "고후쿠마치역 도보 5분",
+  "genre": "카페",
+  "price": "약 600~1,200엔",
+  "rating": "신정 영업 카페",
+  "local": true,
+  "badge": "1/1 공식 영업",
+  "menu": "핸드드립 커피, 일본 감성 킷사텐 디저트",
+  "note": "1/1~1/3 09:00~18:00 영업 안내. 신정 아침·오후 휴식 코스로 딱 좋아요.",
+  "reserve": "예약 불가",
+  "phone": "",
+  "address": "福岡市 喫茶 友拓",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "공지 확인"
+   },
+   "d01": {
+    "s": "open",
+    "t": "09:00~18:00"
+   },
+   "d02": {
+    "s": "open",
+    "t": "09:00~18:00"
+   },
+   "d03": {
+    "s": "open",
+    "t": "09:00~18:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "09:00~18:00 (정상)"
+   }
+  },
+  "zone": "하카타",
+  "cat": "디저트·카페",
+  "tip": "핸드드립 커피 · 일본 감성 킷사텐 디저트",
+  "lat": 33.596333,
+  "lng": 130.413127,
+  "maps_url": "https://maps.google.com/?cid=6927550527549865740&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/kissa-tomohiro.jpg"
+ },
+ {
+  "id": "im-donut-tenjin",
+  "name": "I'm donut? 텐진 (아임 도넛)",
+  "jp": "I'm donut？ 天神",
+  "area": "텐진·와타나베도리",
+  "zone": "텐진",
+  "station": "텐진미나미역 도보 2분",
+  "cat": "베이커리",
+  "price": "1개 200~400엔대",
+  "rating": "구글 ★3.9(1,884) · 타베로그 카페 백명점 2025",
+  "local": true,
+  "badge": "생 도넛",
+  "tip": "겉바속촉 생도넛 · 오전에 가야 줄이 짧아요",
+  "menu": "생 도넛(ふわふわ生ドーナツ), 계절 한정 도넛",
+  "note": "peace put 공식 신정 스케줄(11/2): 12/31은 단축영업 17:00 폐점, 1/1 휴무, 1/2부터 정상 10:00~19:00. 생도넛은 오후 이른 시간 품절되기도 해요. 카드 결제 위주.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "",
+  "address": "福岡市中央区渡辺通5-24-30 東カン福岡第一ビル 1F",
+  "url": "https://peaceput.com/brand/im-donut/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "10:00~17:00 (조기 폐점)"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "1/1 휴무 (공식 공지)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "10:00~19:00 (정상)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "10:00~19:00 (정상)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "10:00~19:00 (정상)"
+   }
+  },
+  "lat": 33.588378,
+  "lng": 130.402335,
+  "maps_url": "https://maps.google.com/?cid=918517573977431702&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/im-donut-tenjin.jpg",
+  "genre": "베이커리"
+ },
+ {
+  "id": "amam-dacotan",
+  "name": "아맘 다코탄 롯폰마츠 (AMAM DACOTAN)",
+  "jp": "AMAM DACOTAN 六本松",
+  "area": "롯폰마츠",
+  "zone": "기타",
+  "station": "지하철 롯폰마츠역 도보 5분",
+  "cat": "베이커리",
+  "price": "빵 1개 200~600엔대",
+  "rating": "구글 ★4.0(1,410) · 타베로그 빵 WEST 백명점 2026",
+  "local": true,
+  "badge": "빵 백명점",
+  "tip": "120종 빵이 쌓인 이색 베이커리 · 롯폰마츠 원조점",
+  "menu": "매일 약 120종 빵(크루아상·단팥빵·소세지빵 등)",
+  "note": "peace put 공식 신정 스케줄(11/2): 12/31~1/3 휴무, 1/4(월)부터 정상. 평소 8:00~17:00, 수요일 휴무. 1/4(월) 오전에만 들를 수 있어요(귀국일).",
+  "reserve": "예약 불가 · 모바일 오더 있음",
+  "phone": "092-738-4666",
+  "address": "福岡市中央区六本松3-7-6",
+  "url": "https://amamdacotan.com/",
+  "days": {
+   "d31": {
+    "s": "closed",
+    "t": "12/31 휴무 (공식)"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "1/1 휴무 (공식)"
+   },
+   "d02": {
+    "s": "closed",
+    "t": "1/2 휴무 (공식)"
+   },
+   "d03": {
+    "s": "closed",
+    "t": "1/3 휴무 · 1/4 정상"
+   },
+   "d04": {
+    "s": "open",
+    "t": "8:00~17:00 (1/4 정상 오픈)"
+   }
+  },
+  "lat": 33.578084,
+  "lng": 130.381438,
+  "maps_url": "https://maps.google.com/?cid=1383708783384891250&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/amam-dacotan.jpg",
+  "genre": "베이커리"
+ },
+ {
+  "id": "dacomecca",
+  "name": "다코멧카 (DACOMECCA)",
+  "jp": "DACOMECCA（ダコメッカ）",
+  "area": "하카타역앞",
+  "zone": "하카타",
+  "station": "하카타역 치쿠시구치 도보 5분",
+  "cat": "베이커리",
+  "price": "빵 1개 200~600엔대",
+  "rating": "구글 ★4.1(2,554)",
+  "local": true,
+  "badge": "베이커리 카페",
+  "tip": "서커스 같은 대형 베이커리 카페 · 130종 빵",
+  "menu": "약 120종 빵, 사워도우·샌드위치·과일빵",
+  "note": "peace put 공식 신정 스케줄(11/2): 12/31은 단축영업 17:00 폐점, 1/1~1/2 휴무, 1/3부터 정상 7:00~19:00.",
+  "reserve": "모바일 오더 (테이크아웃)",
+  "phone": "092-477-1050",
+  "address": "福岡市博多区博多駅前4-14-1 博多深見パークビルディング",
+  "url": "https://dacomecca.com/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "7:00~17:00 (조기 폐점)"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "1/1 휴무 (공식)"
+   },
+   "d02": {
+    "s": "closed",
+    "t": "1/2 휴무 (공식)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "7:00~19:00 (정상)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "7:00~19:00 (정상)"
+   }
+  },
+  "lat": 33.58744,
+  "lng": 130.419344,
+  "maps_url": "https://maps.google.com/?cid=3049944856696640556&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/dacomecca.jpg",
+  "genre": "베이커리"
+ },
+ {
+  "id": "fullfull-hakata",
+  "name": "THE FULL FULL HAKATA (명란 프랑스)",
+  "jp": "THE FULL FULL HAKATA（フルフル博多）",
+  "area": "기온·캐널시티 앞",
+  "zone": "하카타",
+  "station": "구시다신사마에역 도보 2분",
+  "cat": "베이커리",
+  "price": "1개 약 500엔",
+  "rating": "구글 ★4.4(1,842) · 타베로그 빵 WEST 백명점 2026",
+  "local": true,
+  "badge": "명란 프랑스",
+  "tip": "하카타 명물 명란 프랑스 · 10분마다 갓 구운 것",
+  "menu": "명란 프랑스(明太フランス), 계절 빵",
+  "note": "공식 공지(12/2): 12/29는 정기휴무(화), 12/30~1/3 휴무, 1/4(월)부터 정상 10:00~19:00. 평소 화요일 휴무.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-292-7838",
+  "address": "福岡市博多区祇園町9-3",
+  "url": "https://www.full-full.jp/",
+  "days": {
+   "d31": {
+    "s": "closed",
+    "t": "12/30~1/3 휴무 (공식)"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "1/1 휴무 (공식)"
+   },
+   "d02": {
+    "s": "closed",
+    "t": "1/2 휴무 (공식)"
+   },
+   "d03": {
+    "s": "closed",
+    "t": "1/3 휴무 · 1/4 정상"
+   },
+   "d04": {
+    "s": "open",
+    "t": "10:00~19:00 (1/4 정상 오픈)"
+   }
+  },
+  "lat": 33.589884,
+  "lng": 130.412548,
+  "maps_url": "https://maps.google.com/?cid=2916074012331889391&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/fullfull-hakata.jpg",
+  "genre": "베이커리"
+ },
+ {
+  "id": "il-forno-del-mignon",
+  "name": "일 포르노 델 미뇽 하카타역점 (미니 크루아상)",
+  "jp": "il FORNO del MIGNON 博多駅店",
+  "area": "하카타역",
+  "zone": "하카타",
+  "station": "하카타역 중앙 개찰구 앞 (역내 1F)",
+  "cat": "베이커리",
+  "price": "1개 100엔대~",
+  "rating": "구글 ★4.3(1,777)",
+  "local": false,
+  "badge": "미니 크루아상",
+  "tip": "하카타역 안 갓 구운 미니 크루아상 · 포장 전용",
+  "menu": "미니 크루아상(焼きたてミニクロワッサン)",
+  "note": "통상 7:00~23:00(연중무휴 표기). 공식 12/15 공지는 수도권·오사카 지점만 안내돼 있어 博多駅店의 신정 영업시간은 확인 필요. JR 하카타역 개찰구 앞 1F, 테이크아웃만.",
+  "reserve": "예약 불가 (테이크아웃)",
+  "phone": "092-412-3364",
+  "address": "福岡市博多区博多駅中央街1-1 JR博多駅構内 1F",
+  "url": "https://mignon-mini-croissant.com/",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "7:00~23:00 (신정 공지 미확인)"
+   },
+   "d01": {
+    "s": "check",
+    "t": "확인 필요 · 연중무휴 표기"
+   },
+   "d02": {
+    "s": "check",
+    "t": "7:00~23:00 (확인 필요)"
+   },
+   "d03": {
+    "s": "check",
+    "t": "7:00~23:00 (확인 필요)"
+   },
+   "d04": {
+    "s": "check",
+    "t": "7:00~23:00 (신정 공지 미확인)"
+   }
+  },
+  "lat": 33.590226,
+  "lng": 130.420495,
+  "maps_url": "https://maps.google.com/?cid=8377880423158289525&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/il-forno-del-mignon.jpg",
+  "genre": "베이커리"
+ },
+ {
+  "id": "suzukake-honten",
+  "name": "스즈카케 본점 (博多 鈴懸)",
+  "jp": "博多 鈴懸 本店",
+  "area": "카와바타·나카스",
+  "zone": "나카스",
+  "station": "나카스카와바타역 도보 5분 · 博多座 앞",
+  "cat": "디저트·카페",
+  "price": "300~800엔대",
+  "rating": "구글 ★4.4(1,299)",
+  "local": true,
+  "badge": "딸기 다이후쿠",
+  "tip": "아마오 딸기 다이후쿠·화과자 명소 · 博多座 앞",
+  "menu": "아마오苺大福(딸기 다이후쿠), 鈴懸三色蕎麦, 계절 화과자",
+  "note": "공식 공지(12/17): 12/31 9:00~18:00(찻집 L.O. 식사 17:00·단팥 17:30), 1/1·1/2 휴무, 1/3 9:00~19:00. 전화 주문은 12/26~1/3 중단.",
+  "reserve": "예약 없음 · 전화주문 12/26~1/3 중단",
+  "phone": "092-291-0050",
+  "address": "福岡市博多区上川端町12-20 ふくぎん博多ビル 1F",
+  "url": "https://www.suzukake.co.jp/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "9:00~18:00 (찻집 L.O. 17:00)"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "1/1 휴무 (공식)"
+   },
+   "d02": {
+    "s": "closed",
+    "t": "1/2 휴무 (공식)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "9:00~19:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "9:00~19:00 (정상)"
+   }
+  },
+  "lat": 33.594885,
+  "lng": 130.406784,
+  "maps_url": "https://maps.google.com/?cid=14344321212752872684&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/suzukake-honten.jpg",
+  "genre": "디저트·카페"
+ },
+ {
+  "id": "prince-of-the-fruits",
+  "name": "PRINCE of the FRUIT (약원 프루츠 파르페)",
+  "jp": "プリンス オブ ザ フルーツ",
+  "area": "야쿠인·야쿠인오도리",
+  "zone": "야쿠인",
+  "station": "야쿠인오도리역 도보 6분",
+  "cat": "디저트·카페",
+  "price": "파르페 2,000엔대~",
+  "rating": "구글 ★4.1(510)",
+  "local": true,
+  "badge": "과일 파르페",
+  "tip": "제철 과일 한가득 파르페 · 약원 줄서는 집",
+  "menu": "계절 과일 파르페, 프루츠 샌드위치",
+  "note": "정기 휴무 화요일. 평소 11:00~16:30(주말 10:00~17:30), 보드에 이름 적고 대기. 연말연시 공지는 아직 없어 확인 필요 — 과거엔 연휴에도 영업한다는 공지가 있었어요.",
+  "reserve": "예약 불가 (이름 적고 대기)",
+  "phone": "092-753-9600",
+  "address": "福岡市中央区薬院4-18-17 レイナビル 2F",
+  "url": "https://tabelog.com/fukuoka/A4001/A400104/40043138/",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "11:00~16:30 (공휴일 전 확인 필요)"
+   },
+   "d01": {
+    "s": "check",
+    "t": "확인 필요 (통상 11:00~16:30)"
+   },
+   "d02": {
+    "s": "check",
+    "t": "10:00~17:30 (확인 필요)"
+   },
+   "d03": {
+    "s": "check",
+    "t": "10:00~17:30 (확인 필요)"
+   },
+   "d04": {
+    "s": "check",
+    "t": "11:00~16:30 (연말 공지 미확인)"
+   }
+  },
+  "lat": 33.57896,
+  "lng": 130.395009,
+  "maps_url": "https://maps.google.com/?cid=12840329077567833895&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/prince-of-the-fruits.jpg",
+  "genre": "디저트·카페"
+ },
+ {
+  "id": "shiawase-pancake-tenjin",
+  "name": "행복한 팬케이크 후쿠오카 텐진",
+  "jp": "幸せのパンケーキ 福岡天神店",
+  "area": "텐진",
+  "zone": "텐진",
+  "station": "텐진역 도보 4분",
+  "cat": "디저트·카페",
+  "price": "1,390엔~",
+  "rating": "구글 ★4.2(1,577)",
+  "local": false,
+  "badge": "수플레 팬케이크",
+  "tip": "폭신폭신 수플레 팬케이크 · 온라인 예약 가능",
+  "menu": "행복한 팬케이크(수플레), 계절 팬케이크, 식사 팬케이크(~14:30)",
+  "note": "평일 10:30~19:30(L.O. 18:45), 주말·공휴일 10:00~20:30(L.O. 19:40). 예약은 공식 온라인만(전화 예약 불가). 신정 영업 공지는 아직 없어 확인 필요.",
+  "reserve": "온라인 예약만 (전화 불가)",
+  "phone": "092-725-1234",
+  "address": "福岡市中央区天神2-7-12 天神吉富ビル 2F",
+  "url": "https://magia.tokyo/",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "10:30~19:30 (신정 공지 미확인)"
+   },
+   "d01": {
+    "s": "check",
+    "t": "확인 필요 · 공휴일 10:00~20:30"
+   },
+   "d02": {
+    "s": "check",
+    "t": "10:00~20:30 (확인 필요)"
+   },
+   "d03": {
+    "s": "check",
+    "t": "10:00~20:30 (확인 필요)"
+   },
+   "d04": {
+    "s": "check",
+    "t": "10:30~19:30 (신정 공지 미확인)"
+   }
+  },
+  "lat": 33.589775,
+  "lng": 130.396165,
+  "maps_url": "https://maps.google.com/?cid=3271953652793587748&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/shiawase-pancake-tenjin.jpg",
+  "genre": "디저트·카페"
+ },
+ {
+  "id": "fuk-coffee",
+  "name": "FUK COFFEE 기온점 (후쿠 커피)",
+  "jp": "FUK COFFEE 祇園店",
+  "area": "기온",
+  "zone": "하카타",
+  "station": "구시다신사마에역 도보 1분",
+  "cat": "디저트·카페",
+  "price": "커피 500~700엔대",
+  "rating": "구글 ★3.7(2,096)",
+  "local": false,
+  "badge": "로스터리 카페",
+  "tip": "기온 감성 로스터리 카페 · 커피와 베이커리",
+  "menu": "스페셜티 커피, 시그니처 라테, 베이커리",
+  "note": "FUK COFFEE 공식 인스타 공지: 12/31은 8:00~18:00, 1/1부터 통상 8:00~20:00. 구시다신사마에역 도보 1분.",
+  "reserve": "예약 불가",
+  "phone": "092-281-7300",
+  "address": "福岡市博多区祇園町6-22",
+  "url": "https://fuk-coffee.com/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "8:00~18:00"
+   },
+   "d01": {
+    "s": "open",
+    "t": "8:00~20:00"
+   },
+   "d02": {
+    "s": "open",
+    "t": "8:00~20:00"
+   },
+   "d03": {
+    "s": "open",
+    "t": "8:00~20:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "8:00~20:00 (정상)"
+   }
+  },
+  "lat": 33.590817,
+  "lng": 130.412787,
+  "maps_url": "https://maps.google.com/?cid=15778125978143229773&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/fuk-coffee.jpg",
+  "genre": "디저트·카페"
+ },
+ {
+  "id": "manucoffee-daimyo",
+  "name": "마누커피 다이묘점 (manucoffee)",
+  "jp": "manucoffee 大名店",
+  "area": "다이묘",
+  "zone": "다이묘",
+  "station": "텐진역·아카사카역 도보 5분",
+  "cat": "디저트·카페",
+  "price": "커피 500~800엔대",
+  "rating": "구글 ★4.1(809)",
+  "local": false,
+  "badge": "로스터리 카페",
+  "tip": "다이묘 밤늦게까지 여는 로스터리 카페",
+  "menu": "스페셜티 커피, 수제 디저트, 커피콩 판매",
+  "note": "공식 공지(12/4): 12/31 9:00~24:00 · 1/1 휴무 · 1/2·1/3 9:00~20:00 · 1/4부터 정상 9:00~24:00. (1/1에 春吉店은 10:00~19:00 영업)",
+  "reserve": "예약 불가",
+  "phone": "092-732-0737",
+  "address": "福岡市中央区大名1-1-3 石井ビル 1F",
+  "url": "https://www.manucoffee.com/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "9:00~24:00"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "1/1 휴무 (공식)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "9:00~20:00"
+   },
+   "d03": {
+    "s": "open",
+    "t": "9:00~20:00"
+   },
+   "d04": {
+    "s": "open",
+    "t": "9:00~24:00 (정상)"
+   }
+  },
+  "lat": 33.586524,
+  "lng": 130.39704,
+  "maps_url": "https://maps.google.com/?cid=1888360619175460495&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/manucoffee-daimyo.jpg",
+  "genre": "디저트·카페"
+ },
+ {
+  "id": "nooice-hakata",
+  "name": "NOOICE hakata (노이스 하카타)",
+  "jp": "NOOICE hakata",
+  "area": "하카타역앞",
+  "zone": "하카타",
+  "station": "하카타역 도보 7분",
+  "cat": "디저트·카페",
+  "price": "브런치 1,300~2,000엔대",
+  "rating": "구글 ★4.6(682)",
+  "local": true,
+  "badge": "브런치 카페",
+  "tip": "멜버른 스타일 리코타 핫케이크 브런치",
+  "menu": "리코타 핫케이크, 프렌치 토스트, 플랫 화이트",
+  "note": "공식 8:00~17:00 (L.O. 16:30), 정기 휴무 없음. 신정 영업 공지는 아직 없어 확인 필요.",
+  "reserve": "예약 불가",
+  "phone": "092-409-3939",
+  "address": "福岡市博多区博多駅前3-18-28 福岡Zビル 1F A",
+  "url": "https://www.nooice-cafe.com/nooice-hakata/",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "8:00~17:00 (신정 공지 미확인)"
+   },
+   "d01": {
+    "s": "check",
+    "t": "확인 필요 · 공휴일 영업 표기"
+   },
+   "d02": {
+    "s": "check",
+    "t": "8:00~17:00 (확인 필요)"
+   },
+   "d03": {
+    "s": "check",
+    "t": "8:00~17:00 (확인 필요)"
+   },
+   "d04": {
+    "s": "check",
+    "t": "8:00~17:00 (신정 공지 미확인)"
+   }
+  },
+  "lat": 33.589085,
+  "lng": 130.414638,
+  "maps_url": "https://maps.google.com/?cid=3080976858011700138&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/nooice-hakata.jpg",
+  "genre": "디저트·카페"
+ },
+ {
+  "id": "itoking-hakata",
+  "name": "이토킹 하카타 잇핀도리점 (아마오 딸기)",
+  "jp": "伊都きんぐ 博多一番街店 (いっぴん通り)",
+  "area": "하카타역",
+  "zone": "하카타",
+  "station": "하카타역 데이토스 1F 이핀도리",
+  "cat": "디저트·카페",
+  "price": "400~800엔대",
+  "rating": "구글 ★4.1(188)",
+  "local": false,
+  "badge": "아마오 딸기",
+  "tip": "아마오 생딸기 도라야키·딸기 대복",
+  "menu": "아마오苺どら焼き(딸기 도라야키), 苺大福, 딸기 음료",
+  "note": "JR博多시티 공식(11/26): 12/31 ~19:00, 1/1 8:00~21:00, 1/2부터 정상 8:00~21:00. 하카타 데이토스 1F いっぴん通り 안.",
+  "reserve": "예약 불가",
+  "phone": "092-431-1507",
+  "address": "福岡市博多区博多駅中央街1-1 JR博多駅 博多デイトス1F いっぴん通り",
+  "url": "https://www.itoking.jp/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "8:00~19:00"
+   },
+   "d01": {
+    "s": "open",
+    "t": "8:00~21:00"
+   },
+   "d02": {
+    "s": "open",
+    "t": "8:00~21:00 (정상)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "8:00~21:00 (정상)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "8:00~21:00 (정상)"
+   }
+  },
+  "lat": 33.589781,
+  "lng": 130.420972,
+  "maps_url": "https://maps.google.com/?cid=3078210972573731756&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/itoking-hakata.jpg",
+  "genre": "디저트·카페"
+ },
+ {
+  "id": "mentaijyu-honten",
+  "name": "원조 하카타 멘타이쥬 니시나카스 본점",
+  "jp": "元祖博多めんたい重 西中洲",
+  "area": "서나카스",
+  "zone": "나카스",
+  "station": "나카스카와바타역 도보 5분",
+  "cat": "스시·해산물",
+  "price": "약 1,700엔~",
+  "rating": "구글 ★4.0(6,251)",
+  "local": true,
+  "badge": "명란 덮밥",
+  "tip": "명란 덮밥 원조 · EPARK로 원격 줄서기",
+  "menu": "멘타이쥬(명란 덮밥), 멘타이쥬 정식, 명란 요리",
+  "note": "평소 7:00~22:30 (L.O. 22:00). 2025년 공지로는 연말연시 정상영업(7:00~22:30)이었지만 2026~27 공지는 아직 없어 확인 필요. EPARK 원격 줄서기 가능, 전화 예약 불가.",
+  "reserve": "EPARK 원격 줄서기 (전화 예약 불가)",
+  "phone": "092-725-7220",
+  "address": "福岡市中央区西中洲6-15",
+  "url": "https://www.mentaiju.com/",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "7:00~22:30 (작년 정상 · 확인 필요)"
+   },
+   "d01": {
+    "s": "check",
+    "t": "확인 필요 · 작년엔 정상영업"
+   },
+   "d02": {
+    "s": "check",
+    "t": "7:00~22:30 (확인 필요)"
+   },
+   "d03": {
+    "s": "check",
+    "t": "7:00~22:30 (확인 필요)"
+   },
+   "d04": {
+    "s": "check",
+    "t": "7:00~22:30 (신정 공지 미확인)"
+   }
+  },
+  "lat": 33.591251,
+  "lng": 130.404067,
+  "maps_url": "https://maps.google.com/?cid=16000112296655436028&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/mentaijyu-honten.jpg",
+  "genre": "스시·해산물"
+ },
+ {
+  "id": "tetsunabe-gion",
+  "name": "하카타 기온 철냄비 교자 (鉄なべ)",
+  "jp": "博多祇園鉄なべ",
+  "area": "기온",
+  "zone": "하카타",
+  "station": "기온역 도보 3분",
+  "cat": "이자카야·야키토리",
+  "price": "교자 1인분 500엔대 · 1인 2,000~3,000엔",
+  "rating": "구글 ★3.8(2,187)",
+  "local": true,
+  "badge": "철냄비 교자",
+  "tip": "철냄비 교자 + 생맥주 한잔 · 로컬 노포",
+  "menu": "철냄비 교자(鉄なべ餃子), 주먹밥, 생맥주",
+  "note": "공식: 17:00~22:30, 일요일 휴무(공휴일 不定休), '연말연시 휴무 있음' 명시. 1/3은 일요일 정기 휴무, 12/31~1/2는 휴무 가능성이 있어 확인 필요. 1/4(월)도 연말연시 휴무 기간에 걸릴 수 있어 확인 필요.",
+  "reserve": "전화 확인",
+  "phone": "092-291-0890",
+  "address": "福岡市博多区祇園町2-20",
+  "url": "https://tetsunabe.co.jp/",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "17:00~22:30 (연말연시 휴무 가능)"
+   },
+   "d01": {
+    "s": "check",
+    "t": "연말연시 휴무 가능 (공휴일 不定休)"
+   },
+   "d02": {
+    "s": "check",
+    "t": "17:00~22:30 (확인 필요)"
+   },
+   "d03": {
+    "s": "closed",
+    "t": "일요일 정기 휴무"
+   },
+   "d04": {
+    "s": "check",
+    "t": "17:00~22:30 (연말연시 휴무 가능)"
+   }
+  },
+  "lat": 33.592532,
+  "lng": 130.414056,
+  "maps_url": "https://maps.google.com/?cid=3435000343965319314&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/tetsunabe-gion.jpg",
+  "genre": "이자카야·야키토리"
+ },
+ {
+  "id": "pyonkichi-nakasu",
+  "name": "나카스 야타이 ぴょん吉",
+  "jp": "屋台 ぴょん吉",
+  "area": "나카스·기온",
+  "zone": "나카스",
+  "station": "하카타역 도보 9분 · 캐널시티 이스트 앞",
+  "cat": "이자카야·야키토리",
+  "price": "1인 2,000~3,000엔 (현금)",
+  "rating": "구글 ★4.1(228)",
+  "local": true,
+  "badge": "나카스 야타이",
+  "tip": "나카스 야타이 · 라멘·야키토리·오뎅 (현금)",
+  "menu": "돈코츠 라멘, 야키토리, 오뎅 (현금만)",
+  "note": "후쿠오카시 공식 데이터: 19:00~翌2:00, 일요일·공휴일 휴무. 1/1(공휴일)과 1/3(일요일)은 정기 휴무, 12/31·1/2는 영업 예상. 1/4(월)은 월요일 정상 영업 예상이지만 날씨·형편에 따라 쉴 수 있어요.",
+  "reserve": "예약 불가 · 현금만",
+  "phone": "090-8406-6881",
+  "address": "福岡市博多区祇園町5 (キャナルシティ博多イースト前)",
+  "url": "https://yokanavi.com/spots/122486",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "19:00~翌2:00"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "공휴일 정기 휴무 (예상)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "19:00~翌2:00 (날씨 변동)"
+   },
+   "d03": {
+    "s": "closed",
+    "t": "일요일 정기 휴무"
+   },
+   "d04": {
+    "s": "open",
+    "t": "19:00~翌2:00 (월요일 정상)"
+   }
+  },
+  "lat": 33.590623,
+  "lng": 130.413113,
+  "maps_url": "https://maps.google.com/?cid=16398178674400115948&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/pyonkichi-nakasu.jpg",
+  "genre": "이자카야·야키토리"
+ },
+ {
+  "id": "tempura-hirao-tenjin",
+  "name": "텐푸라 히라오 텐진 아크로스점",
+  "jp": "天麩羅処ひらお 天神アクロス福岡店",
+  "area": "텐진",
+  "zone": "텐진",
+  "station": "텐진역 직결 아크로스 후쿠오카 B2F",
+  "cat": "기념일·기타",
+  "price": "텐푸라 정식 1,000~1,500엔대",
+  "rating": "구글 ★4.4(2,661)",
+  "local": true,
+  "badge": "가성비 텐푸라",
+  "tip": "갓 튀긴 텐푸라를 서비스로 · 가성비 텐푸라",
+  "menu": "텐푸라 정식, 명란 텐푸라(めんたい天ぷら), 이카시오",
+  "note": "공식 공지(12/18): 12/31~1/2 전점 휴무, 1/3부터 정상 10:30~20:00 (L.O. 20:00, 20:30 폐점). 아크로스 후쿠오카 B2F.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-716-5511",
+  "address": "福岡市中央区天神1-1-1 アクロス福岡 B2F",
+  "url": "https://www.hirao-foods.net/shop/shop7/",
+  "days": {
+   "d31": {
+    "s": "closed",
+    "t": "12/31~1/2 휴무 (공식)"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "1/1 휴무 (공식)"
+   },
+   "d02": {
+    "s": "closed",
+    "t": "1/2 휴무 (공식)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "10:30~20:00 (L.O. 20:00)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "10:30~20:00 (L.O. 20:00)"
+   }
+  },
+  "lat": 33.591051,
+  "lng": 130.402272,
+  "maps_url": "https://maps.google.com/?cid=17175338040109247455&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/tempura-hirao-tenjin.jpg",
+  "genre": "기념일·기타"
+ },
+ {
+  "id": "rakutenchi-airport",
+  "name": "元祖もつ鍋 楽天地 국제선 HAKATA FOOD HALL점",
+  "jp": "元祖もつ鍋楽天地 福岡空港国際線フードコート店",
+  "area": "공항·국제선 3F",
+  "station": "국제선 터미널 3F 출국심사 후 (HAKATA FOOD HALL)",
+  "genre": "모츠나베",
+  "price": "1,518~1,969엔",
+  "rating": "구글 ★4.9(3,734)",
+  "local": true,
+  "badge": "공항 한정 모츠짬뽕",
+  "menu": "모츠나베(1,969엔), 공항 한정 모츠짬뽕(1,518엔)",
+  "note": "국제선 터미널 3F · 보안검사·출국심사 후 HAKATA FOOD HALL(약 300석). 1978년 창업 楽天地가 공항 전용으로 내놓은 냄비 없는 '모츠짬뽕'은 이곳 한정. 15:00 출국편이면 체크인·심사 후 점심으로 딱 좋아요.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-482-0770",
+  "address": "福岡市博多区青木739 国際線旅客ターミナルビル 3F",
+  "url": "https://rakutenti.com/shop/fukuoka-airport/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   }
+  },
+  "zone": "공항",
+  "cat": "모츠나베",
+  "tip": "국제선 3F 출국심사 후 · 공항 한정 모츠짬뽕",
+  "lat": 33.58688,
+  "lng": 130.443468,
+  "maps_url": "https://maps.google.com/?cid=1390673363679043061&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/rakutenchi-airport.jpg"
+ },
+ {
+  "id": "umino-shokudo-airport",
+  "name": "博多長浜海鮮丼 우미노쇼쿠도 국제선점",
+  "jp": "博多長浜海鮮丼 うみの食堂",
+  "area": "공항·국제선 3F",
+  "station": "국제선 터미널 3F 출국심사 후 (HAKATA FOOD HALL)",
+  "genre": "카이센동",
+  "price": "2,100~2,300엔대",
+  "rating": "구글 ★3.7(34)",
+  "local": true,
+  "badge": "나가하마 시장 직송",
+  "menu": "博多海鮮丼(竹) 2,100엔, 이쿠라마구로동 2,300엔",
+  "note": "국제선 터미널 3F · 보안검사·출국심사 후 HAKATA FOOD HALL. 나가하마 시장에서 온 제철 생선을 가득 얹은 해산물덮밥 전문점, 국물을 부어 마무리하는 다시차즈케도 별미. 마지막 날 공항 점심 후보.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "",
+  "address": "福岡市博多区青木739 国際線旅客ターミナルビル 3F HAKATA FOOD HALL",
+  "url": "https://umino-shokudo.com/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   }
+  },
+  "zone": "공항",
+  "cat": "스시·해산물",
+  "tip": "국제선 3F 출국심사 후 · 나가하마 시장 해산물덮밥",
+  "lat": 33.586741,
+  "lng": 130.4434,
+  "maps_url": "https://maps.google.com/?cid=6880376621889510216&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/umino-shokudo-airport.jpg"
+ },
+ {
+  "id": "kamakiri-udon-airport",
+  "name": "釜喜利 우동 국제선점",
+  "jp": "釜喜利うどん 福岡空港国際線ターミナル店",
+  "area": "공항·국제선 3F",
+  "station": "국제선 터미널 3F 출국심사 후 (HAKATA FOOD HALL)",
+  "genre": "우동",
+  "price": "1,280엔~",
+  "rating": "구글 ★4.0(13)",
+  "local": true,
+  "badge": "이토시마 밀 자가제면",
+  "menu": "고보텐 우동 1,280엔, 스다치かけうどん 1,280엔",
+  "note": "국제선 터미널 3F · 보안검사·출국심사 후 HAKATA FOOD HALL. 이토시마산 밀 100% 매장제면과 국물이 자랑인 후쿠오카 우동 이자카야. 타베로그 우동 WEST 百名店의 大名 본점이 내놓은 공항점.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-402-8700",
+  "address": "福岡市博多区青木739 国際線旅客ターミナルビル 3F HAKATA FOOD HALL",
+  "url": "https://www.fukuoka-airport.jp/shops/kamakiriudon.html",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "7:00~20:30 L.O. (연중무휴)"
+   }
+  },
+  "zone": "공항",
+  "cat": "라멘·우동",
+  "tip": "국제선 3F 출국심사 후 · 이토시마 밀 우동",
+  "lat": 33.586654,
+  "lng": 130.443431,
+  "maps_url": "https://maps.google.com/?cid=16538196088184999676&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/kamakiri-udon-airport.jpg"
+ },
+ {
+  "id": "matcha-tokyo-fuk-intl",
+  "name": "THE MATCHA TOKYO 국제선점",
+  "jp": "THE MATCHA TOKYO 福岡空港国際線ターミナル店",
+  "area": "공항·국제선 3F",
+  "station": "국제선 터미널 3F 보안검사 후 (출국심사 전)",
+  "genre": "카페·말차",
+  "price": "음료 700~900엔대",
+  "rating": "구글 ★4.3(182)",
+  "local": true,
+  "badge": "규슈 첫 유기농 말차",
+  "menu": "말차 라테, 말차 아이스크림, 말차 스위츠",
+  "note": "국제선 터미널 3F 보안검사 후·출국심사 전 구역. 규슈에 처음 들어온 유기농 말차 전문 카페. 15:00편이면 출국심사 들어가기 전 말차 한 잔으로 달콤하게 마무리하기 좋아요. 8:00~20:00 L.O.",
+  "reserve": "예약 불가 (현장 주문)",
+  "phone": "080-6935-1746",
+  "address": "福岡市博多区青木739 国際線旅客ターミナルビル 3F 保安検査通過後",
+  "url": "https://www.the-matcha.tokyo",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "8:00~20:00 L.O. (연중무휴)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "8:00~20:00 L.O. (연중무휴)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "8:00~20:00 L.O. (연중무휴)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "8:00~20:00 L.O. (연중무휴)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "8:00~20:00 L.O. (연중무휴)"
+   }
+  },
+  "zone": "공항",
+  "cat": "디저트·카페",
+  "tip": "국제선 3F 보안검사 후 · 유기농 말차 카페",
+  "lat": 33.587736,
+  "lng": 130.443121,
+  "maps_url": "https://maps.google.com/?cid=3141470004621175589&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/matcha-tokyo-fuk-intl.jpg"
+ },
+ {
+  "id": "ippudo-airport",
+  "name": "一風堂 大名본점 별관 (라멘 활주로)",
+  "jp": "一風堂 大名本店別館",
+  "area": "공항·국내선 3F",
+  "station": "국내선 터미널 3F 라멘 활주로 (보안검사 전)",
+  "genre": "라멘",
+  "price": "본점 하카루 900엔~",
+  "rating": "구글 ★4.2(150)",
+  "local": true,
+  "badge": "라멘 활주로 인기점",
+  "menu": "본점 하카루(900엔), 차슈완탄멘(1,400엔)",
+  "note": "국내선 터미널 3F 라멘 활주로(보안검사 전). 1985년 大名 본점의 맛을 재현한 별관 한정 메뉴. 하카타역에서 지하철 2정거장(공항역) 약 5분이라 짐 맡기고 들르기 좋아요. 9:00~21:00 L.O.",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-292-9207",
+  "address": "福岡市博多区下臼井767-1 国内線旅客ターミナルビル 3F",
+  "url": "https://www.fukuoka-airport.jp/shops/ippudo.html",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "9:00~21:00 L.O. (연중무휴)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "9:00~21:00 L.O. (연중무휴)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "9:00~21:00 L.O. (연중무휴)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "9:00~21:00 L.O. (연중무휴)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "9:00~21:00 L.O. (연중무휴)"
+   }
+  },
+  "zone": "공항",
+  "cat": "라멘·우동",
+  "tip": "국내선 3F 라멘 활주로 · 大名 본점 별관",
+  "lat": 33.598599,
+  "lng": 130.44737,
+  "maps_url": "https://maps.google.com/?cid=18362326944418850624&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/ippudo-airport.jpg"
+ },
+ {
+  "id": "itoking-airport",
+  "name": "伊都きんぐ 福岡空港점",
+  "jp": "伊都きんぐ 福岡空港店",
+  "area": "공항·국내선 2F",
+  "station": "국내선 터미널 2F 남쪽 출발 로비 SWEETS HALL",
+  "genre": "딸기 디저트",
+  "price": "도라킹구生 685~712엔",
+  "rating": "구글 ★4.2(234)",
+  "local": true,
+  "badge": "아마오 딸기 도라야키",
+  "menu": "도라킹구生(아마오 딸기 통째 도라야키), 하카타 아마비",
+  "note": "국내선 터미널 2F 남측 출발 로비 SWEETS HALL(보안검사 전). 11월 말~5월 말 한정 '도라킹구生'은 아마오 딸기를 통째 넣은 모찌모찌 생도라야키 — 1월 4일은 한창 판매 시즌! 소비기한 당일. 6:30~21:00.",
+  "reserve": "예약 불가 (현장 구매)",
+  "phone": "092-260-1530",
+  "address": "福岡市博多区下臼井767-1 国内線旅客ターミナル 2F SWEETS HALL",
+  "url": "https://www.fukuoka-airport.jp/shops/itoking.html",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "6:30~21:00 (연중무휴)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "6:30~21:00 (연중무휴)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "6:30~21:00 (연중무휴)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "6:30~21:00 (연중무휴)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "6:30~21:00 (연중무휴)"
+   }
+  },
+  "zone": "공항",
+  "cat": "디저트·카페",
+  "tip": "국내선 2F SWEETS HALL · 아마오 딸기 도라야키",
+  "lat": 33.597537,
+  "lng": 130.447618,
+  "maps_url": "https://maps.google.com/?cid=6827890666003379219&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/itoking-airport.jpg"
+ },
+ {
+  "id": "press-butter-sand-airport",
+  "name": "PRESS BUTTER SAND 福岡空港점",
+  "jp": "PRESS BUTTER SAND 福岡空港店",
+  "area": "공항·국내선 2F",
+  "station": "국내선 터미널 2F 중앙 (보안검사 전)",
+  "genre": "버터샌드",
+  "price": "5개입 1,215~1,377엔",
+  "rating": "구글 ★3.3(21)",
+  "local": true,
+  "badge": "아마오 버터샌드",
+  "menu": "버터샌드 아마오 딸기 5개입, 구운 버터샌드(공항 점두 한정)",
+  "note": "국내선 터미널 2F 중앙 보안검사 전. 규슈 한정 '아마오 딸기 버터샌드'와 매장에서 바로 구워 파는 '구운 버터샌드(공항 점두 한정)'가 명물. 8:00~20:00.",
+  "reserve": "예약 불가 (현장 구매)",
+  "phone": "0120-319-235",
+  "address": "福岡市博多区下臼井778-1 国内線旅客ターミナル 2F",
+  "url": "https://www.fukuoka-airport.jp/shops/press-butter-sand.html",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "8:00~20:00 (연중무휴)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "8:00~20:00 (연중무휴)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "8:00~20:00 (연중무휴)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "8:00~20:00 (연중무휴)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "8:00~20:00 (연중무휴)"
+   }
+  },
+  "zone": "공항",
+  "cat": "베이커리",
+  "tip": "국내선 2F · 아마오 딸기 버터샌드",
+  "lat": 33.598567,
+  "lng": 130.447461,
+  "maps_url": "https://maps.google.com/?cid=9487980042559335845&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/press-butter-sand-airport.jpg"
+ },
+ {
+  "id": "mikazukiya-airport",
+  "name": "三日月屋 福岡空港점",
+  "jp": "三日月屋 福岡空港店",
+  "area": "공항·국내선 2F",
+  "station": "국내선 터미널 2F 중앙 (보안검사 전)",
+  "genre": "크루아상",
+  "price": "크루아상 306엔~",
+  "rating": "구글 ★4.1(198)",
+  "local": true,
+  "badge": "천연효모 크루아상",
+  "menu": "플레인·메이플·초코·키나코 크루아상, 라스크로",
+  "note": "국내선 터미널 2F 중앙 보안검사 전. 하루 24시간 저온 발효한 천연효모 크루아상 전문점(12종). 실온 3일 보존이라 마지막 선물로 좋아요. 8:00~21:00.",
+  "reserve": "예약 불가 (현장 구매)",
+  "phone": "",
+  "address": "福岡市博多区下臼井767-1 国内線旅客ターミナル 2F",
+  "url": "https://www.fukuoka-airport.jp/shops/mikadukiya.html",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "8:00~21:00 (연중무휴)"
+   },
+   "d01": {
+    "s": "open",
+    "t": "8:00~21:00 (연중무휴)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "8:00~21:00 (연중무휴)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "8:00~21:00 (연중무휴)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "8:00~21:00 (연중무휴)"
+   }
+  },
+  "zone": "공항",
+  "cat": "베이커리",
+  "tip": "국내선 2F · 천연효모 크루아상",
+  "lat": 33.598655,
+  "lng": 130.447409,
+  "maps_url": "https://maps.google.com/?cid=2781040193576542409&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/mikazukiya-airport.jpg"
+ },
+ {
+  "id": "kiwaya-hakata",
+  "name": "키와미야 함바그 하카타점",
+  "jp": "極味や 博多店",
+  "area": "하카타역·버스터미널",
+  "station": "하카타역 도보 1분 (博多버스터미널 1F)",
+  "genre": "함바그",
+  "price": "함바그 세트 2,000엔대",
+  "rating": "구글 ★4.2(3,538)",
+  "local": true,
+  "badge": "유튜브 1순위 돌판 함바그",
+  "menu": "키와미야 함바그 스테이크(뜨거운 돌판에 직접 구워 먹기), 한정 탄火구이",
+  "note": "하카타역 옆 버스터미널 1F. 겉만 익혀 나온 함바그를 뜨거운 돌판에 한 조각씩 직접 구워 먹는 방식 — 한국인 유튜브(ET Easy-Trip 등)가 '후쿠오카 1위 함바그'로 꼽는 곳. 예약 불가·현장 대기, 11:00~22:00(접수 20:30경). 2026-27 신정 공지 미확인(2025-26엔 12/31 18시·1/1 휴무·1/2 10:30~).",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-292-9295",
+  "address": "福岡市博多区博多駅中央街2-1 博多バスターミナル 1F",
+  "url": "https://kiwamiya.com/brand_hamburger/",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "11:00~22:00 (신정 공지 미확인 · 작년엔 ~18:00)"
+   },
+   "d01": {
+    "s": "check",
+    "t": "확인 필요 (작년 1/1 휴무)"
+   },
+   "d02": {
+    "s": "check",
+    "t": "11:00~22:00 (확인 필요 · 작년 10:30~)"
+   },
+   "d03": {
+    "s": "check",
+    "t": "11:00~22:00 (확인 필요)"
+   },
+   "d04": {
+    "s": "check",
+    "t": "11:00~22:00 (확인 필요)"
+   }
+  },
+  "zone": "하카타",
+  "cat": "기념일·기타",
+  "tip": "돌판에 직접 구워 먹는 함바그 · 유튜브 핫플",
+  "lat": 33.591756,
+  "lng": 130.419658,
+  "maps_url": "https://maps.google.com/?cid=8279967187897745065&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/kiwaya-hakata.jpg"
+ },
+ {
+  "id": "hanamidori-hakataekimae",
+  "name": "博多華味鳥 博多역앞점",
+  "jp": "博多華味鳥 博多駅前店",
+  "area": "하카타역",
+  "station": "하카타역 하카타구치 도보 3분",
+  "genre": "미즈타키",
+  "price": "미즈타키 코스 5,000엔~",
+  "rating": "구글 ★4.2(1,608)",
+  "local": true,
+  "badge": "미즈타키 명가 · 한국어 메뉴",
+  "menu": "미즈타키 코스(화미도리), 미즈타키 명란 정식, 가라아게",
+  "note": "하카타역 도보 3분. 하카타 명물 미즈타키(닭 백숙)를 한국어 메뉴판과 친절한 설명으로 먹는 인기집 — 한국인 블로그·유튜브 단골. 공식 신정 공지: 12/31~1/1 휴무, 12/30·1/2·1/3은 22시까지, 1/4부터 정상(11:30~15:00 / 17:00~23:00). 12/29~1/3 연말연시 요금 10% 추가.",
+  "reserve": "전화·웹 예약 가능",
+  "phone": "092-432-1801",
+  "address": "福岡市博多区博多駅前3-23-17 第2福岡ONビル 1F",
+  "url": "https://www.hanamidori.net/",
+  "days": {
+   "d31": {
+    "s": "closed",
+    "t": "12/31 휴무 (공식)"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "1/1 휴무 (공식)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "17:00~22:00 (+10% · 런치 대신 디너 메뉴)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "17:00~22:00 (+10% · 런치 대신 디너 메뉴)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "11:30~15:00 / 17:00~23:00 (정상)"
+   }
+  },
+  "zone": "하카타",
+  "cat": "기념일·기타",
+  "tip": "하카타 명물 미즈타키 · 한국어 메뉴",
+  "lat": 33.588412,
+  "lng": 130.416973,
+  "maps_url": "https://maps.google.com/?cid=10293822407653035559&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/hanamidori-hakataekimae.jpg"
+ },
+ {
+  "id": "kuromatsu-tonkatsu",
+  "name": "구로부타 돈카츠 쿠로마츠",
+  "jp": "黒豚とんかつ くろまつ",
+  "area": "다이묘·아카사카",
+  "station": "아카사카역 도보 2분 (텐진 도보 5분)",
+  "genre": "돈카츠",
+  "price": "1,000~2,000엔대",
+  "rating": "구글 ★4.5(896)",
+  "local": true,
+  "badge": "타베로그 돈카츠 百名店 2026",
+  "menu": "구로부타 로스카츠, 히레카츠 정식, 카츠동",
+  "note": "텐진·大名. 계약 농장 직송 흑돼지로 만드는 돈카츠 — 타베로그 '돈카츠 百名店 2026' 선정(3.66), 구글 4.5. 11:00~14:30 / 17:00~19:30, 불정휴, 현금만. 2026-27 신정 공지 없음(구글 지도엔 금요일 휴무 표시).",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-985-7123",
+  "address": "福岡市中央区大名2-1-38 永豊ビル大名 1F",
+  "url": "https://tabelog.com/fukuoka/A4001/A400104/40058202/",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "11:00~14:30 / 17:00~19:30 (신정 공지 미확인)"
+   },
+   "d01": {
+    "s": "check",
+    "t": "11:00~14:30 / 17:00~19:30 (신정 공지 미확인)"
+   },
+   "d02": {
+    "s": "check",
+    "t": "11:00~14:30 / 17:00~19:30 (신정 공지 미확인)"
+   },
+   "d03": {
+    "s": "check",
+    "t": "11:00~14:30 / 17:00~19:30 (신정 공지 미확인)"
+   },
+   "d04": {
+    "s": "check",
+    "t": "11:00~14:30 / 17:00~19:30 (신정 공지 미확인)"
+   }
+  },
+  "zone": "다이묘",
+  "cat": "기념일·기타",
+  "tip": "흑돼지 돈카츠 · 타베로그 百名店 2026",
+  "lat": 33.588639,
+  "lng": 130.394426,
+  "maps_url": "https://maps.google.com/?cid=4407968387926720220&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/kuromatsu-tonkatsu.jpg"
+ },
+ {
+  "id": "nikuichi-hakata",
+  "name": "니쿠이치 하카타점",
+  "jp": "にく屋 肉いち 博多店",
+  "area": "하카타역·치쿠시구치",
+  "station": "하카타역 치쿠시구치 도보 5분",
+  "genre": "야키니쿠",
+  "price": "3,500~5,000엔",
+  "rating": "구글 ★4.5(2,614)",
+  "local": true,
+  "badge": "유튜브 인기 야키니쿠",
+  "menu": "니쿠이치 모둠, 타레·시오 야키니쿠, 한우",
+  "note": "하카타역 치쿠시구치 도보 5분. 한국인 유튜브·블로그 단골 야키니쿠. 공식 정기휴무 12/31·1/1, 1/2부터 정상 16:00~24:00(음식 L.O. 23:00). 예약 권장.",
+  "reserve": "전화·웹 예약 가능",
+  "phone": "092-472-1129",
+  "address": "福岡市博多区博多駅南1-2-18 エムビル 1F",
+  "url": "http://www.yakiniku-nikuichi.com/hakata.html",
+  "days": {
+   "d31": {
+    "s": "closed",
+    "t": "12/31 휴무 (공식)"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "1/1 휴무 (공식)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "16:00~24:00 (정상)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "16:00~24:00 (정상)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "16:00~24:00 (정상)"
+   }
+  },
+  "zone": "하카타",
+  "cat": "야키니쿠",
+  "tip": "하카타역 5분 야키니쿠 · 유튜브 인기",
+  "lat": 33.586299,
+  "lng": 130.421892,
+  "maps_url": "https://maps.google.com/?cid=8721291864666113538&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/nikuichi-hakata.jpg"
+ },
+ {
+  "id": "shiroya-ippin",
+  "name": "시로야 잇핀도리점 (사니빵)",
+  "jp": "シロヤ いっぴん通り店",
+  "area": "하카타역",
+  "station": "하카타역 데이토스 1F 잇핀도리",
+  "genre": "베이커리",
+  "price": "사니빵 2개 330엔·오믈렛 5개 290엔",
+  "rating": "구글 ★4.0(343)",
+  "local": true,
+  "badge": "타베로그 빵 百名店 2026",
+  "menu": "사니빵(연유 충전 빵), 오믈렛(카스테라)",
+  "note": "하카타역 잇핀도리. 1950년 창업 기타큐슈 소울푸드 베이커리 — 타베로그 '빵 WEST 百名店 2026' 첫 선정, 한국인 유튜브도 사 먹는 '하카타역 연유빵'. 8:00~21:00, 완판 시 조기 마감. 공식 X 연말 안내(12/22) 이미지로 확인 필요; 1/2부터 시설 정상 영업.",
+  "reserve": "예약 불가 (현장 구매)",
+  "phone": "092-409-2682",
+  "address": "福岡市博多区博多駅中央街1-1 博多デイトス 1F いっぴん通り",
+  "url": "https://shiroya-pan.com/",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "8:00~21:00 (공식 연말 안내 확인)"
+   },
+   "d01": {
+    "s": "check",
+    "t": "확인 필요 (잇핀도리는 1/1 영업)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "8:00~21:00 (정상)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "8:00~21:00 (정상)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "8:00~21:00 (정상)"
+   }
+  },
+  "zone": "하카타",
+  "cat": "베이커리",
+  "tip": "하카타역 연유 사니빵 · 빵 百名店 2026",
+  "lat": 33.589867,
+  "lng": 130.420985,
+  "maps_url": "https://maps.google.com/?cid=3723749008422440259&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/shiroya-ippin.jpg"
+ },
+ {
+  "id": "campbell-early-hakata",
+  "name": "캠벨 얼리 博多점 (과일 파르페)",
+  "jp": "キャンベル・アーリー 博多店",
+  "area": "하카타역",
+  "station": "JR博多시티 쿠텐 9F",
+  "genre": "카페·파르페",
+  "price": "파르페·팬케이크 1,500~2,500엔",
+  "rating": "구글 ★4.1(790)",
+  "local": true,
+  "badge": "타베로그 카페 百名店 2025",
+  "menu": "계절 과일 파르페, 팬케이크, 프레시 프룻 드링크",
+  "note": "하카타역 JR博多시티 9F 쿠텐. 신선한 제철 과일을 올린 파르페·팬케이크 — 타베로그 '카페 WEST 百名店 2025' 선정, 인스타·유튜브에서 '하카타역 파르페'로 인기. 공식 신정: 12/31 15:00 폐점(L.O.14:30), 1/1 휴관, 1/2부터 정상 11:00~22:00(L.O.21:30).",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-409-6909",
+  "address": "福岡市博多区博多駅中央街1-1 JR博多シティ くうてん 9F",
+  "url": "https://www.jrhakatacity.com/floor/detail/?cd=000212",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "11:00~15:00 (L.O. 14:30)"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "1/1 휴관 (공식)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "11:00~22:00 (L.O. 21:30)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "11:00~22:00 (L.O. 21:30)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "11:00~22:00 (L.O. 21:30)"
+   }
+  },
+  "zone": "하카타",
+  "cat": "디저트·카페",
+  "tip": "하카타역 9F · 제철 과일 파르페",
+  "lat": 33.59038,
+  "lng": 130.41975,
+  "maps_url": "https://maps.google.com/?cid=1437251761576395222&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/campbell-early.jpg"
+ },
+ {
+  "id": "nishidori-pudding-daimyo",
+  "name": "니시도리 푸딩 大名本店",
+  "jp": "西通りプリン 大名本店",
+  "area": "다이묘",
+  "station": "텐진역 도보 6분 (아카사카역 도보 10분)",
+  "genre": "푸딩·카페",
+  "price": "포셰 400엔대·젤라토 1,000엔",
+  "rating": "구글 ★4.6(25)",
+  "local": true,
+  "badge": "인스타 핫플 · 텐진 명물 푸딩",
+  "menu": "포셰(증조 푸딩), 눈 내리는 몽블랑 푸딩(겨울 한정), 젤라토",
+  "note": "텐진 大名. 1999년 창업 후쿠오카 대표 푸딩 브랜드가 2026년 2월 카페형 본점으로 새 단장 — 인스타·한국인 유튜브에서 '후쿠오카 푸딩'으로 인기. 부드러운 포셰 푸딩, 겨울 한정 몽블랑 푸딩, 젤라토. 11:00~20:00(L.O.19:30), 불정휴(구글엔 금요일 휴무 표시). 2026-27 신정 공지 미확인.",
+  "reserve": "예약 가능·현장 구매",
+  "phone": "092-406-0034",
+  "address": "福岡市中央区大名1-1-8 エリアント大名 1F",
+  "url": "https://www.nishi-puri.com/",
+  "days": {
+   "d31": {
+    "s": "check",
+    "t": "11:00~20:00 (신정 공지 미확인)"
+   },
+   "d01": {
+    "s": "check",
+    "t": "확인 필요 (불정휴)"
+   },
+   "d02": {
+    "s": "check",
+    "t": "11:00~20:00 (확인 필요)"
+   },
+   "d03": {
+    "s": "check",
+    "t": "11:00~20:00 (확인 필요)"
+   },
+   "d04": {
+    "s": "check",
+    "t": "11:00~20:00 (확인 필요)"
+   }
+  },
+  "zone": "다이묘",
+  "cat": "디저트·카페",
+  "tip": "텐진 명물 포셰 푸딩 · 인스타 핫플",
+  "lat": 33.586324,
+  "lng": 130.396522,
+  "maps_url": "https://maps.google.com/?cid=6016939519908221129&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/nishidori-pudding.jpg"
+ },
+ {
+  "id": "tempura-takao-fukuokaparco",
+  "name": "博多 텐푸라 타카오 福岡파르코점",
+  "jp": "博多天ぷら たかお 福岡パルコ店",
+  "area": "텐진",
+  "station": "텐진역 직결 福岡파르코 본관 B1F",
+  "genre": "텐푸라·텐동",
+  "price": "900~1,500엔대",
+  "rating": "구글 ★4.3(518)",
+  "local": true,
+  "badge": "유튜브 인기 가성비 텐동",
+  "menu": "타카오 텐동, 아나고 텐푸라 정식, 명란 텐푸라",
+  "note": "텐진 파르코 B1F. 바삭한 튀김을 하나씩 대접에 올려주는 가성비 텐푸라·텐동 — 한국인 유튜브 '후쿠오카 가성비 텐동'으로 자주 소개. 시설 신정: 12/31 18:00 폐관·1/1 전관 휴업·1/2부터 정상 11:00~22:00(L.O.21:00).",
+  "reserve": "예약 불가 (현장 대기)",
+  "phone": "092-235-7377",
+  "address": "福岡市中央区天神2-11-1 福岡パルコ本館 B1F",
+  "url": "https://tempura-takao.jp/tenpo/fukuokaparco/",
+  "days": {
+   "d31": {
+    "s": "open",
+    "t": "11:00~18:00 (L.O. 17:00 · 파르코 18시 폐관)"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "1/1 휴업 (파르코 공식)"
+   },
+   "d02": {
+    "s": "open",
+    "t": "11:00~22:00 (L.O. 21:00)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "10:30~22:00 (일요일 · L.O. 21:00)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "11:00~22:00 (L.O. 21:00)"
+   }
+  },
+  "zone": "텐진",
+  "cat": "기념일·기타",
+  "tip": "텐진 파르코 가성비 텐동 · 유튜브 인기",
+  "lat": 33.590487,
+  "lng": 130.398932,
+  "maps_url": "https://maps.google.com/?cid=6363636938063134392&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/tempura-takao.jpg"
+ }
+];
+const HOTEL = {
+ "id": "resol-trinity-hakata",
+ "name": "호텔 리졸 트리니티 하카타",
+ "jp": "ホテルリソルトリニティ博多",
+ "address": "福岡市博多区中洲4-4-10",
+ "phone": "092-282-9269",
+ "url": "https://www.resol-hotel.jp/trinity-hakata/",
+ "lat": 33.592867,
+ "lng": 130.406,
+ "maps_url": "https://maps.google.com/?cid=3213422448484290220&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+ "img": "images/resol-trinity-hakata.jpg",
+ "note": "우리 숙소 기준핀 · 나카스 4-4-10 (지하철 나카스카와바타역 도보 5분)"
+};
+
+const MALL_CLOSURES = [
+  { name: "하카타 한큐", status: "closed", note: "12/31 ~18:00 · 1/2 첫 세일 10:00~" },
+  { name: "KITTE 하카타 (마루이 포함)", status: "closed", note: "12/31 ~21:00 · 1/1 전관 휴관" },
+  { name: "아뮤플라자 쿠텐 (9·10F 식당가)", status: "closed", note: "12/31 ~15:00 · 1/1 전관 휴업" },
+  { name: "하카타 마잉구 (마잉구 요코초)", status: "closed", note: "1/1 휴관 · 1/2 9:00~21:00" },
+  { name: "JRJP 에키카라 산뱌쿠호 요코초", status: "closed", note: "1/1 휴업 · 1/2 정상 영업" },
+  { name: "이와타야 본점 · 미쓰코시", status: "closed", note: "12/31 ~18:00 · 1/2 첫 세일" },
+  { name: "솔라리아 플라자 · 원빌딩", status: "closed", note: "니시테츠 공식 발표 1/1 휴관" },
+  { name: "텐진 비즈니스센터 I·II", status: "closed", note: "1/1 전관 휴업 (사시미노사시스 포함)" },
+  { name: "하카타 데이토스 (B1·1·2F)", status: "open", note: "1/1 11:00~20:00 (멘카이도 ~18:00)" },
+  { name: "캐널시티 하카타", status: "open", note: "1/1 쇼핑 10~21시 · 식당 11~23시" },
+  { name: "하카타역 잇핀도리 (いっぴん通り)", status: "open", note: "1/1 8:00~21:00 (점포별 상이 · 이토킹 ~21:00)" },
+  { name: "돈키호테 나카스점 · 텐진 본점", status: "open", note: "24시간 연중무휴" }
+];
+
+// 상태
+let currentDate = sessionStorage.getItem("fk_date") || "d01";
+if (!DATE_LABELS[currentDate]) currentDate = "d01";
+let currentTab = sessionStorage.getItem("fk_tab") || "feed";
+if (currentTab === "list") currentTab = "feed";
+if (currentTab === "check") currentTab = "hours";
+if (["feed", "map", "hours", "saved"].indexOf(currentTab) < 0) currentTab = "feed";
+let catFilter = "all";
+let zoneFilter = "all";
+let statusFilter = "all";
+let searchQuery = "";
+let savedMode = "fav";
+let birthdayOnly = false;
+let activeShopId = null;
+let mapSelectedId = HOTEL.id;
+let mapInited = false;
+let mapView = "all";
+
+// localStorage 개별 키 헬퍼 (기존 저장값 유지)
+function isFav(id) { return localStorage.getItem("fk_fav_" + id) === "1"; }
+function setFav(id, val) { if (val) localStorage.setItem("fk_fav_" + id, "1"); else localStorage.removeItem("fk_fav_" + id); }
+function isVisited(id) { return localStorage.getItem("fk_visited_" + id) === "1"; }
+function setVisited(id, val) { if (val) localStorage.setItem("fk_visited_" + id, "1"); else localStorage.removeItem("fk_visited_" + id); }
+function getNote(id) { return localStorage.getItem("fk_note_" + id) || ""; }
+function setNote(id, text) { if (text && text.trim()) localStorage.setItem("fk_note_" + id, text.trim()); else localStorage.removeItem("fk_note_" + id); }
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+}
+
+function esc(str) {
+  return String(str == null ? "" : str).replace(/[&<>"']/g, function (m) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+  });
+}
+
+function stateInfo(status) {
+  if (status === "open") return { cls: "st-open", text: "영업" };
+  if (status === "closed") return { cls: "st-closed", text: "휴무" };
+  return { cls: "st-check", text: "확인 필요" };
+}
+
+function dayInfo(shop, key) {
+  if (key !== "all") return shop.days[key];
+  const openDays = DAY_KEYS.filter(function (k) { return shop.days[k].s === "open"; });
+  if (openDays.length) return { s: "open", t: "영업 " + openDays.map(function (k) { return DATE_SHORT[k]; }).join("·") };
+  const hasCheck = DAY_KEYS.some(function (k) { return shop.days[k].s === "check"; });
+  if (hasCheck) return { s: "check", t: "연휴 중 영업일 확인 필요" };
+  return { s: "closed", t: "연휴 중 휴무" };
+}
+
+function isBirthdayPick(shop) {
+  if (BIRTHDAY_IDS.indexOf(shop.id) >= 0) return true;
+  return /생일|기념일/.test(String(shop.badge || "") + " " + String(shop.tip || ""));
+}
+
+function syncBirthdayBanner() {
+  const b = document.getElementById("bdayBanner");
+  if (b) b.hidden = currentDate !== "d03";
+  const btn = document.getElementById("bdayOnlyBtn");
+  if (btn) {
+    btn.classList.toggle("active", birthdayOnly);
+    btn.setAttribute("aria-pressed", birthdayOnly ? "true" : "false");
+    btn.textContent = birthdayOnly ? "🎂 생일·기념일 추천만 보는 중 (눌러서 해제)" : "🎂 생일·기념일 추천만 보기";
+  }
+}
+
+function ratingShort(shop) {
+  const r = String(shop.rating || "");
+  const m = r.match(/★\s*([\d.]+)(?:\(([^)]+)\))?/);
+  if (!m) return "";
+  return "★ " + m[1] + (m[2] ? " (" + m[2] + ")" : "");
+}
+
+function findShop(id) {
+  for (let i = 0; i < SHOPS.length; i++) if (SHOPS[i].id === id) return SHOPS[i];
+  return null;
+}
+
+function updateStats() {
+  let open = 0, closed = 0, check = 0, fav = 0;
+  for (const s of SHOPS) {
+    const st = dayInfo(s, currentDate).s;
+    if (st === "open") open++;
+    else if (st === "closed") closed++;
+    else check++;
+    if (isFav(s.id)) fav++;
+  }
+  document.getElementById("statOpen").textContent = open;
+  document.getElementById("statClosed").textContent = closed;
+  document.getElementById("statCheck").textContent = check;
+  document.getElementById("statFav").textContent = fav;
+  document.getElementById("statOpenLabel").textContent = (currentDate === "all" ? "연휴 중 영업" : DATE_SHORT[currentDate] + " 영업");
+}
+
+function cardHTML(s) {
+  const d = dayInfo(s, currentDate);
+  const st = stateInfo(d.s);
+  const fav = isFav(s.id);
+  const vis = isVisited(s.id);
+  const note = getNote(s.id);
+  const color = CAT_COLOR[s.cat] || "#777";
+  const rt = ratingShort(s);
+  const bday = currentDate === "d03" && isBirthdayPick(s);
+  return '<article class="card' + (d.s === "closed" ? " is-closed" : "") + '" data-id="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.name) + ' 상세 보기">' +
+    '<div class="card-media">' +
+      '<img src="' + s.img + '" alt="' + esc(s.name) + ' 대표 사진" loading="lazy" decoding="async" />' +
+      '<span class="state-badge ' + st.cls + '">' + DATE_SHORT[currentDate] + ' ' + st.text + '</span>' +
+      '<button class="heart' + (fav ? " on" : "") + '" data-fav="' + s.id + '" aria-label="' + esc(s.name) + ' 찜하기" aria-pressed="' + (fav ? "true" : "false") + '">' + (fav ? "♥" : "♡") + '</button>' +
+      (vis ? '<span class="visited-flag">✓ 다녀옴</span>' : '') +
+      '<span class="cat-tag"><i style="background:' + color + '"></i>' + esc(s.cat) + '</span>' +
+    '</div>' +
+    '<div class="card-body">' +
+      (bday ? '<span class="bday-tag">🎂 생일 추천</span>' : '') +
+      '<h3 class="card-name">' + esc(s.name) + '</h3>' +
+      '<p class="card-jp">' + esc(s.jp) + '</p>' +
+      '<p class="card-tip">' + esc(s.tip) + '</p>' +
+      '<div class="card-meta">' + (rt ? '<span class="rating-chip">' + esc(rt) + '</span>' : '') + '<span>' + esc(s.price) + '</span></div>' +
+      '<div class="card-foot"><span class="state-line ' + st.cls + '">' + esc(d.t) + '</span></div>' +
+      (note ? '<p class="card-note">' + esc(note) + '</p>' : '') +
+    '</div>' +
+  '</article>';
+}
+
+function filteredShops() {
+  const q = searchQuery.trim().toLowerCase();
+  const list = SHOPS.filter(function (s) {
+    const st = dayInfo(s, currentDate).s;
+    if (statusFilter === "open" && st !== "open") return false;
+    if (statusFilter === "closed" && st !== "closed") return false;
+    if (statusFilter === "check" && st !== "check") return false;
+    if (statusFilter === "fav" && !isFav(s.id)) return false;
+    if (catFilter !== "all" && s.cat !== catFilter) return false;
+    if (zoneFilter !== "all" && s.zone !== zoneFilter) return false;
+    if (birthdayOnly && !isBirthdayPick(s)) return false;
+    if (q) {
+      const hay = [s.name, s.jp, s.station, s.area, s.cat, s.genre, s.menu, s.badge, s.tip, s.note, getNote(s.id)].join(" ").toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  const rank = { open: 0, check: 1, closed: 2 };
+  const bdayRank = function (s) { return (currentDate === "d03" && isBirthdayPick(s)) ? 0 : 1; };
+  list.sort(function (a, b) {
+    return (rank[dayInfo(a, currentDate).s] - rank[dayInfo(b, currentDate).s]) || (bdayRank(a) - bdayRank(b)) || (Number(b.local) - Number(a.local));
+  });
+  return list;
+}
+
+function renderFeed() {
+  const grid = document.getElementById("shopGrid");
+  const items = filteredShops();
+  document.getElementById("resultCount").textContent = "조건에 맞는 곳 " + items.length + "곳";
+  if (items.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><img class="empty-dog" src="images/chorongi.png" alt="" /><strong>조건에 맞는 가게가 없어요</strong><p>필터를 초기화하거나 다른 날짜·검색어를 눌러 보세요. 초롱이랑 다시 골라 봐요!</p></div>';
+    return;
+  }
+  grid.innerHTML = items.map(cardHTML).join("");
+}
+
+function renderSaved() {
+  const grid = document.getElementById("savedGrid");
+  const items = SHOPS.filter(function (s) { return savedMode === "fav" ? isFav(s.id) : isVisited(s.id); });
+  const favCount = SHOPS.filter(function (s) { return isFav(s.id); }).length;
+  const visCount = SHOPS.filter(function (s) { return isVisited(s.id); }).length;
+  document.getElementById("savedModeFav").textContent = "♥ 찜한 곳 (" + favCount + ")";
+  document.getElementById("savedModeVisited").textContent = "✓ 다녀온 곳 (" + visCount + ")";
+  document.getElementById("savedModeFav").className = "action-btn" + (savedMode === "fav" ? " active-fav" : "");
+  document.getElementById("savedModeVisited").className = "action-btn" + (savedMode === "visited" ? " active-open" : "");
+  if (items.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><img class="empty-dog" src="images/chorongi.png" alt="" /><strong>' + (savedMode === "fav" ? "아직 찜한 곳이 없어요 · 초롱이랑 골라 봐요!" : "아직 다녀온 곳이 없어요 · 초롱이랑 같이 체크해 봐요!") + '</strong><p>마음에 드는 가게 카드의 ♥를 누르거나 상세 화면에서 체크해 보세요.</p></div>';
+    return;
+  }
+  grid.innerHTML = items.map(cardHTML).join("");
+}
+
+function renderMalls() {
+  const wrap = document.getElementById("mallList");
+  wrap.innerHTML = MALL_CLOSURES.map(function (m) {
+    return '<div class="mall-item"><div><div class="mall-name">' + esc(m.name) + '</div><div class="mall-note">' + esc(m.note) + '</div></div>' +
+      '<span class="pill ' + (m.status === "open" ? "st-open" : "st-closed") + '" style="flex-shrink:0;">' + (m.status === "open" ? "1/1 영업" : "1/1 휴무") + '</span></div>';
+  }).join("");
+}
+
+/* ───────── 지도 ───────── */
+const MAPB = { lngMin: 130.3770, lngMax: 130.4295, latMin: 33.5750, latMax: 33.6035, W: 800, H: 522 };
+const MAP_VIEWS = {
+  all: [0, 0, 800, 522],
+  hakata: [388, 25, 369, 364],
+  tenjin: [44, 171, 422, 319]
+};
+const VIEW_ZONES = {
+  all: null,
+  hakata: ["하카타", "나카스"],
+  tenjin: ["텐진", "다이묘", "야쿠인", "기타"]
+};
+
+const NAKA_RIVER = [[33.5750, 130.3985], [33.5785, 130.4000], [33.5815, 130.4020], [33.5845, 130.4032], [33.5875, 130.4040], [33.5900, 130.4044], [33.5930, 130.4038], [33.5960, 130.4040], [33.5995, 130.4052], [33.6035, 130.4065]];
+const HAKATA_RIVER = [[33.5900, 130.4044], [33.5902, 130.4070], [33.5915, 130.4095], [33.5940, 130.4110], [33.5965, 130.4120], [33.5990, 130.4135], [33.6010, 130.4160], [33.6035, 130.4180]];
+
+const DISTRICTS = [
+  { name: "하카타", lat: 33.5982, lng: 130.4225 },
+  { name: "나카스", lat: 33.5988, lng: 130.4098 },
+  { name: "텐진", lat: 33.5942, lng: 130.3940 },
+  { name: "다이묘", lat: 33.5848, lng: 130.3872 },
+  { name: "야쿠인", lat: 33.5786, lng: 130.4075 },
+  { name: "롯폰마츠", lat: 33.5762, lng: 130.3832 }
+];
+
+const STATIONS = [
+  { name: "하카타역", zone: "하카타", lat: 33.5897275, lng: 130.4207274, anchor: "start", dx: 13, dy: 7, major: true },
+  { name: "텐진역", zone: "텐진", lat: 33.5914006, lng: 130.3988788, anchor: "end", dx: -13, dy: 7, major: true },
+  { name: "나카스카와바타", zone: "나카스", lat: 33.5944115, lng: 130.4060654, anchor: "middle", dx: 0, dy: 30, major: true },
+  { name: "구시다신사마에", zone: "하카타", lat: 33.5916517, lng: 130.4109756, anchor: "end", dx: -11, dy: -7 },
+  { name: "기온", zone: "하카타", lat: 33.5940958, lng: 130.4145184, anchor: "start", dx: 12, dy: 7, major: true },
+  { name: "야쿠인", zone: "야쿠인", lat: 33.5817461, lng: 130.4021221, anchor: "start", dx: 12, dy: 7, major: true },
+  { name: "롯폰마츠", zone: "기타", lat: 33.5776898, lng: 130.3773678, anchor: "start", dx: 12, dy: 7, major: true },
+  { name: "아카사카", zone: "다이묘", lat: 33.5890681, lng: 130.3906318, anchor: "end", dx: -12, dy: 7 },
+  { name: "텐진미나미", zone: "텐진", lat: 33.5888844, lng: 130.4031665, anchor: "end", dx: -12, dy: 7 },
+  { name: "와타나베도리", zone: "텐진", lat: 33.5838745, lng: 130.4049918, anchor: "end", dx: -12, dy: 7 },
+  { name: "고후쿠마치", zone: "하카타", lat: 33.5979057, lng: 130.409539, anchor: "start", dx: 12, dy: 7 }
+];
+
+function mapPx(lat, lng) {
+  return {
+    x: (lng - MAPB.lngMin) / (MAPB.lngMax - MAPB.lngMin) * MAPB.W,
+    y: (MAPB.latMax - lat) / (MAPB.latMax - MAPB.latMin) * MAPB.H
+  };
+}
+function pathD(points) {
+  return points.map(function (p, i) { const q = mapPx(p[0], p[1]); return (i === 0 ? "M" : "L") + q.x.toFixed(1) + " " + q.y.toFixed(1); }).join(" ");
+}
+function nudge(x, y, placed, sep, box) {
+  const minD = sep || 16.5;
+  const bx0 = box ? box[0] : 16, by0 = box ? box[1] : 16;
+  const bx1 = box ? box[2] : MAPB.W - 16, by1 = box ? box[3] : MAPB.H - 16;
+  function ok(px, py) {
+    if (px < bx0 || px > bx1 || py < by0 || py > by1) return false;
+    for (let i = 0; i < placed.length; i++) {
+      const dx = placed[i].x - px, dy = placed[i].y - py;
+      if (dx * dx + dy * dy < minD * minD) return false;
+    }
+    return true;
+  }
+  if (ok(x, y)) return { x: x, y: y };
+  for (let ring = 1; ring <= 6; ring++) {
+    const r = ring * (minD + 0.8), n = 6 * ring;
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 - Math.PI / 2;
+      const px = x + r * Math.cos(a), py = y + r * Math.sin(a);
+      if (ok(px, py)) return { x: px, y: py };
+    }
+  }
+  return { x: x, y: y };
+}
+
+function hotelLabelSVG(hotelP, v, hr) {
+  const fs = 15, txt = "리졸 트리니티 하카타";
+  const w = txt.length * fs * 0.86;
+  let anc = "middle", tx = 0;
+  const half = w / 2;
+  if (hotelP.x - half < v[0] + 4) { anc = "start"; tx = hr + 5; }
+  else if (hotelP.x + half > v[0] + v[2] - 4) { anc = "end"; tx = -(hr + 5); }
+  return '<text class="hotel-label" x="' + tx + '" y="' + (hr + 22) + '" text-anchor="' + anc + '" font-size="' + fs + '" font-weight="800">' + txt + '</text>';
+}
+
+function inView(x, y, v, m) {
+  const pad = m || 0;
+  return x >= v[0] + pad && x <= v[0] + v[2] - pad && y >= v[1] + pad && y <= v[1] + v[3] - pad;
+}
+
+function renderMap() {
+  const svg = document.getElementById("svgMap");
+  const list = filteredShops();
+  const v = MAP_VIEWS[mapView] || MAP_VIEWS.all;
+  const isAll = mapView === "all";
+  const placed = [];
+  const hotelP = mapPx(HOTEL.lat, HOTEL.lng);
+  placed.push(hotelP);
+
+  let html = "";
+  html += '<rect x="0" y="0" width="' + MAPB.W + '" height="' + MAPB.H + '" fill="var(--map-bg)"></rect>';
+  html += '<path class="river river-main" d="' + pathD(NAKA_RIVER) + '"></path>';
+  html += '<path class="river river-sub" d="' + pathD(HAKATA_RIVER) + '"></path>';
+
+  DISTRICTS.forEach(function (d) {
+    const p = mapPx(d.lat, d.lng);
+    if (!inView(p.x, p.y, v, isAll ? 0 : 22)) return;
+    html += '<text class="district" x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '" text-anchor="middle" font-size="' + (isAll ? 34 : 21) + '">' + esc(d.name) + '</text>';
+  });
+  STATIONS.forEach(function (st) {
+    const p = mapPx(st.lat, st.lng);
+    if (isAll) {
+      if (!st.major) return;
+      html += '<g class="station" transform="translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')"><circle class="station-dot" r="5.6"></circle></g>';
+      return;
+    }
+    if (VIEW_ZONES[mapView].indexOf(st.zone) < 0) return;
+    if (!inView(p.x, p.y, v, 10)) return;
+    const sfs = 14, estW = st.name.length * sfs;
+    let sAnchor = st.anchor, sTx = st.dx;
+    function fits(anch, x0) {
+      const l = anch === "end" ? x0 - estW : anch === "middle" ? x0 - estW / 2 : x0;
+      return l >= v[0] + 3 && l + estW <= v[0] + v[2] - 3;
+    }
+    if (!fits(sAnchor, p.x + sTx)) {
+      sAnchor = (sAnchor === "start") ? "end" : "start";
+      sTx = sAnchor === "start" ? 11 : -11;
+    }
+    html += '<g class="station" transform="translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')"><circle class="station-dot" r="4.2"></circle>' +
+      (fits(sAnchor, p.x + sTx) ? '<text class="station-label" font-size="14" x="' + sTx + '" y="' + st.dy + '" text-anchor="' + sAnchor + '">' + esc(st.name) + '</text>' : '') + '</g>';
+  });
+
+  const sep = isAll ? 19.5 : 16.5;
+  const pins = [];
+  list.forEach(function (s) {
+    if (s.zone === "공항") return; // 공항은 시내 SVG 지도 범위 밖 — 카드의 구글 지도로 확인
+    const p = mapPx(s.lat, s.lng);
+    if (!isAll) {
+      if (VIEW_ZONES[mapView].indexOf(s.zone) < 0) return;
+      if (!inView(p.x, p.y, v, 2)) return;
+    }
+    const q = nudge(p.x, p.y, placed, sep, isAll ? null : [v[0] + 17, v[1] + 17, v[0] + v[2] - 17, v[1] + v[3] - 17]);
+    placed.push(q);
+    pins.push({ s: s, x: q.x, y: q.y });
+  });
+  const pr = isAll ? 12.5 : 15;
+  const hitR = isAll ? 30 : pr * 1.7;
+  // 선택된 핀을 맨 위로
+  pins.sort(function (a, b) { return Number(a.s.id === mapSelectedId) - Number(b.s.id === mapSelectedId); });
+  pins.forEach(function (it) {
+    const s = it.s;
+    const st = dayInfo(s, currentDate).s;
+    const sel = s.id === mapSelectedId;
+    const color = CAT_COLOR[s.cat] || "#777";
+    html += '<g class="pin ' + (st === "closed" ? "dim " : "") + (sel ? "sel" : "") + '" data-pin="' + s.id + '" transform="translate(' + it.x.toFixed(1) + ',' + it.y.toFixed(1) + ')">' +
+      '<circle class="pin-hit" r="' + hitR + '"></circle>' +
+      (sel ? '<circle class="pin-ring" r="' + (pr + 7) + '"></circle>' : '') +
+      '<circle class="pin-dot" r="' + pr + '" fill="' + color + '"></circle>' +
+      '<circle cx="' + (-pr * 0.31).toFixed(1) + '" cy="' + (-pr * 0.31).toFixed(1) + '" r="' + (pr * 0.27).toFixed(1) + '" fill="#fff" opacity="0.5"></circle>' +
+      '<title>' + esc(s.name) + '</title></g>';
+  });
+
+  const hSel = mapSelectedId === HOTEL.id;
+  const hr = isAll ? 15.5 : 17;
+  html += '<g class="pin hotel' + (hSel ? " sel" : "") + '" data-pin="' + HOTEL.id + '" transform="translate(' + hotelP.x.toFixed(1) + ',' + hotelP.y.toFixed(1) + ')">' +
+    '<circle class="pin-hit" r="' + (hr * 1.8) + '"></circle>' +
+    (hSel ? '<circle class="pin-ring" r="' + (hr + 8) + '"></circle>' : '') +
+    '<circle class="pin-dot" r="' + hr + '" fill="var(--hotel)"></circle>' +
+    '<text y="' + (hr * 0.36).toFixed(1) + '" text-anchor="middle" font-size="' + (hr * 1.05).toFixed(1) + '" font-weight="800">숙</text>' +
+    (isAll ? '' : hotelLabelSVG(hotelP, v, hr)) +
+    '<title>' + esc(HOTEL.name) + ' (숙소)</title></g>';
+
+  svg.innerHTML = html;
+  applyMapView();
+}
+
+function applyMapView() {
+  const v = MAP_VIEWS[mapView] || MAP_VIEWS.all;
+  const svg = document.getElementById("svgMap");
+  svg.setAttribute("viewBox", v[0] + " " + v[1] + " " + v[2] + " " + v[3]);
+  const wrap = document.getElementById("svgMapWrap");
+  wrap.style.aspectRatio = v[2] + " / " + v[3];
+  document.querySelectorAll(".view-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.view === mapView); });
+}
+
+function renderLegend() {
+  const wrap = document.getElementById("mapLegend");
+  let html = "";
+  CATS.forEach(function (c) {
+    html += '<button class="legend-btn' + (catFilter === c ? " active" : "") + '" data-legend-cat="' + esc(c) + '"><i style="background:' + CAT_COLOR[c] + '"></i>' + esc(c) + '</button>';
+  });
+  wrap.innerHTML = html;
+}
+
+function gmapSrc(lat, lng) {
+  // 공개 웹(일반 브라우저·카톡 인앱) 호환: 일반 Google Maps embed URL
+  return "https://maps.google.com/maps?q=" + Number(lat).toFixed(6) + "," + Number(lng).toFixed(6) + "&z=16&hl=ko&output=embed";
+}
+
+function renderMapSelection() {
+  const isHotel = mapSelectedId === HOTEL.id;
+  const s = isHotel ? HOTEL : findShop(mapSelectedId);
+  if (!s) return;
+
+  document.getElementById("selImg").src = s.img;
+  document.getElementById("selImg").alt = s.name + " 대표 사진";
+
+  const badges = document.getElementById("selBadges");
+  if (isHotel) {
+    badges.innerHTML = '<span class="pill plain">우리 숙소</span><span class="pill plain">' + esc(s.jp) + '</span>';
+  } else {
+    const d = dayInfo(s, currentDate);
+    const st = stateInfo(d.s);
+    badges.innerHTML = '<span class="pill ' + st.cls + '">' + DATE_SHORT[currentDate] + ' ' + st.text + '</span>' +
+      '<span class="pill plain">' + esc(s.cat) + '</span>' +
+      '<span class="pill plain">' + esc(s.zone) + '</span>';
+  }
+  document.getElementById("selName").textContent = s.name;
+  document.getElementById("selSub").textContent = isHotel ? ("주소 " + s.address + " · " + s.phone) : (s.station + " · " + s.price);
+  document.getElementById("selTip").textContent = isHotel ? s.note : (s.tip + " — " + dayInfo(s, currentDate).t + " / " + s.reserve);
+
+  document.getElementById("selDetail").style.display = isHotel ? "none" : "";
+  document.getElementById("selFav").style.display = isHotel ? "none" : "";
+  if (!isHotel) {
+    const fav = isFav(s.id);
+    const fb = document.getElementById("selFav");
+    fb.textContent = fav ? "♥ 찜됨" : "♡ 찜하기";
+    fb.className = "action-btn" + (fav ? " active-fav" : "");
+  }
+
+  document.getElementById("gmapName").textContent = isHotel ? (s.name + " (숙소)") : (s.name + " · " + s.cat);
+  document.getElementById("gmapAddr").textContent = s.address;
+  const openLink = document.getElementById("gmapOpen");
+  if (s.maps_url) openLink.setAttribute("href", s.maps_url);
+  document.getElementById("gmapDetail").style.display = isHotel ? "none" : "";
+
+  if (mapInited) {
+    const frame = document.getElementById("gmapFrame");
+    const src = gmapSrc(s.lat, s.lng);
+    if (frame.getAttribute("src") !== src) frame.setAttribute("src", src);
+  }
+}
+
+function selectMapItem(id) {
+  mapSelectedId = id;
+  const svg = document.getElementById("svgMap");
+  svg.querySelectorAll(".pin").forEach(function (g) {
+    g.classList.toggle("sel", g.dataset.pin === id);
+  });
+  // 선택 링 다시 그리기 (간단히 전체 렌더)
+  renderMap();
+  renderMapSelection();
+}
+
+/* ───────── 상세 모달 ───────── */
+function openDetail(id) {
+  const s = findShop(id);
+  if (!s) return;
+  activeShopId = id;
+
+  document.getElementById("modalImg").src = s.img;
+  document.getElementById("modalImg").alt = s.name + " 대표 사진";
+
+  const d = dayInfo(s, currentDate);
+  const st = stateInfo(d.s);
+  document.getElementById("modalBadges").innerHTML =
+    '<span class="state-badge ' + st.cls + '" style="position:static;">' + DATE_SHORT[currentDate] + ' ' + st.text + '</span>' +
+    '<span class="state-badge" style="position:static;background:var(--noren);color:var(--noren-ink);">' + esc(s.cat) + '</span>';
+
+  document.getElementById("modalTitle").textContent = s.name;
+  document.getElementById("modalJp").textContent = s.jp;
+  document.getElementById("modalTip").textContent = s.tip;
+
+  const sched = document.getElementById("modalSchedule");
+  sched.innerHTML = DAY_KEYS.map(function (k) {
+    const day = s.days[k];
+    const dp = stateInfo(day.s);
+    return '<div class="schedule-cell' + (k === currentDate ? " is-target" : "") + '">' +
+      '<div class="schedule-day"><span>' + DATE_LABELS[k] + '</span><span class="pill ' + dp.cls + '">' + dp.text + '</span></div>' +
+      '<div class="schedule-time">' + esc(day.t) + '</div></div>';
+  }).join("");
+
+  document.getElementById("modalInfo").innerHTML =
+    '<div class="info-row"><span class="info-label">위치</span><span class="info-val">' + esc(s.station) + ' · ' + esc(s.area) + '</span></div>' +
+    '<div class="info-row"><span class="info-label">대표 메뉴</span><span class="info-val">' + esc(s.menu) + '</span></div>' +
+    '<div class="info-row"><span class="info-label">예산·평점</span><span class="info-val">' + esc(s.price) + ' · ' + esc(s.rating) + '</span></div>' +
+    '<div class="info-row"><span class="info-label">예약</span><span class="info-val">' + esc(s.reserve) + '</span></div>' +
+    '<div class="info-row"><span class="info-label">참고</span><span class="info-val">' + esc(s.note) + '</span></div>';
+
+  document.getElementById("modalAddr").textContent = s.address;
+  document.getElementById("modalArea").textContent = s.zone;
+  const ml = document.getElementById("modalMapLink");
+  if (s.maps_url) ml.setAttribute("href", s.maps_url);
+  const mf = document.getElementById("modalMapFrame");
+  const msrc = gmapSrc(s.lat, s.lng);
+  if (mf.getAttribute("src") !== msrc) mf.setAttribute("src", msrc);
+
+  // 링크
+  const links = [];
+  if (s.phone) links.push('<a class="action-btn" href="tel:' + s.phone.replace(/[^0-9+]/g, "") + '">전화 ' + esc(s.phone) + '</a>');
+  if (s.url) links.push('<a class="action-btn" href="' + esc(s.url) + '" target="_blank" rel="noopener">공식·예약 페이지</a>');
+  if (!s.phone && !s.url) links.push('<button class="action-btn" disabled>연결된 링크 없음</button>');
+  document.getElementById("modalLinks").innerHTML = links.join("");
+
+  syncModalToggles();
+  document.getElementById("modalMemo").value = getNote(id);
+
+  document.getElementById("detailModal").classList.add("open");
+  document.getElementById("sheetScroll").scrollTop = 0;
+}
+
+function syncModalToggles() {
+  if (!activeShopId) return;
+  const fav = isFav(activeShopId);
+  const vis = isVisited(activeShopId);
+  const favBtn = document.getElementById("modalFavBtn");
+  const visBtn = document.getElementById("modalVisitBtn");
+  favBtn.textContent = fav ? "♥ 찜됨" : "♡ 찜하기";
+  favBtn.className = "action-btn" + (fav ? " active-fav" : "");
+  visBtn.textContent = vis ? "✓ 다녀옴 완료" : "○ 다녀옴 체크";
+  visBtn.className = "action-btn" + (vis ? " active-open" : "");
+}
+
+function closeDetail() {
+  document.getElementById("detailModal").classList.remove("open");
+  activeShopId = null;
+}
+
+/* ───────── 필터 · 탭 ───────── */
+function buildFilterChips() {
+  let html = '<button class="chip active" data-cat="all">전체</button>';
+  CATS.forEach(function (c) {
+    html += '<button class="chip" data-cat="' + esc(c) + '"><span class="dot" style="background:' + CAT_COLOR[c] + '"></span>' + esc(c) + '</button>';
+  });
+  document.getElementById("catChips").innerHTML = html;
+
+  let z = '<button class="chip active" data-zone="all">전체</button>';
+  ZONES.forEach(function (c) { z += '<button class="chip" data-zone="' + esc(c) + '">' + esc(c) + '</button>'; });
+  document.getElementById("zoneChips").innerHTML = z;
+}
+
+function syncChips() {
+  document.querySelectorAll("#catChips .chip").forEach(function (c) { c.classList.toggle("active", c.dataset.cat === catFilter); });
+  document.querySelectorAll("#zoneChips .chip").forEach(function (c) { c.classList.toggle("active", c.dataset.zone === zoneFilter); });
+  document.querySelectorAll("#statusChips .chip").forEach(function (c) { c.classList.toggle("active", c.dataset.status === statusFilter); });
+  document.querySelectorAll(".legend-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.legendCat === catFilter); });
+  document.querySelectorAll(".date-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.date === currentDate); });
+  syncBirthdayBanner();
+  const note = document.getElementById("mapFilterNote");
+  const parts = [];
+  if (catFilter !== "all") parts.push(catFilter);
+  if (zoneFilter !== "all") parts.push(zoneFilter);
+  if (statusFilter === "open") parts.push("영업");
+  else if (statusFilter === "check") parts.push("확인 필요");
+  else if (statusFilter === "closed") parts.push("휴무");
+  else if (statusFilter === "fav") parts.push("찜한 곳");
+  if (searchQuery.trim()) parts.push("'" + searchQuery.trim() + "'");
+  if (parts.length) {
+    note.style.display = "flex";
+    note.innerHTML = '<span>지도에 필터 적용 중: ' + esc(parts.join(" · ")) + '</span><button type="button" id="mapFilterReset">필터 풀기</button>';
+  } else {
+    note.style.display = "none";
+    note.innerHTML = "";
+  }
+}
+
+function applyFiltersChanged() {
+  syncChips();
+  renderFeed();
+  renderMap();
+  renderMapSelection();
+}
+
+function renderAll() {
+  updateStats();
+  renderFeed();
+  renderMap();
+  renderMapSelection();
+  renderMalls();
+  renderSaved();
+  syncChips();
+}
+
+function setActiveTab(tab) {
+  currentTab = tab;
+  sessionStorage.setItem("fk_tab", tab);
+  document.querySelectorAll(".tab-panel").forEach(function (el) { el.classList.toggle("active", el.id === "panel-" + tab); });
+  document.querySelectorAll(".nav-btn").forEach(function (el) { el.classList.toggle("active", el.dataset.tab === tab); });
+  document.getElementById("filterZone").style.display = (tab === "feed") ? "" : "none";
+  if (tab === "map" && !mapInited) {
+    mapInited = true;
+    renderMapSelection();
+  }
+  if (tab === "saved") renderSaved();
+  window.scrollTo(0, 0);
+}
+
+function toggleFav(id) {
+  const next = !isFav(id);
+  setFav(id, next);
+  showToast(next ? "찜 목록에 담았어요" : "찜을 해제했어요");
+  document.querySelectorAll('[data-fav="' + id + '"]').forEach(function (btn) {
+    btn.classList.toggle("on", next);
+    btn.textContent = next ? "♥" : "♡";
+    btn.setAttribute("aria-pressed", next ? "true" : "false");
+  });
+  updateStats();
+  renderSaved();
+  if (statusFilter === "fav") renderFeed();
+  if (currentTab === "map") renderMapSelection();
+}
+
+function toggleVisited(id) {
+  const next = !isVisited(id);
+  setVisited(id, next);
+  showToast(next ? "다녀온 곳으로 표시했어요" : "체크를 해제했어요");
+  renderFeed();
+  renderSaved();
+  if (currentTab === "map") renderMapSelection();
+}
+
+/* ───────── 이벤트 ───────── */
+buildFilterChips();
+renderLegend();
+
+function launchConfetti() {
+  const old = document.getElementById("confettiLayer");
+  if (old) old.remove();
+  const layer = document.createElement("div");
+  layer.id = "confettiLayer";
+  layer.className = "confetti-layer";
+  layer.setAttribute("aria-hidden", "true");
+  const colors = ["#F2A6A0", "#F7C9B6", "#F4D58D", "#E88B8C", "#BFE0D2", "#C9D8F0", "#FFF3E6", "#D98A9C"];
+  const shapes = ["rect", "rect", "circle", "heart"];
+  const count = 56;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("span");
+    el.className = "confetti-piece";
+    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const size = 7 + Math.random() * 8;
+    const left = Math.random() * 100;
+    const dx = (Math.random() - 0.5) * 180;
+    const rot = (Math.random() < 0.5 ? -1 : 1) * (360 + Math.random() * 540);
+    const dur = 2.1 + Math.random() * 1.4;
+    const delay = Math.random() * 0.45;
+    el.style.left = left.toFixed(1) + "vw";
+    el.style.setProperty("--dx", dx.toFixed(1) + "px");
+    el.style.setProperty("--rot", rot.toFixed(0) + "deg");
+    el.style.setProperty("--dur", dur.toFixed(2) + "s");
+    el.style.setProperty("--delay", delay.toFixed(2) + "s");
+    if (shape === "heart") {
+      el.textContent = Math.random() < 0.65 ? "♥" : "✿";
+      el.style.color = color;
+      el.style.fontSize = (size + 4).toFixed(0) + "px";
+      el.style.lineHeight = "1";
+    } else if (shape === "circle") {
+      el.style.width = size.toFixed(0) + "px";
+      el.style.height = size.toFixed(0) + "px";
+      el.style.borderRadius = "50%";
+      el.style.background = color;
+    } else {
+      el.style.width = (size * 1.25).toFixed(0) + "px";
+      el.style.height = (size * 0.62).toFixed(0) + "px";
+      el.style.borderRadius = "2px";
+      el.style.background = color;
+    }
+    layer.appendChild(el);
+  }
+  document.body.appendChild(layer);
+  setTimeout(function () { if (layer.parentNode) layer.remove(); }, 4100);
+}
+
+document.querySelectorAll(".date-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    const prev = currentDate;
+    currentDate = btn.dataset.date;
+    if (currentDate !== "d03") birthdayOnly = false;
+    sessionStorage.setItem("fk_date", currentDate);
+    syncChips();
+    renderAll();
+    if (currentDate === "d03") {
+      if (prev === "d03") {
+        const b = document.getElementById("bdayBanner");
+        if (b) { b.style.animation = "none"; b.offsetHeight; b.style.animation = ""; }
+      }
+      launchConfetti();
+    }
+  });
+});
+
+document.getElementById("bdayBanner").addEventListener("click", function (e) {
+  if (e.target.closest("#bdayOnlyBtn")) return;
+  launchConfetti();
+});
+
+document.getElementById("catChips").addEventListener("click", function (e) {
+  const c = e.target.closest("[data-cat]");
+  if (!c) return;
+  catFilter = c.dataset.cat;
+  applyFiltersChanged();
+});
+document.getElementById("zoneChips").addEventListener("click", function (e) {
+  const c = e.target.closest("[data-zone]");
+  if (!c) return;
+  zoneFilter = c.dataset.zone;
+  applyFiltersChanged();
+});
+document.getElementById("statusChips").addEventListener("click", function (e) {
+  const c = e.target.closest("[data-status]");
+  if (!c) return;
+  statusFilter = c.dataset.status;
+  applyFiltersChanged();
+});
+document.getElementById("mapLegend").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-legend-cat]");
+  if (!b) return;
+  catFilter = (catFilter === b.dataset.legendCat) ? "all" : b.dataset.legendCat;
+  applyFiltersChanged();
+});
+
+const searchInput = document.getElementById("searchInput");
+const searchClear = document.getElementById("searchClear");
+searchInput.addEventListener("input", function () {
+  searchQuery = searchInput.value;
+  searchClear.classList.toggle("show", searchQuery.length > 0);
+  renderFeed();
+  renderMap();
+  renderMapSelection();
+});
+searchClear.addEventListener("click", function () {
+  searchQuery = "";
+  searchInput.value = "";
+  searchClear.classList.remove("show");
+  renderFeed();
+  renderMap();
+  renderMapSelection();
+});
+
+document.getElementById("resetFilters").addEventListener("click", function () {
+  catFilter = "all";
+  zoneFilter = "all";
+  statusFilter = "all";
+  birthdayOnly = false;
+  searchQuery = "";
+  searchInput.value = "";
+  searchClear.classList.remove("show");
+  applyFiltersChanged();
+});
+
+document.querySelectorAll(".nav-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () { setActiveTab(btn.dataset.tab); });
+});
+
+document.getElementById("shopGrid").addEventListener("click", function (e) {
+  const fav = e.target.closest("[data-fav]");
+  if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
+  const card = e.target.closest(".card");
+  if (card) openDetail(card.dataset.id);
+});
+document.getElementById("shopGrid").addEventListener("keydown", function (e) {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const card = e.target.closest(".card");
+  if (card && e.target === card) { e.preventDefault(); openDetail(card.dataset.id); }
+});
+document.getElementById("savedGrid").addEventListener("click", function (e) {
+  const fav = e.target.closest("[data-fav]");
+  if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
+  const card = e.target.closest(".card");
+  if (card) openDetail(card.dataset.id);
+});
+
+document.getElementById("savedModeFav").addEventListener("click", function () { savedMode = "fav"; renderSaved(); });
+document.getElementById("savedModeVisited").addEventListener("click", function () { savedMode = "visited"; renderSaved(); });
+document.getElementById("bdayOnlyBtn").addEventListener("click", function () {
+  birthdayOnly = !birthdayOnly;
+  applyFiltersChanged();
+});
+
+document.getElementById("svgMap").addEventListener("click", function (e) {
+  const g = e.target.closest("[data-pin]");
+  if (!g) return;
+  selectMapItem(g.dataset.pin);
+});
+document.querySelectorAll(".view-btn").forEach(function (b) {
+  b.addEventListener("click", function () { mapView = b.dataset.view; renderMap(); });
+});
+document.getElementById("mapFilterNote").addEventListener("click", function (e) {
+  if (!e.target.closest("#mapFilterReset")) return;
+  catFilter = "all";
+  zoneFilter = "all";
+  statusFilter = "all";
+  birthdayOnly = false;
+  searchQuery = "";
+  searchInput.value = "";
+  searchClear.classList.remove("show");
+  applyFiltersChanged();
+});
+
+document.getElementById("selDetail").addEventListener("click", function () { if (mapSelectedId !== HOTEL.id) openDetail(mapSelectedId); });
+document.getElementById("selFav").addEventListener("click", function () { if (mapSelectedId !== HOTEL.id) toggleFav(mapSelectedId); });
+document.getElementById("gmapDetail").addEventListener("click", function () { if (mapSelectedId !== HOTEL.id) openDetail(mapSelectedId); });
+
+document.getElementById("modalClose").addEventListener("click", closeDetail);
+document.getElementById("detailModal").addEventListener("click", function (e) {
+  if (e.target.id === "detailModal") closeDetail();
+});
+document.getElementById("modalFavBtn").addEventListener("click", function () {
+  if (!activeShopId) return;
+  toggleFav(activeShopId);
+  syncModalToggles();
+});
+document.getElementById("modalVisitBtn").addEventListener("click", function () {
+  if (!activeShopId) return;
+  toggleVisited(activeShopId);
+  syncModalToggles();
+});
+
+let memoTimer = null;
+document.getElementById("modalMemo").addEventListener("input", function (e) {
+  if (!activeShopId) return;
+  const id = activeShopId;
+  const val = e.target.value;
+  clearTimeout(memoTimer);
+  memoTimer = setTimeout(function () {
+    setNote(id, val);
+    renderFeed();
+    renderSaved();
+  }, 300);
+});
+
+setActiveTab(currentTab);
+renderAll();
+</script>
+</body>
+</html>
