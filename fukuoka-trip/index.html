@@ -570,7 +570,7 @@ main { padding: 0 14px; }
 /* ───────── 하단 탭바 ───────── */
 .bottom-nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(6, 1fr);
   background: var(--surface);
   border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
@@ -578,9 +578,10 @@ main { padding: 0 14px; }
 }
 .nav-btn {
   min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  font-size: 11px; font-weight: 700; color: var(--ink-2); position: relative;
+  font-size: 10px; font-weight: 700; color: var(--ink-2); position: relative; letter-spacing: -0.03em; min-width: 0;
 }
-.nav-btn svg { width: 22px; height: 22px; }
+.nav-btn span { white-space: nowrap; }
+.nav-btn svg { width: 21px; height: 21px; }
 .nav-btn.active { color: var(--accent-deep); }
 .nav-btn.active::before {
   content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
@@ -825,6 +826,86 @@ main { padding: 0 14px; }
 .yf-src { margin: 10px 0 0; font-size: 11.5px; color: var(--ink-2); word-break: break-all; }
 .yf-src a { color: #9A5A38; text-decoration: underline; }
 
+
+/* ───────── 🏆 종류별 TOP 3 랭킹 ───────── */
+.top3-card {
+  margin: 12px 0 4px; border-radius: 20px; border: 1px solid #EBD9C6;
+  background: linear-gradient(135deg, #FFFBF3 0%, #FDF2E6 58%, #FBEEE8 100%);
+  box-shadow: 0 8px 22px rgba(180, 130, 86, 0.13); overflow: hidden;
+}
+.top3-head { display: flex; align-items: center; gap: 9px; width: 100%; padding: 11px 13px; text-align: left; min-height: 56px; }
+.top3-ico { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: #FFF; border: 1px solid #F0DCC8; display: grid; place-items: center; font-size: 17px; box-shadow: 0 3px 8px rgba(140, 94, 60, 0.12); }
+.top3-txt { flex: 1; min-width: 0; }
+.top3-title { display: block; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 17.5px; line-height: 1.25; color: #7A4E33; letter-spacing: -0.01em; }
+.top3-sub { display: block; margin-top: 2px; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 13px; color: #A17E66; line-height: 1.3; }
+.top3-arrow { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.8); border: 1px solid #EEDBC9; display: grid; place-items: center; font-size: 14px; color: #9A6C4C; transition: transform 0.18s ease; }
+.top3-card.open .top3-arrow { transform: rotate(180deg); }
+.top3-body { padding: 11px 12px 12px; border-top: 1px dashed #EBD7C5; }
+.top3-body[hidden] { display: none; }
+.top3-chips { margin: 0 0 8px; padding: 0; flex-wrap: wrap; overflow: visible; row-gap: 6px; column-gap: 6px; }
+.top3-chips .chip { min-height: 44px; padding: 0 12px; }
+.top3-list { display: flex; flex-direction: column; gap: 8px; }
+.rk-item {
+  display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 9px 7px 6px;
+  border-radius: 15px; background: rgba(255, 255, 255, 0.9); border: 1px solid #F0E1D2;
+  text-align: left; box-shadow: 0 3px 10px rgba(140, 94, 60, 0.07);
+}
+.rk-item:active { transform: scale(0.985); }
+.rk-medal { flex: 0 0 28px; width: 28px; text-align: center; font-size: 23px; line-height: 1; }
+.rk-media { flex: 0 0 62px; width: 62px; height: 62px; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+.rk-media img { width: 100%; height: 100%; object-fit: cover; }
+.rk-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.rk-head { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.rk-pos { flex: 0 0 auto; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; line-height: 1.5; }
+.rk-pos.r1 { background: linear-gradient(135deg, #F8DC86, #E3AE37); color: #5A3D05; }
+.rk-pos.r2 { background: linear-gradient(135deg, #ECE9E4, #C6BFB6); color: #46403A; }
+.rk-pos.r3 { background: linear-gradient(135deg, #EFC8A6, #CE9064); color: #5A341B; }
+.rk-name { font-size: 13.5px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rk-why { display: block; font-size: 11.5px; line-height: 1.4; color: var(--ink-2); word-break: keep-all; }
+.rk-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; font-size: 10.5px; color: var(--ink-2); }
+.rk-meta .rating-chip { font-size: 11px; }
+.rk-hours { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; min-width: 0; }
+.rk-caution { margin-top: 9px; padding: 8px 9px; border-radius: 12px; background: #FBF1E3; border: 1px dashed #E5C9A8; }
+.rk-caution-title { margin: 0 0 4px; font-size: 11.5px; font-weight: 800; color: #9A5A38; }
+.rk-caution-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11.5px; line-height: 1.45; color: #7A5A44; padding: 2px 0; word-break: keep-all; }
+.rk-caution-row b { font-weight: 800; color: #6B4A34; flex: 0 0 auto; }
+.rk-caution-row span { text-align: right; min-width: 0; }
+.top3-note { margin: 9px 2px 0; font-size: 11px; line-height: 1.5; color: #9A7C66; word-break: keep-all; }
+
+/* 카드 피드 메달 배지 */
+.card-rank {
+  position: absolute; left: 8px; top: 34px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; line-height: 1.4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); white-space: nowrap;
+}
+.card-rank.r1 { background: linear-gradient(135deg, #F8DC86, #E3AE37); color: #5A3D05; }
+.card-rank.r2 { background: linear-gradient(135deg, #ECE9E4, #C6BFB6); color: #46403A; }
+.card-rank.r3 { background: linear-gradient(135deg, #EFC8A6, #CE9064); color: #5A341B; }
+
+/* ───────── 📷 앨범 탭 (사진만 모아 보기) ───────── */
+.gal-head { text-align: center; padding: 12px 8px 6px; }
+.gal-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: clamp(21px, 5.8vw, 25px); color: #3A2E2A; letter-spacing: -0.01em; }
+.gal-title .mini-heart { color: var(--rose); }
+.gal-sub { margin: 4px 0 0; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 14.5px; color: #9A7C72; }
+.gal-hint { margin: 5px 0 0; font-size: 11.5px; color: var(--ink-2); }
+.gal-filter { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+.gal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px 0 10px; }
+@media (min-width: 620px) { .gal-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; } }
+.gal-item {
+  position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; padding: 0; border-radius: 14px; overflow: hidden;
+  background: var(--surface-2); box-shadow: 0 3px 10px rgba(44, 38, 33, 0.08); border: 1px solid #F3E6DE;
+}
+.gal-item img, .gal-item video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.gal-item.video::before {
+  content: "▶"; position: absolute; right: 7px; top: 7px; z-index: 2;
+  width: 24px; height: 24px; border-radius: 50%; background: rgba(44, 38, 33, 0.58); color: #fff;
+  font-size: 10px; display: grid; place-items: center;
+}
+.gal-item:active { transform: scale(0.97); }
+.gal-empty { grid-column: 1 / -1; text-align: center; padding: 30px 12px; color: var(--ink-2); font-size: 13px; }
+.lightbox-cap[hidden] { display: none; }
+
 @media (min-width: 720px) {
   .sel-media { width: 150px; flex-basis: 150px; }
   .sel-name { font-size: 18px; }
@@ -935,6 +1016,22 @@ main { padding: 0 14px; }
         </div>
       </div>
 
+      <div class="top3-card" id="top3Card">
+        <button type="button" class="top3-head" id="top3Toggle" aria-expanded="false" aria-controls="top3Body">
+          <span class="top3-ico" aria-hidden="true">🏆</span>
+          <span class="top3-txt">
+            <span class="top3-title">종류별 TOP 3</span>
+            <span class="top3-sub" id="top3Sub">음식 종류별 1·2·3위 추천 · 눌러서 펼치기</span>
+          </span>
+          <span class="top3-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="top3-body" id="top3Body" hidden>
+          <div class="chip-row top3-chips" id="top3Chips" role="group" aria-label="TOP 3 음식 종류"></div>
+          <div class="top3-list" id="top3List"></div>
+          <p class="top3-note">구글 평점·리뷰 수와 타베로그·백명점 표기를 기준으로, 신정 연휴에 문 여는 날까지 함께 본 순서예요. 카드를 누르면 예약·지하철 길찾기가 있는 가게 상세가 열려요. (5일 내내 휴무인 가게는 순위에서 빼고 아래에 따로 알려요)</p>
+        </div>
+      </div>
+
       <section class="album" id="albumSection" aria-label="우리 커플 앨범">
         <div class="album-head">
           <h2 class="album-title">우리 둘의 여행 앨범</h2>
@@ -944,6 +1041,20 @@ main { padding: 0 14px; }
       </section>
 
       <div class="card-grid" id="shopGrid"></div>
+    </section>
+
+    <!-- 탭: 📷 앨범 (사진만 모아 보기) -->
+    <section class="tab-panel" id="panel-album" aria-label="우리 여행 앨범">
+      <div class="gal-head">
+        <h2 class="gal-title">우리 둘의 여행 앨범 <span class="mini-heart">♥</span></h2>
+        <p class="gal-sub" id="galSub">총 31컷 · 사진 30 · 영상 1</p>
+        <p class="gal-hint">사진을 누르면 크게 넘겨볼 수 있어요</p>
+        <div class="gal-filter" role="group" aria-label="앨범 보기 필터">
+          <button type="button" class="chip sm active" data-gal-filter="all" id="galChipAll">전체 31</button>
+          <button type="button" class="chip sm" data-gal-filter="video" id="galChipVideo">▶ 영상 1</button>
+        </div>
+      </div>
+      <div class="gal-grid" id="galGrid"></div>
     </section>
 
     <!-- 탭 2: 지도 -->
@@ -1112,6 +1223,10 @@ main { padding: 0 14px; }
   <button class="nav-btn active" data-tab="feed">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"></path><path d="M9 7c0-1.4 1-1.8 1-3M13 7c0-1.4 1-1.8 1-3"></path><path d="M5 20h14"></path></svg>
     <span>맛집·디저트</span>
+  </button>
+  <button class="nav-btn" data-tab="album">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13.5" rx="3.2"></rect><circle cx="12" cy="13.2" r="3.5"></circle><path d="M8.4 6.5l1.3-2.2h4.6l1.3 2.2"></path></svg>
+    <span>앨범</span>
   </button>
   <button class="nav-btn" data-tab="map">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
@@ -4461,7 +4576,7 @@ if (!DATE_LABELS[currentDate]) currentDate = "d01";
 let currentTab = sessionStorage.getItem("fk_tab") || "feed";
 if (currentTab === "list") currentTab = "feed";
 if (currentTab === "check") currentTab = "hours";
-if (["feed", "map", "subway", "hours", "saved"].indexOf(currentTab) < 0) currentTab = "feed";
+if (["feed", "album", "map", "subway", "hours", "saved"].indexOf(currentTab) < 0) currentTab = "feed";
 let catFilter = "all";
 let zoneFilter = "all";
 let statusFilter = "all";
@@ -4575,10 +4690,12 @@ function cardHTML(s) {
   const rt = ratingShort(s);
   const bday = currentDate === "d03" && isBirthdayPick(s);
   const resBtn = cardReserveHTML(s);
+  const rk = top3RankOf(s);
   return '<article class="card' + (d.s === "closed" ? " is-closed" : "") + '" data-id="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.name) + ' 상세 보기">' +
     '<div class="card-media">' +
       '<img src="' + s.img + '" alt="' + esc(s.name) + ' 대표 사진" loading="lazy" decoding="async" />' +
       '<span class="state-badge ' + st.cls + '">' + DATE_SHORT[currentDate] + ' ' + st.text + '</span>' +
+      (rk ? '<span class="card-rank r' + rk.pos + '" aria-label="' + esc(rk.cat) + ' ' + rk.pos + '위 추천">' + TOP3_MEDAL[rk.pos - 1] + ' ' + rk.pos + '위</span>' : '') +
       '<button class="heart' + (fav ? " on" : "") + '" data-fav="' + s.id + '" aria-label="' + esc(s.name) + ' 찜하기" aria-pressed="' + (fav ? "true" : "false") + '">' + (fav ? "♥" : "♡") + '</button>' +
       (vis ? '<span class="visited-flag">✓ 다녀옴</span>' : '') +
       '<span class="cat-tag"><i style="background:' + color + '"></i>' + esc(s.cat) + '</span>' +
@@ -4620,8 +4737,9 @@ function filteredShops() {
   });
   const rank = { open: 0, check: 1, closed: 2 };
   const bdayRank = function (s) { return (currentDate === "d03" && isBirthdayPick(s)) ? 0 : 1; };
+  const top3Order = function (s) { const r = top3RankOf(s); return r ? r.pos : 9; };
   list.sort(function (a, b) {
-    return (rank[dayInfo(a, currentDate).s] - rank[dayInfo(b, currentDate).s]) || (bdayRank(a) - bdayRank(b)) || (Number(b.local) - Number(a.local));
+    return (rank[dayInfo(a, currentDate).s] - rank[dayInfo(b, currentDate).s]) || (bdayRank(a) - bdayRank(b)) || (top3Order(a) - top3Order(b)) || (Number(b.local) - Number(a.local));
   });
   return list;
 }
@@ -5087,7 +5205,13 @@ function syncChips() {
 
 function applyFiltersChanged() {
   syncChips();
+  if (catFilter !== "all" && TOP3[catFilter]) {
+    top3Cat = catFilter;
+    sessionStorage.setItem("fk_top3cat", top3Cat);
+    renderTop3Chips();
+  }
   renderFeed();
+  renderTop3List();
   renderMap();
   renderMapSelection();
 }
@@ -5095,6 +5219,7 @@ function applyFiltersChanged() {
 function renderAll() {
   updateStats();
   renderFeed();
+  renderTop3List();
   renderMap();
   renderMapSelection();
   renderMalls();
@@ -5115,6 +5240,7 @@ function setActiveTab(tab) {
     renderMapSelection();
   }
   if (tab === "saved") renderSaved();
+  if (tab === "album") renderGallery();
   if (tab === "subway") { renderSubwayRoute(); renderSubwayHotelHint(); }
   window.scrollTo(0, 0);
 }
@@ -5442,40 +5568,193 @@ renderYufuinCourse();
 /* ═══════════════════════════════════════════════════════════
    우리 커플 앨범 · 라이트박스
    ═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════
+   🏆 음식 종류별 추천 순서 (TOP 3)
+   - SHOPS의 실제 cat·rating·badge·days(신정 영업 상태)만 근거로 씀
+   - 5일 내내 휴무 확정인 가게는 뺌 (예: 야키니쿠 진)
+   - 구글 ★·리뷰 수 / 타베로그 점수·백명점 / 연휴 중 영업일을 함께 봄
+   ═══════════════════════════════════════════════════════════ */
+const TOP3_MEDAL = ["🥇", "🥈", "🥉"];
+const TOP3_EMOJI = { "라멘·우동": "🍜", "모츠나베": "🍲", "야키니쿠": "🥩", "스시·해산물": "🍣", "이자카야·야키토리": "🍶", "디저트·카페": "🍰", "베이커리": "🥐", "기념일·기타": "🍽️" };
+const TOP3 = {
+  "라멘·우동": [
+    { id: "genki-ippai", why: "타베로그 ★3.74(백명점) · 후쿠오카 1위급" },
+    { id: "hagakure-udon", why: "타베로그 ★3.74(백명점) · 우동 1위" },
+    { id: "hakata-issou", why: "타베로그 ★3.72(백명점) · 라멘 백명점 2026" }
+  ],
+  "모츠나베": [
+    { id: "rakutenti-souhonten", why: "창업 50년 간장 모츠나베 노포 · 365일 무휴" },
+    { id: "rakutenchi-airport", why: "구글 ★4.9(3,734) · 공항 한정 모츠짬뽕 · 연중무휴" },
+    { id: "ichitaka-ekimae", why: "현지 인기 · 1/1 포함 신정 특별영업" }
+  ],
+  "야키니쿠": [
+    { id: "mishima-kushidamae", why: "구글 ★4.9(740) · 타베로그 3.53(50) · 12/31~1/3 영업" },
+    { id: "bakufu", why: "구글 ★4.8(399) · 5일 내내 영업 · 완전 개인실" },
+    { id: "nikuichi-hakata", why: "구글 ★4.5(2,614) · 유튜브 인기 · 1/2~1/4 영업" }
+  ],
+  "스시·해산물": [
+    { id: "sashisu-ming", why: "구글 ★4.3(1,093) · 12/31·1/2~1/4 영업 (1/1 휴무)" },
+    { id: "sashisu-kitte", why: "구글 ★4.2(1,098) · 12/31·1/2~1/4 영업 (1/1 휴무)" },
+    { id: "mentaijyu-honten", why: "구글 ★4.0(6,251) · 명란 덮밥 원조 · 신정 확인 필요" }
+  ],
+  "이자카야·야키토리": [
+    { id: "robata-kaminaribashi", why: "구글 ★4.4(372) · 현지인 로컬 로바타야키" },
+    { id: "takenoya-deitos", why: "구글 ★4.3(304) · 1/1 공식 영업 (11:00~20:00)" },
+    { id: "musasiza", why: "인기 예약점 · 5일 내내 영업 (12:00~) · 이로리·숯불 야키토리" }
+  ],
+  "디저트·카페": [
+    { id: "suzukake-honten", why: "구글 ★4.4(1,299) · 딸기 다이후쿠 · 12/31·1/3~1/4 영업" },
+    { id: "nooice-hakata", why: "구글 ★4.6(682) · 브런치 카페 · 신정 확인 필요" },
+    { id: "shiawase-pancake-tenjin", why: "구글 ★4.2(1,577) · 수플레 팬케이크 · 온라인 예약 가능" }
+  ],
+  "베이커리": [
+    { id: "dacomecca", why: "구글 ★4.1(2,554) · 130종 빵 · 12/31·1/3~1/4 영업" },
+    { id: "il-forno-del-mignon", why: "구글 ★4.3(1,777) · 하카타역 미니 크루아상" },
+    { id: "im-donut-tenjin", why: "구글 ★3.9(1,884) · 타베로그 카페 백명점 2025 · 1/2~1/4 영업" }
+  ],
+  "기념일·기타": [
+    { id: "hakata-ouka", why: "구글 ★4.6(1,601) · 5일 내내 영업 · 1/3 생일 추천" },
+    { id: "kuromatsu-tonkatsu", why: "구글 ★4.5(896) · 타베로그 돈카츠 백명점 2026" },
+    { id: "tempura-hirao-tenjin", why: "구글 ★4.4(2,661) · 가성비 텐푸라 · 1/3~1/4 영업 (1/1~1/2 휴무)" }
+  ]
+};
+const TOP3_CAUTION = {
+  "야키니쿠": [{ id: "yakiniku-jin-nakasu", why: "구글 ★4.6(330) · 12/31~1/4 신정 휴무 (1/5부터 영업)" }],
+  "베이커리": [
+    { id: "fullfull-hakata", why: "구글 ★4.4(1,842) · 12/30~1/3 휴무 (1/4만 영업)" },
+    { id: "amam-dacotan", why: "구글 ★4.0(1,410) · 12/31~1/3 휴무 (1/4만 영업)" }
+  ]
+};
+const TOP3_RANK = {};
+Object.keys(TOP3).forEach(function (cat) {
+  TOP3[cat].forEach(function (it, i) { TOP3_RANK[it.id] = { cat: cat, pos: i + 1 }; });
+});
+function top3RankOf(s) { const r = TOP3_RANK[s.id]; return (r && r.cat === s.cat) ? r : null; }
+
+let top3Cat = sessionStorage.getItem("fk_top3cat") || "라멘·우동";
+if (!TOP3[top3Cat]) top3Cat = "라멘·우동";
+
+function renderTop3Chips() {
+  const wrap = document.getElementById("top3Chips");
+  if (!wrap) return;
+  wrap.innerHTML = CATS.map(function (c) {
+    const on = c === top3Cat;
+    return '<button type="button" class="chip sm' + (on ? " active" : "") + '" data-top3-cat="' + esc(c) + '" aria-pressed="' + (on ? "true" : "false") + '">' + TOP3_EMOJI[c] + ' ' + esc(c) + '</button>';
+  }).join("");
+}
+
+function renderTop3List() {
+  const wrap = document.getElementById("top3List");
+  if (!wrap) return;
+  const list = TOP3[top3Cat] || [];
+  let h = list.map(function (entry, idx) {
+    const s = findShop(entry.id);
+    if (!s) return "";
+    const pos = idx + 1;
+    const d = dayInfo(s, currentDate);
+    const st = stateInfo(d.s);
+    const rt = ratingShort(s);
+    return '<button type="button" class="rk-item" data-top3-shop="' + s.id + '" aria-label="' + pos + '위 ' + esc(s.name) + ' 상세 보기">' +
+      '<span class="rk-medal" aria-hidden="true">' + TOP3_MEDAL[idx] + '</span>' +
+      '<span class="rk-media"><img src="' + s.img + '" alt="' + esc(s.name) + ' 대표 사진" loading="lazy" decoding="async" /></span>' +
+      '<span class="rk-body">' +
+        '<span class="rk-head"><span class="rk-pos r' + pos + '">' + pos + '위</span><span class="rk-name">' + esc(s.name) + '</span></span>' +
+        '<span class="rk-why">' + esc(entry.why) + '</span>' +
+        '<span class="rk-meta">' + (rt ? '<span class="rating-chip">' + esc(rt) + '</span>' : '') +
+          '<span class="pill ' + st.cls + '">' + DATE_SHORT[currentDate] + ' ' + st.text + '</span>' +
+          '<span class="rk-hours">' + esc(d.t) + '</span></span>' +
+      '</span>' +
+    '</button>';
+  }).join("");
+  const cau = TOP3_CAUTION[top3Cat] || [];
+  if (cau.length) {
+    h += '<div class="rk-caution"><p class="rk-caution-title">⚠ 신정 휴무 주의</p>' + cau.map(function (entry) {
+      const s = findShop(entry.id);
+      if (!s) return "";
+      return '<div class="rk-caution-row"><b>' + esc(s.name) + '</b><span>' + esc(entry.why) + '</span></div>';
+    }).join("") + '</div>';
+  }
+  wrap.innerHTML = h;
+}
+
+function setTop3Open(open) {
+  const body = document.getElementById("top3Body");
+  if (!body) return;
+  body.hidden = !open;
+  document.getElementById("top3Card").classList.toggle("open", open);
+  document.getElementById("top3Toggle").setAttribute("aria-expanded", open ? "true" : "false");
+  const sub = document.getElementById("top3Sub");
+  if (sub) sub.textContent = open ? "음식 종류별 1·2·3위 · 눌러서 접기" : "음식 종류별 1·2·3위 추천 · 눌러서 펼치기";
+  if (open) {
+    if (catFilter !== "all" && TOP3[catFilter]) { top3Cat = catFilter; sessionStorage.setItem("fk_top3cat", top3Cat); }
+    renderTop3Chips();
+    renderTop3List();
+  }
+}
+document.getElementById("top3Toggle").addEventListener("click", function () { setTop3Open(document.getElementById("top3Body").hidden); });
+document.getElementById("top3Chips").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-top3-cat]");
+  if (!b) return;
+  top3Cat = b.dataset.top3Cat;
+  sessionStorage.setItem("fk_top3cat", top3Cat);
+  renderTop3Chips();
+  renderTop3List();
+});
+document.getElementById("top3List").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-top3-shop]");
+  if (b) openDetail(b.dataset.top3Shop);
+});
+
+/* ═══════════════════════════════════════════════════════════
+   우리 둘의 여행 앨범 (총 31컷 = 사진 30 + 영상 1)
+   - 사진 캡션은 넣지 않음. 원본 사진에는 EXIF 촬영일이 없어 날짜를 지어내지 않았다.
+   - 순서는 iPhone 사진 번호(IMG_####) 흐름대로 정렬하고, 번호가 없는
+     해시·레이아웃 파일명과 영상(creation_time 2026-12-26 23:01 KST)은 맨 뒤에 둠.
+   - 날짜 표시는 실제 메타데이터가 확인된 영상(2026.12.26)에만 담백하게.
+   ═══════════════════════════════════════════════════════════ */
 const ALBUM_MP4 = true; /* 공개 웹(PWA) 빌드에서는 true → mp4 영상으로 재생, 미니앱은 가벼운 애니메이션 WebP로 재생 */
 const ALBUM = [
-  { type: "video", src: "images/couple-clip.mp4", webp: "images/couple-clip.webp", poster: "images/couple-clip-poster.jpg", cap: "트리 앞 눈사람 케이크 (6초 영상) 🎄", tag: "🎬 영상" },
-  { src: "images/couple-cake-a.jpg", cap: "눈사람 케이크와 함께 한 컷 ♥" },
-  { src: "images/couple-pajama.jpg", cap: "빨강·초록 커플 잠옷" },
-  { src: "images/couple-mirror-look.jpg", cap: "소품샵 거울에 비친 우리" },
-  { src: "images/couple-mirror-v.jpg", cap: "거울 앞 브이 ✌" },
-  { src: "images/couple-mirror-cute.jpg", cap: "귀여운 표정 한 컷" },
-  { src: "images/couple-car.jpg", cap: "차 안에서 브이" },
-  { src: "images/couple-dog.jpg", cap: "초롱이랑 쓰리샷 🐶" },
-  { src: "images/couple-haneol-street.jpg", cap: "한얼이의 밤 산책" },
-  { src: "images/couple-haneol.jpg", cap: "한얼이 ♥" },
-  { src: "images/couple-cake-b.jpg", cap: "케이크 앞 다정 한 컷" },
-  { src: "images/couple-add-01.jpg", cap: "커플 워치 ♥" },
-  { src: "images/couple-add-02.jpg", cap: "포토부스 뽀뽀 💋" },
-  { src: "images/couple-add-03.jpg", cap: "하트 필터 포토부스 💗" },
-  { src: "images/couple-add-04.jpg", cap: "밤 드라이브 ✨" },
-  { src: "images/couple-add-05.jpg", cap: "트렌치코트 거울 커플샷" },
-  { src: "images/couple-add-06.jpg", cap: "얼굴 반반 브이 셀카 ✌" },
-  { src: "images/couple-add-07.jpg", cap: "오늘의 4분할 콜라주 🥨" },
-  { src: "images/couple-add-08.jpg", cap: "해바라기 들고 밤 거울샷 🌻" },
-  { src: "images/couple-add-09.jpg", cap: "올드페리도넛 & 해바라기 🌻" },
-  { src: "images/couple-add-10.jpg", cap: "올드페리도넛 전신 거울샷" },
-  { src: "images/couple-add-11.jpg", cap: "차 안에서 도넛 & 딸기우유 🍓" },
-  { src: "images/couple-add-12.jpg", cap: "리본 한얼이 🎀" },
-  { src: "images/couple-add-13.jpg", cap: "커비 품에 안고 한 컷 💗" },
-  { src: "images/couple-add-14.jpg", cap: "밤 벚꽃 하트 하늘 ♥" },
-  { src: "images/couple-add-15.jpg", cap: "벚꽃 물가 커플 셀카 🌸" },
-  { src: "images/couple-add-16.jpg", cap: "밤 벚꽃 볼 맞댄 삐죽 투샷" },
-  { src: "images/couple-add-17.jpg", cap: "벚꽃 아래 하트 손 셀카 💗" },
-  { src: "images/couple-add-18.jpg", cap: "화이트·블랙 커플 거울샷" },
-  { src: "images/couple-add-19.jpg", cap: "달 아래 크림 코트 거울샷 🌕" },
-  { src: "images/couple-add-20.jpg", cap: "손편지 준비 중 ✂️" }
+  { src: "images/couple-add-20.jpg" },   /* IMG_1397 */
+  { src: "images/couple-add-19.jpg" },   /* IMG_1409 */
+  { src: "images/couple-add-13.jpg" },   /* IMG_1917 */
+  { src: "images/couple-add-01.jpg" },   /* IMG_2340 */
+  { src: "images/couple-add-02.jpg" },   /* IMG_2353 */
+  { src: "images/couple-add-03.jpg" },   /* IMG_2356 */
+  { src: "images/couple-add-04.jpg" },   /* IMG_2404 */
+  { src: "images/couple-add-05.jpg" },   /* IMG_2769 */
+  { src: "images/couple-add-06.jpg" },   /* IMG_2902 */
+  { src: "images/couple-add-08.jpg" },   /* IMG_3561 */
+  { src: "images/couple-add-11.jpg" },   /* IMG_3601 */
+  { src: "images/couple-add-12.jpg" },   /* IMG_3759 */
+  { src: "images/couple-add-14.jpg" },   /* IMG_3941 */
+  { src: "images/couple-add-15.jpg" },   /* IMG_3966 */
+  { src: "images/couple-add-16.jpg" },   /* IMG_4012 */
+  { src: "images/couple-add-18.jpg" },   /* IMG_4017 */
+  { src: "images/couple-add-17.jpg" },   /* IMG_4018 */
+  { src: "images/couple-add-09.jpg" },   /* IMG_4809 */
+  { src: "images/couple-mirror-cute.jpg" },  /* IMG_6105 */
+  { src: "images/couple-mirror-v.jpg" },     /* IMG_6107 */
+  { src: "images/couple-mirror-look.jpg" },  /* IMG_6109 */
+  { src: "images/couple-car.jpg" },          /* IMG_6112 */
+  { src: "images/couple-dog.jpg" },          /* IMG_6134 */
+  { src: "images/couple-haneol-street.jpg" },/* IMG_7105 */
+  { src: "images/couple-haneol.jpg" },       /* IMG_7543 */
+  { src: "images/couple-pajama.jpg" },       /* IMG_9274 */
+  { src: "images/couple-add-07.jpg" },   /* E481CA51 (번호 없는 파일명) */
+  { src: "images/couple-add-10.jpg" },   /* AB1EE948 (번호 없는 파일명) */
+  { src: "images/couple-cake-a.jpg" },   /* layout_ (번호 없는 파일명) */
+  { src: "images/couple-cake-b.jpg" },   /* layout_ (번호 없는 파일명) */
+  { type: "video", src: "images/couple-clip.mp4", webp: "images/couple-clip.webp", poster: "images/couple-clip-poster.jpg", date: "2026.12.26", tag: "영상" }
 ];
+
+function albumName(it, i) { return it.type === "video" ? "영상" : "사진 " + (i + 1); }
+function albumThumbHTML(it, posterOnly) {
+  if (it.type === "video") {
+    if (posterOnly || !ALBUM_MP4) return '<img src="' + (posterOnly ? it.poster : it.webp) + '" alt="우리 영상" loading="lazy" decoding="async" />';
+    return '<video src="' + it.src + '" poster="' + it.poster + '" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video>';
+  }
+  return '<img src="' + it.src + '" alt="우리 사진" loading="lazy" decoding="async" />';
+}
 
 function renderAlbum() {
   const strip = document.getElementById("albumStrip");
@@ -5483,18 +5762,34 @@ function renderAlbum() {
   const albumSub = document.getElementById("albumSub");
   if (albumSub) albumSub.textContent = "총 " + ALBUM.length + "컷 · 눌러서 크게 ♥";
   strip.innerHTML = ALBUM.map(function (it, i) {
-    const inner = it.type === "video"
-      ? (ALBUM_MP4
-          ? '<video src="' + it.src + '" poster="' + it.poster + '" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video>'
-          : '<img src="' + it.webp + '" alt="' + esc(it.cap) + '" loading="lazy" decoding="async" />')
-      : '<img src="' + it.src + '" alt="' + esc(it.cap) + '" loading="lazy" decoding="async" />';
-    return '<button type="button" class="album-item' + (it.type === "video" ? " video" : "") + '" data-album="' + i + '" aria-label="' + esc(it.cap) + ' 크게 보기">' +
-      inner + '<span class="album-tag">' + esc(it.tag || (i === 0 ? "영상" : "우리 ♥")) + '</span></button>';
+    return '<button type="button" class="album-item' + (it.type === "video" ? " video" : "") + '" data-album="' + i + '" aria-label="' + albumName(it, i) + ' 크게 보기">' +
+      albumThumbHTML(it) + (it.type === "video" ? '<span class="album-tag">영상</span>' : '') + '</button>';
   }).join("");
   strip.querySelectorAll("video").forEach(function (v) {
     v.muted = true;
     try { const p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
   });
+}
+
+/* 📷 앨범 탭: 사진만 깔끔하게 모아 보는 전용 갤러리 */
+let galleryFilter = "all";
+function renderGallery() {
+  const grid = document.getElementById("galGrid");
+  if (!grid) return;
+  const photos = ALBUM.filter(function (it) { return it.type !== "video"; }).length;
+  const videos = ALBUM.length - photos;
+  const sub = document.getElementById("galSub");
+  if (sub) sub.textContent = "총 " + ALBUM.length + "컷 · 사진 " + photos + (videos ? " · 영상 " + videos : "");
+  const cAll = document.getElementById("galChipAll");
+  const cVid = document.getElementById("galChipVideo");
+  if (cAll) { cAll.textContent = "전체 " + ALBUM.length; cAll.classList.toggle("active", galleryFilter === "all"); }
+  if (cVid) { cVid.textContent = "▶ 영상 " + videos; cVid.classList.toggle("active", galleryFilter === "video"); }
+  const shown = [];
+  ALBUM.forEach(function (it, i) { if (galleryFilter === "all" || it.type === "video") shown.push(i); });
+  grid.innerHTML = shown.map(function (i) {
+    const it = ALBUM[i];
+    return '<button type="button" class="gal-item' + (it.type === "video" ? " video" : "") + '" data-album="' + i + '" aria-label="' + albumName(it, i) + ' 크게 보기">' + albumThumbHTML(it, true) + '</button>';
+  }).join("");
 }
 
 let lbIndex = -1;
@@ -5510,12 +5805,15 @@ function openLightbox(i) {
     try { const p = vid.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
   } else if (it.type === "video") {
     vid.hidden = true; try { vid.pause(); } catch (e) {} vid.removeAttribute("src");
-    img.hidden = false; img.setAttribute("src", it.webp); img.alt = it.cap;
+    img.hidden = false; img.setAttribute("src", it.webp); img.alt = "우리 영상";
   } else {
     vid.hidden = true; try { vid.pause(); } catch (e) {} vid.removeAttribute("src");
-    img.hidden = false; img.setAttribute("src", it.src); img.alt = it.cap;
+    img.hidden = false; img.setAttribute("src", it.src); img.alt = "우리 사진";
   }
-  document.getElementById("lbCap").textContent = it.cap;
+  const capEl = document.getElementById("lbCap");
+  const cap = it.date || "";
+  capEl.textContent = cap;
+  capEl.hidden = !cap;
   document.getElementById("lbCount").textContent = (i + 1) + " / " + ALBUM.length;
   document.getElementById("lightbox").classList.add("open");
 }
@@ -5532,16 +5830,34 @@ document.getElementById("albumStrip").addEventListener("click", function (e) {
   const b = e.target.closest("[data-album]");
   if (b) openLightbox(Number(b.dataset.album));
 });
+document.getElementById("galGrid").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-album]");
+  if (b) openLightbox(Number(b.dataset.album));
+});
+document.getElementById("galChipAll").addEventListener("click", function () { galleryFilter = "all"; renderGallery(); });
+document.getElementById("galChipVideo").addEventListener("click", function () { galleryFilter = "video"; renderGallery(); });
 document.getElementById("lbClose").addEventListener("click", closeLightbox);
 document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); stepLightbox(-1); });
 document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); stepLightbox(1); });
 document.getElementById("lightbox").addEventListener("click", function (e) { if (e.target.id === "lightbox") closeLightbox(); });
+let lbTouchX = 0, lbTouchY = 0;
+document.getElementById("lightbox").addEventListener("touchstart", function (e) {
+  if (!e.touches || e.touches.length !== 1) return;
+  lbTouchX = e.touches[0].clientX; lbTouchY = e.touches[0].clientY;
+}, { passive: true });
+document.getElementById("lightbox").addEventListener("touchend", function (e) {
+  if (lbIndex < 0 || !e.changedTouches || !e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - lbTouchX;
+  const dy = e.changedTouches[0].clientY - lbTouchY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) stepLightbox(dx < 0 ? 1 : -1);
+}, { passive: true });
 document.addEventListener("keydown", function (e) {
   if (!document.getElementById("lightbox").classList.contains("open")) return;
   if (e.key === "Escape") closeLightbox();
   else if (e.key === "ArrowLeft") stepLightbox(-1);
   else if (e.key === "ArrowRight") stepLightbox(1);
 });
+
 
 /* ═══════════════════════════════════════════════════════════
    일본어 전화 예약 한 줄 문구
@@ -6121,6 +6437,9 @@ document.getElementById("modalSubwayBtn").addEventListener("click", function () 
 });
 
 renderAlbum();
+renderGallery();
+renderTop3Chips();
+renderTop3List();
 renderSubwayChips();
 renderSubwayLineList();
 document.getElementById("fareTableWrap").innerHTML = fareTableHTML(0);
