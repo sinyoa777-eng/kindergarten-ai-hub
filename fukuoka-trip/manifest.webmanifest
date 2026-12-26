@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "한얼이와 요아의 후쿠오카 여행",
+  "short_name": "후쿠오카 여행",
+  "description": "12/31~1/4 후쿠오카 신정 여행 맛집·카페·일정 지도 (65곳)",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FCF9F4",
+  "theme_color": "#FCF9F4",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

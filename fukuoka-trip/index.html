@@ -5,8 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>한얼이와 요아의 후쿠오카 여행</title>
 <meta name="color-scheme" content="light" />
-<meta name="theme-color" content="#FCF8F4" />
+<meta name="theme-color" content="#FCF9F4" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="후쿠오카 여행" />
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <meta property="og:title" content="한얼이와 요아의 후쿠오카 여행" />
+<meta property="og:image" content="https://sinyoa777-eng.github.io/kindergarten-ai-hub/fukuoka-trip/icon-512.png" />
 <meta property="og:description" content="12/31~1/4 후쿠오카 신정 여행 맛집·카페·일정 지도 (65곳)" />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -4770,6 +4778,14 @@ document.getElementById("modalMemo").addEventListener("input", function (e) {
 
 setActiveTab(currentTab);
 renderAll();
+</script>
+<script>
+/* PWA: 홈 화면 추가 후 오프라인에서도 열리도록 서비스워커 등록(같은 폴더 sw.js) */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
