@@ -938,7 +938,7 @@ main { padding: 0 14px; }
       <section class="album" id="albumSection" aria-label="우리 커플 앨범">
         <div class="album-head">
           <h2 class="album-title">우리 둘의 여행 앨범</h2>
-          <span class="album-sub">옆으로 넘기고, 누르면 크게 ♥</span>
+          <span class="album-sub" id="albumSub">총 31컷 · 눌러서 크게 ♥</span>
         </div>
         <div class="album-strip" id="albumStrip"></div>
       </section>
@@ -5454,12 +5454,34 @@ const ALBUM = [
   { src: "images/couple-dog.jpg", cap: "초롱이랑 쓰리샷 🐶" },
   { src: "images/couple-haneol-street.jpg", cap: "한얼이의 밤 산책" },
   { src: "images/couple-haneol.jpg", cap: "한얼이 ♥" },
-  { src: "images/couple-cake-b.jpg", cap: "케이크 앞 다정 한 컷" }
+  { src: "images/couple-cake-b.jpg", cap: "케이크 앞 다정 한 컷" },
+  { src: "images/couple-add-01.jpg", cap: "커플 워치 ♥" },
+  { src: "images/couple-add-02.jpg", cap: "포토부스 뽀뽀 💋" },
+  { src: "images/couple-add-03.jpg", cap: "하트 필터 포토부스 💗" },
+  { src: "images/couple-add-04.jpg", cap: "밤 드라이브 ✨" },
+  { src: "images/couple-add-05.jpg", cap: "트렌치코트 거울 커플샷" },
+  { src: "images/couple-add-06.jpg", cap: "얼굴 반반 브이 셀카 ✌" },
+  { src: "images/couple-add-07.jpg", cap: "오늘의 4분할 콜라주 🥨" },
+  { src: "images/couple-add-08.jpg", cap: "해바라기 들고 밤 거울샷 🌻" },
+  { src: "images/couple-add-09.jpg", cap: "올드페리도넛 & 해바라기 🌻" },
+  { src: "images/couple-add-10.jpg", cap: "올드페리도넛 전신 거울샷" },
+  { src: "images/couple-add-11.jpg", cap: "차 안에서 도넛 & 딸기우유 🍓" },
+  { src: "images/couple-add-12.jpg", cap: "리본 한얼이 🎀" },
+  { src: "images/couple-add-13.jpg", cap: "커비 품에 안고 한 컷 💗" },
+  { src: "images/couple-add-14.jpg", cap: "밤 벚꽃 하트 하늘 ♥" },
+  { src: "images/couple-add-15.jpg", cap: "벚꽃 물가 커플 셀카 🌸" },
+  { src: "images/couple-add-16.jpg", cap: "밤 벚꽃 볼 맞댄 삐죽 투샷" },
+  { src: "images/couple-add-17.jpg", cap: "벚꽃 아래 하트 손 셀카 💗" },
+  { src: "images/couple-add-18.jpg", cap: "화이트·블랙 커플 거울샷" },
+  { src: "images/couple-add-19.jpg", cap: "달 아래 크림 코트 거울샷 🌕" },
+  { src: "images/couple-add-20.jpg", cap: "손편지 준비 중 ✂️" }
 ];
 
 function renderAlbum() {
   const strip = document.getElementById("albumStrip");
   if (!strip) return;
+  const albumSub = document.getElementById("albumSub");
+  if (albumSub) albumSub.textContent = "총 " + ALBUM.length + "컷 · 눌러서 크게 ♥";
   strip.innerHTML = ALBUM.map(function (it, i) {
     const inner = it.type === "video"
       ? (ALBUM_MP4
