@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>한얼이와 요아의 후쿠오카 여행</title>
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#FCF9F4" />
 <link rel="manifest" href="manifest.webmanifest" />
@@ -21,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<title>한얼이와 요아의 후쿠오카 여행</title>
 <style>
 :root {
   color-scheme: light;
@@ -106,17 +106,85 @@ main { padding: 0 14px; }
 }
 .hero-top { display: flex; align-items: flex-end; gap: 8px; }
 .hero-copy { flex: 1; min-width: 0; }
-.hero-chorongi {
-  flex: 0 0 auto;
-  width: clamp(68px, 19vw, 108px);
-  height: auto;
-  transform: rotate(4deg);
-  transform-origin: bottom center;
-  filter: drop-shadow(0 6px 12px rgba(44, 38, 33, 0.12));
-  margin: 0 2px 2px 0;
-  pointer-events: none;
-  user-select: none;
+/* ───────── 히어로 미니 폴라로이드 (우리 사진) ───────── */
+.hero-top { align-items: flex-start; gap: 6px; }
+.hero-polaroids {
+  position: relative; flex: 0 0 auto;
+  width: clamp(104px, 30vw, 150px);
+  height: clamp(126px, 35vw, 180px);
+  margin: 2px 0 0;
 }
+.hp-card {
+  position: absolute; margin: 0; background: #FFFFFF;
+  border-radius: 10px; padding: 4px 4px 0;
+  border: 1px solid #F0E2DA;
+  box-shadow: 0 8px 18px rgba(44, 38, 33, 0.16);
+}
+.hp-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+.hp-cap {
+  display: block; text-align: center; padding: 2px 0 4px;
+  font-family: "Gaegu", "Pretendard", cursive; font-weight: 700;
+  font-size: clamp(10.5px, 2.8vw, 12.5px); line-height: 1.2; color: #8A6E66; white-space: nowrap;
+}
+.hp-a { width: 62%; left: 0; top: 0; transform: rotate(-5deg); z-index: 1; }
+.hp-b { width: 60%; right: 0; bottom: 0; transform: rotate(4.5deg); z-index: 2; }
+.hp-a .hp-cap { text-align: left; padding-left: 4px; }
+.hp-b .hp-cap { color: #A65456; }
+
+/* ───────── 우리 커플 앨범 스트립 ───────── */
+.album {
+  margin: 12px 0 4px; padding: 11px 0 9px;
+  background: linear-gradient(180deg, #FFFDF9 0%, #FDF6EF 100%);
+  border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.album-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 14px 7px; }
+.album-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 17px; color: #3A2E2A; letter-spacing: -0.01em; }
+.album-sub { font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 12.5px; color: #9A7C72; white-space: nowrap; }
+.album-strip { display: flex; gap: 9px; overflow-x: auto; padding: 2px 14px 5px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; min-width: 0; }
+.album-strip::-webkit-scrollbar { display: none; }
+.album-item {
+  position: relative; flex: 0 0 auto; scroll-snap-align: start;
+  width: 94px; aspect-ratio: 3 / 4; padding: 0; border-radius: 13px; overflow: hidden;
+  background: #fff; border: 3px solid #FFFFFF; box-shadow: 0 5px 12px rgba(44, 38, 33, 0.14);
+}
+.album-item img, .album-item video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.album-item .album-tag {
+  position: absolute; left: 5px; bottom: 5px; padding: 1px 6px; border-radius: 999px;
+  background: rgba(255, 253, 248, 0.93); color: #6F5B52; font-size: 9.5px; font-weight: 800; line-height: 1.5;
+}
+.album-item.video::before {
+  content: "▶"; position: absolute; right: 6px; top: 6px; z-index: 2;
+  width: 20px; height: 20px; border-radius: 50%; background: rgba(44, 38, 33, 0.55); color: #fff;
+  font-size: 9px; display: grid; place-items: center;
+}
+.album-item:active { transform: scale(0.97); }
+
+/* ───────── 사진 라이트박스 ───────── */
+.lightbox {
+  position: fixed; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center;
+  padding: calc(14px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));
+  background: rgba(22, 17, 15, 0.88); opacity: 0; pointer-events: none; transition: opacity 0.18s ease;
+}
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox-media[hidden] { display: none; }
+.lightbox-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; }
+.lightbox-media {
+  display: block; max-width: 88vw; max-height: 68vh; border-radius: 16px;
+  border: 4px solid #FFFFFF; background: #fff; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+}
+.lightbox-cap { font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 16px; color: #FFF6EE; text-align: center; word-break: keep-all; }
+.lightbox-count { font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; color: #F0D5CB; }
+.lightbox-close {
+  position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 10px; z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 24px; display: grid; place-items: center;
+}
+.lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 26px; line-height: 1; display: grid; place-items: center;
+}
+.lightbox-nav.lb-prev { left: 6px; }
+.lightbox-nav.lb-next { right: 6px; }
 .boarding-pill {
   display: inline-flex;
   align-items: center;
@@ -362,14 +430,25 @@ main { padding: 0 14px; }
 }
 .bday-banner[hidden] { display: none; }
 .bday-banner .bday-deco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.bday-banner-inner { position: relative; z-index: 1; padding-right: 82px; }
+.bday-banner-inner { position: relative; z-index: 1; padding-right: 116px; }
 .bday-kicker { font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 14px; color: #B4766E; letter-spacing: 0.02em; }
 .bday-title { margin: 1px 0 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: clamp(20px, 5.6vw, 25px); color: #A65456; letter-spacing: -0.01em; line-height: 1.25; word-break: keep-all; }
 .bday-sub { margin: 4px 0 0; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 15.5px; color: #7A6158; line-height: 1.35; word-break: keep-all; }
 .bday-only-btn { margin-top: 9px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #E9C9C2; background: rgba(255, 255, 255, 0.82); color: #A65456; font-family: "Pretendard", sans-serif; font-size: 12.5px; font-weight: 750; }
 .bday-only-btn.active { background: #B85F62; border-color: #B85F62; color: #FFF9F6; }
-.bday-chorongi { position: absolute; right: 8px; bottom: 4px; z-index: 1; width: 70px; height: auto; transform: rotate(-4deg); filter: drop-shadow(0 5px 10px rgba(44, 38, 33, 0.1)); pointer-events: none; }
-.empty-dog { width: 64px; height: auto; margin: 0 auto 6px; transform: rotate(-3deg); filter: drop-shadow(0 5px 10px rgba(44, 38, 33, 0.1)); }
+.bday-photos { position: absolute; right: 10px; bottom: 10px; z-index: 1; width: 92px; height: 92px; pointer-events: none; }
+.bday-photo-main {
+  width: 92px; height: 92px; border-radius: 50%; object-fit: cover; object-position: center 32%;
+  border: 3px solid #FFFFFF; box-shadow: 0 6px 14px rgba(44, 38, 33, 0.18); transform: rotate(2.5deg);
+}
+.bday-photo-sub {
+  position: absolute; left: -20px; bottom: -2px; width: 48px; height: 48px; border-radius: 50%;
+  object-fit: cover; object-position: center 24%; border: 2.5px solid #FFFFFF; box-shadow: 0 4px 10px rgba(44, 38, 33, 0.2); transform: rotate(-5deg);
+}
+.empty-photo {
+  width: 74px; height: 74px; border-radius: 50%; object-fit: cover; object-position: center 34%;
+  margin: 0 auto 8px; border: 3px solid #FFFFFF; box-shadow: 0 5px 12px rgba(44, 38, 33, 0.14); transform: rotate(-3deg);
+}
 
 .empty-state {
   grid-column: 1 / -1; text-align: center; padding: 36px 18px; color: var(--ink-2);
@@ -491,7 +570,7 @@ main { padding: 0 14px; }
 /* ───────── 하단 탭바 ───────── */
 .bottom-nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(5, 1fr);
   background: var(--surface);
   border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
@@ -581,6 +660,171 @@ main { padding: 0 14px; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+
+/* ───────── 예약하기 (모달 · 카드) ───────── */
+.reserve-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
+.reserve-bar .action-btn { flex: 1 1 132px; min-height: 48px; font-size: 13.5px; font-weight: 800; border-radius: 14px; }
+.reserve-bar .action-btn.reserve-main { background: linear-gradient(135deg, #C96F6E 0%, #B25B5E 100%); border-color: #B25B5E; color: #FFFDF8; box-shadow: 0 6px 14px rgba(201, 111, 110, 0.26); }
+.reserve-bar .action-btn.reserve-subway { flex: 1 1 100%; min-height: 44px; background: #FFFDF9; border-color: #E7CFC6; color: #8A5E58; font-weight: 750; font-size: 12.5px; }
+.reserve-bar .action-btn[hidden] { display: none; }
+.reserve-none { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: 12px; background: var(--surface-2); color: #7A655D; font-size: 12.5px; font-weight: 700; line-height: 1.45; }
+.reserve-none[hidden] { display: none; }
+.call-phrase { background: #FFFDF9; border: 1px dashed #E8CDBF; border-radius: 14px; padding: 10px 11px; margin: 0 0 11px; }
+.call-phrase[hidden] { display: none; }
+.call-phrase-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.call-phrase-title { font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 15px; color: #8A6E66; }
+.call-phrase-picks { display: flex; gap: 5px; }
+.pick {
+  height: 38px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff;
+  font-size: 12px; font-weight: 700; color: var(--ink); padding: 0 6px;
+  appearance: none; -webkit-appearance: none;
+}
+.call-phrase-text { margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: var(--bg); font-size: 13px; line-height: 1.5; color: #3A2E2A; word-break: keep-all; -webkit-user-select: text; user-select: text; }
+.call-phrase-copy { width: 100%; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent-deep); font-weight: 800; font-size: 13px; }
+.card-reserve {
+  position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
+  min-height: 30px; padding: 0 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap;
+  border: 1.5px solid #E7C9C3; background: #FFF7F4; color: #A65456;
+}
+.card-reserve::after { content: ""; position: absolute; inset: -7px -4px; }
+.card-reserve.phone { border-color: #E7D8CF; background: #FFFDF9; color: #7A5E58; }
+.card-reserve:active { transform: scale(0.96); }
+
+/* ───────── 숙소 카드 ───────── */
+.hotel-card { display: flex; gap: 10px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 10px; box-shadow: var(--shadow); margin-top: 8px; }
+.hotel-card.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201, 111, 110, 0.1), var(--shadow); }
+.hotel-thumb { flex: 0 0 82px; width: 82px; height: 104px; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+.hotel-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.hotel-body { flex: 1; min-width: 0; }
+.hotel-period { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; line-height: 1.5; background: #EFE7E1; color: #5D4A43; }
+.hotel-card.active .hotel-period { background: var(--accent-soft); color: var(--accent-deep); }
+.hotel-card.canvas .hotel-period { background: #F0E8F2; color: #6B4A78; }
+.hotel-card.canvas.active .hotel-period { background: var(--accent-soft); color: var(--accent-deep); }
+.hotel-name { margin: 4px 0 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; word-break: keep-all; }
+.hotel-jp { margin: 1px 0 0; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 12px; color: #8A756C; }
+.hotel-meta { margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.hotel-meta b { color: var(--ink); font-weight: 750; }
+.hotel-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.hotel-actions a, .hotel-actions button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 11px; border-radius: 11px; border: 1.5px solid var(--line); background: #FFFDF9; font-size: 12px; font-weight: 750; color: var(--ink); }
+.hotel-actions a.hotel-map { background: var(--accent-soft); border-color: #E7C9C3; color: var(--accent-deep); }
+
+/* ───────── 지하철 길찾기 ───────── */
+.subway-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 13px 13px; margin-top: 10px; box-shadow: var(--shadow); }
+.subway-lead { margin: 5px 1px 11px; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 14.5px; line-height: 1.4; color: #8A6E66; word-break: keep-all; }
+.subway-lead b { color: #A65456; }
+.st-row { display: flex; align-items: flex-end; gap: 6px; }
+.st-field { position: relative; flex: 1; min-width: 0; }
+.st-field label { display: block; margin: 0 0 3px 3px; font-size: 11px; font-weight: 800; color: var(--ink-2); letter-spacing: 0.02em; }
+.st-field input {
+  width: 100%; height: 46px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--bg);
+  padding: 0 32px 0 11px; font-size: 14.5px; font-weight: 750; color: var(--ink); outline: none; text-overflow: ellipsis;
+  appearance: none; -webkit-appearance: none;
+}
+.st-field input::placeholder { font-weight: 600; color: var(--ink-2); opacity: 0.7; }
+.st-field.active input { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(201, 111, 110, 0.1); }
+.st-field .st-clear { position: absolute; right: 0; bottom: 1px; width: 34px; height: 44px; display: grid; place-items: center; font-size: 19px; color: var(--ink-2); }
+.st-field .st-clear[hidden] { display: none; }
+.st-swap { flex: 0 0 44px; width: 44px; height: 44px; margin-bottom: 1px; border-radius: 50%; background: var(--cocoa); color: #FFF8F4; font-size: 17px; display: grid; place-items: center; box-shadow: 0 4px 10px rgba(140, 94, 88, 0.28); }
+.ac-list {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 40; display: none;
+  max-height: 286px; overflow-y: auto; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg);
+}
+.ac-list.open { display: block; }
+.ac-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 50px; padding: 7px 10px; text-align: left; border-bottom: 1px solid #F6ECE5; }
+.ac-item:last-child { border-bottom: none; }
+.ac-item .ac-main { flex: 1; min-width: 0; }
+.ac-item .ac-ko { display: block; font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-item .ac-jp { display: block; font-size: 11px; color: var(--ink-2); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-item .ac-codes { display: flex; gap: 3px; flex: 0 0 auto; }
+.ac-empty { padding: 12px; font-size: 12.5px; color: var(--ink-2); text-align: center; }
+.line-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; padding: 1px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 800; color: #fff; background: var(--lc, #F36C21); letter-spacing: 0.01em; }
+.quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.qchip { min-height: 38px; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFDF9; font-size: 12.5px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.qchip .qdot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+.qchip.hotel { border-style: dashed; border-color: #DCC9C1; color: #7A5E58; }
+.sub-hint { margin: 8px 2px 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.route-card { margin-top: 12px; border-radius: 16px; border: 1.5px solid #F0DCD2; background: linear-gradient(180deg, #FFFBF7 0%, #FDF4EE 100%); padding: 13px 12px 12px; }
+.route-empty { text-align: center; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); padding: 10px 4px 4px; word-break: keep-all; }
+.route-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
+.route-time { font-family: "Jua", "Pretendard", sans-serif; font-size: 25px; line-height: 1.1; color: #3A2E2A; }
+.route-time small { font-family: "Pretendard", sans-serif; font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-left: 5px; }
+.route-fare { font-size: 13px; font-weight: 800; color: #A65456; }
+.route-leg { display: flex; gap: 9px; }
+.route-rail { flex: 0 0 6px; border-radius: 6px; background: var(--lc, #F36C21); }
+.route-body { flex: 1; min-width: 0; }
+.route-line-name { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 6px; font-size: 14.5px; font-weight: 800; color: var(--ink); }
+.route-dir { margin: 3px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); word-break: keep-all; }
+.route-end { margin: 5px 0 0; font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.route-end span { font-weight: 700; font-size: 11.5px; color: var(--ink-2); margin-left: 4px; }
+.route-stops { margin: 7px 0 0; padding: 8px 10px; border-radius: 11px; background: #fff; border: 1px solid var(--line); font-size: 12px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; }
+.route-stops b { color: var(--ink); font-weight: 750; }
+.stop-toggle { margin-top: 7px; min-height: 38px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font-size: 12px; font-weight: 750; color: var(--accent-deep); }
+.route-transfer { display: flex; gap: 8px; margin: 9px 0; padding: 8px 10px; border-radius: 12px; background: #fff; border: 1px dashed #E3C8BF; font-size: 12px; line-height: 1.5; color: #6F5B52; word-break: keep-all; }
+.route-transfer .rt-ico { flex: 0 0 auto; font-size: 14px; line-height: 1.3; }
+.route-tip { margin: 9px 0 0; padding: 8px 10px; border-radius: 11px; background: #FFF6E9; color: #7E5D22; font-size: 12px; line-height: 1.5; word-break: keep-all; }
+.route-tip b { font-weight: 800; }
+.route-note { margin: 7px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.route-gmap { display: flex; margin-top: 11px; }
+.route-gmap .action-btn { flex: 1; min-height: 46px; border-radius: 13px; font-weight: 800; }
+.fare-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; text-align: center; }
+.fare-table th, .fare-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.fare-table th { color: var(--ink-2); font-weight: 800; font-size: 11px; }
+.fare-table td:first-child { font-weight: 800; color: var(--ink); }
+.fare-table tr.cur td { background: var(--accent-soft); color: var(--accent-deep); font-weight: 800; }
+.sub-details { margin-top: 9px; border-radius: 12px; border: 1px solid var(--line); background: #FFFDF9; padding: 0 11px; }
+.sub-details summary { min-height: 44px; display: flex; align-items: center; font-size: 12.5px; font-weight: 800; color: var(--ink); cursor: pointer; list-style: none; }
+.sub-details summary::-webkit-details-marker { display: none; }
+.sub-details summary::before { content: "▸"; margin-right: 6px; color: var(--accent); }
+.sub-details[open] summary::before { content: "▾"; }
+.sub-details > div, .sub-details > p { padding-bottom: 10px; }
+.line-list { display: flex; flex-direction: column; gap: 9px; }
+.line-list-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.line-list-name { flex: 0 0 100%; display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; }
+.st-chip { min-height: 34px; padding: 0 8px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font-size: 11.5px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.st-chip b { font-weight: 800; color: var(--ink-2); font-size: 10px; margin-right: 3px; }
+
+
+/* ───────── ♨️ 유후인 1/2(토) 당일치기 코스 ───────── */
+.yufuin-banner {
+  margin: 12px 0 4px; border-radius: 20px; border: 1px solid #EBD9C6;
+  background: linear-gradient(135deg, #FFFBF3 0%, #FDF1E4 55%, #FBEDE9 100%);
+  box-shadow: 0 8px 22px rgba(180, 130, 86, 0.14); overflow: hidden;
+  animation: bdayPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.yufuin-banner[hidden] { display: none; }
+.yufuin-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 13px 14px; text-align: left; min-height: 56px; }
+.yufuin-head .yf-ico { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: #FFF; border: 1px solid #F0DCC8; display: grid; place-items: center; font-size: 17px; box-shadow: 0 3px 8px rgba(140, 94, 60, 0.12); }
+.yufuin-head .yf-txt { flex: 1; min-width: 0; }
+.yufuin-title { display: block; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 17.5px; line-height: 1.25; color: #7A4E33; letter-spacing: -0.01em; }
+.yufuin-sub { display: block; margin-top: 2px; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 13px; color: #A17E66; line-height: 1.3; }
+.yufuin-arrow { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.8); border: 1px solid #EEDBC9; display: grid; place-items: center; font-size: 14px; color: #9A6C4C; transition: transform 0.18s ease; }
+.yufuin-banner.open .yufuin-arrow { transform: rotate(180deg); }
+.yufuin-body { padding: 0 14px 14px; border-top: 1px dashed #EBD7C5; margin-top: 0; padding-top: 12px; }
+.yufuin-body[hidden] { display: none; }
+.yf-sec { margin-top: 12px; }
+.yf-sec:first-child { margin-top: 0; }
+.yf-sec-title { margin: 0 0 6px; font-size: 12.5px; font-weight: 800; color: #8A5F41; letter-spacing: 0.01em; display: flex; align-items: center; gap: 5px; }
+.yf-route { display: flex; flex-direction: column; gap: 0; }
+.yf-step { position: relative; display: flex; gap: 10px; padding-bottom: 10px; }
+.yf-step:last-child { padding-bottom: 0; }
+.yf-step::before { content: ""; position: absolute; left: 11px; top: 24px; bottom: -2px; width: 2px; background: repeating-linear-gradient(180deg, #D9BFA9 0 4px, transparent 4px 8px); }
+.yf-step:last-child::before { display: none; }
+.yf-num { flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; background: #C98A5E; color: #FFF9F2; font-size: 11.5px; font-weight: 800; display: grid; place-items: center; z-index: 1; }
+.yf-step-body { flex: 1; min-width: 0; }
+.yf-name { display: inline-flex; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.yf-name a { color: #9A5A38; text-decoration: underline; text-underline-offset: 2px; }
+.yf-jp { font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 12px; color: #9A7C66; margin-left: 2px; }
+.yf-desc { margin: 1px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-2); word-break: keep-all; }
+.yf-list { display: flex; flex-direction: column; gap: 6px; }
+.yf-item { display: flex; align-items: flex-start; gap: 7px; padding: 7px 9px; border-radius: 11px; background: rgba(255, 255, 255, 0.72); border: 1px solid #F0E1D2; }
+.yf-item .yf-pin { flex: 0 0 auto; font-size: 12px; line-height: 1.5; }
+.yf-item .yf-item-body { flex: 1; min-width: 0; }
+.yf-item .yf-name { font-size: 13px; }
+.yf-tips { margin: 0; padding-left: 17px; font-size: 12px; line-height: 1.6; color: #6F5A4B; word-break: keep-all; }
+.yf-tips li { margin-top: 2px; }
+.yf-src { margin: 10px 0 0; font-size: 11.5px; color: var(--ink-2); word-break: break-all; }
+.yf-src a { color: #9A5A38; text-decoration: underline; }
+
 @media (min-width: 720px) {
   .sel-media { width: 150px; flex-basis: 150px; }
   .sel-name { font-size: 18px; }
@@ -608,7 +852,10 @@ main { padding: 0 14px; }
         <h1 class="hero-title">한얼이와 요아의 후쿠오카 여행</h1>
         <p class="hero-sub">한얼이 <span class="mini-heart">♥</span> 요아 · 4박 5일 맛집·디저트·지도 가이드</p>
       </div>
-      <img class="hero-chorongi" src="images/chorongi.png" alt="초롱이" />
+      <div class="hero-polaroids" aria-label="우리 사진">
+        <figure class="hp-card hp-a"><img src="images/couple-pajama.jpg" alt="빨강·초록 커플 잠옷을 입고 브이한 두 사람" /><figcaption class="hp-cap">우리 ♥</figcaption></figure>
+        <figure class="hp-card hp-b"><img src="images/couple-mirror-look.jpg" alt="소품샵 거울에 비친 두 사람" /><figcaption class="hp-cap">FUK 2027</figcaption></figure>
+      </div>
     </div>
 
     <div class="stats-row" aria-label="영업 현황 요약">
@@ -648,6 +895,7 @@ main { padding: 0 14px; }
         <button class="chip" data-status="closed">휴무</button>
         <button class="chip" data-status="fav">♥ 찜한 곳</button>
       </div>
+      <div class="chip-row" id="reserveChips" role="group" aria-label="예약 가능 필터"></div>
 
       <div class="result-bar">
         <span id="resultCount">총 66곳</span>
@@ -657,6 +905,17 @@ main { padding: 0 14px; }
 
     <!-- 탭 1: 맛집·디저트 피드 -->
     <section class="tab-panel active" id="panel-feed" aria-label="맛집·디저트">
+      <div class="yufuin-banner" id="yufuinBanner" hidden>
+        <button type="button" class="yufuin-head" id="yufuinToggle" aria-expanded="false" aria-controls="yufuinBody">
+          <span class="yf-ico">♨️</span>
+          <span class="yf-txt">
+            <span class="yufuin-title">1/2(토) 유후인 가는 날!</span>
+            <span class="yufuin-sub" id="yufuinSub">한 방향 당일치기 코스 · 눌러서 펼치기</span>
+          </span>
+          <span class="yufuin-arrow">▾</span>
+        </button>
+        <div class="yufuin-body" id="yufuinBody" hidden></div>
+      </div>
       <div class="bday-banner" id="bdayBanner" hidden>
         <svg class="bday-deco" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <path d="M-8 118 C 60 70, 128 38, 212 54 C 278 66, 320 92, 372 48" fill="none" stroke="#ECC9C1" stroke-width="1.5" stroke-dasharray="1.5 7" stroke-linecap="round" opacity="0.7"/>
@@ -664,7 +923,10 @@ main { padding: 0 14px; }
           <path d="M300 22 l2.1 6 6 2.1 -6 2.1 -2.1 6 -2.1 -6 -6 -2.1 6 -2.1 z" fill="#EACB9E" opacity="0.65"/>
           <path d="M196 108 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8 z" fill="#EACB9E" opacity="0.6"/>
         </svg>
-        <img class="bday-chorongi" src="images/chorongi.png" alt="초롱이" />
+        <div class="bday-photos">
+          <img class="bday-photo-main" src="images/couple-cake-a.jpg" alt="눈사람 케이크를 함께 든 한얼이와 요아" />
+          <img class="bday-photo-sub" src="images/couple-haneol.jpg" alt="한얼이" />
+        </div>
         <div class="bday-banner-inner">
           <div class="bday-kicker">🎂 1월 3일 · 한얼이의 날</div>
           <h2 class="bday-title">생일축하해 한얼아 사랑해♥️</h2>
@@ -672,6 +934,15 @@ main { padding: 0 14px; }
           <button type="button" class="bday-only-btn" id="bdayOnlyBtn" aria-pressed="false">🎂 생일·기념일 추천만 보기</button>
         </div>
       </div>
+
+      <section class="album" id="albumSection" aria-label="우리 커플 앨범">
+        <div class="album-head">
+          <h2 class="album-title">우리 둘의 여행 앨범</h2>
+          <span class="album-sub">옆으로 넘기고, 누르면 크게 ♥</span>
+        </div>
+        <div class="album-strip" id="albumStrip"></div>
+      </section>
+
       <div class="card-grid" id="shopGrid"></div>
     </section>
 
@@ -721,10 +992,68 @@ main { padding: 0 14px; }
           <button class="action-btn" id="gmapDetail">가게 상세 보기</button>
         </div>
       </div>
+
+      <div class="section-card" id="hotelSection">
+        <h2 class="sec-title">우리 숙소 두 곳</h2>
+        <p class="section-sub">12/31~1/3은 <b>리졸 트리니티 하카타</b>, 1/3~1/4은 <b>더 로얄 파크 캔버스 후쿠오카 나카스</b>에 묵어요. 두 곳 모두 지하철 <b>나카스카와바타역</b>이 가장 가까워요!</p>
+        <div id="hotelCards"></div>
+      </div>
+    </section>
+
+    <!-- 탭: 지하철 길찾기 -->
+    <section class="tab-panel" id="panel-subway" aria-label="지하철 길찾기">
+      <div class="subway-card">
+        <h2 class="sec-title">🚇 후쿠오카 지하철 길찾기</h2>
+        <p class="subway-lead">출발·도착 역을 <b>한국어</b>로 검색하거나 아래 칩으로 골라 보세요. 공항선·하코자키선·나나쿠마선 3개 노선 전 역(36개 역)을 인터넷 없이 바로 계산해요.</p>
+        <div class="st-row">
+          <div class="st-field active" id="fieldFrom">
+            <label for="swFromInput">출발</label>
+            <input id="swFromInput" type="text" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 숙소, 공항" aria-label="출발역 검색" />
+            <button type="button" class="st-clear" id="swFromClear" aria-label="출발역 지우기" hidden>×</button>
+            <div class="ac-list" id="swFromList" role="listbox" aria-label="출발역 후보"></div>
+          </div>
+          <button type="button" class="st-swap" id="subwaySwap" aria-label="출발·도착 바꾸기">⇄</button>
+          <div class="st-field" id="fieldTo">
+            <label for="swToInput">도착</label>
+            <input id="swToInput" type="text" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 텐진, 하카타" aria-label="도착역 검색" />
+            <button type="button" class="st-clear" id="swToClear" aria-label="도착역 지우기" hidden>×</button>
+            <div class="ac-list" id="swToList" role="listbox" aria-label="도착역 후보"></div>
+          </div>
+        </div>
+        <div class="quick-chips" id="subwayChips" aria-label="자주 쓰는 역 빠른 선택"></div>
+        <p class="sub-hint" id="subwayHotelHint"></p>
+        <div id="subwayRoute" aria-live="polite"></div>
+        <a class="action-btn primary" id="subwayGmapLink" href="https://www.google.com/maps/" target="_blank" rel="noopener" style="width:100%;margin-top:11px;border-radius:13px;font-weight:800;" hidden>🗺 Google 지도 경로 열기 (막차·실시간 시각)</a>
+      </div>
+
+      <div class="section-card">
+        <h2 class="sec-title">승차 팁 · 요금표 · 전체 역</h2>
+        <div class="info-list">
+          <div class="info-row"><span class="info-label">결제</span><span class="info-val"><strong>IC카드·해외 신용카드 터치결제</strong> — 하야카켄·Suica·PASMO 같은 IC카드나 Visa·Mastercard 등 해외 신용카드를 개찰구 터치 단말에 대면 바로 탈 수 있어요(카드 1장으로 1인).</span></div>
+          <div class="info-row"><span class="info-label">1일권</span><span class="info-val"><strong>地下鉄 1日乗車券 640엔</strong> (어린이 320엔) — 지하철 3개 노선 하루 무제한. 아래 경로 카드에 손익 계산이 나와요.</span></div>
+          <div class="info-row"><span class="info-label">아이 요금</span><span class="info-val">1~5세 유아는 어른 동반 시 무료, 6~11세(초등학생)는 어른의 절반 요금이에요.</span></div>
+          <div class="info-row"><span class="info-label">짐·출구</span><span class="info-val">큰 캐리어가 있으면 엘리베이터가 있는 출구를 쓰세요. 나카스카와바타역은 4번 출구가 엘리베이터, 리졸 트리니티는 1번 출구(계단) 도보 1분, 로얄 파크 캔버스는 3번 출구 도보 2분!</span></div>
+          <div class="info-row"><span class="info-label">막차·시각</span><span class="info-val">막차 시간·실시간 열차 위치·정확한 출발 시각은 경로 카드의 <strong>Google 지도 경로 열기</strong> 버튼으로 확인하세요.</span></div>
+        </div>
+        <details class="sub-details" id="fareDetails">
+          <summary>편도 요금표 (1~6구간 · 어른/어린이)</summary>
+          <div id="fareTableWrap"></div>
+        </details>
+        <details class="sub-details" id="lineDetails">
+          <summary>3개 노선 전체 역 보기 (36개 역)</summary>
+          <div id="subwayLineList"></div>
+        </details>
+      </div>
     </section>
 
     <!-- 탭 3: 휴무표 -->
     <section class="tab-panel" id="panel-hours" aria-label="연말연시 휴무표">
+      <div class="section-card" id="yufuinHoursCard">
+        <h2 class="sec-title">♨️ 1/2(토) 유후인 당일치기 코스</h2>
+        <p class="section-sub">유후인역에서 긴린코 호수까지 한 방향 동선 · 2027-01-02(토) 기준 · 유후인 관광 공식 안내 반영</p>
+        <div id="yufuinCourseHours"></div>
+      </div>
+
       <div class="section-card">
         <h2 class="sec-title">1월 1일 쇼핑몰 · 식당가 휴무표</h2>
         <p class="section-sub">건물 안에 입점한 맛집은 건물 휴관일을 따라가요. 헛걸음 전에 꼭 확인하세요!</p>
@@ -788,6 +1117,10 @@ main { padding: 0 14px; }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
     <span>지도</span>
   </button>
+  <button class="nav-btn" data-tab="subway">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="14" rx="3.5"></rect><path d="M5 11h14M8.5 17.5L7 20.5M15.5 17.5L17 20.5"></path><circle cx="8.8" cy="14" r="1" fill="currentColor" stroke="none"></circle><circle cx="15.2" cy="14" r="1" fill="currentColor" stroke="none"></circle></svg>
+    <span>지하철</span>
+  </button>
   <button class="nav-btn" data-tab="hours">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3.5v3M16 3.5v3"></path></svg>
     <span>휴무표</span>
@@ -814,6 +1147,23 @@ main { padding: 0 14px; }
       </div>
       <div class="sheet-body">
         <p class="modal-tip" id="modalTip"></p>
+        <div class="reserve-bar" id="modalReserveBar">
+          <a class="action-btn reserve-main" id="modalReserveLink" href="#" target="_blank" rel="noopener" hidden>예약하기</a>
+          <a class="action-btn reserve-phone" id="modalPhoneLink" href="#" hidden>전화 예약</a>
+          <span class="reserve-none" id="modalReserveNone" hidden></span>
+          <button type="button" class="action-btn reserve-subway" id="modalSubwayBtn">🚇 숙소에서 이 가게 가는 지하철 길찾기</button>
+        </div>
+        <div class="call-phrase" id="callPhrase" hidden>
+          <div class="call-phrase-head">
+            <span class="call-phrase-title">🇯🇵 전화 예약 한 줄 문구</span>
+            <span class="call-phrase-picks">
+              <select class="pick" id="phraseDate" aria-label="예약 날짜"></select>
+              <select class="pick" id="phraseTime" aria-label="예약 시간"></select>
+            </span>
+          </div>
+          <p class="call-phrase-text" id="phraseText"></p>
+          <button type="button" class="call-phrase-copy" id="phraseCopy">일본어 예약 문구 복사</button>
+        </div>
         <div class="schedule-grid" id="modalSchedule"></div>
 
         <h3 class="sheet-section-title">가게 정보</h3>
@@ -843,6 +1193,19 @@ main { padding: 0 14px; }
       </div>
     </div>
   </div>
+</div>
+
+<!-- 사진 라이트박스 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="우리 사진 크게 보기">
+  <button type="button" class="lightbox-close" id="lbClose" aria-label="닫기">×</button>
+  <button type="button" class="lightbox-nav lb-prev" id="lbPrev" aria-label="이전 사진">‹</button>
+  <div class="lightbox-stage">
+    <img class="lightbox-media" id="lbImg" alt="" />
+    <video class="lightbox-media" id="lbVideo" controls muted loop playsinline preload="metadata" hidden></video>
+    <div class="lightbox-cap" id="lbCap"></div>
+    <div class="lightbox-count" id="lbCount"></div>
+  </div>
+  <button type="button" class="lightbox-nav lb-next" id="lbNext" aria-label="다음 사진">›</button>
 </div>
 
 <div class="toast" id="toast">저장했어요</div>
@@ -3977,19 +4340,105 @@ const SHOPS = [
   "img": "images/mishima-kushidamae.jpg"
  }
 ];
-const HOTEL = {
- "id": "resol-trinity-hakata",
- "name": "호텔 리졸 트리니티 하카타",
- "jp": "ホテルリソルトリニティ博多",
- "address": "福岡市博多区中洲4-4-10",
- "phone": "092-282-9269",
- "url": "https://www.resol-hotel.jp/trinity-hakata/",
- "lat": 33.592867,
- "lng": 130.406,
- "maps_url": "https://maps.google.com/?cid=3213422448484290220&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
- "img": "images/resol-trinity-hakata.jpg",
- "note": "우리 숙소 기준핀 · 나카스 4-4-10 (지하철 나카스카와바타역 도보 5분)"
+const HOTELS = [
+ {
+  "id": "resol-trinity-hakata",
+  "key": "resol",
+  "name": "호텔 리졸 트리니티 하카타",
+  "jp": "ホテルリソルトリニティ博多",
+  "short": "12/31~1/3 · 3박",
+  "period": "12/31(목)~1/3(일) · 3박",
+  "shortLabel": "12/31~1/3 리졸",
+  "fromKey": "d31",
+  "toKey": "d02",
+  "address": "福岡市博多区中洲4-4-10",
+  "phone": "092-282-9269",
+  "url": "https://www.resol-hotel.jp/trinity-hakata/",
+  "lat": 33.592867,
+  "lng": 130.406,
+  "maps_url": "https://maps.google.com/?cid=3213422448484290220&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "img": "images/resol-trinity-hakata.jpg",
+  "color": "#2C2621",
+  "stationId": "K09",
+  "station": "나카스카와바타역 1번 출구 도보 1분",
+  "exit": "1번 출구(계단) · 짐 있으면 4번 출구(엘리베이터)",
+  "checkin": "체크인 15:00 · 체크아웃 11:00",
+  "note": "12/31~1/3(3박) 묵는 곳 · 中洲4-4-10 · 지하철 나카스카와바타역 1번 출구 도보 1분 (4번 출구는 엘리베이터)"
+ },
+ {
+  "id": "royal-park-canvas-nakasu",
+  "key": "canvas",
+  "name": "더 로얄 파크 캔버스 후쿠오카 나카스",
+  "jp": "ザ ロイヤルパーク キャンバス 福岡中洲",
+  "short": "1/3~1/4 · 1박",
+  "period": "1/3(일)~1/4(월) · 1박",
+  "shortLabel": "1/3~1/4 캔버스",
+  "fromKey": "d03",
+  "toKey": "d03",
+  "address": "福岡市博多区中洲5-6-20",
+  "phone": "092-291-1188",
+  "url": "https://www.royalparkhotels.co.jp/canvas/fukuokanakasu/",
+  "lat": 33.594703,
+  "lng": 130.404334,
+  "maps_url": "https://www.google.com/maps/search/?api=1&query=33.594703,130.404334",
+  "img": "images/hotel-royal-park-canvas.jpg",
+  "color": "#7A4A7E",
+  "stationId": "K09",
+  "station": "나카스카와바타역 3번 출구 도보 2분",
+  "exit": "3번 출구 · 짐 있으면 4번 출구(엘리베이터)",
+  "checkin": "체크인 15:00 · 체크아웃 11:00",
+  "note": "1/3~1/4(1박) 묵는 곳 · 中洲5-6-20 · 지하철 나카스카와바타역 3번 출구 도보 2분 (4번 출구는 엘리베이터) · 체크인 15:00 / 체크아웃 11:00 · 공항에서 지하철로 약 9분"
+ }
+];
+function findHotel(id) { for (let i = 0; i < HOTELS.length; i++) if (HOTELS[i].id === id) return HOTELS[i]; return null; }
+function isHotelId(id) { return !!findHotel(id); }
+function activeHotel() {
+  const hm = { d03: "royal-park-canvas-nakasu", d04: "royal-park-canvas-nakasu", d31: "resol-trinity-hakata", d01: "resol-trinity-hakata", d02: "resol-trinity-hakata" };
+  return findHotel(hm[currentDate] || "resol-trinity-hakata");
+}
+
+/* ───────── 예약 정보 (검색·확인한 실제 예약 링크만) ─────────
+ * rurl: 온라인 예약 URL · rlabel: 예약처 이름 · rphone: 전화 예약 가능 여부
+ * rurl 없을 때 rphone=true 인 가게는 전화 예약만 가능한 곳(전화 예약 버튼 + 일본어 문구 복사). */
+const RESERVE = {
+  "musasiza": { rphone: true },
+  "takenoya-deitos": { rurl: "https://www.hotpepper.jp/strJ001284012/yoyaku/", rlabel: "핫페퍼", rphone: true },
+  "bakufu": { rurl: "https://tabelog.com/fukuoka/A4001/A400103/40069528/", rlabel: "타베로그", rphone: true },
+  "ooyama-miyako": { rurl: "https://www.tablecheck.com/ja/shops/motu-ooyama-miyakohotel/reserve", rlabel: "TableCheck", rphone: true },
+  "ooyama-deitos": { rurl: "https://www.tablecheck.com/ja/shops/motu-ooyama-hakatadeitos/reserve", rlabel: "TableCheck", rphone: true, phone: "092-475-8266" },
+  "rakutenti-souhonten": { rurl: "https://drsv.gnavi.co.jp/015517/reserve/", rlabel: "구르나비", rphone: true },
+  "ichitaka-ekimae": { rurl: "https://yoyaku.toreta.in/ichitaka-hakataekimae", rlabel: "공식 온라인", rphone: true },
+  "kurasushi-nakasu": { rurl: "https://epark.jp/shopinfo/fsp2498/", rlabel: "EPARK", rphone: true },
+  "hakata-ouka": { rurl: "https://ohka-hakata.com/course-reservation/", rlabel: "공식 홈페이지", rphone: true, phone: "092-273-1129", address: "福岡市博多区上川端町10-255 ロイズ博多 1·2F", url: "https://ohka-hakata.com/" },
+  "trattoria-kikuya": { rurl: "https://www.hotpepper.jp/strJ003299009/yoyaku/", rlabel: "핫페퍼", rphone: false, url: "https://hakata-kikuya.com/trattoria/" },
+  "daimyo-hete": { rurl: "https://www.hotpepper.jp/strJ001251738/", rlabel: "핫페퍼", rphone: true, phone: "092-731-1141" },
+  "kawako-daimyo": { rurl: "https://www.hotpepper.jp/strJ001209241/yoyaku/", rlabel: "핫페퍼", rphone: true },
+  "hanayoshi": { rurl: "https://www.tablecheck.com/ja/hakata-hanayoshi/reserve", rlabel: "TableCheck", rphone: true },
+  "shiawase-pancake-tenjin": { rurl: "https://magia.tokyo/reserve/?m=reserve_input", rlabel: "공식 온라인", rphone: false },
+  "mentaijyu-honten": { rurl: "https://epark.jp/shopinfo/jsp629490/", rlabel: "EPARK", rphone: false },
+  "hanamidori-hakataekimae": { rurl: "https://yoyaku.toreta.in/hakataekimaeten", rlabel: "공식 온라인", rphone: true },
+  "nikuichi-hakata": { rurl: "https://www.tablecheck.com/ja/nikuichi-hakata/reserve", rlabel: "TableCheck", rphone: true, url: "https://www.yakiniku-nikuichi.com/access.html" },
+  "nishidori-pudding-daimyo": { rphone: true },
+  "yakiniku-jin-nakasu": { rurl: "https://tabelog.com/fukuoka/A4001/A400102/40065989/", rlabel: "타베로그", rphone: true },
+  "shirogane-sabo": { rurl: "https://www.hotpepper.jp/strJ001124175/yoyaku/", rlabel: "핫페퍼", rphone: true },
+  "robata-kaminaribashi": { rurl: "https://kaminaribashi.orwst.com/robata-kaminaribashi/ja", rlabel: "공식 온라인", rphone: true },
+  "mishima-kushidamae": { rurl: "https://www.hotpepper.jp/strJ004633634/yoyaku/", rlabel: "핫페퍼", rphone: true },
+  "tetsunabe-gion": { rphone: true }
 };
+SHOPS.forEach(function (sh) {
+  const r = RESERVE[sh.id];
+  if (!r) return;
+  ["phone", "address", "url"].forEach(function (k) { if (r[k]) sh[k] = r[k]; });
+});
+function reserveInfo(shop) {
+  const r = RESERVE[shop.id] || {};
+  return {
+    online: r.rurl || "",
+    label: r.rlabel || "",
+    phone: (r.rphone && shop.phone) ? shop.phone : "",
+    canPhone: !!r.rphone
+  };
+}
 
 const MALL_CLOSURES = [
   { name: "하카타 한큐", status: "closed", note: "12/31 ~18:00 · 1/2 첫 세일 10:00~" },
@@ -4012,15 +4461,16 @@ if (!DATE_LABELS[currentDate]) currentDate = "d01";
 let currentTab = sessionStorage.getItem("fk_tab") || "feed";
 if (currentTab === "list") currentTab = "feed";
 if (currentTab === "check") currentTab = "hours";
-if (["feed", "map", "hours", "saved"].indexOf(currentTab) < 0) currentTab = "feed";
+if (["feed", "map", "subway", "hours", "saved"].indexOf(currentTab) < 0) currentTab = "feed";
 let catFilter = "all";
 let zoneFilter = "all";
 let statusFilter = "all";
+let reserveFilter = "all";   // all | online | phone
 let searchQuery = "";
 let savedMode = "fav";
 let birthdayOnly = false;
 let activeShopId = null;
-let mapSelectedId = HOTEL.id;
+let mapSelectedId = activeHotel().id;
 let mapInited = false;
 let mapView = "all";
 
@@ -4070,6 +4520,8 @@ function isBirthdayPick(shop) {
 function syncBirthdayBanner() {
   const b = document.getElementById("bdayBanner");
   if (b) b.hidden = currentDate !== "d03";
+  const yb = document.getElementById("yufuinBanner");
+  if (yb) yb.hidden = currentDate !== "d02";
   const btn = document.getElementById("bdayOnlyBtn");
   if (btn) {
     btn.classList.toggle("active", birthdayOnly);
@@ -4106,6 +4558,13 @@ function updateStats() {
   document.getElementById("statOpenLabel").textContent = (currentDate === "all" ? "연휴 중 영업" : DATE_SHORT[currentDate] + " 영업");
 }
 
+function cardReserveHTML(s) {
+  const ri = reserveInfo(s);
+  if (ri.online) return '<a class="card-reserve" data-reserve-link href="' + esc(ri.online) + '" target="_blank" rel="noopener" aria-label="' + esc(s.name) + ' 온라인 예약">🗓 예약</a>';
+  if (ri.phone) return '<a class="card-reserve phone" data-reserve-link href="tel:' + s.phone.replace(/[^0-9+]/g, "") + '" aria-label="' + esc(s.name) + ' 전화 예약">📞 전화</a>';
+  return "";
+}
+
 function cardHTML(s) {
   const d = dayInfo(s, currentDate);
   const st = stateInfo(d.s);
@@ -4115,6 +4574,7 @@ function cardHTML(s) {
   const color = CAT_COLOR[s.cat] || "#777";
   const rt = ratingShort(s);
   const bday = currentDate === "d03" && isBirthdayPick(s);
+  const resBtn = cardReserveHTML(s);
   return '<article class="card' + (d.s === "closed" ? " is-closed" : "") + '" data-id="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.name) + ' 상세 보기">' +
     '<div class="card-media">' +
       '<img src="' + s.img + '" alt="' + esc(s.name) + ' 대표 사진" loading="lazy" decoding="async" />' +
@@ -4129,7 +4589,7 @@ function cardHTML(s) {
       '<p class="card-jp">' + esc(s.jp) + '</p>' +
       '<p class="card-tip">' + esc(s.tip) + '</p>' +
       '<div class="card-meta">' + (rt ? '<span class="rating-chip">' + esc(rt) + '</span>' : '') + '<span>' + esc(s.price) + '</span></div>' +
-      '<div class="card-foot"><span class="state-line ' + st.cls + '">' + esc(d.t) + '</span></div>' +
+      '<div class="card-foot"><span class="state-line ' + st.cls + '">' + esc(d.t) + '</span>' + resBtn + '</div>' +
       (note ? '<p class="card-note">' + esc(note) + '</p>' : '') +
     '</div>' +
   '</article>';
@@ -4143,11 +4603,17 @@ function filteredShops() {
     if (statusFilter === "closed" && st !== "closed") return false;
     if (statusFilter === "check" && st !== "check") return false;
     if (statusFilter === "fav" && !isFav(s.id)) return false;
+    if (reserveFilter !== "all") {
+      const ri = reserveInfo(s);
+      if (reserveFilter === "online" && !ri.online) return false;
+      if (reserveFilter === "phone" && !ri.phone) return false;
+    }
     if (catFilter !== "all" && s.cat !== catFilter) return false;
     if (zoneFilter !== "all" && s.zone !== zoneFilter) return false;
     if (birthdayOnly && !isBirthdayPick(s)) return false;
     if (q) {
-      const hay = [s.name, s.jp, s.station, s.area, s.cat, s.genre, s.menu, s.badge, s.tip, s.note, getNote(s.id)].join(" ").toLowerCase();
+      const ri = reserveInfo(s);
+      const hay = [s.name, s.jp, s.station, s.area, s.cat, s.genre, s.menu, s.badge, s.tip, s.note, s.reserve, ri.label, getNote(s.id)].join(" ").toLowerCase();
       if (hay.indexOf(q) < 0) return false;
     }
     return true;
@@ -4165,7 +4631,7 @@ function renderFeed() {
   const items = filteredShops();
   document.getElementById("resultCount").textContent = "조건에 맞는 곳 " + items.length + "곳";
   if (items.length === 0) {
-    grid.innerHTML = '<div class="empty-state"><img class="empty-dog" src="images/chorongi.png" alt="" /><strong>조건에 맞는 가게가 없어요</strong><p>필터를 초기화하거나 다른 날짜·검색어를 눌러 보세요. 초롱이랑 다시 골라 봐요!</p></div>';
+    grid.innerHTML = '<div class="empty-state"><img class="empty-photo" src="images/couple-car.jpg" alt="차 안에서 브이한 두 사람" /><strong>조건에 맞는 가게가 없어요</strong><p>필터를 초기화하거나 다른 날짜·검색어를 눌러 보세요. 우리 둘이랑 다시 골라 봐요!</p></div>';
     return;
   }
   grid.innerHTML = items.map(cardHTML).join("");
@@ -4181,7 +4647,7 @@ function renderSaved() {
   document.getElementById("savedModeFav").className = "action-btn" + (savedMode === "fav" ? " active-fav" : "");
   document.getElementById("savedModeVisited").className = "action-btn" + (savedMode === "visited" ? " active-open" : "");
   if (items.length === 0) {
-    grid.innerHTML = '<div class="empty-state"><img class="empty-dog" src="images/chorongi.png" alt="" /><strong>' + (savedMode === "fav" ? "아직 찜한 곳이 없어요 · 초롱이랑 골라 봐요!" : "아직 다녀온 곳이 없어요 · 초롱이랑 같이 체크해 봐요!") + '</strong><p>마음에 드는 가게 카드의 ♥를 누르거나 상세 화면에서 체크해 보세요.</p></div>';
+    grid.innerHTML = '<div class="empty-state"><img class="empty-photo" src="images/' + (savedMode === "fav" ? "couple-mirror-cute.jpg" : "couple-dog.jpg") + '" alt="우리 사진" /><strong>' + (savedMode === "fav" ? "아직 찜한 곳이 없어요 · 우리 둘이랑 골라 봐요!" : "아직 다녀온 곳이 없어요 · 우리 둘이랑 같이 체크해 봐요!") + '</strong><p>마음에 드는 가게 카드의 ♥를 누르거나 상세 화면에서 체크해 보세요.</p></div>';
     return;
   }
   grid.innerHTML = items.map(cardHTML).join("");
@@ -4267,14 +4733,19 @@ function nudge(x, y, placed, sep, box) {
   return { x: x, y: y };
 }
 
-function hotelLabelSVG(hotelP, v, hr) {
-  const fs = 15, txt = "리졸 트리니티 하카타";
-  const w = txt.length * fs * 0.86;
-  let anc = "middle", tx = 0;
-  const half = w / 2;
-  if (hotelP.x - half < v[0] + 4) { anc = "start"; tx = hr + 5; }
-  else if (hotelP.x + half > v[0] + v[2] - 4) { anc = "end"; tx = -(hr + 5); }
-  return '<text class="hotel-label" x="' + tx + '" y="' + (hr + 22) + '" text-anchor="' + anc + '" font-size="' + fs + '" font-weight="800">' + txt + '</text>';
+function hotelLabelSVG(hotelP, v, hr, txt, prefer) {
+  const fs = 14;
+  const w = txt.length * fs * 0.92;
+  const right = v[0] + v[2] - 4, left = v[0] + 4;
+  let anc, tx, ty;
+  if (prefer === "end") {
+    anc = "end"; tx = -(hr + 6); ty = -(hr - 4);
+    if (hotelP.x + tx - w < left) { anc = "start"; tx = hr + 6; }
+  } else {
+    anc = "start"; tx = hr + 6; ty = hr + 18;
+    if (hotelP.x + tx + w > right) { anc = "end"; tx = -(hr + 6); }
+  }
+  return '<text class="hotel-label" x="' + tx + '" y="' + ty + '" text-anchor="' + anc + '" font-size="' + fs + '" font-weight="800">' + txt + '</text>';
 }
 
 function inView(x, y, v, m) {
@@ -4288,8 +4759,8 @@ function renderMap() {
   const v = MAP_VIEWS[mapView] || MAP_VIEWS.all;
   const isAll = mapView === "all";
   const placed = [];
-  const hotelP = mapPx(HOTEL.lat, HOTEL.lng);
-  placed.push(hotelP);
+  const hotelsP = HOTELS.map(function (h) { return { h: h, p: mapPx(h.lat, h.lng) }; });
+  hotelsP.forEach(function (it) { placed.push(it.p); });
 
   let html = "";
   html += '<rect x="0" y="0" width="' + MAPB.W + '" height="' + MAPB.H + '" fill="var(--map-bg)"></rect>';
@@ -4354,15 +4825,21 @@ function renderMap() {
       '<title>' + esc(s.name) + '</title></g>';
   });
 
-  const hSel = mapSelectedId === HOTEL.id;
-  const hr = isAll ? 15.5 : 17;
-  html += '<g class="pin hotel' + (hSel ? " sel" : "") + '" data-pin="' + HOTEL.id + '" transform="translate(' + hotelP.x.toFixed(1) + ',' + hotelP.y.toFixed(1) + ')">' +
-    '<circle class="pin-hit" r="' + (hr * 1.8) + '"></circle>' +
-    (hSel ? '<circle class="pin-ring" r="' + (hr + 8) + '"></circle>' : '') +
-    '<circle class="pin-dot" r="' + hr + '" fill="var(--hotel)"></circle>' +
-    '<text y="' + (hr * 0.36).toFixed(1) + '" text-anchor="middle" font-size="' + (hr * 1.05).toFixed(1) + '" font-weight="800">숙</text>' +
-    (isAll ? '' : hotelLabelSVG(hotelP, v, hr)) +
-    '<title>' + esc(HOTEL.name) + ' (숙소)</title></g>';
+  hotelsP.forEach(function (it) {
+    const h = it.h, hp = it.p;
+    if (!isAll && !inView(hp.x, hp.y, v, 4)) return;
+    const hSel = mapSelectedId === h.id;
+    const isCur = activeHotel().id === h.id;
+    const hr = isAll ? 16 : 17;
+    const dim = (!isCur && (currentDate === "d31" || currentDate === "d01" || currentDate === "d02" || currentDate === "d03" || currentDate === "d04"));
+    html += '<g class="pin hotel' + (hSel ? " sel" : "") + '" data-pin="' + h.id + '" opacity="' + (dim ? "0.72" : "1") + '" transform="translate(' + hp.x.toFixed(1) + ',' + hp.y.toFixed(1) + ')">' +
+      '<circle class="pin-hit" r="' + (hr * 1.8) + '"></circle>' +
+      (hSel ? '<circle class="pin-ring" r="' + (hr + 8) + '"></circle>' : '') +
+      '<circle class="pin-dot" r="' + hr + '" fill="' + h.color + '"></circle>' +
+      '<text y="' + (hr * 0.36).toFixed(1) + '" text-anchor="middle" font-size="' + (hr * 1.05).toFixed(1) + '" font-weight="800">숙</text>' +
+      hotelLabelSVG(hp, v, hr, h.shortLabel, h.key === "canvas" ? "end" : "start") +
+      '<title>' + esc(h.name) + ' (' + esc(h.period) + ')</title></g>';
+  });
 
   svg.innerHTML = html;
   applyMapView();
@@ -4392,8 +4869,8 @@ function gmapSrc(lat, lng) {
 }
 
 function renderMapSelection() {
-  const isHotel = mapSelectedId === HOTEL.id;
-  const s = isHotel ? HOTEL : findShop(mapSelectedId);
+  const isHotel = isHotelId(mapSelectedId);
+  const s = isHotel ? findHotel(mapSelectedId) : findShop(mapSelectedId);
   if (!s) return;
 
   document.getElementById("selImg").src = s.img;
@@ -4422,7 +4899,7 @@ function renderMapSelection() {
     fb.className = "action-btn" + (fav ? " active-fav" : "");
   }
 
-  document.getElementById("gmapName").textContent = isHotel ? (s.name + " (숙소)") : (s.name + " · " + s.cat);
+  document.getElementById("gmapName").textContent = isHotel ? (s.name + " (숙소 · " + s.short + ")") : (s.name + " · " + s.cat);
   document.getElementById("gmapAddr").textContent = s.address;
   const openLink = document.getElementById("gmapOpen");
   if (s.maps_url) openLink.setAttribute("href", s.maps_url);
@@ -4478,7 +4955,7 @@ function openDetail(id) {
     '<div class="info-row"><span class="info-label">위치</span><span class="info-val">' + esc(s.station) + ' · ' + esc(s.area) + '</span></div>' +
     '<div class="info-row"><span class="info-label">대표 메뉴</span><span class="info-val">' + esc(s.menu) + '</span></div>' +
     '<div class="info-row"><span class="info-label">예산·평점</span><span class="info-val">' + esc(s.price) + ' · ' + esc(s.rating) + '</span></div>' +
-    '<div class="info-row"><span class="info-label">예약</span><span class="info-val">' + esc(s.reserve) + '</span></div>' +
+    '<div class="info-row"><span class="info-label">예약</span><span class="info-val">' + esc(s.reserve) + (reserveInfo(s).online ? ' · 온라인 예약(' + esc(reserveInfo(s).label) + ')' : '') + '</span></div>' +
     '<div class="info-row"><span class="info-label">참고</span><span class="info-val">' + esc(s.note) + '</span></div>';
 
   document.getElementById("modalAddr").textContent = s.address;
@@ -4495,6 +4972,46 @@ function openDetail(id) {
   if (s.url) links.push('<a class="action-btn" href="' + esc(s.url) + '" target="_blank" rel="noopener">공식·예약 페이지</a>');
   if (!s.phone && !s.url) links.push('<button class="action-btn" disabled>연결된 링크 없음</button>');
   document.getElementById("modalLinks").innerHTML = links.join("");
+
+  // 바로 예약하기 (온라인 · 전화)
+  const ri = reserveInfo(s);
+  const rlink = document.getElementById("modalReserveLink");
+  if (ri.online) {
+    rlink.hidden = false;
+    rlink.setAttribute("href", ri.online);
+    rlink.textContent = "🗓 " + ri.label + " 예약하기";
+  } else {
+    rlink.hidden = true;
+    rlink.removeAttribute("href");
+  }
+  const plink = document.getElementById("modalPhoneLink");
+  if (ri.phone) {
+    plink.hidden = false;
+    plink.setAttribute("href", "tel:" + s.phone.replace(/[^0-9+]/g, ""));
+    plink.textContent = (ri.online ? "📞 전화 문의 · " : "📞 전화 예약 · ") + s.phone;
+  } else {
+    plink.hidden = true;
+    plink.removeAttribute("href");
+  }
+  const rnone = document.getElementById("modalReserveNone");
+  if (!ri.online && !ri.phone) {
+    rnone.hidden = false;
+    rnone.textContent = "🪑 " + s.reserve + " — 온라인·전화 예약 없이 방문하는 곳이에요";
+  } else {
+    rnone.hidden = true;
+    rnone.textContent = "";
+  }
+  const cp = document.getElementById("callPhrase");
+  cp.hidden = !ri.phone;
+  if (ri.phone) {
+    const dsel = document.getElementById("phraseDate");
+    dsel.value = (currentDate !== "all") ? currentDate : "d01";
+    syncPhrase();
+  }
+  const subBtn = document.getElementById("modalSubwayBtn");
+  const nearSt = nearestStationId(s);
+  subBtn.hidden = false;
+  subBtn.textContent = "🚇 숙소(" + (activeHotel().key === "canvas" ? "캔버스" : "리졸") + ") → " + stationNode(nearSt).ko + " 가는 지하철 길찾기";
 
   syncModalToggles();
   document.getElementById("modalMemo").value = getNote(id);
@@ -4531,12 +5048,20 @@ function buildFilterChips() {
   let z = '<button class="chip active" data-zone="all">전체</button>';
   ZONES.forEach(function (c) { z += '<button class="chip" data-zone="' + esc(c) + '">' + esc(c) + '</button>'; });
   document.getElementById("zoneChips").innerHTML = z;
+
+  const onlineN = SHOPS.filter(function (sh) { return !!reserveInfo(sh).online; }).length;
+  const phoneN = SHOPS.filter(function (sh) { return !!reserveInfo(sh).phone; }).length;
+  document.getElementById("reserveChips").innerHTML =
+    '<button class="chip active" data-reserve="all">예약 전체</button>' +
+    '<button class="chip" data-reserve="online">🗓 온라인 예약 ' + onlineN + '곳</button>' +
+    '<button class="chip" data-reserve="phone">📞 전화 예약 ' + phoneN + '곳</button>';
 }
 
 function syncChips() {
   document.querySelectorAll("#catChips .chip").forEach(function (c) { c.classList.toggle("active", c.dataset.cat === catFilter); });
   document.querySelectorAll("#zoneChips .chip").forEach(function (c) { c.classList.toggle("active", c.dataset.zone === zoneFilter); });
   document.querySelectorAll("#statusChips .chip").forEach(function (c) { c.classList.toggle("active", c.dataset.status === statusFilter); });
+  document.querySelectorAll("#reserveChips .chip").forEach(function (c) { c.classList.toggle("active", c.dataset.reserve === reserveFilter); });
   document.querySelectorAll(".legend-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.legendCat === catFilter); });
   document.querySelectorAll(".date-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.date === currentDate); });
   syncBirthdayBanner();
@@ -4548,6 +5073,8 @@ function syncChips() {
   else if (statusFilter === "check") parts.push("확인 필요");
   else if (statusFilter === "closed") parts.push("휴무");
   else if (statusFilter === "fav") parts.push("찜한 곳");
+  if (reserveFilter === "online") parts.push("온라인 예약");
+  else if (reserveFilter === "phone") parts.push("전화 예약");
   if (searchQuery.trim()) parts.push("'" + searchQuery.trim() + "'");
   if (parts.length) {
     note.style.display = "flex";
@@ -4572,6 +5099,8 @@ function renderAll() {
   renderMapSelection();
   renderMalls();
   renderSaved();
+  renderHotelCards();
+  renderSubwayRoute();
   syncChips();
 }
 
@@ -4586,6 +5115,7 @@ function setActiveTab(tab) {
     renderMapSelection();
   }
   if (tab === "saved") renderSaved();
+  if (tab === "subway") { renderSubwayRoute(); renderSubwayHotelHint(); }
   window.scrollTo(0, 0);
 }
 
@@ -4706,6 +5236,12 @@ document.getElementById("statusChips").addEventListener("click", function (e) {
   statusFilter = c.dataset.status;
   applyFiltersChanged();
 });
+document.getElementById("reserveChips").addEventListener("click", function (e) {
+  const c = e.target.closest("[data-reserve]");
+  if (!c) return;
+  reserveFilter = c.dataset.reserve;
+  applyFiltersChanged();
+});
 document.getElementById("mapLegend").addEventListener("click", function (e) {
   const b = e.target.closest("[data-legend-cat]");
   if (!b) return;
@@ -4735,6 +5271,7 @@ document.getElementById("resetFilters").addEventListener("click", function () {
   catFilter = "all";
   zoneFilter = "all";
   statusFilter = "all";
+  reserveFilter = "all";
   birthdayOnly = false;
   searchQuery = "";
   searchInput.value = "";
@@ -4747,6 +5284,7 @@ document.querySelectorAll(".nav-btn").forEach(function (btn) {
 });
 
 document.getElementById("shopGrid").addEventListener("click", function (e) {
+  if (e.target.closest("[data-reserve-link]")) { e.stopPropagation(); return; }
   const fav = e.target.closest("[data-fav]");
   if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
   const card = e.target.closest(".card");
@@ -4758,6 +5296,7 @@ document.getElementById("shopGrid").addEventListener("keydown", function (e) {
   if (card && e.target === card) { e.preventDefault(); openDetail(card.dataset.id); }
 });
 document.getElementById("savedGrid").addEventListener("click", function (e) {
+  if (e.target.closest("[data-reserve-link]")) { e.stopPropagation(); return; }
   const fav = e.target.closest("[data-fav]");
   if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
   const card = e.target.closest(".card");
@@ -4784,6 +5323,7 @@ document.getElementById("mapFilterNote").addEventListener("click", function (e) 
   catFilter = "all";
   zoneFilter = "all";
   statusFilter = "all";
+  reserveFilter = "all";
   birthdayOnly = false;
   searchQuery = "";
   searchInput.value = "";
@@ -4791,9 +5331,9 @@ document.getElementById("mapFilterNote").addEventListener("click", function (e) 
   applyFiltersChanged();
 });
 
-document.getElementById("selDetail").addEventListener("click", function () { if (mapSelectedId !== HOTEL.id) openDetail(mapSelectedId); });
-document.getElementById("selFav").addEventListener("click", function () { if (mapSelectedId !== HOTEL.id) toggleFav(mapSelectedId); });
-document.getElementById("gmapDetail").addEventListener("click", function () { if (mapSelectedId !== HOTEL.id) openDetail(mapSelectedId); });
+document.getElementById("selDetail").addEventListener("click", function () { if (!isHotelId(mapSelectedId)) openDetail(mapSelectedId); });
+document.getElementById("selFav").addEventListener("click", function () { if (!isHotelId(mapSelectedId)) toggleFav(mapSelectedId); });
+document.getElementById("gmapDetail").addEventListener("click", function () { if (!isHotelId(mapSelectedId)) openDetail(mapSelectedId); });
 
 document.getElementById("modalClose").addEventListener("click", closeDetail);
 document.getElementById("detailModal").addEventListener("click", function (e) {
@@ -4822,6 +5362,736 @@ document.getElementById("modalMemo").addEventListener("input", function (e) {
     renderSaved();
   }, 300);
 });
+
+
+/* ═══════════════════════════════════════════════════════════
+   ♨️ 유후인 1/2(토) 당일치기 한 방향 코스
+   ═══════════════════════════════════════════════════════════ */
+const YUFUIN = {
+  route: [
+    { name: "유후인역", jp: "由布院駅", desc: "JR 규다이 본선 · 버스센터 · 관광안내소(1/2 09:00~17:00, 유후인 치키 16:30까지)", q: "由布院駅" },
+    { name: "유노츠보 거리", jp: "湯の坪街道", desc: "유후인역에서 도보로 이어지는 약 800m 먹거리·소품샵 거리", q: "湯の坪街道" },
+    { name: "유후인 플로랄 빌리지", jp: "由布院フローラルビレッジ", desc: "09:30~17:30 · 입장 무료 · 올빼미의 숲 성인 700엔", q: "由布院フローラルビレッジ" },
+    { name: "긴린코 호수", jp: "金鱗湖", desc: "둘레 약 400m · 호수 속 텐소 신사 도리이 · 사진 명소", q: "金鱗湖" }
+  ],
+  sights: [
+    { name: "유노츠보 거리", desc: "먹거리·소품샵·카페가 이어지는 유후인의 중심 산책길 (약 800m)", q: "湯の坪街道" },
+    { name: "유후인 플로랄 빌리지", desc: "09:30~17:30 · 입장 무료 · 올빼미의 숲 성인 700엔", q: "由布院フローラルビレッジ" },
+    { name: "긴린코 호수 · 텐소 신사", desc: "둘레 약 400m · 물 위에 선 붉은 도리이가 포인트", q: "金鱗湖 天祖神社" },
+    { name: "도토리의 숲", desc: "지브리 굿즈샵 · 17:00 마감 주의", q: "どんぐりの森 由布院" }
+  ],
+  food: [
+    { name: "유후마부시 심 · 역 앞점", desc: "분고규 마부시 3,200엔 · 유후인역 바로 앞", q: "由布まぶし 心 駅前店" },
+    { name: "유후마부시 심 · 긴린코 본점", desc: "긴린코 호수 앞 · 같은 메뉴 · 호수 산책과 함께", q: "由布まぶし 心 金鱗湖本店" },
+    { name: "우나기·와규 카네야", desc: "공식 공지 연말연시 무휴(10:00~18:00) · 긴린코 호수 도보 5분", q: "鰻 和牛 かねや 由布院" }
+  ],
+  sweets: [
+    { name: "금상고로케", desc: "2호점이 줄이 짧아요 · 200엔대 · 09:00~18:00", q: "湯布院金賞コロッケ 2号店" },
+    { name: "미르히", desc: "컵 치즈케이크·푸딩 · 신정 11:00~16:00 단축 주의", q: "由布院ミルヒ" },
+    { name: "비스피크 (B-speak)", desc: "P롤 · 당일 소비 · 품절 주의 · 10:00~17:00", q: "B-speak 由布院" },
+    { name: "스누피 찻집", desc: "SNOOPY茶屋 · 09:30~17:30", q: "SNOOPY茶屋 由布院店" },
+    { name: "미피 숲의 키친", desc: "미피 베이커리 · 湯の坪街道 안", q: "みっふぃー森のきっちん 湯布院店" },
+    { name: "비허니 (BeeHoney)", desc: "벌꿀 아이스크림 · 10:30~16:00", q: "BeeHoney 湯布院店" }
+  ],
+  tips: [
+    "1/2(토)은 정상 영업일 — 관광안내소 09:00~17:00, 유후인 치키(짐 보관·배송)는 16:30까지예요. (1/1 원단은 안내소·치키·코인로커 모두 휴무!)",
+    "도착하면 <b>점심 먼저</b> → 디저트·구경 → <b>15:30쯤 복귀 준비</b>가 웨이팅 없이 알찬 순서예요.",
+    "유후인역에서 긴린코 호수까지는 걸어서 약 20분 남짓 · 중간중간 들르며 천천히 돌면 하루가 꽉 차요.",
+    "1/2 후쿠오카 날씨는 눈·강풍 0~2°C 예보였어요 — 따뜻한 겉옷·핫팩·우산 꼭 챙기세요."
+  ]
+};
+function yufuinMap(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+function yufuinItemHTML(it) {
+  return '<div class="yf-item"><span class="yf-pin">📍</span><div class="yf-item-body">' +
+    '<span class="yf-name"><a href="' + yufuinMap(it.q) + '" target="_blank" rel="noopener">' + esc(it.name) + '</a></span>' +
+    '<p class="yf-desc">' + esc(it.desc) + '</p></div></div>';
+}
+function yufuinCourseHTML() {
+  let h = '<div class="yf-sec"><h3 class="yf-sec-title">🧭 한 방향 동선 (유후인역 → 긴린코 호수)</h3><div class="yf-route">';
+  h += YUFUIN.route.map(function (r, i) {
+    return '<div class="yf-step"><span class="yf-num">' + (i + 1) + '</span><div class="yf-step-body">' +
+      '<span class="yf-name"><a href="' + yufuinMap(r.q) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a><span class="yf-jp">' + esc(r.jp) + '</span></span>' +
+      '<p class="yf-desc">' + esc(r.desc) + '</p></div></div>';
+  }).join("");
+  h += '</div></div>';
+  h += '<div class="yf-sec"><h3 class="yf-sec-title">📸 꼭 갈 곳 · 명소</h3><div class="yf-list">' + YUFUIN.sights.map(yufuinItemHTML).join("") + '</div></div>';
+  h += '<div class="yf-sec"><h3 class="yf-sec-title">🍚 식사</h3><div class="yf-list">' + YUFUIN.food.map(yufuinItemHTML).join("") + '</div></div>';
+  h += '<div class="yf-sec"><h3 class="yf-sec-title">🍰 간식 · 디저트</h3><div class="yf-list">' + YUFUIN.sweets.map(yufuinItemHTML).join("") + '</div></div>';
+  h += '<div class="yf-sec"><h3 class="yf-sec-title">💡 1/2(토) 신정 팁</h3><ul class="yf-tips">' + YUFUIN.tips.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul>' +
+    '<p class="yf-src">공식 안내: <a href="https://yufuin.gr.jp/news/news-7248/" target="_blank" rel="noopener">yufuin.gr.jp/news/news-7248/</a> (2026-2027 연말연시 영업 안내)</p></div>';
+  return h;
+}
+function renderYufuinCourse() {
+  const html = yufuinCourseHTML();
+  const a = document.getElementById("yufuinBody");
+  const b = document.getElementById("yufuinCourseHours");
+  if (a) a.innerHTML = html;
+  if (b) b.innerHTML = html;
+}
+document.getElementById("yufuinToggle").addEventListener("click", function () {
+  const body = document.getElementById("yufuinBody");
+  const banner = document.getElementById("yufuinBanner");
+  const open = body.hidden;
+  body.hidden = !open;
+  banner.classList.toggle("open", open);
+  this.setAttribute("aria-expanded", open ? "true" : "false");
+  document.getElementById("yufuinSub").textContent = open ? "한 방향 당일치기 코스 · 눌러서 접기" : "한 방향 당일치기 코스 · 눌러서 펼치기";
+});
+renderYufuinCourse();
+
+/* ═══════════════════════════════════════════════════════════
+   우리 커플 앨범 · 라이트박스
+   ═══════════════════════════════════════════════════════════ */
+const ALBUM = [
+  { type: "video", src: "images/couple-clip.mp4", poster: "images/couple-clip-poster.jpg", cap: "트리 앞 눈사람 케이크 (6초 영상) 🎄", tag: "🎬 영상" },
+  { src: "images/couple-cake-a.jpg", cap: "눈사람 케이크와 함께 한 컷 ♥" },
+  { src: "images/couple-pajama.jpg", cap: "빨강·초록 커플 잠옷" },
+  { src: "images/couple-mirror-look.jpg", cap: "소품샵 거울에 비친 우리" },
+  { src: "images/couple-mirror-v.jpg", cap: "거울 앞 브이 ✌" },
+  { src: "images/couple-mirror-cute.jpg", cap: "귀여운 표정 한 컷" },
+  { src: "images/couple-car.jpg", cap: "차 안에서 브이" },
+  { src: "images/couple-dog.jpg", cap: "초롱이랑 쓰리샷 🐶" },
+  { src: "images/couple-haneol-street.jpg", cap: "한얼이의 밤 산책" },
+  { src: "images/couple-haneol.jpg", cap: "한얼이 ♥" },
+  { src: "images/couple-cake-b.jpg", cap: "케이크 앞 다정 한 컷" }
+];
+
+function renderAlbum() {
+  const strip = document.getElementById("albumStrip");
+  if (!strip) return;
+  strip.innerHTML = ALBUM.map(function (it, i) {
+    const inner = it.type === "video"
+      ? '<video src="' + it.src + '" poster="' + it.poster + '" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video>'
+      : '<img src="' + it.src + '" alt="' + esc(it.cap) + '" loading="lazy" decoding="async" />';
+    return '<button type="button" class="album-item' + (it.type === "video" ? " video" : "") + '" data-album="' + i + '" aria-label="' + esc(it.cap) + ' 크게 보기">' +
+      inner + '<span class="album-tag">' + esc(it.tag || (i === 0 ? "영상" : "우리 ♥")) + '</span></button>';
+  }).join("");
+  strip.querySelectorAll("video").forEach(function (v) {
+    v.muted = true;
+    try { const p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  });
+}
+
+let lbIndex = -1;
+function openLightbox(i) {
+  if (!ALBUM[i]) return;
+  lbIndex = i;
+  const it = ALBUM[i];
+  const img = document.getElementById("lbImg");
+  const vid = document.getElementById("lbVideo");
+  if (it.type === "video") {
+    img.hidden = true; img.removeAttribute("src");
+    vid.hidden = false; vid.setAttribute("src", it.src); vid.setAttribute("poster", it.poster);
+    try { const p = vid.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  } else {
+    vid.hidden = true; try { vid.pause(); } catch (e) {} vid.removeAttribute("src");
+    img.hidden = false; img.setAttribute("src", it.src); img.alt = it.cap;
+  }
+  document.getElementById("lbCap").textContent = it.cap;
+  document.getElementById("lbCount").textContent = (i + 1) + " / " + ALBUM.length;
+  document.getElementById("lightbox").classList.add("open");
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+  const vid = document.getElementById("lbVideo"); try { vid.pause(); } catch (e) {}
+  lbIndex = -1;
+}
+function stepLightbox(d) {
+  if (lbIndex < 0) return;
+  openLightbox((lbIndex + d + ALBUM.length) % ALBUM.length);
+}
+document.getElementById("albumStrip").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-album]");
+  if (b) openLightbox(Number(b.dataset.album));
+});
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); stepLightbox(-1); });
+document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); stepLightbox(1); });
+document.getElementById("lightbox").addEventListener("click", function (e) { if (e.target.id === "lightbox") closeLightbox(); });
+document.addEventListener("keydown", function (e) {
+  if (!document.getElementById("lightbox").classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  else if (e.key === "ArrowLeft") stepLightbox(-1);
+  else if (e.key === "ArrowRight") stepLightbox(1);
+});
+
+/* ═══════════════════════════════════════════════════════════
+   일본어 전화 예약 한 줄 문구
+   ═══════════════════════════════════════════════════════════ */
+const PHRASE_DATE_JP = { d31: "2026年12月31日", d01: "2027年1月1日", d02: "2027年1月2日", d03: "2027年1月3日", d04: "2027年1月4日" };
+function initPhraseSelects() {
+  const ds = document.getElementById("phraseDate");
+  const ts = document.getElementById("phraseTime");
+  if (!ds || !ts) return;
+  ds.innerHTML = DAY_KEYS.map(function (k) { return '<option value="' + k + '">' + DATE_SHORT[k] + '</option>'; }).join("");
+  let h = "";
+  for (let m = 11 * 60; m <= 21 * 60; m += 30) {
+    const hh = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+    h += '<option value="' + hh + '">' + hh + '</option>';
+  }
+  ts.innerHTML = h;
+  ds.value = "d01"; ts.value = "19:00";
+}
+function currentPhrase() {
+  const dk = document.getElementById("phraseDate").value || "d01";
+  const tm = document.getElementById("phraseTime").value || "19:00";
+  return "すみません、日本語が話せません。" + (PHRASE_DATE_JP[dk] || "2027年1月1日") + "の" + tm + "から2名で予約できますか？名前はシン・ヨア（SHIN YOAH）です。";
+}
+function syncPhrase() {
+  const el = document.getElementById("phraseText");
+  if (el) el.textContent = currentPhrase();
+}
+function fallbackCopy(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+initPhraseSelects();
+document.getElementById("phraseDate").addEventListener("change", syncPhrase);
+document.getElementById("phraseTime").addEventListener("change", syncPhrase);
+document.getElementById("phraseCopy").addEventListener("click", function () {
+  const text = currentPhrase();
+  copyText(text).then(function (ok) {
+    showToast(ok ? "일본어 예약 문구를 복사했어요" : "복사가 안 되면 문구를 길게 눌러 선택해 주세요");
+  });
+});
+document.getElementById("phraseText").addEventListener("click", function () {
+  try {
+    const r = document.createRange(); r.selectNodeContents(this);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  } catch (e) {}
+});
+
+/* ═══════════════════════════════════════════════════════════
+   숙소 카드 (지도 탭)
+   ═══════════════════════════════════════════════════════════ */
+function renderHotelCards() {
+  const wrap = document.getElementById("hotelCards");
+  if (!wrap) return;
+  const cur = activeHotel();
+  wrap.innerHTML = HOTELS.map(function (h) {
+    const on = h.id === cur.id;
+    return '<div class="hotel-card ' + h.key + (on ? " active" : "") + '">' +
+      '<div class="hotel-thumb"><img src="' + h.img + '" alt="' + esc(h.name) + ' 사진" loading="lazy" /></div>' +
+      '<div class="hotel-body">' +
+        '<span class="hotel-period">🏨 ' + esc(h.period) + (on ? " · 선택한 날짜엔 여기!" : "") + '</span>' +
+        '<h3 class="hotel-name">' + esc(h.name) + '</h3>' +
+        '<p class="hotel-jp">' + esc(h.jp) + '</p>' +
+        '<p class="hotel-meta"><b>' + esc(h.address) + '</b><br />' + esc(h.station) + '<br />' + esc(h.exit) + '<br />☎ ' + esc(h.phone) + (h.checkin ? " · " + esc(h.checkin) : "") + '</p>' +
+        '<div class="hotel-actions">' +
+          '<a class="hotel-map" href="' + esc(h.maps_url) + '" target="_blank" rel="noopener">지도 보기</a>' +
+          '<a href="tel:' + h.phone.replace(/[^0-9+]/g, "") + '">전화</a>' +
+          '<a href="' + esc(h.url) + '" target="_blank" rel="noopener">공식 사이트</a>' +
+          '<button type="button" data-hotel-pin="' + h.id + '">지도에서 핀 보기</button>' +
+        '</div>' +
+      '</div></div>';
+  }).join("");
+}
+document.getElementById("hotelCards").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-hotel-pin]");
+  if (!b) return;
+  setActiveTab("map");
+  selectMapItem(b.dataset.hotelPin);
+  const el = document.getElementById("svgMapWrap");
+  if (el && el.scrollIntoView) el.scrollIntoView({ block: "center" });
+});
+
+/* ═══════════════════════════════════════════════════════════
+   후쿠오카 시영 지하철 길찾기 (오프라인 계산)
+   · 노선·역번호·영업키로: Wikipedia / 후쿠오카시 교통국 (2026-12 확인)
+   · 표준 소요시간: 후쿠오카시 교통국 「각역간의 표준 소요시간」 PDF (2023-03-27 이후)
+   · 요금: 후쿠오카시 교통국 편도 요금표 1~6구 (어른 210/260/300/340/360/380엔)
+   ═══════════════════════════════════════════════════════════ */
+const SUB_LINES = {
+  kuko: { key: "kuko", name: "공항선", jp: "空港線", en: "Airport Line", color: "#F36C21" },
+  hako: { key: "hako", name: "하코자키선", jp: "箱崎線", en: "Hakozaki Line", color: "#0086D1" },
+  nana: { key: "nana", name: "나나쿠마선", jp: "七隈線", en: "Nanakuma Line", color: "#00A650" }
+};
+const SUB_RAW = {
+  kuko: [
+    ["K01", "메이노하마", "姪浜", "Meinohama", 0.0],
+    ["K02", "무로미", "室見", "Muromi", 1.5],
+    ["K03", "후지사키", "藤崎", "Fujisaki", 2.3],
+    ["K04", "니시진", "西新", "Nishijin", 3.4],
+    ["K05", "도진마치", "唐人町", "Tojinmachi", 4.6],
+    ["K06", "오호리공원", "大濠公園", "Ohorikoen", 5.4],
+    ["K07", "아카사카", "赤坂", "Akasaka", 6.5],
+    ["K08", "텐진", "天神", "Tenjin", 7.3],
+    ["K09", "나카스카와바타", "中洲川端", "Nakasu-Kawabata", 8.1],
+    ["K10", "기온", "祇園", "Gion", 9.1],
+    ["K11", "하카타", "博多", "Hakata", 9.8],
+    ["K12", "히가시히에", "東比恵", "Higashi-Hie", 11.0],
+    ["K13", "후쿠오카공항", "福岡空港", "Fukuokakuko", 13.1]
+  ],
+  hako: [
+    ["H01", "나카스카와바타", "中洲川端", "Nakasu-Kawabata", 0.0],
+    ["H02", "고후쿠마치", "呉服町", "Gofukumachi", 0.5],
+    ["H03", "치요켄초구치", "千代県庁口", "Chiyo-Kenchoguchi", 1.2],
+    ["H04", "마다시큐다이뵤인마에", "馬出九大病院前", "Maidashi-Kyudaibyoinmae", 2.1],
+    ["H05", "하코자키미야마에", "箱崎宮前", "Hakozakimiya-mae", 2.9],
+    ["H06", "하코자키큐다이마에", "箱崎九大前", "Hakozaki-Kyudaimae", 3.7],
+    ["H07", "카이즈카", "貝塚", "Kaizuka", 4.7]
+  ],
+  nana: [
+    ["N01", "하시모토", "橋本", "Hashimoto", 0.0],
+    ["N02", "지로마루", "次郎丸", "Jiromaru", 1.0],
+    ["N03", "카모", "賀茂", "Kamo", 1.7],
+    ["N04", "노케", "野芥", "Noke", 2.6],
+    ["N05", "우메조노", "梅林", "Umezono", 3.4],
+    ["N06", "후쿠다이마에", "福大前", "Fukudaimae", 4.3],
+    ["N07", "나나쿠마", "七隈", "Nanakuma", 4.9],
+    ["N08", "카나야마", "金山", "Kanayama", 5.7],
+    ["N09", "차야마", "茶山", "Chayama", 6.5],
+    ["N10", "베후", "別府", "Befu", 7.5],
+    ["N11", "롯폰마츠", "六本松", "Ropponmatsu", 8.3],
+    ["N12", "사쿠라자카", "桜坂", "Sakurazaka", 9.2],
+    ["N13", "야쿠인오도리", "薬院大通", "Yakuin-odori", 10.2],
+    ["N14", "야쿠인", "薬院", "Yakuin", 10.8],
+    ["N15", "와타나베도리", "渡辺通", "Watanabe-dori", 11.3],
+    ["N16", "텐진미나미", "天神南", "Tenjin-minami", 12.0],
+    ["N17", "구시다신사마에", "櫛田神社前", "Kushida-jinja-mae", 13.0],
+    ["N18", "하카타", "博多", "Hakata", 13.6]
+  ]
+};
+function nodeIdOfCode(code) { return code === "H01" ? "K09" : (code === "N18" ? "K11" : code); }
+const SUB_NODES = {};
+const SUB_LIST = [];
+Object.keys(SUB_RAW).forEach(function (lk) {
+  SUB_RAW[lk].forEach(function (r, idx) {
+    const nid = nodeIdOfCode(r[0]);
+    let n = SUB_NODES[nid];
+    if (!n) { n = SUB_NODES[nid] = { id: nid, ko: r[1], jp: r[2], en: r[3], lines: [], aliases: [] }; SUB_LIST.push(n); }
+    n.lines.push({ line: lk, idx: idx, code: r[0], cum: r[4] });
+  });
+});
+const SUB_ALIASES = {
+  K01: ["메이노하마"], K02: ["무로미"], K03: ["후지사키"], K04: ["니시진"], K05: ["도진마치", "돔", "페이페이돔", "paypay 돔", "paypay dome", "미즈호 paypay 돔"],
+  K06: ["오호리", "오호리 공원", "대호공원", "ohori"], K07: ["아카사카"], K08: ["텐진", "텐진역", "니시테츠 텐진", "西鉄福岡"],
+  K09: ["나카스", "카와바타", "숙소", "호텔", "리졸", "리졸 트리니티", "캔버스", "로얄파크", "로얄 파크 캔버스", "캔버스 후쿠오카 나카스", "the royal park canvas", "hotel"],
+  K10: ["기온", "하카타 기온"], K11: ["하카타역", "하카타", "博多", "hakata", "하카타 버스터미널", "데이토스", "kitte", "하카타시티"],
+  K12: ["히가시히에", "동비혜"], K13: ["공항", "공항역", "후쿠오카 국제공항", "airport", "空港", "국제선", "국내선"],
+  H02: ["고후쿠마치"], H03: ["치요켄초구치"], H04: ["마다시큐다이뵤인마에", "마다시", "규다이뵤인"], H05: ["하코자키미야마에", "하코자키구"], H06: ["하코자키큐다이마에"], H07: ["카이즈카"],
+  N01: ["하시모토"], N02: ["지로마루"], N03: ["카모"], N04: ["노케"], N05: ["우메조노", "우메린"], N06: ["후쿠다이마에"], N07: ["나나쿠마"], N08: ["카나야마"],
+  N09: ["차야마"], N10: ["베후"], N11: ["롯폰마츠", "롯폰마쓰", "六本松"], N12: ["사쿠라자카"], N13: ["야쿠인오도리", "야쿠인 오도리"], N14: ["야쿠인", "야쿠인역"],
+  N15: ["와타나베도리", "와타나베 도리"], N16: ["텐진미나미", "텐진 미나미", "텐진남", "텐진 남"], N17: ["구시다", "구시다신사", "구시다 신사", "쿠시다", "캐널시티", "캐널 시티", "canal city", "하카타 캐널시티"]
+};
+Object.keys(SUB_ALIASES).forEach(function (id) { if (SUB_NODES[id]) SUB_NODES[id].aliases = SUB_ALIASES[id]; });
+
+function buildSymTimes(n, rows) {
+  const m = [];
+  for (let i = 0; i < n; i++) { m.push([]); for (let j = 0; j < n; j++) m[i].push(0); }
+  rows.forEach(function (row, i) { row.forEach(function (v, j) { m[i][i + 1 + j] = v; m[i + 1 + j][i] = v; }); });
+  return m;
+}
+const SUB_TIME = {
+  kuko: buildSymTimes(13, [[2,4,6,8,9,11,13,15,17,19,22,25],[1,3,5,7,9,11,13,15,17,19,23],[2,4,5,7,9,11,13,15,18,21],[2,3,5,7,9,11,13,16,19],[1,3,5,7,9,11,14,17],[2,3,5,8,9,12,15],[2,4,6,7,10,13],[1,4,5,8,11],[2,3,6,9],[1,4,7],[2,5],[3],[]]),
+  hako: buildSymTimes(7, [[1,3,4,6,8,10],[1,3,5,7,9],[1,3,5,7],[2,3,6],[1,4],[2],[]]),
+  nana: buildSymTimes(18, [[1,3,5,6,8,9,11,12,14,16,18,20,21,23,25,27,28],[1,3,4,6,8,9,11,13,14,16,18,19,21,23,25,27],[1,3,5,6,7,9,11,13,15,16,18,19,21,23,25],[1,3,4,6,8,10,11,13,15,16,18,20,22,24],[1,3,4,6,8,10,11,13,15,16,18,20,22],[1,2,4,6,8,10,11,13,14,16,18,20],[1,3,5,6,8,10,11,13,15,17,19],[1,3,5,7,9,10,12,13,16,17],[2,3,5,7,8,10,12,14,16],[1,3,5,6,8,10,12,14],[1,3,5,6,8,10,12],[2,3,5,6,8,10],[1,3,4,7,8],[1,3,5,7],[1,4,5],[2,3],[1],[]])
+};
+/* 공항선 역 → 하코자키선 역(呉服町~貝塚) 공식 표준 소요시간 (교통국 PDF) */
+const KUKO_HAKO_TIME = [[17,18,20,22,23,26],[14,16,18,19,21,23],[13,14,16,18,20,22],[11,12,14,16,17,20],[9,10,12,14,15,18],[7,8,10,12,14,16],[5,7,8,10,12,14],[3,4,6,8,10,12],[1,3,4,6,8,10]];
+function kukoHakoTime(ki, hj) {
+  if (ki <= 8) return KUKO_HAKO_TIME[ki][hj - 1];
+  return SUB_TIME.kuko[ki][8] + SUB_TIME.hako[0][hj];
+}
+const FARE_ZONES = [
+  { zone: 1, km: "3km 이하", adult: 210, child: 110 },
+  { zone: 2, km: "7km 이하", adult: 260, child: 130 },
+  { zone: 3, km: "11km 이하", adult: 300, child: 150 },
+  { zone: 4, km: "15km 이하", adult: 340, child: 170 },
+  { zone: 5, km: "19km 이하", adult: 360, child: 180 },
+  { zone: 6, km: "19km 초과", adult: 380, child: 190 }
+];
+function fareZone(km) {
+  if (km <= 3 + 1e-9) return FARE_ZONES[0];
+  if (km <= 7 + 1e-9) return FARE_ZONES[1];
+  if (km <= 11 + 1e-9) return FARE_ZONES[2];
+  if (km <= 15 + 1e-9) return FARE_ZONES[3];
+  if (km <= 19 + 1e-9) return FARE_ZONES[4];
+  return FARE_ZONES[5];
+}
+function subStopsBetween(lk, a, b) {
+  const arr = SUB_RAW[lk], out = [], step = b >= a ? 1 : -1;
+  for (let i = a; ; i += step) { out.push({ ko: arr[i][1], jp: arr[i][2], code: arr[i][0] }); if (i === b) break; }
+  return out;
+}
+function subLeg(lk, a, b) {
+  const arr = SUB_RAW[lk];
+  return { line: lk, a: a, b: b, time: SUB_TIME[lk][a][b], km: Math.abs(arr[a][4] - arr[b][4]), stops: subStopsBetween(lk, a, b), stopCount: Math.abs(b - a) };
+}
+function subDirection(leg) {
+  const up = leg.b > leg.a;
+  if (leg.line === "kuko") return up ? "후쿠오카공항 방면 (福岡空港方面)" : "메이노하마·가라쓰 방면 (姪浜・唐津方面)";
+  if (leg.line === "hako") return up ? "카이즈카 방면 (貝塚方面)" : "나카스카와바타 방면 (中洲川端方面)";
+  return up ? "하카타 방면 (博多方面)" : "하시모토 방면 (橋本方面)";
+}
+function lineEntry(node, lk) {
+  for (let i = 0; i < node.lines.length; i++) if (node.lines[i].line === lk) return node.lines[i];
+  return null;
+}
+function planSubwayRoute(fromId, toId) {
+  if (!fromId || !toId || fromId === toId) return null;
+  const A = SUB_NODES[fromId], B = SUB_NODES[toId];
+  if (!A || !B) return null;
+  const linesAll = ["kuko", "hako", "nana"];
+  const common = linesAll.filter(function (lk) { return lineEntry(A, lk) && lineEntry(B, lk); });
+  let legs = [], transfers = [], minutes = 0, km = 0, tips = [];
+  if (common.length) {
+    const lk = common[0];
+    const leg = subLeg(lk, lineEntry(A, lk).idx, lineEntry(B, lk).idx);
+    legs = [leg]; minutes = leg.time; km = leg.km;
+  } else {
+    const Ak = lineEntry(A, "kuko"), Ah = lineEntry(A, "hako"), An = lineEntry(A, "nana");
+    const Bk = lineEntry(B, "kuko"), Bh = lineEntry(B, "hako"), Bn = lineEntry(B, "nana");
+    const T_NAKASU = { title: "나카스카와바타역 환승", text: "공항선 ↔ 하코자키선 · 같은 역 안에서 층만 옮기면 돼요(도보 2~3분). 하코자키선에서 공항선으로 직통하는 열차도 있어요." };
+    const T_HAKATA = { title: "하카타역 환승", text: "공항선 ↔ 나나쿠마선 · 개찰구 안 환승 통로로 이동해요(도보 1~2분, 엘리베이터·에스컬레이터 있음)." };
+    if (Ak && Bh) {
+      legs = [subLeg("kuko", Ak.idx, 8), subLeg("hako", 0, Bh.idx)];
+      minutes = kukoHakoTime(Ak.idx, Bh.idx); km = legs[0].km + legs[1].km;
+      transfers = [{ after: 0, kind: "nakasu", title: T_NAKASU.title, text: T_NAKASU.text }];
+    } else if (Ah && Bk) {
+      legs = [subLeg("hako", Ah.idx, 0), subLeg("kuko", 8, Bk.idx)];
+      minutes = kukoHakoTime(Bk.idx, Ah.idx); km = legs[0].km + legs[1].km;
+      transfers = [{ after: 0, kind: "nakasu", title: T_NAKASU.title, text: T_NAKASU.text }];
+    } else if (Ak && Bn) {
+      legs = [subLeg("kuko", Ak.idx, 10), subLeg("nana", 17, Bn.idx)];
+      minutes = legs[0].time + 2 + legs[1].time; km = legs[0].km + legs[1].km;
+      transfers = [{ after: 0, kind: "hakata", title: T_HAKATA.title, text: T_HAKATA.text }];
+    } else if (An && Bk) {
+      legs = [subLeg("nana", An.idx, 17), subLeg("kuko", 10, Bk.idx)];
+      minutes = legs[0].time + 2 + legs[1].time; km = legs[0].km + legs[1].km;
+      transfers = [{ after: 0, kind: "hakata", title: T_HAKATA.title, text: T_HAKATA.text }];
+    } else if (Ah && Bn) {
+      legs = [subLeg("hako", Ah.idx, 0), subLeg("kuko", 8, 10), subLeg("nana", 17, Bn.idx)];
+      minutes = legs[0].time + legs[1].time + 2 + legs[2].time; km = legs[0].km + legs[1].km + legs[2].km;
+      transfers = [
+        { after: 0, kind: "nakasu", title: "나카스카와바타역 환승", text: "하코자키선 → 공항선(하카타·후쿠오카공항 방면) · 같은 역에서 갈아타요. 공항선과 직통하는 열차도 있어요." },
+        { after: 1, kind: "hakata", title: T_HAKATA.title, text: T_HAKATA.text }
+      ];
+    } else if (An && Bh) {
+      legs = [subLeg("nana", An.idx, 17), subLeg("kuko", 10, 8), subLeg("hako", 0, Bh.idx)];
+      minutes = legs[0].time + 2 + legs[1].time + legs[2].time; km = legs[0].km + legs[1].km + legs[2].km;
+      transfers = [
+        { after: 0, kind: "hakata", title: T_HAKATA.title, text: T_HAKATA.text },
+        { after: 1, kind: "nakasu", title: "나카스카와바타역 환승", text: "공항선 → 하코자키선(카이즈카 방면) · 같은 역에서 갈아타요." }
+      ];
+    } else {
+      return null;
+    }
+  }
+  if (km > 19 && fromId === "N01" && toId === "K01") km = 23.4;
+  const hasNana = legs.some(function (l) { return l.line === "nana"; });
+  const hasKuko = legs.some(function (l) { return l.line === "kuko"; });
+  const hasHako = legs.some(function (l) { return l.line === "hako"; });
+  if (hasNana && hasKuko) tips.push("💡 텐진역↔텐진미나미역은 지하상가로 도보 약 5~6분 거리지만 개찰구가 따로라 승차권을 새로 사야 해요. 공식 환승은 <b>하카타역</b>이에요!");
+  if (hasHako && hasKuko) tips.push("💡 하코자키선은 다이아에 따라 공항선(텐진·메이노하마·후쿠오카공항 방면)과 직통 운행해요. 나카스카와바타역에서 같은 방향 열차를 타면 환승 없이 이어져요.");
+  return { legs: legs, transfers: transfers, minutes: minutes, km: km, fare: fareZone(km), tips: tips, hasNana: hasNana };
+}
+
+function nearestStationId(shop) {
+  const st = (shop.station || "") + " " + (shop.area || "");
+  if (st.indexOf("캐널시티") >= 0) return "N17";
+  if (st.indexOf("국제선") >= 0 || st.indexOf("국내선") >= 0 || shop.zone === "공항") return "K13";
+  const kws = [["구시다", "N17"], ["나카스카와바타", "K09"], ["텐진미나미", "N16"], ["야쿠인오도리", "N13"], ["야쿠인", "N14"], ["고후쿠마치", "H02"], ["기온", "K10"], ["롯폰마츠", "N11"], ["아카사카", "K07"], ["텐진", "K08"], ["하카타", "K11"], ["博多", "K11"], ["리졸", "K09"], ["캔버스", "K09"]];
+  let best = null, bestPos = 1e9;
+  for (let i = 0; i < kws.length; i++) { const p = st.indexOf(kws[i][0]); if (p >= 0 && p < bestPos) { bestPos = p; best = kws[i][1]; } }
+  return best || "K11";
+}
+function stationNode(id) { return SUB_NODES[id] || null; }
+function subCodesHTML(n) {
+  return n.lines.map(function (l) { return '<span class="line-badge" style="--lc:' + SUB_LINES[l.line].color + '">' + l.code + '</span>'; }).join("");
+}
+function normSub(t) { return String(t || "").toLowerCase().replace(/\s+/g, "").replace(/역$/, ""); }
+function stationMatchScore(n, rawQ) {
+  const q = rawQ.trim(); if (!q) return -1;
+  const nq = normSub(q), ko = normSub(n.ko);
+  if (ko === nq) return 0;
+  if (n.aliases.some(function (a) { return normSub(a) === nq; })) return 0.5;
+  if (n.lines.some(function (l) { return l.code.toLowerCase() === nq; })) return 0.8;
+  if (ko.indexOf(nq) === 0) return 1;
+  if (n.aliases.some(function (a) { return normSub(a).indexOf(nq) === 0; })) return 1.5;
+  if (ko.indexOf(nq) >= 0) return 2;
+  if (n.aliases.some(function (a) { return normSub(a).indexOf(nq) >= 0; })) return 2.5;
+  if (n.jp.indexOf(q) >= 0) return 2.8;
+  if (normSub(n.en).indexOf(nq) >= 0) return 2.9;
+  return -1;
+}
+function searchStations(q) {
+  if (!q || !q.trim()) return [];
+  const arr = [];
+  SUB_LIST.forEach(function (n) { const sc = stationMatchScore(n, q); if (sc >= 0) arr.push({ n: n, sc: sc }); });
+  arr.sort(function (a, b) { return a.sc - b.sc; });
+  return arr.slice(0, 8).map(function (x) { return x.n; });
+}
+
+/* ── 지하철 UI 상태 ── */
+let swFrom = null, swTo = null;   // { id, hotel: "resol"|"canvas"|null }
+let swActiveField = "from";
+let swStopsOpen = {};
+const swFromInput = document.getElementById("swFromInput");
+const swToInput = document.getElementById("swToInput");
+const swFromList = document.getElementById("swFromList");
+const swToList = document.getElementById("swToList");
+
+function hotelShortName(h) { return h.key === "canvas" ? "캔버스" : "리졸"; }
+function hotelFieldText(h) { return "숙소(" + hotelShortName(h) + ") · 나카스카와바타"; }
+function setActiveField(which) {
+  swActiveField = which;
+  document.getElementById("fieldFrom").classList.toggle("active", which === "from");
+  document.getElementById("fieldTo").classList.toggle("active", which === "to");
+}
+function setSwValue(which, node, hotelKey) {
+  const input = which === "from" ? swFromInput : swToInput;
+  let val = null;
+  if (node) val = hotelKey ? { id: node.id, hotel: hotelKey } : { id: node.id, hotel: null };
+  if (which === "from") swFrom = val; else swTo = val;
+  if (node) {
+    if (hotelKey) { const h = findHotel(hotelKey === "canvas" ? "royal-park-canvas-nakasu" : "resol-trinity-hakata"); input.value = hotelFieldText(h); }
+    else input.value = node.ko;
+  } else input.value = "";
+}
+function closeSuggest() {
+  swFromList.classList.remove("open"); swToList.classList.remove("open");
+  swFromList.innerHTML = ""; swToList.innerHTML = "";
+}
+function renderSuggest(which) {
+  const input = which === "from" ? swFromInput : swToInput;
+  const list = which === "from" ? swFromList : swToList;
+  const q = input.value;
+  if (!q.trim()) { list.classList.remove("open"); list.innerHTML = ""; return; }
+  const found = searchStations(q);
+  if (!found.length) {
+    list.innerHTML = '<div class="ac-empty">검색 결과가 없어요. 역 이름을 한국어로 입력해 보세요 (예: 텐진, 하카타, 공항)</div>';
+    list.classList.add("open"); return;
+  }
+  list.innerHTML = found.map(function (n) {
+    return '<button type="button" class="ac-item" role="option" data-ac="' + which + '" data-ac-id="' + n.id + '">' +
+      '<span class="ac-codes">' + subCodesHTML(n) + '</span>' +
+      '<span class="ac-main"><span class="ac-ko">' + esc(n.ko) + '</span><span class="ac-jp">' + esc(n.jp) + ' · ' + esc(n.en) + '</span></span></button>';
+  }).join("");
+  list.classList.add("open");
+}
+function pickStation(which, nodeId) {
+  const node = SUB_NODES[nodeId];
+  if (!node) return;
+  setSwValue(which, node, null);
+  closeSuggest();
+  setActiveField(which === "from" ? "to" : "from");
+  renderSubwayRoute();
+}
+function onStationInput(which) {
+  const input = which === "from" ? swFromInput : swToInput;
+  if (which === "from") swFrom = null; else swTo = null;
+  swStopsOpen = {};
+  renderSuggest(which);
+  renderSubwayRoute();
+}
+swFromInput.addEventListener("focus", function () { setActiveField("from"); });
+swToInput.addEventListener("focus", function () { setActiveField("to"); });
+swFromInput.addEventListener("input", function () { onStationInput("from"); });
+swToInput.addEventListener("input", function () { onStationInput("to"); });
+swFromInput.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") { e.preventDefault(); const f = searchStations(swFromInput.value); if (f.length) pickStation("from", f[0].id); }
+});
+swToInput.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") { e.preventDefault(); const f = searchStations(swToInput.value); if (f.length) pickStation("to", f[0].id); }
+});
+document.getElementById("swFromList").addEventListener("click", function (e) { const b = e.target.closest("[data-ac-id]"); if (b) pickStation("from", b.dataset.acId); });
+document.getElementById("swToList").addEventListener("click", function (e) { const b = e.target.closest("[data-ac-id]"); if (b) pickStation("to", b.dataset.acId); });
+document.getElementById("swFromClear").addEventListener("click", function () { setSwValue("from", null, null); closeSuggest(); setActiveField("from"); renderSubwayRoute(); });
+document.getElementById("swToClear").addEventListener("click", function () { setSwValue("to", null, null); closeSuggest(); setActiveField("to"); renderSubwayRoute(); });
+document.getElementById("subwaySwap").addEventListener("click", function () {
+  const a = swFrom, b = swTo;
+  const av = swFromInput.value, bv = swToInput.value;
+  swFrom = b; swTo = a; swFromInput.value = bv; swToInput.value = av;
+  swStopsOpen = {};
+  renderSubwayRoute();
+});
+document.addEventListener("click", function (e) {
+  if (e.target.closest(".st-field")) return;
+  closeSuggest();
+});
+
+const QUICK_STATIONS = [
+  { hotel: "resol", label: "🏨 숙소·리졸 (12/31~1/3)" },
+  { hotel: "canvas", label: "🏨 숙소·캔버스 (1/3~1/4)" },
+  { id: "K13", label: "후쿠오카공항" }, { id: "K11", label: "하카타" }, { id: "K09", label: "나카스카와바타" },
+  { id: "K08", label: "텐진" }, { id: "N16", label: "텐진미나미" }, { id: "N17", label: "구시다신사마에" },
+  { id: "K06", label: "오호리공원" }, { id: "N14", label: "야쿠인" }
+];
+function renderSubwayChips() {
+  const wrap = document.getElementById("subwayChips");
+  if (!wrap) return;
+  wrap.innerHTML = QUICK_STATIONS.map(function (c) {
+    if (c.hotel) return '<button type="button" class="qchip hotel" data-chip-hotel="' + c.hotel + '">' + esc(c.label) + '</button>';
+    const n = SUB_NODES[c.id];
+    const col = SUB_LINES[n.lines[0].line].color;
+    return '<button type="button" class="qchip" data-chip-station="' + c.id + '"><span class="qdot" style="background:' + col + '"></span>' + esc(c.label) + '</button>';
+  }).join("");
+}
+document.getElementById("subwayChips").addEventListener("click", function (e) {
+  const hs = e.target.closest("[data-chip-hotel]");
+  if (hs) {
+    const h = findHotel(hs.dataset.chipHotel === "canvas" ? "royal-park-canvas-nakasu" : "resol-trinity-hakata");
+    setSwValue(swActiveField, SUB_NODES[h.stationId], hs.dataset.chipHotel);
+    setActiveField(swActiveField === "from" ? "to" : "from");
+    swStopsOpen = {}; renderSubwayRoute(); return;
+  }
+  const st = e.target.closest("[data-chip-station]");
+  if (st) {
+    const node = SUB_NODES[st.dataset.chipStation];
+    setSwValue(swActiveField, node, null);
+    setActiveField(swActiveField === "from" ? "to" : "from");
+    swStopsOpen = {}; renderSubwayRoute();
+  }
+});
+document.getElementById("subwayRoute").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-stops]");
+  if (!b) return;
+  const i = Number(b.dataset.stops);
+  swStopsOpen[i] = !swStopsOpen[i];
+  renderSubwayRoute();
+});
+document.getElementById("subwayLineList").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-chip-station]");
+  if (!b) return;
+  const node = SUB_NODES[b.dataset.chipStation];
+  setSwValue(swActiveField, node, null);
+  setActiveField(swActiveField === "from" ? "to" : "from");
+  swStopsOpen = {}; renderSubwayRoute();
+  window.scrollTo(0, 0);
+});
+
+function renderSubwayHotelHint() {
+  const el = document.getElementById("subwayHotelHint");
+  if (!el) return;
+  if (currentDate === "all") {
+    el.innerHTML = "🏨 연휴 중 숙소: 12/31~1/3 <b>리졸 트리니티 하카타</b> → 1/3~1/4 <b>더 로얄 파크 캔버스 후쿠오카 나카스</b> · 둘 다 나카스카와바타역이 가장 가까워요 (리졸 1번 출구 도보 1분 / 캔버스 3번 출구 도보 2분).";
+  } else {
+    const h = activeHotel();
+    el.innerHTML = "🏨 " + esc(DATE_SHORT[currentDate]) + "에 묵는 숙소: <b>" + esc(h.name) + "</b> · " + esc(h.station) + " (" + esc(h.exit) + ")";
+  }
+}
+function fareTableHTML(activeZone) {
+  return '<table class="fare-table"><thead><tr><th>구간</th><th>거리</th><th>어른</th><th>어린이</th></tr></thead><tbody>' +
+    FARE_ZONES.map(function (z) {
+      return '<tr data-fare-zone="' + z.zone + '"' + (activeZone === z.zone ? ' class="cur"' : '') + '><td>' + z.zone + '구</td><td>' + z.km + '</td><td>' + z.adult + '엔</td><td>' + z.child + '엔</td></tr>';
+    }).join("") + '</tbody></table><p class="route-note">후쿠오카시 교통국 편도 요금표 기준(2026-12 확인). 공항선↔하코자키선(나카스카와바타), 공항선↔나나쿠마선(하카타) 환승은 두 구간 거리를 합쳐 계산해요.</p>';
+}
+function renderSubwayLineList() {
+  const wrap = document.getElementById("subwayLineList");
+  if (!wrap) return;
+  wrap.innerHTML = '<div class="line-list">' + Object.keys(SUB_RAW).map(function (lk) {
+    const L = SUB_LINES[lk];
+    const chips = SUB_RAW[lk].map(function (r) {
+      return '<button type="button" class="st-chip" data-chip-station="' + nodeIdOfCode(r[0]) + '"><b>' + r[0] + '</b>' + esc(r[1]) + '</button>';
+    }).join("");
+    return '<div class="line-list-row"><span class="line-list-name"><span class="line-badge" style="--lc:' + L.color + '">' + L.name + '</span>' + esc(L.jp) + ' · ' + esc(L.en) + '</span>' + chips + '</div>';
+  }).join("") + '</div>';
+}
+function passTip(adult) {
+  if (adult * 2 >= 640) return "이 구간 왕복(" + (adult * 2) + "엔)만 해도 1일 승차권(640엔)이 이득!";
+  if (adult * 3 >= 640) return "하루 3번 이상 타면 1일 승차권(640엔)이 이득 (편도 " + adult + "엔 × 3 = " + (adult * 3) + "엔).";
+  return "하루 4번 이상 탈 때 1일 승차권(640엔)을 생각해 보세요 (편도 " + adult + "엔 × 4 = " + (adult * 4) + "엔).";
+}
+function hotelRouteNote() {
+  if (!swFrom || !swFrom.hotel) return "";
+  const h = findHotel(swFrom.hotel === "canvas" ? "royal-park-canvas-nakasu" : "resol-trinity-hakata");
+  return '<p class="sub-hint">🏨 출발: <b>' + esc(h.name) + '</b> (' + esc(h.period) + ') · ' + esc(h.station) + ' · ' + esc(h.exit) + '</p>';
+}
+function renderSubwayRoute() {
+  const wrap = document.getElementById("subwayRoute");
+  if (!wrap) return;
+  const gmapLink = document.getElementById("subwayGmapLink");
+  document.getElementById("swFromClear").hidden = !swFromInput.value;
+  document.getElementById("swToClear").hidden = !swToInput.value;
+  if (!swFrom || !swTo) {
+    if (gmapLink) gmapLink.hidden = true;
+    const msg = (swFrom && !swTo) ? "도착역을 골라 주세요 — 오른쪽 칸에 한국어로 입력하거나 칩을 눌러 보세요."
+      : (!swFrom && swTo) ? "출발역을 골라 주세요 — 왼쪽 칸에 한국어로 입력하거나 칩을 눌러 보세요."
+      : "출발역과 도착역을 골라 주세요.<br />예: 출발 <b>숙소(리졸)</b> → 도착 <b>텐진</b>";
+    wrap.innerHTML = '<div class="route-card"><div class="route-empty">' + msg + '</div></div>';
+    return;
+  }
+  if (swFrom.id === swTo.id) {
+    if (gmapLink) gmapLink.hidden = true;
+    wrap.innerHTML = '<div class="route-card"><div class="route-empty">출발역과 도착역이 같아요 🙂 다른 역을 골라 주세요.' + hotelRouteNote() + '</div></div>';
+    return;
+  }
+  const plan = planSubwayRoute(swFrom.id, swTo.id);
+  if (!plan) {
+    if (gmapLink) gmapLink.hidden = true;
+    wrap.innerHTML = '<div class="route-card"><div class="route-empty">경로를 찾지 못했어요. 역을 다시 골라 주세요.</div></div>';
+    return;
+  }
+  const fromN = SUB_NODES[swFrom.id], toN = SUB_NODES[swTo.id];
+  let h = '<div class="route-card">';
+  h += '<div class="route-head"><div class="route-time">약 ' + plan.minutes + '분<small>' + plan.legs.length + '개 노선' + (plan.transfers.length ? ' · 환승 ' + plan.transfers.length + '회' : ' · 환승 없음') + '</small></div>' +
+       '<div class="route-fare">편도 ' + plan.fare.adult + '엔 (' + plan.fare.zone + '구 · ' + plan.km.toFixed(1) + 'km)</div></div>';
+  h += hotelRouteNote();
+  plan.legs.forEach(function (leg, i) {
+    const L = SUB_LINES[leg.line];
+    const showStops = !!swStopsOpen[i];
+    const first = leg.stops[0], last = leg.stops[leg.stops.length - 1];
+    h += '<div class="route-leg" style="--lc:' + L.color + '">' +
+      '<div class="route-rail"></div>' +
+      '<div class="route-body">' +
+        '<div class="route-line-name"><span class="line-badge" style="--lc:' + L.color + '">' + L.name + '</span>' + esc(subDirection(leg)) + '</div>' +
+        '<p class="route-end">' + esc(first.ko) + ' → ' + esc(last.ko) + '<span>' + leg.stopCount + '정거장 · 약 ' + leg.time + '분</span></p>' +
+        '<button type="button" class="stop-toggle" data-stops="' + i + '">' + (showStops ? '정차역 접기 ▴' : '정차역 ' + (leg.stopCount + 1) + '개 보기 ▾') + '</button>' +
+        (showStops ? '<div class="route-stops">' + leg.stops.map(function (st, k) { const t = esc(st.ko) + ' (' + st.code + ')'; return (k === 0 || k === leg.stops.length - 1) ? '<b>' + t + '</b>' : t; }).join(' → ') + '</div>' : '') +
+      '</div></div>';
+    plan.transfers.forEach(function (tr) {
+      if (tr.after === i) h += '<div class="route-transfer"><span class="rt-ico">🔄</span><span><b>' + esc(tr.title) + '</b><br />' + esc(tr.text) + '</span></div>';
+    });
+  });
+  h += '<div class="route-tip">🎫 <b>1일 승차권 640엔 팁</b> · ' + esc(passTip(plan.fare.adult)) + ' 어린이 1일권은 320엔이에요.</div>';
+  plan.tips.forEach(function (t) { h += '<p class="route-note">' + t + '</p>'; });
+  h += '<p class="route-note">※ ' + esc(fromN.ko) + ' → ' + esc(toN.ko) + ' · 소요시간은 후쿠오카시 교통국 ‘각 역간 표준 소요시간’에 환승 도보를 더한 예상치예요. 어린이 편도 ' + plan.fare.child + '엔.</p>';
+  h += '</div>';
+  wrap.innerHTML = h;
+  if (gmapLink) {
+    gmapLink.hidden = false;
+    gmapLink.setAttribute("href", "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(fromN.jp + "駅") + "&destination=" + encodeURIComponent(toN.jp + "駅") + "&travelmode=transit");
+  }
+  const ft = document.getElementById("fareTableWrap");
+  if (ft) ft.innerHTML = fareTableHTML(plan.fare.zone);
+}
+function openSubwayPlan(hotelKey, toNodeId) {
+  const h = findHotel(hotelKey === "canvas" ? "royal-park-canvas-nakasu" : "resol-trinity-hakata");
+  setSwValue("from", SUB_NODES[h.stationId], hotelKey);
+  setSwValue("to", SUB_NODES[toNodeId], null);
+  setActiveField("to");
+  swStopsOpen = {};
+  closeSuggest();
+  setActiveTab("subway");
+  renderSubwayRoute();
+  window.scrollTo(0, 0);
+}
+document.getElementById("modalSubwayBtn").addEventListener("click", function () {
+  if (!activeShopId) return;
+  const sh = findShop(activeShopId);
+  if (!sh) return;
+  const hk = activeHotel().key;
+  const toId = nearestStationId(sh);
+  closeDetail();
+  openSubwayPlan(hk, toId);
+});
+
+renderAlbum();
+renderSubwayChips();
+renderSubwayLineList();
+document.getElementById("fareTableWrap").innerHTML = fareTableHTML(0);
+renderSubwayHotelHint();
 
 setActiveTab(currentTab);
 renderAll();

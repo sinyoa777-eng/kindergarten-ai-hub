@@ -3,7 +3,7 @@
  * 전략: 네트워크 우선 → 성공하면 캐시에 갱신, 실패(오프라인)하면 캐시에서 응답.
  * 외부 요청(Google Maps, 웹폰트 CDN 등)은 건드리지 않는다(브라우저 기본 처리).
  */
-const CACHE = "fukuoka-trip-v2";
+const CACHE = "fukuoka-trip-v3";
 const CORE = [
   "./",
   "./index.html",
