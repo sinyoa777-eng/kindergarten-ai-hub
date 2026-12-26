@@ -5442,8 +5442,9 @@ renderYufuinCourse();
 /* ═══════════════════════════════════════════════════════════
    우리 커플 앨범 · 라이트박스
    ═══════════════════════════════════════════════════════════ */
+const ALBUM_MP4 = true; /* 공개 웹(PWA) 빌드에서는 true → mp4 영상으로 재생, 미니앱은 가벼운 애니메이션 WebP로 재생 */
 const ALBUM = [
-  { type: "video", src: "images/couple-clip.mp4", poster: "images/couple-clip-poster.jpg", cap: "트리 앞 눈사람 케이크 (6초 영상) 🎄", tag: "🎬 영상" },
+  { type: "video", src: "images/couple-clip.mp4", webp: "images/couple-clip.webp", poster: "images/couple-clip-poster.jpg", cap: "트리 앞 눈사람 케이크 (6초 영상) 🎄", tag: "🎬 영상" },
   { src: "images/couple-cake-a.jpg", cap: "눈사람 케이크와 함께 한 컷 ♥" },
   { src: "images/couple-pajama.jpg", cap: "빨강·초록 커플 잠옷" },
   { src: "images/couple-mirror-look.jpg", cap: "소품샵 거울에 비친 우리" },
@@ -5461,7 +5462,9 @@ function renderAlbum() {
   if (!strip) return;
   strip.innerHTML = ALBUM.map(function (it, i) {
     const inner = it.type === "video"
-      ? '<video src="' + it.src + '" poster="' + it.poster + '" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video>'
+      ? (ALBUM_MP4
+          ? '<video src="' + it.src + '" poster="' + it.poster + '" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video>'
+          : '<img src="' + it.webp + '" alt="' + esc(it.cap) + '" loading="lazy" decoding="async" />')
       : '<img src="' + it.src + '" alt="' + esc(it.cap) + '" loading="lazy" decoding="async" />';
     return '<button type="button" class="album-item' + (it.type === "video" ? " video" : "") + '" data-album="' + i + '" aria-label="' + esc(it.cap) + ' 크게 보기">' +
       inner + '<span class="album-tag">' + esc(it.tag || (i === 0 ? "영상" : "우리 ♥")) + '</span></button>';
@@ -5479,10 +5482,13 @@ function openLightbox(i) {
   const it = ALBUM[i];
   const img = document.getElementById("lbImg");
   const vid = document.getElementById("lbVideo");
-  if (it.type === "video") {
+  if (it.type === "video" && ALBUM_MP4) {
     img.hidden = true; img.removeAttribute("src");
     vid.hidden = false; vid.setAttribute("src", it.src); vid.setAttribute("poster", it.poster);
     try { const p = vid.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  } else if (it.type === "video") {
+    vid.hidden = true; try { vid.pause(); } catch (e) {} vid.removeAttribute("src");
+    img.hidden = false; img.setAttribute("src", it.webp); img.alt = it.cap;
   } else {
     vid.hidden = true; try { vid.pause(); } catch (e) {} vid.removeAttribute("src");
     img.hidden = false; img.setAttribute("src", it.src); img.alt = it.cap;
@@ -5558,18 +5564,23 @@ function copyText(text) {
 initPhraseSelects();
 document.getElementById("phraseDate").addEventListener("change", syncPhrase);
 document.getElementById("phraseTime").addEventListener("change", syncPhrase);
+function selectPhraseText() {
+  const el = document.getElementById("phraseText");
+  try {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  } catch (e) {}
+}
 document.getElementById("phraseCopy").addEventListener("click", function () {
   const text = currentPhrase();
   copyText(text).then(function (ok) {
-    showToast(ok ? "일본어 예약 문구를 복사했어요" : "복사가 안 되면 문구를 길게 눌러 선택해 주세요");
+    if (ok) { showToast("일본어 예약 문구를 복사했어요"); return; }
+    /* 클립보드가 막힌 화면(앱)에서는 문구를 선택해 두고 길게 눌러 복사하게 안내 */
+    selectPhraseText();
+    showToast("문구를 선택했어요 · 길게 눌러 복사해 주세요");
   });
 });
-document.getElementById("phraseText").addEventListener("click", function () {
-  try {
-    const r = document.createRange(); r.selectNodeContents(this);
-    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-  } catch (e) {}
-});
+document.getElementById("phraseText").addEventListener("click", selectPhraseText);
 
 /* ═══════════════════════════════════════════════════════════
    숙소 카드 (지도 탭)
