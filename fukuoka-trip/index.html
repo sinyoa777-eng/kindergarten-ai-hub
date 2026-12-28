@@ -967,17 +967,17 @@ main { padding: 0 14px; }
   position: sticky; top: 0; z-index: 55;
   background: linear-gradient(155deg, #FFFBF7 0%, #FDF1EE 55%, #F9F2EC 100%);
   border-bottom: 1px solid #EFE0D8;
-  padding: calc(4px + env(safe-area-inset-top)) 14px 4px;
+  padding: calc(5px + env(safe-area-inset-top)) 14px 5px;
 }
 .topbar-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 9px; }
 .topbar-photo {
-  flex: 0 0 34px; width: 34px; height: 34px; border-radius: 11px; object-fit: cover; object-position: center 30%;
+  flex: 0 0 42px; width: 42px; height: 42px; border-radius: 13px; object-fit: cover; object-position: center 30%;
   border: 2px solid #FFFFFF; box-shadow: 0 3px 8px rgba(44, 38, 33, 0.16); transform: rotate(-3deg);
 }
 .topbar-copy { flex: 1; min-width: 0; }
 .topbar-title {
   margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400;
-  font-size: clamp(15px, 4.1vw, 19px); line-height: 1.2; letter-spacing: -0.01em; color: #3A2E2A;
+  font-size: clamp(17px, 4.5vw, 21px); line-height: 1.2; letter-spacing: -0.01em; color: #3A2E2A;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .topbar-date {
@@ -1116,10 +1116,8 @@ main { padding: 0 14px; }
   background: var(--surface); box-shadow: var(--shadow);
 }
 .memo-card.train { background: linear-gradient(140deg, #FAFCFE 0%, #EDF3F9 100%); border-color: #D6E2EE; }
-.memo-card.cake { background: linear-gradient(140deg, #FFFBF6 0%, #FDEDEB 100%); border-color: #F0D8D2; }
 .memo-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 17.5px; line-height: 1.25; color: #3A2E2A; letter-spacing: -0.01em; }
 .memo-card.train .memo-title { color: #2F4E6B; }
-.memo-card.cake .memo-title { color: #A65456; }
 .memo-sub { margin: 3px 0 9px; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 14px; line-height: 1.35; color: #6E5F58; word-break: keep-all; }
 .memo-grid { display: flex; flex-direction: column; gap: 6px; }
 .memo-row { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.5; word-break: keep-all; }
@@ -1165,6 +1163,27 @@ main { padding: 0 14px; }
 #panel-home .bday-banner, #panel-home .yufuin-banner { margin-top: 9px; }
 #panel-home .top3-card { margin-top: 11px; }
 
+/* ═══════════════════════════════════════════════════════════
+   v9 · 홈 커플 히어로 복원 + 슬림 헤더 확대
+   ═══════════════════════════════════════════════════════════ */
+body.tab-home .topbar { display: none; }
+.home-hero {
+  position: relative; overflow: hidden; margin-top: calc(4px + env(safe-area-inset-top));
+  padding: 13px 14px 14px; border-radius: 22px; border: 1px solid #EFE0D8;
+  background: linear-gradient(155deg, #FFFBF7 0%, #FDF1EE 55%, #F9F2EC 100%);
+  box-shadow: var(--shadow);
+}
+.home-hero .hh-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.home-hero .boarding-pill { margin-bottom: 0; padding: 4px 9px; gap: 4px; font-size: clamp(10.5px, 3.05vw, 14px); white-space: nowrap; }
+.home-hero .hh-fav { min-height: 40px; margin-left: auto; }
+.home-hero .hero-top { margin-top: 12px; gap: 6px; }
+.home-hero .hero-title { font-size: clamp(25px, 6.7vw, 34px); line-height: 1.22; }
+.home-hero .hero-sub { margin-top: 9px; font-size: clamp(14px, 3.8vw, 16.5px); }
+.home-hero .hero-polaroids { width: clamp(132px, 36vw, 180px); height: clamp(160px, 43.5vw, 218px); }
+.home-hero .hp-card { border-radius: 12px; }
+.home-hero .hp-card img { border-radius: 7px; }
+#panel-home .home-hero + .date-strip.slim { margin-top: 10px; }
+
 </style>
 </head>
 <body>
@@ -1184,6 +1203,35 @@ main { padding: 0 14px; }
   <main>
     <!-- ══════════ 탭 1: 홈 (영역 선택 허브) ══════════ -->
     <section class="tab-panel active" id="panel-home" aria-label="홈">
+      <!-- v9: 커플 히어로 (홈 상단) -->
+      <div class="home-hero" id="homeHero" aria-label="한얼이와 요아의 후쿠오카 여행">
+        <svg class="hero-deco" viewBox="0 0 390 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-12 132 C 52 86, 108 40, 186 56 C 258 71, 318 108, 404 34" fill="none" stroke="#EAC8C1" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.5 7" opacity="0.75"/>
+          <path d="M338 30 l13 -7 -4 14 z" fill="#E7BDB8" opacity="0.6"/>
+          <path d="M24 34 c -7 -8 -19 1 -8 10 l 8 7 8 -7 c 11 -9 -1 -18 -8 -10 z" fill="#F2CBC8" opacity="0.55"/>
+          <path d="M322 126 c -5 -6 -14 1 -6 7 l 6 5 6 -5 c 8 -6 -1 -13 -6 -7 z" fill="#F2CBC8" opacity="0.5"/>
+          <path d="M268 18 l2.2 6.4 6.4 2.2 -6.4 2.2 -2.2 6.4 -2.2 -6.4 -6.4 -2.2 6.4 -2.2 z" fill="#E9CDA9" opacity="0.6"/>
+          <path d="M46 108 l1.7 4.8 4.8 1.7 -4.8 1.7 -1.7 4.8 -1.7 -4.8 -4.8 -1.7 4.8 -1.7 z" fill="#E9CDA9" opacity="0.55"/>
+          <path d="M356 84 l1.5 4.2 4.2 1.5 -4.2 1.5 -1.5 4.2 -1.5 -4.2 -4.2 -1.5 4.2 -1.5 z" fill="#E9CDA9" opacity="0.5"/>
+        </svg>
+        <div class="hero-inner">
+          <div class="hh-bar">
+            <div class="boarding-pill"><span>ICN</span><span class="plane">✈</span><span>FUK</span><span class="dot-sep">·</span><span>2026.12.31 — 2027.01.04</span></div>
+            <button type="button" class="topbar-fav hh-fav" id="homeFavBtn" aria-label="찜·다녀옴 열기">♥ 찜 <span class="fav-badge" id="homeFavBadge">0</span></button>
+          </div>
+          <div class="hero-top">
+            <div class="hero-copy">
+              <h1 class="hero-title">한얼이와 요아의 후쿠오카 여행</h1>
+              <p class="hero-sub">한얼이 <span class="mini-heart">♥</span> 요아 · 4박 5일 맛집·디저트·지도 가이드</p>
+            </div>
+            <div class="hero-polaroids" aria-label="우리 사진">
+              <figure class="hp-card hp-a"><img src="images/couple-pajama.jpg" alt="빨강·초록 커플 잠옷을 입고 브이한 두 사람" /><figcaption class="hp-cap">우리 ♥</figcaption></figure>
+              <figure class="hp-card hp-b"><img src="images/couple-mirror-look.jpg" alt="소품샵 거울에 비친 두 사람" /><figcaption class="hp-cap">FUK 2027</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="date-strip slim" id="homeDates" role="tablist" aria-label="날짜 선택">
         <button class="date-btn" data-date="all" role="tab">전체</button>
         <button class="date-btn" data-date="d31" role="tab">12/31</button>
@@ -1201,7 +1249,7 @@ main { padding: 0 14px; }
           <path d="M196 108 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8 z" fill="#EACB9E" opacity="0.6"/>
         </svg>
         <div class="bday-photos">
-          <img class="bday-photo-main" src="images/couple-cake-a.jpg" alt="눈사람 케이크를 함께 든 한얼이와 요아" />
+          <img class="bday-photo-main" src="images/couple-cake-a.jpg" alt="크리스마스 트리 앞에서 함께 브이한 한얼이와 요아" />
           <img class="bday-photo-sub" src="images/couple-haneol.jpg" alt="한얼이" />
         </div>
         <div class="bday-banner-inner">
@@ -1498,19 +1546,6 @@ main { padding: 0 14px; }
         </div>
       </div>
 
-      <div class="memo-card cake" id="cakeMemoCard">
-        <h2 class="memo-title">🎂 1/3 한얼이 생일 · 케이크 객실 배달 확정</h2>
-        <p class="memo-sub">더 로얄 파크 캔버스 후쿠오카 나카스 · 2027-01-03(일) 22:00 객실 배달</p>
-        <div class="memo-grid">
-          <div class="memo-row"><span class="mr-k">시간·장소</span><span class="mr-v"><b>22:00</b> · 객실로 배달</span></div>
-          <div class="memo-row"><span class="mr-k">케이크</span><span class="mr-v">9cm 홀케이크 (1~2인용) · <b>1,800엔</b> · 레터링 <b class="code-pill">Happy birthday Haneol♡</b></span></div>
-          <div class="memo-row"><span class="mr-k">결제</span><span class="mr-v">체크아웃 시 카드 또는 현금 · 알레르기 없음</span></div>
-          <div class="memo-row"><span class="mr-k">초</span><span class="mr-v">객실 배달 규정상 초는 동봉 불가</span></div>
-          <div class="memo-row"><span class="mr-k">최종 확인</span><span class="mr-v">12/31(목) 호텔이 요아님 메일로 최종 확인 메일 예정 · 취소·변경도 12/31까지</span></div>
-          <div class="memo-row"><span class="mr-k">서프라이즈</span><span class="mr-v">한얼이에겐 비밀! 호텔 연락은 요아님 메일로만</span></div>
-        </div>
-      </div>
-
       <div class="section-card" id="dayPlanCard">
         <h2 class="sec-title">🗓 날짜별 일정 한눈에</h2>
         <p class="section-sub">12/31~1/4 5일 흐름을 날짜별로 정리했어요.</p>
@@ -1548,7 +1583,6 @@ main { padding: 0 14px; }
               <li>리졸 체크아웃 → <b>더 로얄 파크 캔버스 후쿠오카 나카스</b> 체크인 (1박)</li>
               <li>다이마루 텐진 영업 · 다이묘·모모치 해변</li>
               <li>저녁: 한얼이 생일 레터링 식사 (후보 4곳 중 선택 대기)</li>
-              <li><b>22:00 호텔 생일 케이크 객실 배달</b> · 9cm 홀케이크 1,800엔 · <code>Happy birthday Haneol♡</code></li>
             </ul>
           </div>
           <div class="day-block">
@@ -5470,6 +5504,7 @@ function updateStats() {
   document.getElementById("statClosed").textContent = closed;
   document.getElementById("statCheck").textContent = check;
   document.getElementById("statFav").textContent = fav;
+  const hfb = document.getElementById("homeFavBadge"); if (hfb) hfb.textContent = fav;
   document.getElementById("statOpenLabel").textContent = (currentDate === "all" ? "연휴 중 영업" : DATE_SHORT[currentDate] + " 영업");
   const hsDate = document.getElementById("homeSummaryDate");
   if (hsDate) hsDate.textContent = currentDate === "all" ? "연휴 전체 기준" : DATE_SHORT[currentDate] + " 기준";
@@ -6090,8 +6125,11 @@ function setActiveTab(tab) {
   sessionStorage.setItem("fk_tab", tab);
   document.querySelectorAll(".tab-panel").forEach(function (el) { el.classList.toggle("active", el.id === "panel-" + tab); });
   document.querySelectorAll(".nav-btn").forEach(function (el) { el.classList.toggle("active", el.dataset.tab === tab); });
+  document.body.classList.toggle("tab-home", tab === "home");
   const tf = document.getElementById("topFavBtn");
   if (tf) tf.classList.toggle("active", tab === "saved");
+  const hf = document.getElementById("homeFavBtn");
+  if (hf) hf.classList.toggle("active", tab === "saved");
   if (tab === "map") setMapMode(mapMode);
   if (tab === "saved") renderSaved();
   if (tab === "album") renderGallery();
@@ -6325,6 +6363,11 @@ document.querySelectorAll("[data-open-saved]").forEach(function (b) {
 });
 document.getElementById("topFavBtn").addEventListener("click", function () {
   if (currentTab === "saved") { setActiveTab("home"); return; }
+  savedMode = "fav";
+  setActiveTab("saved");
+});
+const homeFavBtn = document.getElementById("homeFavBtn");
+if (homeFavBtn) homeFavBtn.addEventListener("click", function () {
   savedMode = "fav";
   setActiveTab("saved");
 });
