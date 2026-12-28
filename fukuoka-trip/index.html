@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <meta property="og:title" content="한얼이와 요아의 후쿠오카 여행" />
 <meta property="og:image" content="https://sinyoa777-eng.github.io/kindergarten-ai-hub/fukuoka-trip/icon-512.png" />
-<meta property="og:description" content="12/31~1/4 후쿠오카 신정 여행 맛집·카페·일정 지도 (66곳)" />
+<meta property="og:description" content="12/31~1/4 후쿠오카 신정 여행 맛집·카페·가족탕·일정 지도 (70곳)" />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -827,6 +827,47 @@ main { padding: 0 14px; }
 .yf-src a { color: #9A5A38; text-decoration: underline; }
 
 
+/* ───────── ♨️ 1/1(금) 신정 가족탕 4곳 ───────── */
+.onsen-card {
+  margin: 12px 0 4px; border-radius: 20px; border: 1px solid #E7D6C8;
+  background: linear-gradient(135deg, #FFFCF6 0%, #FDF2E8 58%, #F8EDE6 100%);
+  box-shadow: 0 8px 22px rgba(170, 120, 84, 0.13); overflow: hidden;
+}
+.onsen-card[hidden] { display: none; }
+.onsen-head { display: flex; align-items: center; gap: 9px; width: 100%; padding: 11px 13px; text-align: left; min-height: 56px; }
+.onsen-ico { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: #FFF; border: 1px solid #F0DCC8; display: grid; place-items: center; font-size: 17px; box-shadow: 0 3px 8px rgba(140, 94, 60, 0.12); }
+.onsen-txt { flex: 1; min-width: 0; }
+.onsen-title { display: block; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 17.5px; line-height: 1.25; color: #7A4E33; letter-spacing: -0.01em; }
+.onsen-sub { display: block; margin-top: 2px; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 13px; color: #A17E66; line-height: 1.3; }
+.onsen-arrow { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.8); border: 1px solid #EEDBC9; display: grid; place-items: center; font-size: 14px; color: #9A6C4C; transition: transform 0.18s ease; }
+.onsen-card.open .onsen-arrow { transform: rotate(180deg); }
+.onsen-body { padding: 11px 12px 12px; border-top: 1px dashed #EBD7C5; }
+.onsen-body[hidden] { display: none; }
+.onsen-warn { margin: 0 0 9px; padding: 8px 10px; border-radius: 12px; background: #FFF6E9; border: 1px dashed #E5C9A8; font-size: 12px; line-height: 1.5; color: #7E5D22; word-break: keep-all; }
+.onsen-warn b { font-weight: 800; color: #6B4A22; }
+.onsen-list { display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 620px) { .onsen-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.on-item { border-radius: 16px; background: rgba(255, 255, 255, 0.94); border: 1px solid #F0E1D2; box-shadow: 0 3px 10px rgba(140, 94, 60, 0.08); overflow: hidden; min-width: 0; }
+.on-media { position: relative; aspect-ratio: 16 / 9; background: var(--surface-2); overflow: hidden; }
+.on-media img { width: 100%; height: 100%; object-fit: cover; }
+.on-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(12, 16, 22, 0.28) 0%, rgba(12, 16, 22, 0) 32%, rgba(12, 16, 22, 0) 66%, rgba(12, 16, 22, 0.42) 100%); }
+.on-tag { position: absolute; right: 8px; top: 8px; z-index: 2; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(255, 253, 248, 0.94); color: #7A4E33; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.on-body { padding: 10px 11px 11px; }
+.on-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.on-name { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; color: var(--ink); word-break: keep-all; }
+.on-rating { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: var(--star); white-space: nowrap; }
+.on-jp { margin: 1px 0 0; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 12.5px; color: #8A756C; }
+.on-info { margin: 8px 0 0; display: flex; flex-direction: column; gap: 4px; }
+.on-info > div { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.45; }
+.on-info dt { flex: 0 0 34px; font-weight: 800; color: #9A6C4C; }
+.on-info dd { margin: 0; flex: 1; min-width: 0; color: var(--ink); word-break: keep-all; }
+.on-caution { margin: 8px 0 0; padding: 6px 8px; border-radius: 10px; background: #FBF1E3; font-size: 11.5px; line-height: 1.45; color: #8A5A2E; word-break: keep-all; }
+.on-caution b { font-weight: 800; color: #7A4A22; }
+.on-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.on-act { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--line); background: #FFFDF9; font-size: 12.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.on-act.primary { background: #B85F62; border-color: #B85F62; color: #FFFDF8; }
+.on-note { margin: 9px 2px 0; font-size: 11px; line-height: 1.5; color: #9A7C66; word-break: keep-all; }
+
 /* ───────── 🏆 종류별 TOP 3 랭킹 ───────── */
 .top3-card {
   margin: 12px 0 4px; border-radius: 20px; border: 1px solid #EBD9C6;
@@ -979,7 +1020,7 @@ main { padding: 0 14px; }
       <div class="chip-row" id="reserveChips" role="group" aria-label="예약 가능 필터"></div>
 
       <div class="result-bar">
-        <span id="resultCount">총 66곳</span>
+        <span id="resultCount">총 70곳</span>
         <button class="reset-link" id="resetFilters">필터 초기화</button>
       </div>
     </section>
@@ -1013,6 +1054,22 @@ main { padding: 0 14px; }
           <h2 class="bday-title">생일축하해 한얼아 사랑해♥️</h2>
           <p class="bday-sub">1월 3일, 둘만의 가장 달콤한 저녁과 기념일 디저트 추천</p>
           <button type="button" class="bday-only-btn" id="bdayOnlyBtn" aria-pressed="false">🎂 생일·기념일 추천만 보기</button>
+        </div>
+      </div>
+
+      <div class="onsen-card open" id="onsenCard" hidden>
+        <button type="button" class="onsen-head" id="onsenToggle" aria-expanded="true" aria-controls="onsenBody">
+          <span class="onsen-ico" aria-hidden="true">♨️</span>
+          <span class="onsen-txt">
+            <span class="onsen-title">1/1(금) 신정 당일 영업 가족탕 4곳</span>
+            <span class="onsen-sub" id="onsenSub">전세탕 4곳 · 사전 예약 1곳 · 눌러서 접기</span>
+          </span>
+          <span class="onsen-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="onsen-body" id="onsenBody">
+          <p class="onsen-warn"><b>🚫 네 곳 모두 문신·타투(스티커 포함)가 있으면 가족탕도 이용할 수 없어요.</b></p>
+          <div class="onsen-list" id="onsenList"></div>
+          <p class="onsen-note">1/1(금) 공식 공지 확인분 · 예약·전화·지도는 카드 버튼에서 바로, 찜·메모는 ‘상세·찜’에서 할 수 있어요.</p>
         </div>
       </div>
 
@@ -1072,7 +1129,7 @@ main { padding: 0 14px; }
           <svg id="svgMap" viewBox="0 0 800 522" preserveAspectRatio="xMidYMid slice" role="img" aria-label="후쿠오카 맛집·디저트 구역 지도. 핀을 누르면 아래에 상세 위치가 열려요."></svg>
         </div>
         <div class="map-legend" id="mapLegend" aria-label="카테고리 범례"></div>
-        <p class="map-hint">핀을 누르면 아래 카드와 구글 지도가 그 가게로 바뀌어요 · 남색 ‘숙’ 핀은 우리 숙소(리졸 트리니티 하카타). 날짜는 위 날짜 버튼, 카테고리는 이 범례로 바꿔요. 공항 맛집은 시내 지도 범위 밖(하카타역에서 지하철 2정거장)이라 핀 대신 카드의 구글 지도를 봐 주세요.</p>
+        <p class="map-hint">핀을 누르면 아래 카드와 구글 지도가 그 가게로 바뀌어요 · 남색 ‘숙’ 핀은 우리 숙소(리졸 트리니티 하카타). 날짜는 위 날짜 버튼, 카테고리는 이 범례로 바꿔요. 공항 맛집은 시내 지도 범위 밖(하카타역에서 지하철 2정거장)이라 핀 대신 카드의 구글 지도를 봐 주세요. ♨️ 가족탕 4곳도 시내 지도 범위 밖이라 피드의 가족탕 카드에 있는 🗺 지도 버튼이나 상세 화면의 구글 지도로 봐 주세요.</p>
         <p class="map-filter-note" id="mapFilterNote" style="display:none;"></p>
       </div>
 
@@ -1214,7 +1271,7 @@ main { padding: 0 14px; }
     </section>
 
     <p class="disclaimer">
-      ※ 영업 상태는 2026년 12월 26일 기준 각 가게·시설 공식 공지와 구글 지도 정보를 바탕으로 정리했어요. 1/1에는 임시 휴무·재료 소진이 많으니 출발 전 구글 지도 링크를 한 번 더 확인하세요. 대표 사진은 Google Maps 사진을 미니앱용으로 압축해 담았어요.
+      ※ 영업 상태는 2026년 12월 26일 기준 각 가게·시설 공식 공지와 구글 지도 정보를 바탕으로 정리했어요(1/1 가족탕 4곳은 12월 28일 확인). 1/1에는 임시 휴무·재료 소진이 많으니 출발 전 구글 지도 링크를 한 번 더 확인하세요. 대표 사진은 Google Maps 사진을 미니앱용으로 압축해 담았어요.
     </p>
   </main>
 </div>
@@ -1339,6 +1396,7 @@ const DAY_KEYS = ["d31", "d01", "d02", "d03", "d04"];
 const BIRTHDAY_IDS = ["hakata-ouka", "trattoria-kikuya", "bakufu", "musasiza", "prince-of-the-fruits", "suzukake-honten", "shiawase-pancake-tenjin", "hanamidori-hakataekimae", "campbell-early-hakata"];
 
 const CATS = ["디저트·카페", "베이커리", "라멘·우동", "모츠나베", "이자카야·야키토리", "야키니쿠", "스시·해산물", "기념일·기타"];
+const ALL_CATS = CATS.concat(["온천·가족탕"]); /* 피드·지도 필터용 (TOP 3 칩은 음식 CATS만) */
 const CAT_COLOR = {
   "디저트·카페": "#D64F7E",
   "베이커리": "#C9831A",
@@ -1347,9 +1405,10 @@ const CAT_COLOR = {
   "이자카야·야키토리": "#6A4C9C",
   "야키니쿠": "#8E2438",
   "스시·해산물": "#1E6E8C",
-  "기념일·기타": "#2E7D5B"
+  "기념일·기타": "#2E7D5B",
+  "온천·가족탕": "#3F8F8A"
 };
-const ZONES = ["하카타", "텐진", "나카스", "다이묘", "야쿠인", "기타", "공항"];
+const ZONES = ["하카타", "텐진", "나카스", "다이묘", "야쿠인", "기타", "공항", "외곽"];
 
 const SHOPS = [
  {
@@ -4453,7 +4512,195 @@ const SHOPS = [
   "lng": 130.410961,
   "maps_url": "https://maps.google.com/?cid=14066695714073432799&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
   "img": "images/mishima-kushidamae.jpg"
- }
+ },
+{
+ "id": "onsen-namiha",
+ "name": "미나토 온센 나미하노유",
+ "jp": "みなと温泉 波葉の湯",
+ "area": "하카타·치코혼마치(베이사이드 플레이스)",
+ "station": "텐진 90번 버스 약 8분 · 하카타역 99번 버스 약 20분",
+ "genre": "온천·가족탕",
+ "price": "연말연시 1실 90분 4,500엔 (정원 4인·수건 별도)",
+ "rating": "구글 ★4.0(3,846)",
+ "local": false,
+ "badge": "1/1 영업 · 시내 최단",
+ "menu": "가족탕(전세탕) 5실 · 1실 90분 4,500엔(정원 4인) · 수건 별도",
+ "note": "예약 불가 · 당일 현장 선착순(5실뿐, 선결제). 10월 일시 중지 이력이 있어 출발 전 당일 공실 확인 권장. 문신·타투(스티커 포함) 있으면 가족탕도 이용 불가.",
+ "reserve": "예약 불가 · 당일 현장 선착순",
+ "phone": "092-271-4126",
+ "address": "13-1 Chikkōhonmachi, Hakata Ward, Fukuoka 812-0021 (베이사이드 플레이스 하카타)",
+ "url": "https://namiha.jp/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "open",
+   "t": "10:00~23:00 (가족탕 최종 접수 21:00)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "하카타",
+ "cat": "온천·가족탕",
+ "tip": "1/1 10:00~23:00 · 90분 4,500엔 · 당일 선착순 5실 · 텐진 버스 8분",
+ "lat": 33.6038939,
+ "lng": 130.3982115,
+ "maps_url": "https://maps.google.com/?cid=7354804000981347588&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/onsen-namiha.jpg"
+},
+{
+ "id": "onsen-seiryu",
+ "name": "나카가와 세이류",
+ "jp": "源泉野天風呂 那珂川清滝",
+ "area": "나카가와시 (오하시역 무료 셔틀)",
+ "station": "니시테츠 오하시역 무료 셔틀 약 27분 (텐진 출발 총 40~50분)",
+ "genre": "온천·가족탕",
+ "price": "하이시즌 1실 50분 4,200엔 (입관료 없음·수건 별도)",
+ "rating": "구글 ★4.2(3,436)",
+ "local": false,
+ "badge": "1/1 영업 · 사전 예약 추천",
+ "menu": "가족탕 1실 50분 4,200엔 (12/29~1/3 하이시즌) · 가족탕만 이용 시 입관료 없음 · 수건 별도",
+ "note": "전날(12/31)까지 웹·전화 예약 가능 / 당일은 현장 선착순. 오하시역 무료 셔틀 첫차 11:45·막차 21:20. 문신·타투(스티커 포함) 있으면 가족탕도 이용 불가.",
+ "reserve": "사전 예약(12/31까지) · 당일 현장 선착순",
+ "phone": "092-952-8848",
+ "address": "326 Nameri, Nakagawa, Fukuoka 811-1236",
+ "url": "https://www.nakagawaseiryu.jp/",
+ "days": {
+  "d31": {
+   "s": "closed",
+   "t": "12/31 휴무"
+  },
+  "d01": {
+   "s": "open",
+   "t": "12:00~23:00 (셔틀 첫차 11:45·막차 21:20)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "외곽",
+ "cat": "온천·가족탕",
+ "tip": "1/1 12:00~23:00 · 50분 4,200엔 · 전날까지 예약 · 오하시역 셔틀",
+ "lat": 33.4726249,
+ "lng": 130.4140383,
+ "maps_url": "https://maps.google.com/?cid=2587760031307471090&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/onsen-seiryu.jpg"
+},
+{
+ "id": "onsen-teriha",
+ "name": "테리하 스파 리조트 본점",
+ "jp": "照葉スパリゾート 本店",
+ "area": "히가시구 가시이테리하",
+ "station": "하카타역·텐진 무료 순환버스 (연말연시 배차표 별도)",
+ "genre": "온천·가족탕",
+ "price": "60분 약 4,990~5,890엔 (사우나 +1,000엔·수건 별도)",
+ "rating": "구글 ★4.1(4,155)",
+ "local": false,
+ "badge": "1/1 영업 · 리뉴얼 3실",
+ "menu": "가족탕 3실(2026년 3월 리뉴얼) · 60분 사우나 없음 약 4,990~5,890엔 / 사우나 있음 +1,000엔",
+ "note": "당일 오전 8시부터 전화·현장만 예약. 숙박객 있는 날은 가족탕 이용 불가. 연말연시 요금 변동 확인 필요 · 수건 별도. 문신·타투(스티커 포함) 있으면 가족탕도 이용 불가.",
+ "reserve": "당일 오전 8시부터 전화·현장만",
+ "phone": "092-683-1010",
+ "address": "〒813-0017 Fukuoka, Higashi Ward, Kashiiteriha, 5-chōme-2-15 照葉スパリゾート 本館 1F",
+ "url": "https://www.terihaspa.jp/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "open",
+   "t": "08:00~02:00 (가족탕 10:00~24:00·최종 접수 23:00)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "외곽",
+ "cat": "온천·가족탕",
+ "tip": "1/1 08:00~02:00 · 가족탕 10:00~24:00 · 60분 약 4,990엔~ · 당일 8시부터 전화",
+ "lat": 33.6657666,
+ "lng": 130.4164549,
+ "maps_url": "https://maps.google.com/?cid=16048725080058119906&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/onsen-teriha.jpg"
+},
+{
+ "id": "onsen-fukunoyu",
+ "name": "후쿠노유 사와라점",
+ "jp": "ふくの湯 早良店",
+ "area": "사와라구 고타베",
+ "station": "하카타역에서 버스 약 40분 (서쪽 사와라구)",
+ "genre": "온천·가족탕",
+ "price": "1실 60분 3,200엔(安·和·憩) / 3,700엔(彩·雅) · 현금만",
+ "rating": "구글 ★3.7(1,580)",
+ "local": false,
+ "badge": "1/1 영업 · 가성비·심야",
+ "menu": "가족탕 5실 · 1실 60분 3,200엔(安·和·憩) / 3,700엔(彩·雅) · 현금 결제만",
+ "note": "당일 전화·현장만 예약(총 5실). 현금 결제만 · 연말연시 요금 변동 확인 필요. 문신·타투(스티커 포함) 있으면 가족탕도 이용 불가.",
+ "reserve": "당일 전화·현장만",
+ "phone": "092-833-1126",
+ "address": "5-chōme-22-16 Kotabe, Sawara Ward, Fukuoka 814-0032",
+ "url": "https://www.fukunoyu.com/sawara/family-bath/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "open",
+   "t": "09:00~03:00 (가족탕 09:10~02:30·최종 접수 01:30)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "외곽",
+ "cat": "온천·가족탕",
+ "tip": "1/1 09:00~03:00 · 가족탕 09:10~02:30 · 60분 3,200엔~ · 현금만·당일 전화",
+ "lat": 33.569329,
+ "lng": 130.328707,
+ "maps_url": "https://maps.google.com/?cid=13802175392949312100&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/onsen-fukunoyu.jpg"
+}
 ];
 const HOTELS = [
  {
@@ -4538,7 +4785,10 @@ const RESERVE = {
   "shirogane-sabo": { rurl: "https://www.hotpepper.jp/strJ001124175/yoyaku/", rlabel: "핫페퍼", rphone: true },
   "robata-kaminaribashi": { rurl: "https://kaminaribashi.orwst.com/robata-kaminaribashi/ja", rlabel: "공식 온라인", rphone: true },
   "mishima-kushidamae": { rurl: "https://www.hotpepper.jp/strJ004633634/yoyaku/", rlabel: "핫페퍼", rphone: true },
-  "tetsunabe-gion": { rphone: true }
+  "tetsunabe-gion": { rphone: true },
+  "onsen-seiryu": { rurl: "https://nakagawaseiryu.resv.jp/reserve/calendar.php", rlabel: "공식 온라인", rphone: true },
+  "onsen-teriha": { rphone: true },
+  "onsen-fukunoyu": { rphone: true }
 };
 SHOPS.forEach(function (sh) {
   const r = RESERVE[sh.id];
@@ -4637,6 +4887,8 @@ function syncBirthdayBanner() {
   if (b) b.hidden = currentDate !== "d03";
   const yb = document.getElementById("yufuinBanner");
   if (yb) yb.hidden = currentDate !== "d02";
+  const oc = document.getElementById("onsenCard");
+  if (oc) oc.hidden = !(currentDate === "d01" || currentDate === "all");
   const btn = document.getElementById("bdayOnlyBtn");
   if (btn) {
     btn.classList.toggle("active", birthdayOnly);
@@ -4917,6 +5169,7 @@ function renderMap() {
   const pins = [];
   list.forEach(function (s) {
     if (s.zone === "공항") return; // 공항은 시내 SVG 지도 범위 밖 — 카드의 구글 지도로 확인
+    if (s.cat === "온천·가족탕" && (s.lat > MAPB.latMax || s.lat < MAPB.latMin || s.lng < MAPB.lngMin || s.lng > MAPB.lngMax)) return; // 가족탕·온천 4곳은 시내 지도 범위 밖 — 카드 지도 버튼·상세 구글 지도로 확인
     const p = mapPx(s.lat, s.lng);
     if (!isAll) {
       if (VIEW_ZONES[mapView].indexOf(s.zone) < 0) return;
@@ -4975,7 +5228,7 @@ function applyMapView() {
 function renderLegend() {
   const wrap = document.getElementById("mapLegend");
   let html = "";
-  CATS.forEach(function (c) {
+  ALL_CATS.forEach(function (c) {
     html += '<button class="legend-btn' + (catFilter === c ? " active" : "") + '" data-legend-cat="' + esc(c) + '"><i style="background:' + CAT_COLOR[c] + '"></i>' + esc(c) + '</button>';
   });
   wrap.innerHTML = html;
@@ -5128,7 +5381,7 @@ function openDetail(id) {
   }
   const subBtn = document.getElementById("modalSubwayBtn");
   const nearSt = nearestStationId(s);
-  subBtn.hidden = false;
+  subBtn.hidden = (s.cat === "온천·가족탕");
   subBtn.textContent = "🚇 숙소(" + (activeHotel().key === "canvas" ? "캔버스" : "리졸") + ") → " + stationNode(nearSt).ko + " 가는 지하철 길찾기";
 
   syncModalToggles();
@@ -5158,7 +5411,7 @@ function closeDetail() {
 /* ───────── 필터 · 탭 ───────── */
 function buildFilterChips() {
   let html = '<button class="chip active" data-cat="all">전체</button>';
-  CATS.forEach(function (c) {
+  ALL_CATS.forEach(function (c) {
     html += '<button class="chip" data-cat="' + esc(c) + '"><span class="dot" style="background:' + CAT_COLOR[c] + '"></span>' + esc(c) + '</button>';
   });
   document.getElementById("catChips").innerHTML = html;
@@ -5704,6 +5957,68 @@ document.getElementById("top3List").addEventListener("click", function (e) {
   const b = e.target.closest("[data-top3-shop]");
   if (b) openDetail(b.dataset.top3Shop);
 });
+
+/* ───────── ♨️ 1/1(금) 신정 가족탕 4곳 섹션 ───────── */
+const ONSEN_IDS = ["onsen-namiha", "onsen-seiryu", "onsen-teriha", "onsen-fukunoyu"];
+const ONSEN_META = {
+  "onsen-namiha": { tag: "시내 최단", warn: "10월 일시 중지 이력 · 5실뿐이라 출발 전 당일 공실 확인 권장" },
+  "onsen-seiryu": { tag: "사전 예약 추천", warn: "전날(12/31)까지 예약 가능 · 오하시역 셔틀 첫차 11:45·막차 21:20" },
+  "onsen-teriha": { tag: "리뉴얼 3실", warn: "숙박객 있는 날 이용 불가 · 연말연시 요금 변동 확인" },
+  "onsen-fukunoyu": { tag: "가성비·심야", warn: "현금 결제만 · 연말연시 요금 변동 확인" }
+};
+let onsenOpen = true;
+function onsenCardHTML(s) {
+  const meta = ONSEN_META[s.id] || {};
+  const d = s.days.d01;
+  const ri = reserveInfo(s);
+  const tel = s.phone.replace(/[^0-9+]/g, "");
+  return '<article class="on-item" data-onsen-shop="' + s.id + '">' +
+    '<div class="on-media"><img src="' + s.img + '" alt="' + esc(s.name) + ' 대표 사진" loading="lazy" decoding="async" />' +
+      '<span class="state-badge st-open">1/1 ' + esc(stateInfo(d.s).text) + '</span>' +
+      (meta.tag ? '<span class="on-tag">' + esc(meta.tag) + '</span>' : '') +
+    '</div>' +
+    '<div class="on-body">' +
+      '<div class="on-head"><h3 class="on-name">' + esc(s.name) + '</h3><span class="on-rating">' + esc(ratingShort(s)) + '</span></div>' +
+      '<p class="on-jp">' + esc(s.jp) + '</p>' +
+      '<dl class="on-info">' +
+        '<div><dt>영업</dt><dd>' + esc(d.t) + '</dd></div>' +
+        '<div><dt>요금</dt><dd>' + esc(s.price) + '</dd></div>' +
+        '<div><dt>예약</dt><dd>' + esc(s.reserve) + '</dd></div>' +
+        '<div><dt>이동</dt><dd>' + esc(s.station) + '</dd></div>' +
+      '</dl>' +
+      '<p class="on-caution">🚫 <b>문신·타투(스티커 포함) 있으면 이용 불가</b>' + (meta.warn ? ' · ' + esc(meta.warn) : '') + '</p>' +
+      '<div class="on-actions">' +
+        (ri.online ? '<a class="on-act primary" href="' + esc(ri.online) + '" target="_blank" rel="noopener">🗓 예약</a>' : '') +
+        '<a class="on-act" href="tel:' + tel + '">📞 전화</a>' +
+        '<a class="on-act" href="' + esc(s.maps_url) + '" target="_blank" rel="noopener">🗺 지도</a>' +
+        '<button type="button" class="on-act" data-onsen-detail="' + s.id + '">📋 상세·찜</button>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+function renderOnsenList() {
+  const wrap = document.getElementById("onsenList");
+  if (!wrap) return;
+  wrap.innerHTML = ONSEN_IDS.map(function (id) { const s = findShop(id); return s ? onsenCardHTML(s) : ""; }).join("");
+}
+function setOnsenOpen(open) {
+  onsenOpen = open;
+  const body = document.getElementById("onsenBody");
+  const card = document.getElementById("onsenCard");
+  const btn = document.getElementById("onsenToggle");
+  if (!body || !card || !btn) return;
+  body.hidden = !open;
+  card.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  const sub = document.getElementById("onsenSub");
+  if (sub) sub.textContent = open ? "전세탕 4곳 · 사전 예약 1곳 · 눌러서 접기" : "전세탕 4곳 · 사전 예약 1곳 · 눌러서 펼치기";
+}
+document.getElementById("onsenToggle").addEventListener("click", function () { setOnsenOpen(!onsenOpen); });
+document.getElementById("onsenList").addEventListener("click", function (e) {
+  const d = e.target.closest("[data-onsen-detail]");
+  if (d) openDetail(d.dataset.onsenDetail);
+});
+
 
 /* ═══════════════════════════════════════════════════════════
    우리 둘의 여행 앨범 (총 31컷 = 사진 30 + 영상 1)
@@ -6438,6 +6753,8 @@ document.getElementById("modalSubwayBtn").addEventListener("click", function () 
 
 renderAlbum();
 renderGallery();
+renderOnsenList();
+setOnsenOpen(onsenOpen);
 renderTop3Chips();
 renderTop3List();
 renderSubwayChips();
