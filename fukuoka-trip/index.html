@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <meta property="og:title" content="한얼이와 요아의 후쿠오카 여행" />
 <meta property="og:image" content="https://sinyoa777-eng.github.io/kindergarten-ai-hub/fukuoka-trip/icon-512.png" />
-<meta property="og:description" content="12/31~1/4 후쿠오카 신정 여행 맛집·카페·가족탕·일정 지도 (70곳)" />
+<meta property="og:description" content="12/31~1/4 후쿠오카 신정 여행 맛집·카페·가족탕·에키벤·일정 지도 (74곳)" />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -338,6 +338,7 @@ main { padding: 0 14px; }
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(12, 16, 22, 0.34) 0%, rgba(12, 16, 22, 0) 30%, rgba(12, 16, 22, 0) 62%, rgba(12, 16, 22, 0.5) 100%);
 }
+.card-media.no-img::after { background: linear-gradient(180deg, rgba(12, 16, 22, 0.10) 0%, rgba(12, 16, 22, 0) 28%, rgba(12, 16, 22, 0) 66%, rgba(12, 16, 22, 0.2) 100%); }
 .state-badge {
   position: absolute; left: 8px; top: 8px; z-index: 2;
   font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em;
@@ -617,6 +618,7 @@ main { padding: 0 14px; }
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(10, 14, 20, 0.4) 0%, rgba(10, 14, 20, 0) 32%, rgba(10, 14, 20, 0.05) 52%, rgba(10, 14, 20, 0.82) 100%);
 }
+.modal-hero.no-img::after { background: linear-gradient(180deg, rgba(10, 14, 20, 0.10) 0%, rgba(10, 14, 20, 0) 34%, rgba(10, 14, 20, 0.22) 56%, rgba(10, 14, 20, 0.86) 100%); }
 .modal-hero-badges { position: absolute; left: 14px; top: 14px; z-index: 2; display: flex; gap: 5px; flex-wrap: wrap; max-width: calc(100% - 76px); }
 .modal-hero-title { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 2; color: #fff; }
 .modal-hero-title h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); word-break: keep-all; }
@@ -1020,7 +1022,7 @@ main { padding: 0 14px; }
       <div class="chip-row" id="reserveChips" role="group" aria-label="예약 가능 필터"></div>
 
       <div class="result-bar">
-        <span id="resultCount">총 70곳</span>
+        <span id="resultCount">총 74곳</span>
         <button class="reset-link" id="resetFilters">필터 초기화</button>
       </div>
     </section>
@@ -1271,7 +1273,7 @@ main { padding: 0 14px; }
     </section>
 
     <p class="disclaimer">
-      ※ 영업 상태는 2026년 12월 26일 기준 각 가게·시설 공식 공지와 구글 지도 정보를 바탕으로 정리했어요(1/1 가족탕 4곳은 12월 28일 확인). 1/1에는 임시 휴무·재료 소진이 많으니 출발 전 구글 지도 링크를 한 번 더 확인하세요. 대표 사진은 Google Maps 사진을 미니앱용으로 압축해 담았어요.
+      ※ 영업 상태는 2026년 12월 26일 기준 각 가게·시설 공식 공지와 구글 지도 정보를 바탕으로 정리했어요(1/1 가족탕 4곳·하카타역 벤또 4곳은 12월 28일 확인). 1/1에는 임시 휴무·재료 소진이 많으니 출발 전 구글 지도 링크를 한 번 더 확인하세요. 대표 사진은 Google Maps 사진을 미니앱용으로 압축해 담았어요.
     </p>
   </main>
 </div>
@@ -1396,7 +1398,7 @@ const DAY_KEYS = ["d31", "d01", "d02", "d03", "d04"];
 const BIRTHDAY_IDS = ["hakata-ouka", "trattoria-kikuya", "bakufu", "musasiza", "prince-of-the-fruits", "suzukake-honten", "shiawase-pancake-tenjin", "hanamidori-hakataekimae", "campbell-early-hakata"];
 
 const CATS = ["디저트·카페", "베이커리", "라멘·우동", "모츠나베", "이자카야·야키토리", "야키니쿠", "스시·해산물", "기념일·기타"];
-const ALL_CATS = CATS.concat(["온천·가족탕"]); /* 피드·지도 필터용 (TOP 3 칩은 음식 CATS만) */
+const ALL_CATS = CATS.concat(["온천·가족탕", "도시락·벤또"]); /* 피드·지도 필터용 (TOP 3 칩은 음식 CATS만) */
 const CAT_COLOR = {
   "디저트·카페": "#D64F7E",
   "베이커리": "#C9831A",
@@ -1406,7 +1408,8 @@ const CAT_COLOR = {
   "야키니쿠": "#8E2438",
   "스시·해산물": "#1E6E8C",
   "기념일·기타": "#2E7D5B",
-  "온천·가족탕": "#3F8F8A"
+  "온천·가족탕": "#3F8F8A",
+  "도시락·벤또": "#6E8B3D"
 };
 const ZONES = ["하카타", "텐진", "나카스", "다이묘", "야쿠인", "기타", "공항", "외곽"];
 
@@ -4700,6 +4703,194 @@ const SHOPS = [
  "lng": 130.328707,
  "maps_url": "https://maps.google.com/?cid=13802175392949312100&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
  "img": "images/onsen-fukunoyu.jpg"
+},
+{
+ "id": "bento-ekibento-hakata",
+ "name": "에키벤또 하카타구치점",
+ "jp": "駅弁当 博多口店",
+ "area": "하카타역 1층 하카타구치",
+ "station": "JR 하카타역 1층 하카타구치 개찰구 밖 (표 없어도 구매 가능)",
+ "genre": "에키벤·도시락",
+ "price": "약 830~1,450엔",
+ "rating": "구글 ★4.2(129)",
+ "local": true,
+ "badge": "12/31·1/1 영업 · 하우스텐보스 전 추천",
+ "menu": "소불고기 명란 도시락(약 1,400엔), 가시와메시(약 830엔), 소·돼지·닭 3종 고기 도시락(약 1,450엔) · 음료·녹차 판매",
+ "note": "JR 하카타역 1층 하카타구치 개찰구 밖이라 표 없이도 살 수 있어요. 도시락에 나무젓가락·물티슈가 들어 있고 음료·녹차도 같이 팔아요. 벤또는 기본 차갑게 제공돼요. 12/31 11:10 하우스텐보스행 재래선 타기 전에 사 가기 가장 좋은 곳이에요.",
+ "reserve": "예약 불가 · 현장 구매",
+ "phone": "092-411-8188",
+ "address": "〒812-0012 Fukuoka, Hakata Ward, Hakataekichūōgai, 1−1 博多駅構内",
+ "url": "https://www.jrfs.co.jp/business/catering",
+ "days": {
+  "d31": {
+   "s": "open",
+   "t": "07:00~20:00"
+  },
+  "d01": {
+   "s": "open",
+   "t": "07:00~20:00"
+  },
+  "d02": {
+   "s": "check",
+   "t": "평소 07:00~22:00 (확인 필요)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "평소 07:00~22:00 (확인 필요)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "평소 07:00~22:00 (확인 필요)"
+  }
+ },
+ "zone": "하카타",
+ "cat": "도시락·벤또",
+ "tip": "하카타역 1층 개찰구 밖 · 12/31·1/1 07:00~20:00 · 가시와메시·명란 도시락",
+ "lat": 33.5902275,
+ "lng": 130.4205802,
+ "maps_url": "https://maps.google.com/?cid=1214453484709083901&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/bento-ekibento.jpg"
+},
+{
+ "id": "bento-mentaiju-hakata",
+ "name": "원조 하카타 멘타이쥬 (잇핀히가시도리)",
+ "jp": "元祖博多めんたい重 いっぴん東通り店",
+ "area": "하카타역 1층 잇핀히가시도리",
+ "station": "JR 하카타역 1층 잇핀히가시도리 (본점 안 가고 역에서 바로 포장)",
+ "genre": "에키벤·도시락",
+ "price": "도시락 1,944엔 · 상 3,348엔",
+ "rating": "구글 ★4.0(130)",
+ "local": true,
+ "badge": "12/31·1/1 영업 · 멘타이쥬 명란 도시락",
+ "menu": "멘타이쥬의 도시락(1,944엔), 멘타이쥬(상) 도시락(3,348엔), 멘타이 조림 츠케멘(1,296엔)",
+ "note": "하카타 명물 멘타이쥬(명란 도시락) 포장 전용이에요. 예약·픽업 불가라 현장 구매만 되고, 줄이 생길 수 있어요. 받은 뒤 4시간 안에 드세요. 본점(니시나카스) 안 가고 하카타역 1층 잇핀히가시도리에서 바로 포장할 수 있어요.",
+ "reserve": "예약 불가 · 현장 구매 (줄 생길 수 있음)",
+ "phone": "092-292-9878",
+ "address": "〒812-0012 Fukuoka, Hakata Ward, Hakataekichūōgai, 1−1 JR九州博多駅構内",
+ "url": "https://www.mentaiju.com/archives/2769",
+ "days": {
+  "d31": {
+   "s": "open",
+   "t": "09:00~19:00"
+  },
+  "d01": {
+   "s": "open",
+   "t": "10:00~21:00"
+  },
+  "d02": {
+   "s": "check",
+   "t": "평소 09:00~21:00 (확인 필요)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "평소 09:00~21:00 (확인 필요)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "평소 09:00~21:00 (확인 필요)"
+  }
+ },
+ "zone": "하카타",
+ "cat": "도시락·벤또",
+ "tip": "하카타역 1층 잇핀히가시도리 · 12/31 09:00~19:00 · 멘타이쥬 도시락 포장",
+ "lat": 33.5904239,
+ "lng": 130.4209559,
+ "maps_url": "https://maps.google.com/?cid=11439733027339253878&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/bento-mentaiju.jpg"
+},
+{
+ "id": "bento-ippindori",
+ "name": "잇핀도리 (1층 개찰구 밖 통로)",
+ "jp": "いっぴん通り (博多駅 1F)",
+ "area": "하카타역 1층 잇핀도리",
+ "station": "하카타구치~치쿠시구치 사이 1층 통로",
+ "genre": "에키벤·도시락",
+ "price": "점포별 상이 (약 700엔~)",
+ "rating": "점포별 상이",
+ "local": false,
+ "badge": "12/31·1/1 영업 · 현지 맛집 도시락·샌드위치",
+ "menu": "정통 에키벤 외 현지 맛집 도시락·반찬·샌드위치(신선 후루츠산도 등) — 점포별 상이",
+ "note": "하카타구치~치쿠시구치 사이 1층 통로라 개찰구 밖에서 바로 살 수 있어요. 점포마다 영업시간·휴무가 달라 12/31은 최대 07:00~19:00, 1/1은 최대 08:00~21:00(JR하카타시티 안내 기준)이에요.",
+ "reserve": "예약 불가 · 점포별 현장 구매",
+ "phone": "",
+ "address": "〒812-0012 Fukuoka, Hakata Ward, Hakataekichūōgai, 1−1 いっぴん通り",
+ "url": "https://www.jrhakatacity.com/floor/floorguide/?area=area6&floor=1f",
+ "days": {
+  "d31": {
+   "s": "open",
+   "t": "최대 07:00~19:00 (점포별 상이)"
+  },
+  "d01": {
+   "s": "open",
+   "t": "최대 08:00~21:00 (점포별 상이)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "점포별 상이 (평소 최대 07:00~21:00 · 확인 필요)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "점포별 상이 (평소 최대 07:00~21:00 · 확인 필요)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "점포별 상이 (평소 최대 07:00~21:00 · 확인 필요)"
+  }
+ },
+ "zone": "하카타",
+ "cat": "도시락·벤또",
+ "tip": "하카타역 1층 개찰구 밖 통로 · 12/31 최대 07:00~19:00 · 현지 맛집 도시락",
+ "lat": 33.5898736,
+ "lng": 130.4209689,
+ "maps_url": "https://maps.google.com/?cid=1337563877751955419&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "bento-omiyagekaido",
+ "name": "오미야게카이도 하카타 (에키벤처)",
+ "jp": "おみやげ街道 博多 えきべん処",
+ "area": "하카타역 2층 신칸센 개찰구 안",
+ "station": "신칸센 하카타역 개찰구 안 2층 중앙",
+ "genre": "에키벤·도시락",
+ "price": "약 1,280~1,680엔",
+ "rating": "구글 ★4.1(30)",
+ "local": false,
+ "badge": "신칸센 개찰구 안 · 07:00~21:00",
+ "menu": "에키벤(가시와메시·쿠로부타 멘타이 벤또·와규 벤또 등)·스시·기념품",
+ "note": "신칸센 하카타역 개찰구 안 2층 중앙이라 신칸센 탑승 시에만 이용할 수 있어요. 12/31 하우스텐보스행 JR 특급열차는 재래선이라 1~3번(개찰구 밖 1층)을 이용하세요. 영업시간은 07:00~21:00이지만 연말연시 변동 가능. 전화 문의 092-434-6676(09:00~17:30).",
+ "reserve": "예약 불가 · 현장 구매 (신칸센 개찰구 안)",
+ "phone": "092-434-6676",
+ "address": "〒812-0012 Fukuoka, Hakata Ward, Hakataekichūōgai, 1−1 新幹線博多駅改札内",
+ "url": "https://sn-fukuoka.com/pages/21/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "07:00~21:00 (연말연시 변동 가능)"
+  },
+  "d01": {
+   "s": "check",
+   "t": "07:00~21:00 (연말연시 변동 가능)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "07:00~21:00 (연말연시 변동 가능)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "07:00~21:00 (연말연시 변동 가능)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "07:00~21:00 (연말연시 변동 가능)"
+  }
+ },
+ "zone": "하카타",
+ "cat": "도시락·벤또",
+ "tip": "신칸센 개찰구 안 2층 · 07:00~21:00 · 신칸센 탑승 시에만 이용",
+ "lat": 33.58981,
+ "lng": 130.4204315,
+ "maps_url": "https://maps.google.com/?cid=8447499257132975486&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/bento-omiyage.jpg"
 }
 ];
 const HOTELS = [
@@ -4897,6 +5088,10 @@ function syncBirthdayBanner() {
   }
 }
 
+/* 사진이 없는 장소(잇핀도리)용 도시락 일러스트 플레이스홀더 */
+const NO_PHOTO_IMG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"> <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8EE"/><stop offset="1" stop-color="#F5E0CB"/></linearGradient></defs> <rect width="640" height="480" fill="url(#bg)"/> <circle cx="92" cy="80" r="56" fill="#F7D3C8" opacity="0.5"/> <circle cx="560" cy="404" r="74" fill="#EFCDB0" opacity="0.45"/> <ellipse cx="320" cy="372" rx="184" ry="18" fill="#C9A688" opacity="0.32"/> <rect x="140" y="122" width="360" height="244" rx="46" fill="#4A372C"/> <rect x="158" y="140" width="324" height="208" rx="32" fill="#6E4B35"/> <rect x="170" y="152" width="152" height="184" rx="20" fill="#FFFBF1"/> <circle cx="246" cy="244" r="25" fill="#DB5A57"/> <rect x="336" y="152" width="134" height="84" rx="18" fill="#EBB75F"/> <rect x="350" y="170" width="30" height="22" rx="6" fill="#FFE7A6"/> <rect x="389" y="170" width="30" height="22" rx="6" fill="#FFE7A6"/> <rect x="428" y="170" width="30" height="22" rx="6" fill="#FFE7A6"/> <rect x="350" y="198" width="30" height="22" rx="6" fill="#FFE7A6"/> <rect x="389" y="198" width="30" height="22" rx="6" fill="#FFE7A6"/> <rect x="428" y="198" width="30" height="22" rx="6" fill="#FFE7A6"/> <rect x="336" y="246" width="134" height="90" rx="18" fill="#86AC6C"/> <circle cx="372" cy="280" r="12" fill="#F3D269"/> <circle cx="410" cy="296" r="11" fill="#E68F73"/> <circle cx="446" cy="276" r="11" fill="#F3D269"/> </svg>');
+function shopImg(s) { return s.img || NO_PHOTO_IMG; }
+
 function ratingShort(shop) {
   const r = String(shop.rating || "");
   const m = r.match(/★\s*([\d.]+)(?:\(([^)]+)\))?/);
@@ -4944,8 +5139,8 @@ function cardHTML(s) {
   const resBtn = cardReserveHTML(s);
   const rk = top3RankOf(s);
   return '<article class="card' + (d.s === "closed" ? " is-closed" : "") + '" data-id="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.name) + ' 상세 보기">' +
-    '<div class="card-media">' +
-      '<img src="' + s.img + '" alt="' + esc(s.name) + ' 대표 사진" loading="lazy" decoding="async" />' +
+    '<div class="card-media' + (s.img ? "" : " no-img") + '">' +
+      '<img src="' + shopImg(s) + '" alt="' + esc(s.name) + (s.img ? ' 대표 사진' : ' 대표 일러스트') + '" loading="lazy" decoding="async" />' +
       '<span class="state-badge ' + st.cls + '">' + DATE_SHORT[currentDate] + ' ' + st.text + '</span>' +
       (rk ? '<span class="card-rank r' + rk.pos + '" aria-label="' + esc(rk.cat) + ' ' + rk.pos + '위 추천">' + TOP3_MEDAL[rk.pos - 1] + ' ' + rk.pos + '위</span>' : '') +
       '<button class="heart' + (fav ? " on" : "") + '" data-fav="' + s.id + '" aria-label="' + esc(s.name) + ' 찜하기" aria-pressed="' + (fav ? "true" : "false") + '">' + (fav ? "♥" : "♡") + '</button>' +
@@ -5244,8 +5439,8 @@ function renderMapSelection() {
   const s = isHotel ? findHotel(mapSelectedId) : findShop(mapSelectedId);
   if (!s) return;
 
-  document.getElementById("selImg").src = s.img;
-  document.getElementById("selImg").alt = s.name + " 대표 사진";
+  document.getElementById("selImg").src = shopImg(s);
+  document.getElementById("selImg").alt = s.name + (s.img ? " 대표 사진" : " 대표 일러스트");
 
   const badges = document.getElementById("selBadges");
   if (isHotel) {
@@ -5300,8 +5495,9 @@ function openDetail(id) {
   if (!s) return;
   activeShopId = id;
 
-  document.getElementById("modalImg").src = s.img;
-  document.getElementById("modalImg").alt = s.name + " 대표 사진";
+  document.getElementById("modalImg").src = shopImg(s);
+  document.getElementById("modalImg").alt = s.name + (s.img ? " 대표 사진" : " 대표 일러스트");
+  document.querySelector(".modal-hero").classList.toggle("no-img", !s.img);
 
   const d = dayInfo(s, currentDate);
   const st = stateInfo(d.s);
