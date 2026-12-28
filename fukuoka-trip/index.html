@@ -571,7 +571,7 @@ main { padding: 0 14px; }
 /* ───────── 하단 탭바 ───────── */
 .bottom-nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-  display: grid; grid-template-columns: repeat(6, 1fr);
+  display: grid; grid-template-columns: repeat(5, 1fr);
   background: var(--surface);
   border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
@@ -955,91 +955,244 @@ main { padding: 0 14px; }
   .modal-sheet { border-radius: 24px; margin-bottom: 24px; }
   .modal-backdrop { align-items: center; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   v8 · 영역별 UI 개편 — 슬림 헤더 / 홈 허브 / 영역 세그먼트 / 필터 드로어 / 일정 메모
+   ═══════════════════════════════════════════════════════════ */
+
+[hidden] { display: none !important; }
+
+/* ── 슬림 상단 헤더 ── */
+.topbar {
+  position: sticky; top: 0; z-index: 55;
+  background: linear-gradient(155deg, #FFFBF7 0%, #FDF1EE 55%, #F9F2EC 100%);
+  border-bottom: 1px solid #EFE0D8;
+  padding: calc(4px + env(safe-area-inset-top)) 14px 4px;
+}
+.topbar-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 9px; }
+.topbar-photo {
+  flex: 0 0 34px; width: 34px; height: 34px; border-radius: 11px; object-fit: cover; object-position: center 30%;
+  border: 2px solid #FFFFFF; box-shadow: 0 3px 8px rgba(44, 38, 33, 0.16); transform: rotate(-3deg);
+}
+.topbar-copy { flex: 1; min-width: 0; }
+.topbar-title {
+  margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400;
+  font-size: clamp(15px, 4.1vw, 19px); line-height: 1.2; letter-spacing: -0.01em; color: #3A2E2A;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.topbar-date {
+  margin: 2px 0 0; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700;
+  font-size: 12.5px; line-height: 1.15; color: #8A6E66; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.topbar-fav {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; min-height: 40px; padding: 0 10px;
+  border-radius: 999px; border: 1.5px solid #EDD7D0; background: #FFFDF9; color: #A65456;
+  font-size: 12.5px; font-weight: 800; box-shadow: 0 2px 8px rgba(140, 94, 88, 0.08);
+}
+.topbar-fav .fav-badge {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #FFFFFF;
+  font-size: 10.5px; font-weight: 800; display: inline-grid; place-items: center; line-height: 1;
+}
+.topbar-fav.active { background: var(--accent); border-color: var(--accent); color: #FFF9F6; }
+.topbar-fav.active .fav-badge { background: #FFF9F6; color: var(--accent-deep); }
+
+/* ── 홈: 날짜 1줄 스트립 ── */
+.date-strip.slim { flex-wrap: nowrap; overflow-x: auto; margin-top: 3px; padding: 5px 0 3px; gap: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.date-strip.slim::-webkit-scrollbar { display: none; }
+.date-strip.slim .date-btn { flex: 0 0 auto; min-height: 40px; padding: 0 14px; font-size: 12.5px; }
+#panel-home .date-strip.slim { margin-top: 0; }
+
+/* ── 홈: 영역별 바로가기 2×3 ── */
+.home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+@media (min-width: 620px) { .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+.home-tile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left;
+  min-height: 102px; padding: 12px 12px 11px; border-radius: 18px; border: 1px solid var(--line);
+  background: var(--surface); box-shadow: var(--shadow); min-width: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.home-tile::after {
+  content: "›"; position: absolute; right: 12px; top: 10px; font-size: 19px; font-weight: 800; color: #C9AFA6; line-height: 1;
+}
+.home-tile:active { transform: scale(0.98); }
+.home-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.home-tile .ht-ico { font-size: 24px; line-height: 1.15; }
+.home-tile .ht-title {
+  font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 17px; line-height: 1.25;
+  color: #3A2E2A; letter-spacing: -0.01em; word-break: keep-all;
+}
+.home-tile .ht-sub { font-size: 11.5px; font-weight: 650; color: var(--ink-2); line-height: 1.35; word-break: keep-all; }
+.home-tile.t-food { background: linear-gradient(150deg, #FFFDF9 0%, #FDEEE9 100%); }
+.home-tile.t-bento { background: linear-gradient(150deg, #FFFDF9 0%, #FBF3E3 100%); }
+.home-tile.t-onsen { background: linear-gradient(150deg, #FFFDF9 0%, #EBF4EF 100%); }
+.home-tile.t-schedule { background: linear-gradient(150deg, #FFFDF9 0%, #F3EFF9 100%); }
+.home-tile.t-map { background: linear-gradient(150deg, #FFFDF9 0%, #EBF2F7 100%); }
+.home-tile.t-album { background: linear-gradient(150deg, #FFFDF9 0%, #FCEFF0 100%); }
+
+/* ── 홈: 오늘의 핵심 요약 카드 ── */
+.home-summary {
+  margin-top: 11px; padding: 12px 12px 11px; border-radius: 18px; border: 1px solid var(--line);
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.hs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.hs-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 16.5px; color: #3A2E2A; letter-spacing: -0.01em; }
+.hs-date { font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 13px; color: #9A7C72; white-space: nowrap; }
+.hs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
+.hs-cell { text-align: center; padding: 8px 4px 7px; border-radius: 13px; border: 1px solid var(--line); background: var(--bg); min-width: 0; }
+.hs-cell.open { background: var(--open-bg); border-color: #CFE3D7; }
+.hs-cell.closed { background: var(--closed-bg); border-color: #EBD3CF; }
+.hs-cell.check { background: var(--check-bg); border-color: #EBDDBC; }
+.hs-num { display: block; font-size: 20px; font-weight: 800; line-height: 1.15; }
+.hs-cell.open .hs-num { color: var(--open); }
+.hs-cell.closed .hs-num { color: var(--closed); }
+.hs-cell.check .hs-num { color: var(--check); }
+.hs-label { display: block; font-size: 10.5px; font-weight: 700; margin-top: 1px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hs-links { display: flex; gap: 7px; margin-top: 9px; }
+.hs-link {
+  flex: 1; min-height: 42px; border-radius: 12px; border: 1.5px solid var(--line); background: #FFFDF9;
+  font-size: 12.5px; font-weight: 750; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  white-space: nowrap;
+}
+.hs-link b { font-weight: 800; }
+.hs-link.fav { color: #A65456; border-color: #EDD7D0; background: #FFF8F5; }
+.hs-link.vis { color: #356E55; border-color: #CFE3D7; background: #F4FAF6; }
+
+/* ── 영역 세그먼트 (맛집 66 | 벤또 4 | 가족탕 4 | 전체 74 · 시내 지도 | 지하철 36역) ── */
+.seg-bar { display: flex; gap: 4px; padding: 3px; border-radius: 14px; background: #F1E7E0; margin: 5px 0 4px; }
+.seg-btn {
+  flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 3px; border-radius: 11px;
+  font-size: 12.5px; font-weight: 750; color: var(--ink-2); white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+}
+.seg-btn b { font-weight: 800; font-size: 11px; opacity: 0.72; }
+.seg-btn.active { background: var(--surface); color: #A65456; box-shadow: 0 2px 8px rgba(140, 94, 88, 0.16); font-weight: 800; }
+#mapModeBar .seg-btn.active { color: #7A4E33; }
+
+/* ── 맛집 탭: 슬림 필터 ── */
+#filterZone { padding: 0 0 2px; gap: 4px; }
+.search-row { display: flex; gap: 6px; align-items: center; }
+.search-row .search-wrap { flex: 1; min-width: 0; }
+.search-row .search-input { height: 40px; border-radius: 13px; font-size: 13.5px; padding: 0 42px 0 38px; }
+.search-row .search-ico { left: 12px; width: 17px; height: 17px; }
+.search-row .search-clear { top: -1px; }
+.filter-toggle {
+  flex: 0 0 auto; min-height: 40px; padding: 0 12px; border-radius: 13px; border: 1.5px solid var(--line);
+  background: var(--surface); font-size: 12.5px; font-weight: 800; color: var(--ink);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.filter-toggle.open, .filter-toggle.has-filter { border-color: var(--accent); color: var(--accent-deep); background: #FFF8F5; }
+.filter-badge {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #FFFFFF;
+  font-size: 10.5px; font-weight: 800; display: inline-grid; place-items: center; line-height: 1;
+}
+.filter-badge[hidden] { display: none; }
+.filter-drawer {
+  margin-top: 1px; padding: 10px 11px 6px; border-radius: 16px; border: 1px solid var(--line);
+  background: #FFFDF9; display: flex; flex-direction: column; gap: 9px; box-shadow: 0 6px 16px rgba(140, 94, 88, 0.08);
+}
+.filter-drawer[hidden] { display: none; }
+.fd-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fd-title { font-size: 11px; font-weight: 800; color: #8A6E66; letter-spacing: 0.02em; padding-left: 2px; }
+.fd-group .chip-row { padding: 0; }
+.fd-group .date-strip { margin-top: 0; gap: 5px; }
+.fd-group .date-btn { min-height: 40px; font-size: 12px; padding: 0 7px; }
+.fd-foot { display: flex; justify-content: flex-end; padding: 0 0 2px; }
+.fd-foot .reset-link[hidden] { display: none; }
+.result-bar { padding: 0 2px; min-height: 14px; font-size: 11px; line-height: 1.3; }
+
+/* 카드 밀도 살짝 조정 — 첫 화면에 카드가 더 시원하게 보이도록 */
+.card-grid { gap: 9px; padding: 3px 0 8px; }
+.card-media { aspect-ratio: 16 / 9.5; }
+.card-body { padding: 7px 9px 7px; gap: 2px; }
+.card-tip { line-height: 1.35; }
+.card-meta { margin-top: 2px; }
+.card-foot { padding-top: 4px; }
+@media (min-width: 620px) { .card-grid { gap: 12px; } .card-media { aspect-ratio: 4 / 3; } }
+#onsenSection .onsen-card { margin-top: 2px; }
+
+/* ── 일정 탭: 메모 카드 ── */
+.memo-card {
+  margin-top: 11px; border-radius: 18px; padding: 13px 13px 12px; border: 1px solid var(--line);
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.memo-card.train { background: linear-gradient(140deg, #FAFCFE 0%, #EDF3F9 100%); border-color: #D6E2EE; }
+.memo-card.cake { background: linear-gradient(140deg, #FFFBF6 0%, #FDEDEB 100%); border-color: #F0D8D2; }
+.memo-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 17.5px; line-height: 1.25; color: #3A2E2A; letter-spacing: -0.01em; }
+.memo-card.train .memo-title { color: #2F4E6B; }
+.memo-card.cake .memo-title { color: #A65456; }
+.memo-sub { margin: 3px 0 9px; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 14px; line-height: 1.35; color: #6E5F58; word-break: keep-all; }
+.memo-grid { display: flex; flex-direction: column; gap: 6px; }
+.memo-row { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.5; word-break: keep-all; }
+.mr-k { flex: 0 0 54px; font-size: 11px; font-weight: 800; color: var(--ink-2); padding-top: 2px; }
+.mr-v { flex: 1; min-width: 0; }
+.code-pill {
+  display: inline-block; padding: 0 6px; margin: 1px 1px; border-radius: 6px; background: #FFFFFF; border: 1px solid var(--line);
+  font-family: "JetBrains Mono", "Pretendard", monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.01em; color: #3A2E2A;
+  white-space: nowrap;
+}
+
+.day-list { display: flex; flex-direction: column; gap: 8px; }
+.day-block { padding: 9px 10px; border-radius: 13px; border: 1px solid var(--line); background: var(--bg); }
+.day-block.is-bday { background: #FFF8F6; border-color: #EFD6D0; }
+.day-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.day-date { font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 15.5px; color: #3A2E2A; line-height: 1.2; }
+.day-tag { font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: #EFE7E1; color: #5D4A43; line-height: 1.5; white-space: nowrap; }
+.day-block.is-bday .day-tag { background: #F7DEDB; color: #A65456; }
+.day-items { margin: 4px 0 0; padding-left: 15px; font-size: 12px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.day-items li { margin-top: 1px; }
+.day-items b { font-weight: 800; }
+
+.day-status-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.ds-cell {
+  display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 1px 6px; border-radius: 11px;
+  border: 1.5px solid var(--line); background: var(--bg); text-align: center; min-width: 0;
+}
+.ds-cell.is-cur { border-color: var(--accent); background: #FFF9F6; box-shadow: 0 0 0 2px rgba(201, 111, 110, 0.12); }
+.ds-date { font-size: 11px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.ds-cell.is-bday .ds-date { color: #A65456; }
+.ds-num { font-size: 12px; font-weight: 800; color: var(--open); white-space: nowrap; }
+.ds-sub { font-size: 9.5px; color: var(--ink-2); white-space: nowrap; letter-spacing: -0.02em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── 지도 탭: 시내 지도 | 지하철 36역 ── */
+#mapCityView[hidden], #mapSubwayView[hidden] { display: none; }
+#mapSubwayView .subway-card { margin-top: 0; }
+#panel-map .map-card { margin-top: 0; }
+#mapCityView .selected-card { margin-top: 10px; }
+
+/* ── 앨범/찜·다녀옴 패널 상단 여백 ── */
+#panel-album, #panel-saved { padding-top: 2px; }
+#panel-schedule .section-card:first-of-type { margin-top: 11px; }
+#panel-home .bday-banner, #panel-home .yufuin-banner { margin-top: 9px; }
+#panel-home .top3-card { margin-top: 11px; }
+
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <svg class="hero-deco" viewBox="0 0 390 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path d="M-12 132 C 52 86, 108 40, 186 56 C 258 71, 318 108, 404 34" fill="none" stroke="#EAC8C1" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.5 7" opacity="0.75"/>
-    <path d="M338 30 l13 -7 -4 14 z" fill="#E7BDB8" opacity="0.6"/>
-    <path d="M24 34 c -7 -8 -19 1 -8 10 l 8 7 8 -7 c 11 -9 -1 -18 -8 -10 z" fill="#F2CBC8" opacity="0.55"/>
-    <path d="M322 126 c -5 -6 -14 1 -6 7 l 6 5 6 -5 c 8 -6 -1 -13 -6 -7 z" fill="#F2CBC8" opacity="0.5"/>
-    <path d="M268 18 l2.2 6.4 6.4 2.2 -6.4 2.2 -2.2 6.4 -2.2 -6.4 -6.4 -2.2 6.4 -2.2 z" fill="#E9CDA9" opacity="0.6"/>
-    <path d="M46 108 l1.7 4.8 4.8 1.7 -4.8 1.7 -1.7 4.8 -1.7 -4.8 -4.8 -1.7 4.8 -1.7 z" fill="#E9CDA9" opacity="0.55"/>
-    <path d="M356 84 l1.5 4.2 4.2 1.5 -4.2 1.5 -1.5 4.2 -1.5 -4.2 -4.2 -1.5 4.2 -1.5 z" fill="#E9CDA9" opacity="0.5"/>
-  </svg>
-  <div class="hero-inner">
-    <div class="boarding-pill"><span>ICN</span><span class="plane">✈</span><span>FUK</span><span class="dot-sep">·</span><span>2026.12.31 — 2027.01.04</span></div>
-    <div class="hero-top">
-      <div class="hero-copy">
-        <h1 class="hero-title">한얼이와 요아의 후쿠오카 여행</h1>
-        <p class="hero-sub">한얼이 <span class="mini-heart">♥</span> 요아 · 4박 5일 맛집·디저트·지도 가이드</p>
-      </div>
-      <div class="hero-polaroids" aria-label="우리 사진">
-        <figure class="hp-card hp-a"><img src="images/couple-pajama.jpg" alt="빨강·초록 커플 잠옷을 입고 브이한 두 사람" /><figcaption class="hp-cap">우리 ♥</figcaption></figure>
-        <figure class="hp-card hp-b"><img src="images/couple-mirror-look.jpg" alt="소품샵 거울에 비친 두 사람" /><figcaption class="hp-cap">FUK 2027</figcaption></figure>
-      </div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <img class="topbar-photo" src="images/couple-pajama.jpg" alt="우리 사진" />
+    <div class="topbar-copy">
+      <h1 class="topbar-title">한얼이와 요아의 후쿠오카 여행</h1>
+      <p class="topbar-date">ICN ✈ FUK · 2026.12.31 — 2027.01.04</p>
     </div>
-
-    <div class="stats-row" aria-label="영업 현황 요약">
-      <div class="stat-box"><span class="stat-num" id="statOpen">0</span><span class="stat-label" id="statOpenLabel">1/1 영업</span></div>
-      <div class="stat-box"><span class="stat-num" id="statClosed">0</span><span class="stat-label">휴무 확정</span></div>
-      <div class="stat-box"><span class="stat-num" id="statCheck">0</span><span class="stat-label">확인 필요</span></div>
-      <div class="stat-box"><span class="stat-num" id="statFav">0</span><span class="stat-label">우리 찜</span></div>
-    </div>
-
-    <div class="date-strip" role="tablist" aria-label="날짜 선택">
-      <button class="date-btn" data-date="all" role="tab">연휴 전체</button>
-      <button class="date-btn" data-date="d31" role="tab">12/31(목)</button>
-      <button class="date-btn" data-date="d01" role="tab">1/1(금)</button>
-      <button class="date-btn" data-date="d02" role="tab">1/2(토)</button>
-      <button class="date-btn bday-btn" data-date="d03" role="tab">🎂 1/3(일)</button>
-      <button class="date-btn" data-date="d04" role="tab">1/4(월)</button>
-    </div>
+    <button type="button" class="topbar-fav" id="topFavBtn" aria-label="찜·다녀옴 열기">♥ 찜 <span class="fav-badge" id="statFav">0</span></button>
   </div>
 </header>
 
 <div class="app-wrap">
   <main>
-    <!-- 탐색 필터 (맛집·지도 탭 공통) -->
-    <section class="filter-zone" id="filterZone" aria-label="검색과 필터">
-      <div class="search-wrap">
-        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
-        <input type="search" id="searchInput" class="search-input" placeholder="가게명·메뉴·역 이름 검색 (예: 도넛, 명란, 나카스)" aria-label="가게 검색" />
-        <button id="searchClear" class="search-clear" aria-label="검색어 지우기">×</button>
+    <!-- ══════════ 탭 1: 홈 (영역 선택 허브) ══════════ -->
+    <section class="tab-panel active" id="panel-home" aria-label="홈">
+      <div class="date-strip slim" id="homeDates" role="tablist" aria-label="날짜 선택">
+        <button class="date-btn" data-date="all" role="tab">전체</button>
+        <button class="date-btn" data-date="d31" role="tab">12/31</button>
+        <button class="date-btn" data-date="d01" role="tab">1/1</button>
+        <button class="date-btn" data-date="d02" role="tab">1/2</button>
+        <button class="date-btn bday-btn" data-date="d03" role="tab">🎂 1/3</button>
+        <button class="date-btn" data-date="d04" role="tab">1/4</button>
       </div>
 
-      <div class="chip-row" id="catChips" role="group" aria-label="카테고리 필터"></div>
-      <div class="chip-row" id="zoneChips" role="group" aria-label="지역 필터"></div>
-      <div class="chip-row" id="statusChips" role="group" aria-label="영업 상태 필터">
-        <button class="chip active" data-status="all">전체</button>
-        <button class="chip" data-status="open">영업</button>
-        <button class="chip" data-status="check">확인 필요</button>
-        <button class="chip" data-status="closed">휴무</button>
-        <button class="chip" data-status="fav">♥ 찜한 곳</button>
-      </div>
-      <div class="chip-row" id="reserveChips" role="group" aria-label="예약 가능 필터"></div>
-
-      <div class="result-bar">
-        <span id="resultCount">총 74곳</span>
-        <button class="reset-link" id="resetFilters">필터 초기화</button>
-      </div>
-    </section>
-
-    <!-- 탭 1: 맛집·디저트 피드 -->
-    <section class="tab-panel active" id="panel-feed" aria-label="맛집·디저트">
-      <div class="yufuin-banner" id="yufuinBanner" hidden>
-        <button type="button" class="yufuin-head" id="yufuinToggle" aria-expanded="false" aria-controls="yufuinBody">
-          <span class="yf-ico">♨️</span>
-          <span class="yf-txt">
-            <span class="yufuin-title">1/2(토) 유후인 가는 날!</span>
-            <span class="yufuin-sub" id="yufuinSub">한 방향 당일치기 코스 · 눌러서 펼치기</span>
-          </span>
-          <span class="yufuin-arrow">▾</span>
-        </button>
-        <div class="yufuin-body" id="yufuinBody" hidden></div>
-      </div>
       <div class="bday-banner" id="bdayBanner" hidden>
         <svg class="bday-deco" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <path d="M-8 118 C 60 70, 128 38, 212 54 C 278 66, 320 92, 372 48" fill="none" stroke="#ECC9C1" stroke-width="1.5" stroke-dasharray="1.5 7" stroke-linecap="round" opacity="0.7"/>
@@ -1058,20 +1211,63 @@ main { padding: 0 14px; }
           <button type="button" class="bday-only-btn" id="bdayOnlyBtn" aria-pressed="false">🎂 생일·기념일 추천만 보기</button>
         </div>
       </div>
-
-      <div class="onsen-card open" id="onsenCard" hidden>
-        <button type="button" class="onsen-head" id="onsenToggle" aria-expanded="true" aria-controls="onsenBody">
-          <span class="onsen-ico" aria-hidden="true">♨️</span>
-          <span class="onsen-txt">
-            <span class="onsen-title">1/1(금) 신정 당일 영업 가족탕 4곳</span>
-            <span class="onsen-sub" id="onsenSub">전세탕 4곳 · 사전 예약 1곳 · 눌러서 접기</span>
+      <div class="yufuin-banner" id="yufuinBanner" hidden>
+        <button type="button" class="yufuin-head" id="yufuinToggle" aria-expanded="false" aria-controls="yufuinBody">
+          <span class="yf-ico">♨️</span>
+          <span class="yf-txt">
+            <span class="yufuin-title">1/2(토) 유후인 가는 날!</span>
+            <span class="yufuin-sub" id="yufuinSub">한 방향 당일치기 코스 · 눌러서 펼치기</span>
           </span>
-          <span class="onsen-arrow" aria-hidden="true">▾</span>
+          <span class="yufuin-arrow">▾</span>
         </button>
-        <div class="onsen-body" id="onsenBody">
-          <p class="onsen-warn"><b>🚫 네 곳 모두 문신·타투(스티커 포함)가 있으면 가족탕도 이용할 수 없어요.</b></p>
-          <div class="onsen-list" id="onsenList"></div>
-          <p class="onsen-note">1/1(금) 공식 공지 확인분 · 예약·전화·지도는 카드 버튼에서 바로, 찜·메모는 ‘상세·찜’에서 할 수 있어요.</p>
+        <div class="yufuin-body" id="yufuinBody" hidden></div>
+      </div>
+      <div class="home-grid" aria-label="영역별 바로가기">
+        <button type="button" class="home-tile t-food" data-go="food" data-scope="food">
+          <span class="ht-ico" aria-hidden="true">🍜</span>
+          <span class="ht-title">맛집·디저트</span>
+          <span class="ht-sub" id="homeFoodSub">66곳 · 1/1 영업 0곳</span>
+        </button>
+        <button type="button" class="home-tile t-bento" data-go="food" data-scope="bento">
+          <span class="ht-ico" aria-hidden="true">🍱</span>
+          <span class="ht-title">하카타 벤또</span>
+          <span class="ht-sub">4곳 · 12/31 열차 전 추천</span>
+        </button>
+        <button type="button" class="home-tile t-onsen" data-go="food" data-scope="onsen">
+          <span class="ht-ico" aria-hidden="true">♨️</span>
+          <span class="ht-title">1/1 가족탕</span>
+          <span class="ht-sub">4곳 · 신정 영업</span>
+        </button>
+        <button type="button" class="home-tile t-schedule" data-go="schedule">
+          <span class="ht-ico" aria-hidden="true">🏨</span>
+          <span class="ht-title">일정·숙소</span>
+          <span class="ht-sub">열차·호텔·유후인·휴무표</span>
+        </button>
+        <button type="button" class="home-tile t-map" data-go="map">
+          <span class="ht-ico" aria-hidden="true">🗺️</span>
+          <span class="ht-title">지도·지하철</span>
+          <span class="ht-sub">핀 지도 · 36역 길찾기</span>
+        </button>
+        <button type="button" class="home-tile t-album" data-go="album">
+          <span class="ht-ico" aria-hidden="true">📷</span>
+          <span class="ht-title">우리 앨범</span>
+          <span class="ht-sub">31컷 · 시간순</span>
+        </button>
+      </div>
+
+      <div class="home-summary" aria-label="오늘의 핵심 요약">
+        <div class="hs-head">
+          <h2 class="hs-title">오늘의 핵심 요약</h2>
+          <span class="hs-date" id="homeSummaryDate">1/1 기준</span>
+        </div>
+        <div class="hs-grid">
+          <div class="hs-cell open"><span class="hs-num" id="statOpen">0</span><span class="hs-label" id="statOpenLabel">1/1 영업</span></div>
+          <div class="hs-cell closed"><span class="hs-num" id="statClosed">0</span><span class="hs-label">휴무 확정</span></div>
+          <div class="hs-cell check"><span class="hs-num" id="statCheck">0</span><span class="hs-label">확인 필요</span></div>
+        </div>
+        <div class="hs-links">
+          <button type="button" class="hs-link fav" data-open-saved="fav">♥ 찜한 곳 <b id="homeFavCount">0</b></button>
+          <button type="button" class="hs-link vis" data-open-saved="visited">✓ 다녀온 곳 <b id="homeVisCount">0</b></button>
         </div>
       </div>
 
@@ -1090,19 +1286,91 @@ main { padding: 0 14px; }
           <p class="top3-note">구글 평점·리뷰 수와 타베로그·백명점 표기를 기준으로, 신정 연휴에 문 여는 날까지 함께 본 순서예요. 카드를 누르면 예약·지하철 길찾기가 있는 가게 상세가 열려요. (5일 내내 휴무인 가게는 순위에서 빼고 아래에 따로 알려요)</p>
         </div>
       </div>
+    </section>
 
-      <section class="album" id="albumSection" aria-label="우리 커플 앨범">
-        <div class="album-head">
-          <h2 class="album-title">우리 둘의 여행 앨범</h2>
-          <span class="album-sub" id="albumSub">총 31컷 · 눌러서 크게 ♥</span>
+    <!-- ══════════ 탭 2: 맛집 (세그먼트 + 슬림 필터) ══════════ -->
+    <section class="tab-panel" id="panel-food" aria-label="맛집">
+      <div class="seg-bar seg-4" id="foodScopeBar" role="tablist" aria-label="영역 선택">
+        <button type="button" class="seg-btn active" data-scope="food">맛집 <b>66</b></button>
+        <button type="button" class="seg-btn" data-scope="bento">벤또 <b>4</b></button>
+        <button type="button" class="seg-btn" data-scope="onsen">가족탕 <b>4</b></button>
+        <button type="button" class="seg-btn" data-scope="all">전체 <b>74</b></button>
+      </div>
+
+      <!-- 탐색 필터 -->
+      <section class="filter-zone" id="filterZone" aria-label="검색과 필터">
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="가게명·메뉴·역 검색 (예: 도넛, 명란, 나카스)" aria-label="가게 검색" />
+            <button id="searchClear" class="search-clear" aria-label="검색어 지우기">×</button>
+          </div>
+          <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterDrawer">필터<span class="filter-badge" id="filterBadge" hidden>0</span></button>
         </div>
-        <div class="album-strip" id="albumStrip"></div>
+
+        <div class="chip-row" id="catChips" role="group" aria-label="카테고리 필터"></div>
+
+        <div class="filter-drawer" id="filterDrawer" hidden>
+          <div class="fd-group">
+            <span class="fd-title">날짜</span>
+            <div class="date-strip" role="tablist" aria-label="날짜 선택">
+              <button class="date-btn" data-date="all" role="tab">전체</button>
+              <button class="date-btn" data-date="d31" role="tab">12/31</button>
+              <button class="date-btn" data-date="d01" role="tab">1/1</button>
+              <button class="date-btn" data-date="d02" role="tab">1/2</button>
+              <button class="date-btn bday-btn" data-date="d03" role="tab">🎂 1/3</button>
+              <button class="date-btn" data-date="d04" role="tab">1/4</button>
+            </div>
+          </div>
+          <div class="fd-group">
+            <span class="fd-title">지역</span>
+            <div class="chip-row" id="zoneChips" role="group" aria-label="지역 필터"></div>
+          </div>
+          <div class="fd-group">
+            <span class="fd-title">영업 상태</span>
+            <div class="chip-row" id="statusChips" role="group" aria-label="영업 상태 필터">
+              <button class="chip sm active" data-status="all">전체</button>
+              <button class="chip sm" data-status="open">영업</button>
+              <button class="chip sm" data-status="check">확인 필요</button>
+              <button class="chip sm" data-status="closed">휴무</button>
+              <button class="chip sm" data-status="fav">♥ 찜한 곳</button>
+            </div>
+          </div>
+          <div class="fd-group">
+            <span class="fd-title">예약 방식</span>
+            <div class="chip-row" id="reserveChips" role="group" aria-label="예약 가능 필터"></div>
+          </div>
+          <div class="fd-foot">
+            <button class="reset-link" id="resetFilters">필터 초기화</button>
+          </div>
+        </div>
       </section>
+
+      <div class="result-bar">
+        <span id="resultCount">1/1 기준 · 맛집·디저트 66곳</span>
+      </div>
+
+      <div id="onsenSection" hidden>
+      <div class="onsen-card open" id="onsenCard">
+        <button type="button" class="onsen-head" id="onsenToggle" aria-expanded="true" aria-controls="onsenBody">
+          <span class="onsen-ico" aria-hidden="true">♨️</span>
+          <span class="onsen-txt">
+            <span class="onsen-title">1/1(금) 신정 당일 영업 가족탕 4곳</span>
+            <span class="onsen-sub" id="onsenSub">전세탕 4곳 · 사전 예약 1곳 · 눌러서 접기</span>
+          </span>
+          <span class="onsen-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="onsen-body" id="onsenBody">
+          <p class="onsen-warn"><b>🚫 네 곳 모두 문신·타투(스티커 포함)가 있으면 가족탕도 이용할 수 없어요.</b></p>
+          <div class="onsen-list" id="onsenList"></div>
+          <p class="onsen-note">1/1(금) 공식 공지 확인분 · 예약·전화·지도는 카드 버튼에서 바로, 찜·메모는 ‘상세·찜’에서 할 수 있어요.</p>
+        </div>
+      </div>
+      </div>
 
       <div class="card-grid" id="shopGrid"></div>
     </section>
 
-    <!-- 탭: 📷 앨범 (사진만 모아 보기) -->
     <section class="tab-panel" id="panel-album" aria-label="우리 여행 앨범">
       <div class="gal-head">
         <h2 class="gal-title">우리 둘의 여행 앨범 <span class="mini-heart">♥</span></h2>
@@ -1116,8 +1384,14 @@ main { padding: 0 14px; }
       <div class="gal-grid" id="galGrid"></div>
     </section>
 
-    <!-- 탭 2: 지도 -->
-    <section class="tab-panel" id="panel-map" aria-label="지도">
+    <!-- ══════════ 탭 3: 지도 · 지하철 ══════════ -->
+    <section class="tab-panel" id="panel-map" aria-label="지도 · 지하철">
+      <div class="seg-bar seg-2" id="mapModeBar" role="tablist" aria-label="지도 보기">
+        <button type="button" class="seg-btn active" data-map-mode="city">🗺 시내 지도</button>
+        <button type="button" class="seg-btn" data-map-mode="subway">🚇 지하철 36역</button>
+      </div>
+
+      <div id="mapCityView">
       <div class="map-card">
         <div class="map-head">
           <h2 class="sec-title">후쿠오카 한눈에 보기</h2>
@@ -1131,7 +1405,7 @@ main { padding: 0 14px; }
           <svg id="svgMap" viewBox="0 0 800 522" preserveAspectRatio="xMidYMid slice" role="img" aria-label="후쿠오카 맛집·디저트 구역 지도. 핀을 누르면 아래에 상세 위치가 열려요."></svg>
         </div>
         <div class="map-legend" id="mapLegend" aria-label="카테고리 범례"></div>
-        <p class="map-hint">핀을 누르면 아래 카드와 구글 지도가 그 가게로 바뀌어요 · 남색 ‘숙’ 핀은 우리 숙소(리졸 트리니티 하카타). 날짜는 위 날짜 버튼, 카테고리는 이 범례로 바꿔요. 공항 맛집은 시내 지도 범위 밖(하카타역에서 지하철 2정거장)이라 핀 대신 카드의 구글 지도를 봐 주세요. ♨️ 가족탕 4곳도 시내 지도 범위 밖이라 피드의 가족탕 카드에 있는 🗺 지도 버튼이나 상세 화면의 구글 지도로 봐 주세요.</p>
+        <p class="map-hint">핀을 누르면 아래 카드와 구글 지도가 그 가게로 바뀌어요 · 남색 ‘숙’ 핀은 우리 숙소. 날짜는 홈 화면 날짜 버튼, 카테고리는 이 범례로 바꿔요. 공항 맛집은 시내 지도 범위 밖(하카타역에서 지하철 2정거장)이라 핀 대신 카드의 구글 지도를 봐 주세요. ♨️ 가족탕 4곳도 시내 지도 범위 밖이라 ‘맛집’ 탭의 ♨️ 가족탕 카드에 있는 🗺 지도 버튼이나 상세 화면의 구글 지도로 봐 주세요.</p>
         <p class="map-filter-note" id="mapFilterNote" style="display:none;"></p>
       </div>
 
@@ -1162,16 +1436,9 @@ main { padding: 0 14px; }
           <button class="action-btn" id="gmapDetail">가게 상세 보기</button>
         </div>
       </div>
-
-      <div class="section-card" id="hotelSection">
-        <h2 class="sec-title">우리 숙소 두 곳</h2>
-        <p class="section-sub">12/31~1/3은 <b>리졸 트리니티 하카타</b>, 1/3~1/4은 <b>더 로얄 파크 캔버스 후쿠오카 나카스</b>에 묵어요. 두 곳 모두 지하철 <b>나카스카와바타역</b>이 가장 가까워요!</p>
-        <div id="hotelCards"></div>
       </div>
-    </section>
 
-    <!-- 탭: 지하철 길찾기 -->
-    <section class="tab-panel" id="panel-subway" aria-label="지하철 길찾기">
+      <div id="mapSubwayView" hidden>
       <div class="subway-card">
         <h2 class="sec-title">🚇 후쿠오카 지하철 길찾기</h2>
         <p class="subway-lead">출발·도착 역을 <b>한국어</b>로 검색하거나 아래 칩으로 골라 보세요. 공항선·하코자키선·나나쿠마선 3개 노선 전 역(36개 역)을 인터넷 없이 바로 계산해요.</p>
@@ -1214,22 +1481,108 @@ main { padding: 0 14px; }
           <div id="subwayLineList"></div>
         </details>
       </div>
+      </div>
     </section>
 
-    <!-- 탭 3: 휴무표 -->
-    <section class="tab-panel" id="panel-hours" aria-label="연말연시 휴무표">
+    <!-- ══════════ 탭 4: 일정 · 숙소 ══════════ -->
+    <section class="tab-panel" id="panel-schedule" aria-label="일정 · 숙소">
+      <div class="memo-card train" id="trainMemoCard">
+        <h2 class="memo-title">🎫 하우스텐보스 열차 발권 메모</h2>
+        <p class="memo-sub">12/31(목) 11:10 탑승 전, 하카타역에서 왕복 표 2장을 같이 발권해요!</p>
+        <div class="memo-grid">
+          <div class="memo-row"><span class="mr-k">가는 열차</span><span class="mr-v"><b>HuisTenBosch 71</b> · 12/31 11:10 하카타역 → 13:08 하우스텐보스</span></div>
+          <div class="memo-row"><span class="mr-k">오는 열차</span><span class="mr-v"><b>HuisTenBosch 70</b> · 1/1 00:50 하우스텐보스 → 02:27 하카타역</span></div>
+          <div class="memo-row"><span class="mr-k">예약번호</span><span class="mr-v"><b class="code-pill">68229</b> <b class="code-pill">62720</b> · 인증번호 <b class="code-pill">7931</b></span></div>
+          <div class="memo-row"><span class="mr-k">발권</span><span class="mr-v">12/31 11:10 탑승 전 하카타역에서 <b>왕복 표 2장 같이 발권</b>해야 1/1 00:50 편을 탈 수 있어요. 창구 4:30~23:30 (지정석 발매기 23:20 마감)</span></div>
+          <div class="memo-row"><span class="mr-k">준비물</span><span class="mr-v">예약자 본인 명의 <b>실물 신용카드(3D Secure)</b> · 예약번호 2개 · 인증번호 7931</span></div>
+        </div>
+      </div>
+
+      <div class="memo-card cake" id="cakeMemoCard">
+        <h2 class="memo-title">🎂 1/3 한얼이 생일 · 케이크 객실 배달 확정</h2>
+        <p class="memo-sub">더 로얄 파크 캔버스 후쿠오카 나카스 · 2027-01-03(일) 22:00 객실 배달</p>
+        <div class="memo-grid">
+          <div class="memo-row"><span class="mr-k">시간·장소</span><span class="mr-v"><b>22:00</b> · 객실로 배달</span></div>
+          <div class="memo-row"><span class="mr-k">케이크</span><span class="mr-v">9cm 홀케이크 (1~2인용) · <b>1,800엔</b> · 레터링 <b class="code-pill">Happy birthday Haneol♡</b></span></div>
+          <div class="memo-row"><span class="mr-k">결제</span><span class="mr-v">체크아웃 시 카드 또는 현금 · 알레르기 없음</span></div>
+          <div class="memo-row"><span class="mr-k">초</span><span class="mr-v">객실 배달 규정상 초는 동봉 불가</span></div>
+          <div class="memo-row"><span class="mr-k">최종 확인</span><span class="mr-v">12/31(목) 호텔이 요아님 메일로 최종 확인 메일 예정 · 취소·변경도 12/31까지</span></div>
+          <div class="memo-row"><span class="mr-k">서프라이즈</span><span class="mr-v">한얼이에겐 비밀! 호텔 연락은 요아님 메일로만</span></div>
+        </div>
+      </div>
+
+      <div class="section-card" id="dayPlanCard">
+        <h2 class="sec-title">🗓 날짜별 일정 한눈에</h2>
+        <p class="section-sub">12/31~1/4 5일 흐름을 날짜별로 정리했어요.</p>
+        <div class="day-list">
+          <div class="day-block">
+            <div class="day-head"><span class="day-date">12/31(목)</span><span class="day-tag">출국 · 하우스텐보스</span></div>
+            <ul class="day-items">
+              <li>인천공항 T2 <b>06:00 출국</b> → 07:30경 공항 도착</li>
+              <li>리졸 트리니티 하카타에 짐 맡기기 (체크인 15:00)</li>
+              <li><b>하카타역 11:10 <code>HuisTenBosch 71</code></b> → 13:08 하우스텐보스 (탑승 전 왕복 표 2장 같이 발권!)</li>
+              <li><b>1/1 00:50 <code>HuisTenBosch 70</code></b> → 02:27 하카타역 도착</li>
+            </ul>
+          </div>
+          <div class="day-block">
+            <div class="day-head"><span class="day-date">1/1(금)</span><span class="day-tag">신정 · 하카타</span></div>
+            <ul class="day-items">
+              <li>02:27 하카타역 도착 → 숙소(리졸 트리니티 하카타) 이동</li>
+              <li>백화점·지하상가 대부분 휴무 (하카타 한큐·KITTE·아뮤플라자 쿠텐·마잉구·이와타야·미쓰코시·솔라리아)</li>
+              <li>열고 있는 곳: 캐널시티 하카타(쇼핑 10~21시) · 돈키호테 나카스(24h) · 후쿠오카 타워 · 규슈국립박물관</li>
+              <li>17:00 무사시자 예약 진행 중 (미완료 — 계열점 DM·본점 재전화 대기)</li>
+              <li>1/1 확실 영업: 하카타 데이토스(11:00~20:00) · 이치란 본사(24h) · 쿠라스시 Gate's(23시까지) · 캐널시티 라멘 스타디움(22시까지)</li>
+            </ul>
+          </div>
+          <div class="day-block">
+            <div class="day-head"><span class="day-date">1/2(토)</span><span class="day-tag">유후인 당일치기</span></div>
+            <ul class="day-items">
+              <li>유후인역 → 유노츠보 거리 → 플로랄 빌리지 → 긴린코 호수 (점심 먼저 → 디저트·구경 → 15:30쯤 복귀 준비)</li>
+              <li>하카타 한큐·이와타야·미쓰코시 첫 세일 · 오호리공원</li>
+              <li>추운 날씨 대비 따뜻한 겉옷·핫팩·우산 챙기기</li>
+            </ul>
+          </div>
+          <div class="day-block is-bday">
+            <div class="day-head"><span class="day-date">1/3(일)</span><span class="day-tag">🎂 한얼이 생일</span></div>
+            <ul class="day-items">
+              <li>리졸 체크아웃 → <b>더 로얄 파크 캔버스 후쿠오카 나카스</b> 체크인 (1박)</li>
+              <li>다이마루 텐진 영업 · 다이묘·모모치 해변</li>
+              <li>저녁: 한얼이 생일 레터링 식사 (후보 4곳 중 선택 대기)</li>
+              <li><b>22:00 호텔 생일 케이크 객실 배달</b> · 9cm 홀케이크 1,800엔 · <code>Happy birthday Haneol♡</code></li>
+            </ul>
+          </div>
+          <div class="day-block">
+            <div class="day-head"><span class="day-date">1/4(월)</span><span class="day-tag">귀국</span></div>
+            <ul class="day-items">
+              <li>12:30까지 후쿠오카 공항 도착 · <b>15:00 출국</b></li>
+              <li>공항 점심: 국제선 3F HAKATA FOOD HALL (출국심사 후) · 디저트: 국내선 2F SWEETS HALL</li>
+              <li>1/4부터 정상 영업: 아맘 다코탄(8:00~17:00) · 더 풀풀 하카타(10:00~19:00) · 마누커피 다이묘 · 다코멧카 · 아임 도넛</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card" id="dayStatusCard">
+        <h2 class="sec-title">📊 날짜별 영업 현황</h2>
+        <p class="section-sub">날짜를 누르면 그 날 기준으로 맛집을 바로 볼 수 있어요.</p>
+        <div class="day-status-grid" id="dayStatusGrid"></div>
+      </div>
+
+      <div class="section-card" id="hotelSection">
+        <h2 class="sec-title">우리 숙소 두 곳</h2>
+        <p class="section-sub">12/31~1/3은 <b>리졸 트리니티 하카타</b>, 1/3~1/4은 <b>더 로얄 파크 캔버스 후쿠오카 나카스</b>에 묵어요. 두 곳 모두 지하철 <b>나카스카와바타역</b>이 가장 가까워요!</p>
+        <div id="hotelCards"></div>
+      </div>
       <div class="section-card" id="yufuinHoursCard">
         <h2 class="sec-title">♨️ 1/2(토) 유후인 당일치기 코스</h2>
         <p class="section-sub">유후인역에서 긴린코 호수까지 한 방향 동선 · 2027-01-02(토) 기준 · 유후인 관광 공식 안내 반영</p>
         <div id="yufuinCourseHours"></div>
       </div>
-
       <div class="section-card">
         <h2 class="sec-title">1월 1일 쇼핑몰 · 식당가 휴무표</h2>
         <p class="section-sub">건물 안에 입점한 맛집은 건물 휴관일을 따라가요. 헛걸음 전에 꼭 확인하세요!</p>
         <div class="mall-list" id="mallList"></div>
       </div>
-
       <div class="section-card">
         <h2 class="sec-title">1/1 저녁 확실히 열리는 추천 루트</h2>
         <p class="section-sub">2026~2027 공식 공지 기준 · 숙소(리졸 트리니티 하카타) 기준 동선</p>
@@ -1241,7 +1594,6 @@ main { padding: 0 14px; }
         </div>
         <a class="action-btn primary" style="width:100%;margin-top:12px;" href="prompt:한얼이와 요아의 후쿠오카 여행 앱에 있는 '확인 필요' 맛집들의 1/1 영업 여부 확인해 줘">얼얼이에게 영업 여부 확인 부탁하기</a>
       </div>
-
       <div class="section-card">
         <h2 class="sec-title">1/4(월) 귀국날 오픈 포인트</h2>
         <p class="section-sub">15:00 출국편 · 12:30까지 공항 도착 기준 · 공식 공지 확인분</p>
@@ -1254,7 +1606,6 @@ main { padding: 0 14px; }
       </div>
     </section>
 
-    <!-- 탭 4: 찜·다녀옴 -->
     <section class="tab-panel" id="panel-saved" aria-label="찜·다녀옴">
       <div class="section-card" style="margin-top:4px;">
         <h2 class="sec-title">우리의 찜 리스트 · 다녀온 곳</h2>
@@ -1279,31 +1630,28 @@ main { padding: 0 14px; }
 </div>
 
 <nav class="bottom-nav" aria-label="하단 메뉴">
-  <button class="nav-btn active" data-tab="feed">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"></path><path d="M9 7c0-1.4 1-1.8 1-3M13 7c0-1.4 1-1.8 1-3"></path><path d="M5 20h14"></path></svg>
-    <span>맛집·디저트</span>
+  <button class="nav-btn active" data-tab="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2 12 4l8.5 7.2"></path><path d="M5.8 9.8V20h12.4V9.8"></path><path d="M10 20v-5.4h4V20"></path></svg>
+    <span>홈</span>
   </button>
-  <button class="nav-btn" data-tab="album">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13.5" rx="3.2"></rect><circle cx="12" cy="13.2" r="3.5"></circle><path d="M8.4 6.5l1.3-2.2h4.6l1.3 2.2"></path></svg>
-    <span>앨범</span>
+  <button class="nav-btn" data-tab="food">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"></path><path d="M9 7c0-1.4 1-1.8 1-3M13 7c0-1.4 1-1.8 1-3"></path><path d="M5 20h14"></path></svg>
+    <span>맛집</span>
   </button>
   <button class="nav-btn" data-tab="map">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
     <span>지도</span>
   </button>
-  <button class="nav-btn" data-tab="subway">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="14" rx="3.5"></rect><path d="M5 11h14M8.5 17.5L7 20.5M15.5 17.5L17 20.5"></path><circle cx="8.8" cy="14" r="1" fill="currentColor" stroke="none"></circle><circle cx="15.2" cy="14" r="1" fill="currentColor" stroke="none"></circle></svg>
-    <span>지하철</span>
-  </button>
-  <button class="nav-btn" data-tab="hours">
+  <button class="nav-btn" data-tab="schedule">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3.5v3M16 3.5v3"></path></svg>
-    <span>휴무표</span>
+    <span>일정</span>
   </button>
-  <button class="nav-btn" data-tab="saved">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.8c0 5.7-7.5 10.3-7.5 10.3z"></path></svg>
-    <span>찜·다녀옴</span>
+  <button class="nav-btn" data-tab="album">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13.5" rx="3.2"></rect><circle cx="12" cy="13.2" r="3.5"></circle><path d="M8.4 6.5l1.3-2.2h4.6l1.3 2.2"></path></svg>
+    <span>앨범</span>
   </button>
 </nav>
+
 
 <!-- 상세 모달 시트 -->
 <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -5014,10 +5362,15 @@ const MALL_CLOSURES = [
 // 상태
 let currentDate = sessionStorage.getItem("fk_date") || "d01";
 if (!DATE_LABELS[currentDate]) currentDate = "d01";
-let currentTab = sessionStorage.getItem("fk_tab") || "feed";
-if (currentTab === "list") currentTab = "feed";
-if (currentTab === "check") currentTab = "hours";
-if (["feed", "album", "map", "subway", "hours", "saved"].indexOf(currentTab) < 0) currentTab = "feed";
+let currentTab = sessionStorage.getItem("fk_tab") || "home";
+if (currentTab === "feed" || currentTab === "list") currentTab = "home";
+if (currentTab === "check" || currentTab === "hours") currentTab = "schedule";
+if (currentTab === "subway") currentTab = "map";
+if (["home", "food", "map", "schedule", "album", "saved"].indexOf(currentTab) < 0) currentTab = "home";
+let scopeFilter = "food";        // food | bento | onsen | all
+let mapMode = sessionStorage.getItem("fk_mapmode") || "city";
+if (mapMode !== "subway") mapMode = "city";
+let filterDrawerOpen = false;
 let catFilter = "all";
 let zoneFilter = "all";
 let statusFilter = "all";
@@ -5078,8 +5431,6 @@ function syncBirthdayBanner() {
   if (b) b.hidden = currentDate !== "d03";
   const yb = document.getElementById("yufuinBanner");
   if (yb) yb.hidden = currentDate !== "d02";
-  const oc = document.getElementById("onsenCard");
-  if (oc) oc.hidden = !(currentDate === "d01" || currentDate === "all");
   const btn = document.getElementById("bdayOnlyBtn");
   if (btn) {
     btn.classList.toggle("active", birthdayOnly);
@@ -5105,19 +5456,28 @@ function findShop(id) {
 }
 
 function updateStats() {
-  let open = 0, closed = 0, check = 0, fav = 0;
+  let open = 0, closed = 0, check = 0, fav = 0, vis = 0, foodCount = 0, foodOpen = 0;
   for (const s of SHOPS) {
     const st = dayInfo(s, currentDate).s;
     if (st === "open") open++;
     else if (st === "closed") closed++;
     else check++;
     if (isFav(s.id)) fav++;
+    if (isVisited(s.id)) vis++;
+    if (s.cat !== "온천·가족탕" && s.cat !== "도시락·벤또") { foodCount++; if (st === "open") foodOpen++; }
   }
   document.getElementById("statOpen").textContent = open;
   document.getElementById("statClosed").textContent = closed;
   document.getElementById("statCheck").textContent = check;
   document.getElementById("statFav").textContent = fav;
   document.getElementById("statOpenLabel").textContent = (currentDate === "all" ? "연휴 중 영업" : DATE_SHORT[currentDate] + " 영업");
+  const hsDate = document.getElementById("homeSummaryDate");
+  if (hsDate) hsDate.textContent = currentDate === "all" ? "연휴 전체 기준" : DATE_SHORT[currentDate] + " 기준";
+  const hfs = document.getElementById("homeFoodSub");
+  if (hfs) hfs.textContent = foodCount + "곳 · " + (currentDate === "all" ? "연휴 중 영업 " : DATE_SHORT[currentDate] + " 영업 ") + foodOpen + "곳";
+  const hfc = document.getElementById("homeFavCount"); if (hfc) hfc.textContent = fav;
+  const hvc = document.getElementById("homeVisCount"); if (hvc) hvc.textContent = vis;
+  renderDayStatus();
 }
 
 function cardReserveHTML(s) {
@@ -5159,9 +5519,14 @@ function cardHTML(s) {
   '</article>';
 }
 
-function filteredShops() {
+function filteredShops(ignoreScope) {
   const q = searchQuery.trim().toLowerCase();
   const list = SHOPS.filter(function (s) {
+    if (!ignoreScope) {
+      if (scopeFilter === "food" && (s.cat === "온천·가족탕" || s.cat === "도시락·벤또")) return false;
+      if (scopeFilter === "bento" && s.cat !== "도시락·벤또") return false;
+      if (scopeFilter === "onsen" && s.cat !== "온천·가족탕") return false;
+    }
     const st = dayInfo(s, currentDate).s;
     if (statusFilter === "open" && st !== "open") return false;
     if (statusFilter === "closed" && st !== "closed") return false;
@@ -5193,8 +5558,23 @@ function filteredShops() {
 
 function renderFeed() {
   const grid = document.getElementById("shopGrid");
+  const onsenSec = document.getElementById("onsenSection");
   const items = filteredShops();
-  document.getElementById("resultCount").textContent = "조건에 맞는 곳 " + items.length + "곳";
+  const dateTxt = currentDate === "all" ? "연휴 전체" : DATE_SHORT[currentDate];
+  document.getElementById("resultCount").textContent = dateTxt + " 기준 · " + SCOPE_LABELS[scopeFilter] + " " + items.length + "곳";
+  const fz = document.getElementById("filterZone");
+  const rb = document.querySelector("#panel-food .result-bar");
+  if (fz) fz.style.display = (scopeFilter === "onsen") ? "none" : "";
+  if (rb) rb.style.display = (scopeFilter === "onsen") ? "none" : "";
+  if (scopeFilter === "onsen") {
+    if (onsenSec) onsenSec.hidden = false;
+    grid.hidden = true;
+    grid.innerHTML = "";
+    renderOnsenList();
+    return;
+  }
+  if (onsenSec) onsenSec.hidden = true;
+  grid.hidden = false;
   if (items.length === 0) {
     grid.innerHTML = '<div class="empty-state"><img class="empty-photo" src="images/couple-car.jpg" alt="차 안에서 브이한 두 사람" /><strong>조건에 맞는 가게가 없어요</strong><p>필터를 초기화하거나 다른 날짜·검색어를 눌러 보세요. 우리 둘이랑 다시 골라 봐요!</p></div>';
     return;
@@ -5320,7 +5700,7 @@ function inView(x, y, v, m) {
 
 function renderMap() {
   const svg = document.getElementById("svgMap");
-  const list = filteredShops();
+  const list = filteredShops(true);
   const v = MAP_VIEWS[mapView] || MAP_VIEWS.all;
   const isAll = mapView === "all";
   const placed = [];
@@ -5605,23 +5985,31 @@ function closeDetail() {
 }
 
 /* ───────── 필터 · 탭 ───────── */
-function buildFilterChips() {
-  let html = '<button class="chip active" data-cat="all">전체</button>';
-  ALL_CATS.forEach(function (c) {
-    html += '<button class="chip" data-cat="' + esc(c) + '"><span class="dot" style="background:' + CAT_COLOR[c] + '"></span>' + esc(c) + '</button>';
+function buildCatChips() {
+  const wrap = document.getElementById("catChips");
+  if (!wrap) return;
+  const cats = scopeFilter === "food" ? CATS : (scopeFilter === "all" ? ALL_CATS : []);
+  if (!cats.length) { wrap.innerHTML = ""; wrap.style.display = "none"; return; }
+  wrap.style.display = "";
+  let html = '<button class="chip sm' + (catFilter === "all" ? " active" : "") + '" data-cat="all">전체</button>';
+  cats.forEach(function (c) {
+    html += '<button class="chip sm' + (catFilter === c ? " active" : "") + '" data-cat="' + esc(c) + '"><span class="dot" style="background:' + CAT_COLOR[c] + '"></span>' + esc(c) + '</button>';
   });
-  document.getElementById("catChips").innerHTML = html;
+  wrap.innerHTML = html;
+}
+function buildFilterChips() {
+  buildCatChips();
 
-  let z = '<button class="chip active" data-zone="all">전체</button>';
-  ZONES.forEach(function (c) { z += '<button class="chip" data-zone="' + esc(c) + '">' + esc(c) + '</button>'; });
+  let z = '<button class="chip sm active" data-zone="all">전체</button>';
+  ZONES.forEach(function (c) { z += '<button class="chip sm" data-zone="' + esc(c) + '">' + esc(c) + '</button>'; });
   document.getElementById("zoneChips").innerHTML = z;
 
   const onlineN = SHOPS.filter(function (sh) { return !!reserveInfo(sh).online; }).length;
   const phoneN = SHOPS.filter(function (sh) { return !!reserveInfo(sh).phone; }).length;
   document.getElementById("reserveChips").innerHTML =
-    '<button class="chip active" data-reserve="all">예약 전체</button>' +
-    '<button class="chip" data-reserve="online">🗓 온라인 예약 ' + onlineN + '곳</button>' +
-    '<button class="chip" data-reserve="phone">📞 전화 예약 ' + phoneN + '곳</button>';
+    '<button class="chip sm active" data-reserve="all">예약 전체</button>' +
+    '<button class="chip sm" data-reserve="online">🗓 온라인 예약 ' + onlineN + '곳</button>' +
+    '<button class="chip sm" data-reserve="phone">📞 전화 예약 ' + phoneN + '곳</button>';
 }
 
 function syncChips() {
@@ -5631,7 +6019,15 @@ function syncChips() {
   document.querySelectorAll("#reserveChips .chip").forEach(function (c) { c.classList.toggle("active", c.dataset.reserve === reserveFilter); });
   document.querySelectorAll(".legend-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.legendCat === catFilter); });
   document.querySelectorAll(".date-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.date === currentDate); });
+  document.querySelectorAll("#foodScopeBar .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.scope === scopeFilter); });
   syncBirthdayBanner();
+  const activeN = (zoneFilter !== "all" ? 1 : 0) + (statusFilter !== "all" ? 1 : 0) + (reserveFilter !== "all" ? 1 : 0) + (birthdayOnly ? 1 : 0);
+  const badge = document.getElementById("filterBadge");
+  if (badge) { badge.hidden = activeN === 0; badge.textContent = activeN; }
+  const ftog = document.getElementById("filterToggle");
+  if (ftog) ftog.classList.toggle("has-filter", activeN > 0);
+  const rset = document.getElementById("resetFilters");
+  if (rset) rset.hidden = !(activeN > 0 || catFilter !== "all" || searchQuery.trim());
   const note = document.getElementById("mapFilterNote");
   const parts = [];
   if (catFilter !== "all") parts.push(catFilter);
@@ -5653,6 +6049,13 @@ function syncChips() {
 }
 
 function applyFiltersChanged() {
+  /* 지도 범례에서 카테고리를 고른 경우에도 맛집 탭 세그먼트가 어긋나지 않게 맞춰요 */
+  let scopeChanged = false;
+  if (catFilter === "도시락·벤또" && scopeFilter !== "all" && scopeFilter !== "bento") { scopeFilter = "bento"; scopeChanged = true; }
+  else if (catFilter === "온천·가족탕" && scopeFilter !== "all" && scopeFilter !== "onsen") { scopeFilter = "onsen"; scopeChanged = true; }
+  else if (catFilter !== "all" && scopeFilter === "bento" && catFilter !== "도시락·벤또") { scopeFilter = "food"; scopeChanged = true; }
+  else if (catFilter !== "all" && scopeFilter === "onsen" && catFilter !== "온천·가족탕") { scopeFilter = "food"; scopeChanged = true; }
+  if (scopeChanged) { buildCatChips(); syncScopeBar(); }
   syncChips();
   if (catFilter !== "all" && TOP3[catFilter]) {
     top3Cat = catFilter;
@@ -5679,18 +6082,19 @@ function renderAll() {
 }
 
 function setActiveTab(tab) {
+  if (tab === "feed" || tab === "list") tab = "food";
+  if (tab === "hours" || tab === "check") tab = "schedule";
+  if (tab === "subway") tab = "map";
+  if (["home", "food", "map", "schedule", "album", "saved"].indexOf(tab) < 0) tab = "home";
   currentTab = tab;
   sessionStorage.setItem("fk_tab", tab);
   document.querySelectorAll(".tab-panel").forEach(function (el) { el.classList.toggle("active", el.id === "panel-" + tab); });
   document.querySelectorAll(".nav-btn").forEach(function (el) { el.classList.toggle("active", el.dataset.tab === tab); });
-  document.getElementById("filterZone").style.display = (tab === "feed") ? "" : "none";
-  if (tab === "map" && !mapInited) {
-    mapInited = true;
-    renderMapSelection();
-  }
+  const tf = document.getElementById("topFavBtn");
+  if (tf) tf.classList.toggle("active", tab === "saved");
+  if (tab === "map") setMapMode(mapMode);
   if (tab === "saved") renderSaved();
   if (tab === "album") renderGallery();
-  if (tab === "subway") { renderSubwayRoute(); renderSubwayHotelHint(); }
   window.scrollTo(0, 0);
 }
 
@@ -5716,6 +6120,71 @@ function toggleVisited(id) {
   renderFeed();
   renderSaved();
   if (currentTab === "map") renderMapSelection();
+}
+
+/* ───────── v8: 홈·영역 이동 · 세그먼트 · 필터 드로어 · 날짜 선택 ───────── */
+const SCOPE_LABELS = { food: "맛집·디저트", bento: "하카타 벤또", onsen: "가족탕", all: "전체" };
+function syncScopeBar() {
+  document.querySelectorAll("#foodScopeBar .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.scope === scopeFilter); });
+}
+function setScope(scope) {
+  if (["food", "bento", "onsen", "all"].indexOf(scope) < 0) scope = "food";
+  scopeFilter = scope;
+  if (scope === "bento" || scope === "onsen") catFilter = "all";
+  else if (scope === "food" && catFilter !== "all" && CATS.indexOf(catFilter) < 0) catFilter = "all";
+  buildCatChips();
+  syncScopeBar();
+  applyFiltersChanged();
+}
+function setMapMode(mode) {
+  mapMode = mode === "subway" ? "subway" : "city";
+  sessionStorage.setItem("fk_mapmode", mapMode);
+  const cv = document.getElementById("mapCityView");
+  const sv = document.getElementById("mapSubwayView");
+  if (cv) cv.hidden = mapMode !== "city";
+  if (sv) sv.hidden = mapMode !== "subway";
+  document.querySelectorAll("#mapModeBar .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.mapMode === mapMode); });
+  if (mapMode === "city") {
+    if (!mapInited) { mapInited = true; renderMapSelection(); }
+  } else {
+    renderSubwayRoute();
+    renderSubwayHotelHint();
+  }
+}
+function setFilterDrawer(open) {
+  filterDrawerOpen = !!open;
+  const d = document.getElementById("filterDrawer");
+  const b = document.getElementById("filterToggle");
+  if (d) d.hidden = !filterDrawerOpen;
+  if (b) { b.classList.toggle("open", filterDrawerOpen); b.setAttribute("aria-expanded", filterDrawerOpen ? "true" : "false"); }
+}
+function selectDate(key, opts) {
+  if (!DATE_LABELS[key]) return;
+  const prev = currentDate;
+  currentDate = key;
+  if (currentDate !== "d03") birthdayOnly = false;
+  sessionStorage.setItem("fk_date", currentDate);
+  syncChips();
+  renderAll();
+  if (currentDate === "d03" && !(opts && opts.noConfetti)) {
+    if (prev === "d03") {
+      const b = document.getElementById("bdayBanner");
+      if (b) { b.style.animation = "none"; b.offsetHeight; b.style.animation = ""; }
+    }
+    launchConfetti();
+  }
+}
+function renderDayStatus() {
+  const wrap = document.getElementById("dayStatusGrid");
+  if (!wrap) return;
+  wrap.innerHTML = DAY_KEYS.map(function (k) {
+    let o = 0, c = 0, ch = 0;
+    SHOPS.forEach(function (s) { const st = dayInfo(s, k).s; if (st === "open") o++; else if (st === "closed") c++; else ch++; });
+    return '<button type="button" class="ds-cell' + (k === currentDate ? " is-cur" : "") + (k === "d03" ? " is-bday" : "") + '" data-day-jump="' + k + '" aria-label="' + DATE_SHORT[k] + ' 기준 맛집 보기">' +
+      '<span class="ds-date">' + (k === "d03" ? "🎂 " : "") + DATE_SHORT[k] + '</span>' +
+      '<span class="ds-num">' + o + ' 영업</span>' +
+      '<span class="ds-sub">휴무 ' + c + ' · 확인 ' + ch + '</span></button>';
+  }).join("");
 }
 
 /* ───────── 이벤트 ───────── */
@@ -5771,21 +6240,7 @@ function launchConfetti() {
 }
 
 document.querySelectorAll(".date-btn").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    const prev = currentDate;
-    currentDate = btn.dataset.date;
-    if (currentDate !== "d03") birthdayOnly = false;
-    sessionStorage.setItem("fk_date", currentDate);
-    syncChips();
-    renderAll();
-    if (currentDate === "d03") {
-      if (prev === "d03") {
-        const b = document.getElementById("bdayBanner");
-        if (b) { b.style.animation = "none"; b.offsetHeight; b.style.animation = ""; }
-      }
-      launchConfetti();
-    }
-  });
+  btn.addEventListener("click", function () { selectDate(btn.dataset.date); });
 });
 
 document.getElementById("bdayBanner").addEventListener("click", function (e) {
@@ -5857,6 +6312,38 @@ document.getElementById("resetFilters").addEventListener("click", function () {
 document.querySelectorAll(".nav-btn").forEach(function (btn) {
   btn.addEventListener("click", function () { setActiveTab(btn.dataset.tab); });
 });
+/* v8: 홈 타일 · 영역 세그먼트 · 필터 드로어 · 찜 바로가기 */
+document.querySelectorAll("[data-go]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    const go = b.dataset.go;
+    if (go === "food") { setScope(b.dataset.scope || "food"); setActiveTab("food"); }
+    else setActiveTab(go);
+  });
+});
+document.querySelectorAll("[data-open-saved]").forEach(function (b) {
+  b.addEventListener("click", function () { savedMode = b.dataset.openSaved; setActiveTab("saved"); });
+});
+document.getElementById("topFavBtn").addEventListener("click", function () {
+  if (currentTab === "saved") { setActiveTab("home"); return; }
+  savedMode = "fav";
+  setActiveTab("saved");
+});
+document.getElementById("foodScopeBar").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-scope]");
+  if (b) setScope(b.dataset.scope);
+});
+document.getElementById("mapModeBar").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-map-mode]");
+  if (b) setMapMode(b.dataset.mapMode);
+});
+document.getElementById("filterToggle").addEventListener("click", function () { setFilterDrawer(!filterDrawerOpen); });
+document.getElementById("dayStatusGrid").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-day-jump]");
+  if (!b) return;
+  selectDate(b.dataset.dayJump, { noConfetti: true });
+  setActiveTab("food");
+});
+
 
 document.getElementById("shopGrid").addEventListener("click", function (e) {
   if (e.target.closest("[data-reserve-link]")) { e.stopPropagation(); return; }
@@ -5882,7 +6369,8 @@ document.getElementById("savedModeFav").addEventListener("click", function () { 
 document.getElementById("savedModeVisited").addEventListener("click", function () { savedMode = "visited"; renderSaved(); });
 document.getElementById("bdayOnlyBtn").addEventListener("click", function () {
   birthdayOnly = !birthdayOnly;
-  applyFiltersChanged();
+  if (birthdayOnly) { setScope("food"); setActiveTab("food"); }
+  else applyFiltersChanged();
 });
 
 document.getElementById("svgMap").addEventListener("click", function (e) {
@@ -6195,7 +6683,10 @@ function onsenCardHTML(s) {
 function renderOnsenList() {
   const wrap = document.getElementById("onsenList");
   if (!wrap) return;
-  wrap.innerHTML = ONSEN_IDS.map(function (id) { const s = findShop(id); return s ? onsenCardHTML(s) : ""; }).join("");
+  const allowed = {};
+  filteredShops().forEach(function (s) { allowed[s.id] = 1; });
+  const html = ONSEN_IDS.filter(function (id) { return allowed[id]; }).map(function (id) { const s = findShop(id); return s ? onsenCardHTML(s) : ""; }).join("");
+  wrap.innerHTML = html || '<div class="empty-state" style="margin:0;"><strong>조건에 맞는 가족탕이 없어요</strong><p>필터를 초기화해 보세요.</p></div>';
 }
 function setOnsenOpen(open) {
   onsenOpen = open;
@@ -6337,7 +6828,8 @@ function stepLightbox(d) {
   if (lbIndex < 0) return;
   openLightbox((lbIndex + d + ALBUM.length) % ALBUM.length);
 }
-document.getElementById("albumStrip").addEventListener("click", function (e) {
+const albumStripEl = document.getElementById("albumStrip");
+if (albumStripEl) albumStripEl.addEventListener("click", function (e) {
   const b = e.target.closest("[data-album]");
   if (b) openLightbox(Number(b.dataset.album));
 });
@@ -6460,6 +6952,7 @@ document.getElementById("hotelCards").addEventListener("click", function (e) {
   const b = e.target.closest("[data-hotel-pin]");
   if (!b) return;
   setActiveTab("map");
+  setMapMode("city");
   selectMapItem(b.dataset.hotelPin);
   const el = document.getElementById("svgMapWrap");
   if (el && el.scrollIntoView) el.scrollIntoView({ block: "center" });
@@ -6933,7 +7426,8 @@ function openSubwayPlan(hotelKey, toNodeId) {
   setActiveField("to");
   swStopsOpen = {};
   closeSuggest();
-  setActiveTab("subway");
+  setActiveTab("map");
+  setMapMode("subway");
   renderSubwayRoute();
   window.scrollTo(0, 0);
 }
