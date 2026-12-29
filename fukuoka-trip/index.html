@@ -1706,6 +1706,132 @@ body.tab-home .topbar { display: none; }
 .bath-dead { margin: 0; font-size: 11px; line-height: 1.5; color: #8E4346; word-break: keep-all; }
 .bath-dead b { font-weight: 800; }
 
+/* ═══════════════════════════════════════════════════════════
+   v14 · 🗣️ 일본 계산대·호텔 회화 · 🏨 숙박세 팁
+   ═══════════════════════════════════════════════════════════ */
+.home-tile.t-phrase {
+  grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px;
+  min-height: 62px; padding: 11px 13px;
+  background: linear-gradient(150deg, #FFFDF9 0%, #FBEFF3 100%);
+  border-color: #EFD9DE;
+}
+.home-tile.t-phrase::after { display: none; }
+.home-tile.t-phrase .ht-ico { font-size: 22px; flex: 0 0 auto; }
+.ht-phrase-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; text-align: left; }
+.home-tile.t-phrase .ht-title { font-size: 16.5px; }
+.ht-phrase-arrow { flex: 0 0 auto; font-size: 20px; font-weight: 800; color: #C9A6B0; line-height: 1; }
+
+/* ── 회화·숙박세 모달 ── */
+.ph-sheet { max-width: 640px; }
+.ph-close { background: rgba(60, 50, 44, 0.55); }
+.ph-grip { background: rgba(160, 110, 125, 0.35); }
+.ph-scroll { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+.ph-hero {
+  padding: 20px 16px 14px;
+  background: linear-gradient(155deg, #FFFBF7 0%, #FBEFF3 60%, #F6F3E7 100%);
+  border-bottom: 1px solid #EFE0E4;
+}
+.ph-kicker {
+  display: inline-block; max-width: calc(100% - 48px); padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EBD3DA;
+  font-size: 10.5px; font-weight: 800; color: #8A4F5E; letter-spacing: 0.01em; line-height: 1.45; word-break: keep-all;
+}
+.ph-hero h2 { margin: 8px 30px 0 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 23px; line-height: 1.25; color: #3A2E2A; letter-spacing: -0.01em; word-break: keep-all; }
+.ph-banner {
+  margin-top: 9px; padding: 9px 11px; border-radius: 13px;
+  background: #FFF7F3; border: 1.5px solid #EFD3C8;
+  font-size: 12.5px; font-weight: 750; line-height: 1.5; color: #5A3A35; word-break: keep-all;
+}
+.ph-banner b { color: #A65456; font-weight: 800; }
+.ph-hero-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.ph-hero-chips span { padding: 3px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EED8DD; font-size: 10.5px; font-weight: 750; color: #6E5F58; white-space: nowrap; }
+
+.ph-body { padding: 0 14px; }
+.ph-sec { margin-top: 15px; }
+.ph-sec > h3 {
+  margin: 0 0 8px; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 17px; line-height: 1.3;
+  color: #3A2E2A; letter-spacing: -0.01em; word-break: keep-all;
+}
+.ph-list { display: flex; flex-direction: column; gap: 8px; }
+.ph-card {
+  padding: 11px 11px 11px; border-radius: 16px; border: 1px solid #ECD8DC;
+  background: linear-gradient(165deg, #FFFFFF 0%, #FFF9F6 100%);
+  box-shadow: 0 1px 4px rgba(140, 94, 88, 0.05);
+}
+.ph-situ {
+  margin: 0; font-size: 12.5px; font-weight: 800; color: #8A4F3A; line-height: 1.4; word-break: keep-all;
+}
+.ph-situ .ph-tag {
+  display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: #FFF1EC; border: 1px solid #F0D8CC;
+  font-size: 10.5px; font-weight: 800; color: #8E4346; line-height: 1.5; vertical-align: middle; white-space: nowrap;
+}
+.ph-jp {
+  margin: 7px 0 0; padding: 11px 10px; border-radius: 13px; border: 1.5px solid #EAD6C2; background: #FFFFFF;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Pretendard", sans-serif;
+  font-size: clamp(21px, 6.1vw, 26px); line-height: 1.4; font-weight: 600; color: #2C2621; letter-spacing: 0.015em;
+  text-align: center; word-break: normal; overflow-wrap: anywhere; line-break: strict;
+  -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+}
+.ph-pron {
+  margin: 7px 0 0; text-align: center;
+  font-family: "Gaegu", "Pretendard", cursive; font-size: 16px; font-weight: 700; color: #8A4F2A; line-height: 1.35; word-break: keep-all;
+}
+.ph-copy {
+  display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; min-height: 44px; margin-top: 8px;
+  padding: 8px 10px; border-radius: 12px; border: 1.5px solid var(--accent);
+  background: #FFFFFF; color: var(--accent-deep); font-size: 13px; font-weight: 800;
+}
+.ph-copy:active { transform: scale(0.99); }
+.ph-copy.copied { background: #356E55; border-color: #356E55; color: #FFFFFF; }
+.ph-note {
+  margin: 7px 0 0; padding: 7px 9px; border-radius: 11px; background: #FFF6F4; border: 1px solid #F1D3CC;
+  font-size: 11.5px; line-height: 1.5; color: #6B3530; word-break: keep-all;
+}
+.ph-note b { font-weight: 800; color: #A3473D; }
+
+.ph-sub {
+  margin: 13px 2px 7px; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 15px;
+  color: #3A2E2A; line-height: 1.3; word-break: keep-all;
+}
+.ph-chars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.ph-char {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0;
+  padding: 9px 10px; border-radius: 13px; border: 1px solid #ECD8DC; background: #FFFFFF;
+}
+.ph-char b {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Pretendard", sans-serif;
+  font-size: 19px; font-weight: 600; color: #2C2621; line-height: 1.3;
+  -webkit-user-select: text; user-select: text;
+}
+.ph-char span { font-family: "Gaegu", "Pretendard", cursive; font-size: 14.5px; font-weight: 700; color: #8A4F2A; line-height: 1.25; }
+.ph-char em { font-style: normal; font-size: 11.5px; font-weight: 750; color: var(--ink-2); line-height: 1.3; }
+
+.ph-tax-card {
+  margin-top: 9px; padding: 11px; border-radius: 15px; border: 1.5px solid #E4CDB4; background: #FFFBF6;
+}
+.ph-tax-card h4 { margin: 0 0 7px; font-size: 13px; font-weight: 800; color: #4A3223; line-height: 1.4; word-break: keep-all; }
+.ph-tax-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; border-radius: 11px; border: 1px solid #EFE0CF; background: #FFFFFF;
+  font-size: 12.5px; font-weight: 750; color: var(--ink); line-height: 1.45; word-break: keep-all;
+}
+.ph-tax-row + .ph-tax-row { margin-top: 5px; }
+.ph-tax-row b { font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 18px; color: #A65456; line-height: 1.2; white-space: nowrap; }
+.ph-tax-sum {
+  margin: 8px 0 0; padding: 7px 10px; border-radius: 11px; background: #FFF4EC; border: 1px dashed #E4CDB4;
+  font-size: 12px; font-weight: 750; line-height: 1.5; color: #6B4A34; word-break: keep-all;
+}
+.ph-tax-sum b { font-weight: 800; color: #A65456; }
+.ph-tax-warn {
+  margin: 7px 0 0; padding: 8px 10px; border-radius: 11px; background: #FFF6F4; border: 1px solid #F1D3CC;
+  font-size: 12px; line-height: 1.55; color: #6B3530; word-break: keep-all;
+}
+.ph-tax-warn b { font-weight: 800; color: #A3473D; }
+.ph-tax-note { margin: 7px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+.ph-tax-note b { font-weight: 800; color: #8E4346; }
+.ph-src { margin: 14px 2px 0; font-size: 11px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.ph-src a { color: #8A4F5E; font-weight: 700; text-decoration: underline; }
+.ph-done { width: 100%; margin-top: 10px; }
+
 </style>
 </head>
 <body>
@@ -1855,6 +1981,15 @@ body.tab-home .topbar { display: none; }
             <span class="ht-sub">12/31~1/4 비 예보 · 0~11°C · 체크리스트</span>
           </span>
           <span class="ht-wx-arrow" aria-hidden="true">›</span>
+        </button>
+        <!-- v14: 일본 계산대·호텔 회화 · 숙박세 (누르면 회화 카드 모달) -->
+        <button type="button" class="home-tile t-phrase" id="homePhraseTile" data-open-phrase aria-haspopup="dialog" aria-label="일본 회화·숙박세 팁 열기">
+          <span class="ht-ico" aria-hidden="true">🗣️</span>
+          <span class="ht-phrase-copy">
+            <span class="ht-title">일본 회화·숙박세 팁</span>
+            <span class="ht-sub">계산대·식당 일본어 9개 · 🏨 호텔 숙박세 확인</span>
+          </span>
+          <span class="ht-phrase-arrow" aria-hidden="true">›</span>
         </button>
       </div>
 
@@ -2735,6 +2870,127 @@ body.tab-home .topbar { display: none; }
 
         <p class="rt-src">※ 2026-12-30 정리 · JR큐슈 공식 사이트에서 예약 68229·62720 정상 확인 · 당일 승강장·운행은 역 전광판 안내가 우선!</p>
         <button type="button" class="action-btn primary rt-done" id="routeDoneBtn">확인했어요</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- v14: 🗣️ 일본 계산대·호텔 회화 · 🏨 숙박세 팁 모달 -->
+<div class="modal-backdrop" id="phraseModal" role="dialog" aria-modal="true" aria-labelledby="phraseModalTitle">
+  <div class="modal-sheet ph-sheet" id="phraseSheet">
+    <div class="sheet-grip ph-grip" aria-hidden="true"></div>
+    <button type="button" class="sheet-close ph-close" id="phraseClose" aria-label="닫기">×</button>
+    <div class="sheet-scroll ph-scroll" id="phraseScroll">
+      <div class="ph-hero">
+        <span class="ph-kicker">인스타 릴스 @juli.us_bite · @3cho.nihongo</span>
+        <h2 id="phraseModalTitle">🗣️ 일본 회화·숙박세 팁</h2>
+        <div class="ph-banner">직원에게 <b>큰 일본어 화면을 그대로 보여주거나</b>, 📋 복사 버튼으로 바로 써요</div>
+        <div class="ph-hero-chips">
+          <span>계산대·식당 9개</span>
+          <span>🏨 호텔 숙박세 宿泊税</span>
+          <span>원터치 복사</span>
+        </div>
+      </div>
+      <div class="ph-body">
+
+        <section class="ph-sec" id="phraseCounterSec">
+          <h3>🛒 계산대에서 — 릴스 핵심 표현</h3>
+          <div class="ph-list">
+            <article class="ph-card">
+              <p class="ph-situ">포장할게요<span class="ph-tag">가져갈게요</span></p>
+              <p class="ph-jp" lang="ja">持ち帰りで</p>
+              <p class="ph-pron">모치카에리데</p>
+              <button type="button" class="ph-copy" data-phrase="持ち帰りで" aria-label="持ち帰りで 복사하기">📋 복사</button>
+            </article>
+            <article class="ph-card">
+              <p class="ph-situ">봉투 주세요</p>
+              <p class="ph-jp" lang="ja">袋お願いします</p>
+              <p class="ph-pron">후쿠로 오네가이시마스</p>
+              <button type="button" class="ph-copy" data-phrase="袋お願いします" aria-label="袋お願いします 복사하기">📋 복사</button>
+            </article>
+            <article class="ph-card">
+              <p class="ph-situ">봉투 필요 없어요</p>
+              <p class="ph-jp" lang="ja">袋はいりません</p>
+              <p class="ph-pron">후쿠로와 이리마센</p>
+              <button type="button" class="ph-copy" data-phrase="袋はいりません" aria-label="袋はいりません 복사하기">📋 복사</button>
+            </article>
+            <article class="ph-card">
+              <p class="ph-situ">따로 계산할게요</p>
+              <p class="ph-jp" lang="ja">別々で</p>
+              <p class="ph-pron">베쓰베쓰데</p>
+              <button type="button" class="ph-copy" data-phrase="別々で" aria-label="別々で 복사하기">📋 복사</button>
+            <p class="ph-note">※ 가게에 따라 <b>따로 계산이 안 될 수 있어요</b></p>
+            </article>
+            <article class="ph-card">
+              <p class="ph-situ">식당에서 계산할게요</p>
+              <p class="ph-jp" lang="ja">お会計お願いします</p>
+              <p class="ph-pron">오카이케에 오네가이시마스</p>
+              <button type="button" class="ph-copy" data-phrase="お会計お願いします" aria-label="お会計お願いします 복사하기">📋 복사</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="ph-sec" id="phraseBasicSec">
+          <h3>💳 같이 쓰면 편한 계산대 표현</h3>
+          <div class="ph-list">
+            <article class="ph-card">
+              <p class="ph-situ">먹고 갈게요<span class="ph-tag">매장 식사</span></p>
+              <p class="ph-jp" lang="ja">店内で</p>
+              <p class="ph-pron">텐나이데</p>
+              <button type="button" class="ph-copy" data-phrase="店内で" aria-label="店内で 복사하기">📋 복사</button>
+            </article>
+            <article class="ph-card">
+              <p class="ph-situ">카드로 결제할게요</p>
+              <p class="ph-jp" lang="ja">カードで</p>
+              <p class="ph-pron">카아도데</p>
+              <button type="button" class="ph-copy" data-phrase="カードで" aria-label="カードで 복사하기">📋 복사</button>
+            </article>
+            <article class="ph-card">
+              <p class="ph-situ">영수증 주세요</p>
+              <p class="ph-jp" lang="ja">レシートください</p>
+              <p class="ph-pron">레시이토 쿠다사이</p>
+              <button type="button" class="ph-copy" data-phrase="レシートください" aria-label="レシートください 복사하기">📋 복사</button>
+            </article>
+            <article class="ph-card">
+              <p class="ph-situ">데워 주세요<span class="ph-tag">편의점</span></p>
+              <p class="ph-jp" lang="ja">温めてください</p>
+              <p class="ph-pron">아타타메테 쿠다사이</p>
+              <button type="button" class="ph-copy" data-phrase="温めてください" aria-label="温めてください 복사하기">📋 복사</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="ph-sec" id="phraseTaxSec">
+          <h3>🏨 호텔 체크인 · 숙박세 확인</h3>
+          <div class="ph-list">
+            <article class="ph-card">
+              <p class="ph-situ">숙박세 포함인가요?<span class="ph-tag">호텔 체크인</span></p>
+              <p class="ph-jp" lang="ja">宿泊税は含まれていますか？</p>
+              <p class="ph-pron">슈쿠하쿠제-와 후쿠마레테 이마스카?</p>
+              <button type="button" class="ph-copy" data-phrase="宿泊税は含まれていますか？" aria-label="宿泊税は含まれていますか？ 복사하기">📋 복사</button>
+            </article>
+          </div>
+
+          <h4 class="ph-sub">🔎 예약 화면에서 꼭 확인할 글자 4개</h4>
+          <div class="ph-chars">
+            <div class="ph-char"><b lang="ja">宿泊税</b><span>슈쿠하쿠제-</span><em>숙박세</em></div>
+            <div class="ph-char"><b lang="ja">込み</b><span>코미</span><em>포함</em></div>
+            <div class="ph-char"><b lang="ja">別</b><span>베츠</span><em>별도</em></div>
+            <div class="ph-char"><b lang="ja">現地払い</b><span>겐치바라이</span><em>현장 결제</em></div>
+          </div>
+
+          <div class="ph-tax-card">
+            <h4>🏙 후쿠오카시 숙박세 · 1인 1박 기준 (2026-09 기준)</h4>
+            <div class="ph-tax-row"><span>숙박요금 2만 엔 미만</span><b>200엔</b></div>
+            <div class="ph-tax-row"><span>숙박요금 2만 엔 이상</span><b>500엔</b></div>
+            <p class="ph-tax-sum">👫 2인 4박 합계 약 <b>1,600~4,000엔</b></p>
+            <p class="ph-tax-warn">예약 사이트에 숙박세가 미포함이면 <b>체크인 때 프런트에서 현장 결제</b>예요. <b>사기 아님!</b></p>
+            <p class="ph-tax-note">참고 · 릴스 속 <b>교토시</b>는 2026년 3월부터 <b>200~10,000엔</b>으로 후쿠오카와 달라요.</p>
+          </div>
+        </section>
+
+        <p class="ph-src">출처 · <a href="https://www.instagram.com/reel/Dhh-ZTbBGZU/" target="_blank" rel="noopener">@juli.us_bite 계산대 릴스</a> · <a href="https://www.instagram.com/reel/Dhh-Z6AI1IP/" target="_blank" rel="noopener">@3cho.nihongo 숙박세 릴스</a> · <a href="https://www.city.fukuoka.lg.jp/zaisei/zeisei/life/syuku001.html" target="_blank" rel="noopener">후쿠오카시 숙박세 안내</a> (2026-09 기준)</p>
+        <button type="button" class="action-btn primary ph-done" id="phraseDoneBtn">확인했어요</button>
       </div>
     </div>
   </div>
@@ -8689,6 +8945,61 @@ document.getElementById("frontCopyBtn").addEventListener("click", function () {
   });
 });
 document.getElementById("frontJpText").addEventListener("click", selectFrontJpText);
+
+/* ───────── v14: 🗣️ 일본 계산대·호텔 회화 · 🏨 숙박세 모달 ───────── */
+function openPhraseGuide() {
+  const m = document.getElementById("phraseModal");
+  if (!m) return;
+  m.classList.add("open");
+  const sc = document.getElementById("phraseScroll");
+  if (sc) sc.scrollTop = 0;
+  const cb = document.getElementById("phraseClose");
+  if (cb) { try { cb.focus({ preventScroll: true }); } catch (e) {} }
+}
+function closePhraseGuide() {
+  const m = document.getElementById("phraseModal");
+  if (m) m.classList.remove("open");
+}
+document.querySelectorAll("[data-open-phrase]").forEach(function (b) {
+  b.addEventListener("click", function (e) { e.preventDefault(); openPhraseGuide(); });
+});
+document.getElementById("phraseClose").addEventListener("click", closePhraseGuide);
+document.getElementById("phraseDoneBtn").addEventListener("click", closePhraseGuide);
+document.getElementById("phraseModal").addEventListener("click", function (e) { if (e.target.id === "phraseModal") closePhraseGuide(); });
+document.addEventListener("keydown", function (e) {
+  const m = document.getElementById("phraseModal");
+  if (e.key === "Escape" && m && m.classList.contains("open")) closePhraseGuide();
+});
+function selectPhraseJp(card) {
+  const el = card ? card.querySelector(".ph-jp") : null;
+  if (!el) return;
+  try {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  } catch (e) {}
+}
+document.querySelectorAll("#phraseModal .ph-card").forEach(function (card) {
+  const jp = card.querySelector(".ph-jp");
+  const btn = card.querySelector(".ph-copy");
+  if (jp) jp.addEventListener("click", function () { selectPhraseJp(card); });
+  if (!btn) return;
+  let timer = null;
+  btn.addEventListener("click", function () {
+    const text = btn.getAttribute("data-phrase") || "";
+    copyText(text).then(function (ok) {
+      if (ok) {
+        btn.classList.add("copied");
+        btn.textContent = "복사됐어요 ✓";
+        showToast("일본어 문구를 복사했어요");
+        clearTimeout(timer);
+        timer = setTimeout(function () { btn.classList.remove("copied"); btn.textContent = "📋 복사"; }, 1800);
+        return;
+      }
+      selectPhraseJp(card);
+      showToast("문구를 선택했어요 · 길게 눌러 복사해 주세요");
+    });
+  });
+});
 
 renderAlbum();
 renderGallery();
