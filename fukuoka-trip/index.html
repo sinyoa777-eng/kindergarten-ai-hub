@@ -1489,7 +1489,7 @@ body.tab-home .topbar { display: none; }
 .wx-src a { color: #2F5873; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 .wx-done { width: 100%; margin-top: 10px; }
 
-/* v12b · 하우스텐보스 불꽃 안내 + 우비 */
+/* v12b · 날씨 팁 + 우비 */
 .wx-tip {
   margin: 8px 0 0; padding: 7px 10px; border-radius: 11px; background: #FFFFFF; border: 1px dashed #D2DFEA;
   font-size: 11.5px; line-height: 1.5; font-weight: 700; color: #3E5A6E; word-break: keep-all;
@@ -1930,7 +1930,7 @@ body.tab-home .topbar { display: none; }
           <span class="ht-ico" aria-hidden="true">🧭</span>
           <span class="ht-route-copy">
             <span class="ht-title">12/31 아침 동선</span>
-            <span class="ht-sub">07:35 공항 → 6·7번 버스 → 발권 → 11:10 하우스텐보스</span>
+            <span class="ht-sub">07:35 공항 → 6·7번 버스 → 리졸 트리니티 짐 보관</span>
           </span>
           <span class="ht-route-arrow" aria-hidden="true">›</span>
         </button>
@@ -1942,7 +1942,7 @@ body.tab-home .topbar { display: none; }
         <button type="button" class="home-tile t-bento" data-go="food" data-scope="bento">
           <span class="ht-ico" aria-hidden="true">🍱</span>
           <span class="ht-title">하카타 벤또</span>
-          <span class="ht-sub">4곳 · 12/31 열차 전 추천</span>
+          <span class="ht-sub">4곳 · 하카타역 도시락</span>
         </button>
         <button type="button" class="home-tile t-onsen" data-go="food" data-scope="onsen">
           <span class="ht-ico" aria-hidden="true">♨️</span>
@@ -1952,7 +1952,7 @@ body.tab-home .topbar { display: none; }
         <button type="button" class="home-tile t-schedule" data-go="schedule">
           <span class="ht-ico" aria-hidden="true">🏨</span>
           <span class="ht-title">일정·숙소</span>
-          <span class="ht-sub">열차·호텔·유후인·휴무표</span>
+          <span class="ht-sub">동선·호텔·유후인·휴무표</span>
         </button>
         <button type="button" class="home-tile t-map" data-go="map">
           <span class="ht-ico" aria-hidden="true">🗺️</span>
@@ -1978,7 +1978,7 @@ body.tab-home .topbar { display: none; }
           <span class="ht-ico" aria-hidden="true">🌦️</span>
           <span class="ht-wx-copy">
             <span class="ht-title">날씨·준비물 체크</span>
-            <span class="ht-sub">12/31~1/4 비 예보 · 0~11°C · 체크리스트</span>
+            <span class="ht-sub">12/31~1/4 비 예보 · 0~10°C · 체크리스트</span>
           </span>
           <span class="ht-wx-arrow" aria-hidden="true">›</span>
         </button>
@@ -2228,7 +2228,7 @@ body.tab-home .topbar { display: none; }
       <!-- v13: 12/31 아침 동선 빠른 버튼 -->
       <button type="button" class="route-quick" id="scheduleRouteQuick" data-open-route aria-haspopup="dialog" aria-label="12/31 아침 동선 타임라인 열기">
         <span class="rq-ico" aria-hidden="true">🧭</span>
-        <span class="rq-txt"><b>12/31(목) 아침 동선 타임라인</b><span>07:35 공항 → 6·7번 버스 → 발권 → 11:10 하우스텐보스</span></span>
+        <span class="rq-txt"><b>12/31(목) 아침 동선 타임라인</b><span>07:35 공항 → 6·7번 버스 → 리졸 트리니티 짐 보관</span></span>
         <span class="rq-go" aria-hidden="true">보기 ›</span>
       </button>
 
@@ -2239,8 +2239,8 @@ body.tab-home .topbar { display: none; }
         <p class="front-sub">프런트 직원에게 이 화면을 그대로 보여 주세요</p>
         <div class="front-jp" id="frontJpText" lang="ja">
           <p>すみません。本日(12月31日)から宿泊する PARK HANEOL と申します。</p>
-          <p>これから荷物を預けたいのですが、ハウステンボスのカウントダウンに行くため、帰りは1月1日の深夜2時40分〜2時50分頃になります。</p>
-          <p>① 今、先にルームキーだけ受け取ることはできますか？<br />② 難しい場合、1月1日の深夜2時40分〜2時50分頃にルームキーを受け取ることは可能ですか？</p>
+          <p>チェックイン前ですが、これから荷物を預けていただくことはできますか？</p>
+          <p>① 荷物を預ける前に、ルームキーだけ先に受け取ることはできますか？<br />② チェックインは15時以降で合っていますか？</p>
           <p>よろしくお願いいたします。</p>
         </div>
         <button type="button" class="front-copy" id="frontCopyBtn" aria-label="일본어 문구 복사하기">📋 일본어 문구 복사</button>
@@ -2248,13 +2248,13 @@ body.tab-home .topbar { display: none; }
           <summary>한국어 뜻 보기</summary>
           <ul>
             <li>실례합니다. 오늘(12월 31일)부터 투숙하는 PARK HANEOL입니다.</li>
-            <li>지금 짐을 맡기려는데, 하우스텐보스 카운트다운에 다녀오느라 1월 1일 새벽 2시 40~50분쯤 돌아옵니다.</li>
-            <li>① 지금 미리 룸키만 먼저 받을 수 있을까요?</li>
-            <li>② 어렵다면 1월 1일 새벽 2시 40~50분쯤에 룸키를 받을 수 있을까요?</li>
+            <li>체크인 전인데, 지금 짐을 맡아 주실 수 있을까요?</li>
+            <li>① 짐을 맡기기 전에 룸키만 먼저 받을 수 있을까요?</li>
+            <li>② 체크인은 15시 이후가 맞나요?</li>
             <li>잘 부탁드립니다.</li>
           </ul>
         </details>
-        <p class="front-note">⚠️ 리졸 트리니티 하카타는 24시간 프런트지만, 안내상 최종 체크인이 <b>새벽 01:00</b>이에요. <b>1/1 새벽 02:40~02:50</b> 도착하니 노쇼 방지를 위해 사전 연락이 꼭 필요해요.</p>
+        <p class="front-note">✅ 리졸 트리니티 하카타 13층 프런트 · 체크인 전 <b>짐 보관</b> 가능 · 정식 입실은 <b>15:00 이후</b>예요. 체크인 전에 룸키를 먼저 받을 수 있는지도 프런트에 물어봐요!</p>
       </section>
 
       <!-- v10: 출발편 대한항공 KE777 체크인·좌석 -->
@@ -2281,21 +2281,6 @@ body.tab-home .topbar { display: none; }
         </div>
       </div>
 
-      <div class="memo-card train" id="trainMemoCard">
-        <h2 class="memo-title">🎫 하우스텐보스 왕복 열차 확정</h2>
-        <p class="memo-sub">성인 2명 · 합계 19,400엔 · 12/31(목) 11:10 탑승 전 하카타역에서 왕복 표 2장 같이 발권!</p>
-        <div class="memo-grid">
-          <div class="memo-row"><span class="mr-k">가는 편</span><span class="mr-v"><b>HuisTenBosch 71</b> · 12/31(목) 11:10 하카타 → 13:08 하우스텐보스 · <b>4호차 6번 C·D</b> · 9,900엔 · 예약번호 <b class="code-pill">68229</b></span></div>
-          <div class="memo-row"><span class="mr-k">오는 편</span><span class="mr-v"><b>HuisTenBosch 70</b> · 1/1(금) 00:50 하우스텐보스 → 02:27 하카타 · <b>2호차 8번 A·B</b> · 9,500엔 · 예약번호 <b class="code-pill">62720</b></span></div>
-          <div class="memo-row"><span class="mr-k">확정</span><span class="mr-v">성인 2명 · 합계 <b>19,400엔</b> · 인증번호 <b class="code-pill">7931</b> · JR큐슈 공식 사이트에서 68229·62720 정상 예약 확인</span></div>
-          <div class="memo-row"><span class="mr-k">변경</span><span class="mr-v">가는 편 예약번호는 기존 <s>67289</s>에서 <b>68229</b>로 변경 · 기존 예약은 자동 취소/환불됨</span></div>
-          <div class="memo-row"><span class="mr-k">발권</span><span class="mr-v">하카타역 1층 중앙 · <b>JR큐슈 중앙 개찰구(中央改札口) 바로 옆 みどりの窓口(07:00~22:00)</b> 또는 바로 옆 <b>지정석 발매기(04:45~23:20)</b>에서 <b>왕복 표 2장 한꺼번에</b> (치쿠시구치 쪽 신칸센 창구 아님!)</span></div>
-          <div class="memo-row"><span class="mr-k">준비물</span><span class="mr-v">예약자 <b>YOAH SHIN</b> 명의 <b>실물 신용카드(끝자리 7309)</b> · 예약번호 2개(<b class="code-pill">68229</b>·<b class="code-pill">62720</b>) · 인증번호 <b class="code-pill">7931</b></span></div>
-          <div class="memo-row"><span class="mr-k">탑승</span><span class="mr-v">재래선 중앙 개찰구 입장 → 전광판에서 <b>ハウステンボス71号 (11:10)</b> 승강장 확인(보통 4번, 당일 변동) · ⚠️ 早岐역에서 사세보행 열차와 분리되니 꼭 <b>4호차</b> 탑승 (복귀 00:50은 <b>2호차</b>)</span></div>
-        </div>
-        <button type="button" class="tl-more" data-open-route>전체 동선·타는 곳 자세히 보기 ›</button>
-      </div>
-
       <!-- v11: 1/4 귀국날 면세·환급 받는 법 빠른 버튼 -->
       <button type="button" class="tax-quick" id="scheduleTaxQuick" data-open-tax aria-haspopup="dialog" aria-label="일본 면세·환급 받는 법 가이드 열기">
         <span class="tq-ico" aria-hidden="true">🧾</span>
@@ -2306,7 +2291,7 @@ body.tab-home .topbar { display: none; }
       <!-- v12: 날씨·준비물 체크리스트 빠른 버튼 -->
       <button type="button" class="wx-quick" id="scheduleWeatherQuick" data-open-weather aria-haspopup="dialog" aria-label="날씨 예보·준비물 체크리스트 열기">
         <span class="wq-ico" aria-hidden="true">🌦️</span>
-        <span class="wq-txt"><b>날씨·준비물 체크리스트</b><span>12/31~1/4 비·이슬비 · 0~11°C · 우산·핫팩</span></span>
+        <span class="wq-txt"><b>날씨·준비물 체크리스트</b><span>12/31~1/4 비·이슬비 · 0~10°C · 우산·핫팩</span></span>
         <span class="wq-go" aria-hidden="true">보기 ›</span>
       </button>
 
@@ -2315,23 +2300,20 @@ body.tab-home .topbar { display: none; }
         <p class="section-sub">12/31~1/4 5일 흐름을 날짜별로 정리했어요.</p>
         <div class="day-list">
           <div class="day-block">
-            <div class="day-head"><span class="day-date">12/31(목)</span><span class="day-tag">출국 · 하우스텐보스</span><span class="day-wx">🌧 12/31 비 6~11°C</span></div>
+            <div class="day-head"><span class="day-date">12/31(목)</span><span class="day-tag">출국 · 하카타 · 리졸 트리니티</span><span class="day-wx">🌧 12/31 비 6~10°C</span></div>
             <ol class="tl">
-              <li class="tl-item"><span class="tl-time">07:35</span><div class="tl-body"><b>후쿠오카공항 국제선 도착</b><span class="tl-sub">KE777 예정 · 좌석 29B·29C 앞줄이라 입국심사 유리</span></div></li>
-              <li class="tl-item"><span class="tl-time">08:15~08:30</span><div class="tl-body"><b>1층 6·7번 승강장 니시테츠 직행버스 탑승</b><span class="tl-sub">08:00부터 운행 · 15~25분 간격 · <b>완전 캐시리스 노선: IC/카드 터치결제 380엔</b> · 현금 400엔</span></div></li>
-              <li class="tl-item"><span class="tl-time">08:45~08:55</span><div class="tl-body"><b>하카타역 치쿠시구치(筑紫口) 하차</b><span class="tl-sub">소요 약 15~20분</span></div></li>
-              <li class="tl-item"><span class="tl-time">09:00~09:15</span><div class="tl-body"><b>⭐ 하카타역에서 왕복 열차표 먼저 발권</b><span class="tl-sub">예약번호 68229·62720 · 인증번호 7931 · 예약자 YOAH SHIN 명의 실물 카드(끝자리 7309) 지참 · 지정석 발매기 / 미도리노마도구치</span></div></li>
-              <li class="tl-item"><span class="tl-time">09:20~09:40</span><div class="tl-body"><b>리졸 트리니티 하카타 이동 &amp; 13층 프런트 짐 보관</b><span class="tl-sub">지하철 공항선 2정거장 나카스카와바타역 1번 출구 도보 1분 · 12/31 비 예보 98%라 도보 18~20분보다 <b>지하철/택시 약 6~7분 추천</b></span></div></li>
-              <li class="tl-item"><span class="tl-time">10:00~10:30</span><div class="tl-body"><b>하카타역 복귀</b><span class="tl-sub">여유 있으면 개찰구 밖 벤또 픽업</span></div></li>
-              <li class="tl-item"><span class="tl-time">10:45~11:10</span><div class="tl-body"><b>플랫폼 이동 → HuisTenBosch 71 (11:10 출발) 탑승</b><span class="tl-sub">13:08 하우스텐보스 도착 · 꼭 <b>4호차</b> (중간 早岐역에서 사세보행 열차와 분리)</span></div></li>
+              <li class="tl-item"><span class="tl-time">06:10</span><div class="tl-body"><b>인천공항 T2 출발 · KE777</b><span class="tl-sub">좌석 29B·29C · 기종 A321-neo → 07:35 후쿠오카공항 도착 예정</span></div></li>
+              <li class="tl-item"><span class="tl-time">07:35</span><div class="tl-body"><b>후쿠오카공항 국제선 도착 · 입국심사</b><span class="tl-sub">KE777 예정 · 좌석 29B·29C 앞줄이라 입국심사 유리</span></div></li>
+              <li class="tl-item"><span class="tl-time">08:30~09:00</span><div class="tl-body"><b>1층 6·7번 승강장 니시테츠 직행버스 → 하카타역 치쿠시구치(筑紫口)</b><span class="tl-sub">08:00부터 운행 · 15~25분 간격 · <b>완전 캐시리스 노선: IC/카드 터치결제 380엔</b> · 현금 400엔 · 소요 약 15~20분</span></div></li>
+              <li class="tl-item"><span class="tl-time">09:15~09:40</span><div class="tl-body"><b>리졸 트리니티 하카타 13층 프런트 짐 보관</b><span class="tl-sub">※ 체크인 전 짐 보관 · <b>15:00 이후 입실</b> · 지하철 공항선 2정거장 나카스카와바타역 1번 출구 도보 1분 · 12/31 비 예보 97%라 <b>지하철/택시 약 6~7분 추천</b></span></div></li>
+              <li class="tl-item"><span class="tl-time">오후·저녁</span><div class="tl-body"><b>후쿠오카 시내 자유 일정</b><span class="tl-sub">점심 · 카페 · 연말 쇼핑</span></div></li>
             </ol>
-            <p class="tl-return">↩️ <b>귀가 참고</b> · 1/1 00:50 HuisTenBosch 70 → 02:27 하카타역 도착 → 02:40~02:50 호텔 도착 (2호차)</p>
-            <button type="button" class="tl-more" data-open-route>12/31 동선 · 기차표 · 타는 곳 자세히 보기 ›</button>
+            <p class="tl-return">🌙 <b>저녁 · 연말 카운트다운 일정은 추후 입력</b></p>
+            <button type="button" class="tl-more" data-open-route>12/31 동선 · 버스 타는 곳 자세히 보기 ›</button>
           </div>
           <div class="day-block">
             <div class="day-head"><span class="day-date">1/1(금)</span><span class="day-tag">신정 · 하카타 · 가족탕</span><span class="day-wx">💨 1/1 이슬비·강풍 0~10°C</span></div>
             <ul class="day-items">
-              <li>새벽 <b>02:27 하카타역 복귀</b> → <b>02:40~02:50 리졸 트리니티 하카타 도착 · 휴식</b></li>
               <li>♨️ <b>가족탕 방문</b> — 1/1 영업 가족탕 4곳 (나미하노유 · 나카가와 세이류 · 테리하 스파 · 후쿠노유 사와라)</li>
               <li>백화점·지하상가 대부분 휴무 (하카타 한큐·KITTE·아뮤플라자 쿠텐·마잉구·이와타야·미쓰코시·솔라리아)</li>
               <li>열고 있는 곳: 캐널시티 하카타(쇼핑 10~21시) · 돈키호테 나카스(24h) · 후쿠오카 타워 · 규슈국립박물관</li>
@@ -2668,10 +2650,10 @@ body.tab-home .topbar { display: none; }
         <span class="wx-kicker">Apple Weather · 2026-12-29 14:54 조회</span>
         <h2 id="weatherModalTitle">🌦️ 날씨 예보 · 준비물 체크</h2>
         <div class="wx-banner">☔ 여행 내내 비·이슬비 예보! <b>우산·방수신발·핫팩 챙겨요</b></div>
-        <p class="wx-tip">🎆 하우스텐보스 카운트다운 불꽃은 악천후가 아니면 <b>비가 와도 진행</b>돼요 — 관람석에선 우산 대신 <b>우비</b>!</p>
+        <p class="wx-tip">🧥 1/1은 이슬비에 바람 <b>28km/h</b> — 방풍 겉옷·핫팩으로 체감 영하권 대비!</p>
         <div class="wx-hero-chips">
           <span>12/31~1/4 비·이슬비</span>
-          <span>0~11°C</span>
+          <span>0~10°C</span>
           <span>1/1 이슬비·강풍</span>
           <span>1/2 유후인 더 추울 수 있음</span>
         </div>
@@ -2694,21 +2676,6 @@ body.tab-home .topbar { display: none; }
                 <div class="wx-card-val"><span class="wx-temp">6~10°C</span><span class="wx-cond">비</span></div>
               </div>
               <p class="wx-detail"><b>강수확률 97%</b> · 오후~밤 비 64~76% · 낮 바람 4km/h · 밤 바람 17km/h</p>
-            </div>
-            <div class="wx-card">
-              <div class="wx-card-head">
-                <div class="wx-card-name"><span class="wx-when">12/31(목)</span><b class="wx-region">하우스텐보스 · 사세보</b></div>
-                <div class="wx-card-val"><span class="wx-temp">6~11°C</span><span class="wx-cond">비</span></div>
-              </div>
-              <p class="wx-detail"><b>강수확률 98%</b> · 09~15시 비 73~75% · 16시~밤 이슬비 37~68% · 밤 바람 15~21km/h</p>
-              <p class="wx-detail wx-fw"><b>🎆 카운트다운 불꽃 24:00~24:10 · 약 5,000발</b> — 공식 FAQ 기준 경보(호우·홍수·폭풍·파랑 등)·강풍/폭우 같은 <b>악천후가 아니면 비가 와도 진행</b>해요. 취소 여부는 <b>당일 직전 결정</b> → 공식 X <code>@HTB_event_mg</code>(ハウステンボス当日イベント情報, 로그인 필요) 확인. 관람석 티켓 취소 시 환불 안내.</p>
-            </div>
-            <div class="wx-card">
-              <div class="wx-card-head">
-                <div class="wx-card-name"><span class="wx-when">12/31(목) 참고</span><b class="wx-region">나가사키 시내</b></div>
-                <div class="wx-card-val"><span class="wx-temp">8~12°C</span><span class="wx-cond">비</span></div>
-              </div>
-              <p class="wx-detail"><b>강수확률 99%</b> · 08~16시 비 68~79% · 밤 바람 19~25km/h</p>
             </div>
             <div class="wx-card">
               <div class="wx-card-head">
@@ -2749,13 +2716,13 @@ body.tab-home .topbar { display: none; }
           </div>
           <div class="wx-chk-list" id="wxChkList">
             <button type="button" class="wx-chk" data-wxchk="1" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">튼튼한 접이식 우산</b><span class="wc-sub">여행 내내 비/이슬비 · 1/1 강풍 대비</span></span></button>
-            <button type="button" class="wx-chk" data-wxchk="2" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">우비(레인코트)</b><span class="wc-sub">하우스텐보스 불꽃 특별관람석 등은 뒤쪽 시야 방해로 우산 사용 불가 → 우비 필수</span></span></button>
-            <button type="button" class="wx-chk" data-wxchk="3" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">방수되는 편한 신발</b><span class="wc-sub">하우스텐보스·유후인 도보 대비</span></span></button>
+            <button type="button" class="wx-chk" data-wxchk="2" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">우비(레인코트)</b><span class="wc-sub">야외 이동·비바람 대비</span></span></button>
+            <button type="button" class="wx-chk" data-wxchk="3" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">방수되는 편한 신발</b><span class="wc-sub">유후인·시내 도보 대비</span></span></button>
             <button type="button" class="wx-chk" data-wxchk="4" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">여분 양말 2~3켤레</b></span></button>
             <button type="button" class="wx-chk" data-wxchk="5" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">핫팩</b><span class="wc-sub">1/1~1/2 최저 0°C · 강풍 체감 영하권</span></span></button>
             <button type="button" class="wx-chk" data-wxchk="6" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">목도리·장갑·바람막이/두꺼운 겉옷</b></span></button>
             <button type="button" class="wx-chk" data-wxchk="7" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">가방 방수 커버 또는 비닐 파우치</b></span></button>
-            <button type="button" class="wx-chk" data-wxchk="8" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">보조배터리·핸드크림·립밤</b><span class="wc-sub">추운 야외 카운트다운 대비</span></span></button>
+            <button type="button" class="wx-chk" data-wxchk="8" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">보조배터리·핸드크림·립밤</b><span class="wc-sub">추운 야외 이동 대비</span></span></button>
           </div>
           <button type="button" class="wx-chk-reset" id="wxChkReset" disabled>체크 초기화</button>
         </section>
@@ -2767,108 +2734,67 @@ body.tab-home .topbar { display: none; }
   </div>
 </div>
 
-<!-- v13: 12/31 아침 동선 · 하우스텐보스 왕복 기차표 모달 -->
+<!-- v15: 12/31 동선 모달 (공항 → 버스 → 리졸 트리니티 짐 보관) -->
 <div class="modal-backdrop" id="routeModal" role="dialog" aria-modal="true" aria-labelledby="routeModalTitle">
   <div class="modal-sheet rt-sheet" id="routeSheet">
     <div class="sheet-grip rt-grip" aria-hidden="true"></div>
     <button type="button" class="sheet-close rt-close" id="routeClose" aria-label="닫기">×</button>
     <div class="sheet-scroll rt-scroll" id="routeScroll">
       <div class="rt-hero">
-        <span class="rt-kicker">12/31(목) · KE777 07:35 도착 → HuisTenBosch 71 11:10</span>
+        <span class="rt-kicker">12/31(목) · KE777 06:10 출발 → 07:35 도착 → 리졸 트리니티 하카타</span>
         <h2 id="routeModalTitle">🧭 12/31 아침 동선 타임라인</h2>
-        <div class="rt-banner">🌧 12/31 비 예보 <b>98%</b> — 리졸 트리니티 하카타는 도보보다 <b>지하철/택시 약 6~7분</b> 추천</div>
+        <div class="rt-banner">🌧 12/31 비 예보 <b>97%</b> — 공항 → 하카타역 버스 → 리졸 트리니티 하카타 <b>짐 보관</b>까지</div>
         <div class="rt-hero-chips">
+          <span>KE777 06:10 출발</span>
           <span>1층 6·7번 승강장</span>
           <span>캐시리스 380엔</span>
-          <span>왕복 표 먼저 발권</span>
-          <span>4호차 탑승</span>
+          <span>09:15 짐 보관</span>
         </div>
       </div>
       <div class="rt-body">
 
         <section class="rt-sec">
-          <h3>⏱ 07:35 ~ 11:10 타임라인</h3>
+          <h3>⏱ 06:10 ~ 09:40 타임라인</h3>
           <div class="rt-steps">
             <div class="rt-step">
+              <span class="rt-time">06:10</span>
+              <div class="rt-step-body"><b>인천공항 T2 출발 · KE777</b><p>좌석 <b>29B·29C</b> · 기종 A321-neo</p></div>
+            </div>
+            <div class="rt-step">
               <span class="rt-time">07:35</span>
-              <div class="rt-step-body"><b>후쿠오카공항 국제선 도착</b><p>KE777 예정 · 좌석 29B·29C 앞줄이라 입국심사 유리</p></div>
+              <div class="rt-step-body"><b>후쿠오카공항 국제선 도착 · 입국심사</b><p>KE777 예정 · 좌석 29B·29C 앞줄이라 입국심사 유리</p></div>
             </div>
             <div class="rt-step">
-              <span class="rt-time">08:15~08:30</span>
-              <div class="rt-step-body"><b>1층 6·7번 승강장 니시테츠 직행버스 탑승</b><p>08:00부터 운행 · 15~25분 간격 · <b>완전 캐시리스 노선: IC/카드 터치결제 380엔</b> · 현금 400엔</p><span class="rt-small">타는 곳: 도착 로비에서 오른쪽 → TULLY'S COFFEE → GLOBAL WiFi → LAWSON 지나서 바깥 6·7번 승강장 · 앞문 탑승 시 결제</span></div>
-            </div>
-            <div class="rt-step">
-              <span class="rt-time">08:45~08:55</span>
-              <div class="rt-step-body"><b>하카타역 치쿠시구치(筑紫口) 하차</b><p>소요 약 15~20분</p></div>
+              <span class="rt-time">08:30~09:00</span>
+              <div class="rt-step-body"><b>1층 6·7번 승강장 니시테츠 직행버스 탑승 → 하카타역 치쿠시구치(筑紫口) 하차</b><p>08:00부터 운행 · 15~25분 간격 · <b>완전 캐시리스 노선: IC/카드 터치결제 380엔</b> · 현금 400엔 · 소요 약 15~20분</p><span class="rt-small">타는 곳: 도착 로비에서 오른쪽 → TULLY'S COFFEE → GLOBAL WiFi → LAWSON 지나서 바깥 6·7번 승강장 · 앞문 탑승 시 결제</span></div>
             </div>
             <div class="rt-step star">
-              <span class="rt-time">09:00~09:15</span>
-              <div class="rt-step-body"><b>⭐ 하카타역에서 왕복 열차표 먼저 발권</b><p>예약번호 <b>68229</b>·<b>62720</b> · 인증번호 <b>7931</b> · 예약자 <b>YOAH SHIN</b> 명의 실물 카드(끝자리 <b>7309</b>) 지참 · 지정석 발매기 / 미도리노마도구치</p></div>
+              <span class="rt-time">09:15~09:40</span>
+              <div class="rt-step-body"><b>⭐ 리졸 트리니티 하카타 13층 프런트 짐 보관</b><p>※ 체크인 전 짐 보관 · <b>15:00 이후 입실</b> · 지하철 공항선 2정거장 <b>나카스카와바타역 1번 출구 도보 1분</b></p></div>
             </div>
             <div class="rt-step">
-              <span class="rt-time">09:20~09:40</span>
-              <div class="rt-step-body"><b>리졸 트리니티 하카타 이동 &amp; 13층 프런트 짐 보관</b><p>지하철 공항선 2정거장 <b>나카스카와바타역 1번 출구 도보 1분</b> · 12/31 비 예보 98%라 도보 18~20분보다 <b>지하철/택시 약 6~7분 추천</b></p></div>
-            </div>
-            <div class="rt-step">
-              <span class="rt-time">10:00~10:30</span>
-              <div class="rt-step-body"><b>하카타역 복귀</b><p>여유 있으면 개찰구 밖 <b>벤또</b> 픽업</p></div>
-            </div>
-            <div class="rt-step">
-              <span class="rt-time">10:45~11:10</span>
-              <div class="rt-step-body"><b>플랫폼 이동 → HuisTenBosch 71 (11:10 출발) 탑승</b><p>13:08 하우스텐보스 도착 · 꼭 <b>4호차</b> (중간 早岐역에서 사세보행 열차와 분리)</p></div>
-            </div>
-            <div class="rt-step">
-              <span class="rt-time">00:50</span>
-              <div class="rt-step-body"><b>귀가 참고 · 1/1(금) 00:50 HuisTenBosch 70</b><p>02:27 하카타역 도착 → 02:40~02:50 호텔 도착 (2호차)</p></div>
+              <span class="rt-time">오후·저녁</span>
+              <div class="rt-step-body"><b>후쿠오카 시내 자유 일정</b><p>점심 · 카페 · 연말 쇼핑</p><span class="rt-small">🌙 저녁 · 연말 카운트다운 일정은 추후 입력</span></div>
             </div>
           </div>
           <button type="button" class="rt-jump" id="routeToFront">💬 프런트 보여주기용 문구 카드 보기 ›</button>
         </section>
 
         <section class="rt-sec">
-          <h3>🎫 하우스텐보스 왕복 기차표 확정 내역</h3>
-          <div class="rt-ticket">
-            <div class="rt-ticket-head"><span class="rt-ticket-when">가는 편 · 12/31(목)</span><span class="rt-ticket-price">9,900엔</span></div>
-            <p class="rt-ticket-name">HuisTenBosch 71</p>
-            <p class="rt-ticket-route">11:10 하카타 → 13:08 하우스텐보스</p>
-            <div class="rt-ticket-grid">
-              <span class="rt-chip">4호차 6번 C·D</span>
-              <span class="rt-chip">예약번호 68229</span>
-              <span class="rt-chip warn">기존 67289 → 68229 변경 · 자동 취소/환불</span>
-            </div>
-          </div>
-          <div class="rt-ticket">
-            <div class="rt-ticket-head"><span class="rt-ticket-when">오는 편 · 1/1(금)</span><span class="rt-ticket-price">9,500엔</span></div>
-            <p class="rt-ticket-name">HuisTenBosch 70</p>
-            <p class="rt-ticket-route">00:50 하우스텐보스 → 02:27 하카타</p>
-            <div class="rt-ticket-grid">
-              <span class="rt-chip">2호차 8번 A·B</span>
-              <span class="rt-chip">예약번호 62720</span>
-            </div>
-          </div>
-          <p class="rt-total">👥 성인 2명 · 합계 <b>19,400엔</b> · 인증번호 <b>7931</b> · JR큐슈 공식 사이트에서 68229·62720 정상 예약 확인</p>
-          <div class="rt-warn">🧳 <b>필수 준비물</b> — 결제한 <b>실물 신용카드(끝자리 7309)</b> + 예약번호 2개(<b>68229</b>·<b>62720</b>) + 인증번호 <b>7931</b> · 예약자 <b>YOAH SHIN</b></div>
-        </section>
-
-        <section class="rt-sec">
-          <h3>📍 정확한 타는 곳 · 발권 위치</h3>
+          <h3>📍 정확한 타는 곳 · 숙소 위치</h3>
           <div class="rt-place">
             <h4 class="rt-place-title">1️⃣ 공항 버스 타는 곳 — 후쿠오카공항 국제선 1층</h4>
             <p>도착 로비 나와서 <b>오른쪽</b> 이동 → <b>TULLY'S COFFEE</b> → <b>GLOBAL WiFi</b> → <b>LAWSON</b> 지나서 바깥 <b>6·7번 승강장</b> (하카타역 치쿠시구치행 직행버스).</p>
             <p>앞문 탑승 시 결제 — <b>카드 터치/IC 380엔</b> · 현금 400엔 (완전 캐시리스 노선)</p>
           </div>
           <div class="rt-place">
-            <h4 class="rt-place-title">2️⃣ 기차표 뽑는 곳 — 하카타역 1층 중앙</h4>
-            <p>버스에서 내린 <b>치쿠시구치(筑紫口)</b> 쪽 신칸센 창구(JR서일본)가 <b>아니라</b>, 역사 안 <b>중앙 통로(中央通路)</b>를 따라 하카타구치 방향으로 조금 들어가면 나오는 <b>JR큐슈 중앙 개찰구(中央改札口)</b> 바로 옆 <b>「みどりの窓口(미도리노마도구치, 07:00~22:00)」</b> 또는 바로 옆 <b>지정석 발매기(04:45~23:20)</b>에서 <b>왕복 표를 한꺼번에</b> 발권.</p>
-          </div>
-          <div class="rt-place">
-            <h4 class="rt-place-title">3️⃣ 하우스텐보스 열차 타는 곳 — 재래선</h4>
-            <p>표 뽑은 바로 옆 <b>재래선 중앙 개찰구</b> 입장 → 전광판에서 <b>ハウステンボス71号 (11:10)</b> 승강장 번호 최종 확인 (<b>보통 4번 승강장</b>, 당일 변동 가능).</p>
-            <div class="rt-warn">⚠️ 중간(<b>早岐역</b>)에서 사세보행 열차와 분리되므로 꼭 <b>4호차</b> 탑승 (복귀편 00:50은 <b>2호차</b>).</div>
+            <h4 class="rt-place-title">2️⃣ 리졸 트리니티 하카타 — 13층 프런트</h4>
+            <p>후쿠오카시 하카타구 나카스 4-4-10 · 하카타역 치쿠시구치에서 지하철 공항선 2정거장 <b>나카스카와바타역 1번 출구 도보 1분</b> · 12/31 비 예보라 도보 18~20분보다 <b>지하철/택시 약 6~7분 추천</b>.</p>
+            <p>체크인 전 <b>짐 보관</b>은 13층 프런트에서 · 정식 입실은 <b>15:00 이후</b> · 룸키를 먼저 받을 수 있는지는 프런트에 문의!</p>
           </div>
         </section>
 
-        <p class="rt-src">※ 2026-12-30 정리 · JR큐슈 공식 사이트에서 예약 68229·62720 정상 확인 · 당일 승강장·운행은 역 전광판 안내가 우선!</p>
+        <p class="rt-src">※ 2026-12-30 정리 · 당일 버스 운행·승강장은 공항·역 안내가 우선!</p>
         <button type="button" class="action-btn primary rt-done" id="routeDoneBtn">확인했어요</button>
       </div>
     </div>
@@ -6342,9 +6268,9 @@ const SHOPS = [
  "price": "약 830~1,450엔",
  "rating": "구글 ★4.2(129)",
  "local": true,
- "badge": "12/31·1/1 영업 · 하우스텐보스 전 추천",
+ "badge": "12/31·1/1 영업 · 하카타역 1층",
  "menu": "소불고기 명란 도시락(약 1,400엔), 가시와메시(약 830엔), 소·돼지·닭 3종 고기 도시락(약 1,450엔) · 음료·녹차 판매",
- "note": "JR 하카타역 1층 하카타구치 개찰구 밖이라 표 없이도 살 수 있어요. 도시락에 나무젓가락·물티슈가 들어 있고 음료·녹차도 같이 팔아요. 벤또는 기본 차갑게 제공돼요. 12/31 11:10 하우스텐보스행 재래선 타기 전에 사 가기 가장 좋은 곳이에요.",
+ "note": "JR 하카타역 1층 하카타구치 개찰구 밖이라 표 없이도 살 수 있어요. 도시락에 나무젓가락·물티슈가 들어 있고 음료·녹차도 같이 팔아요. 벤또는 기본 차갑게 제공돼요.",
  "reserve": "예약 불가 · 현장 구매",
  "phone": "092-411-8188",
  "address": "〒812-0012 Fukuoka, Hakata Ward, Hakataekichūōgai, 1−1 博多駅構内",
@@ -6485,7 +6411,7 @@ const SHOPS = [
  "local": false,
  "badge": "신칸센 개찰구 안 · 07:00~21:00",
  "menu": "에키벤(가시와메시·쿠로부타 멘타이 벤또·와규 벤또 등)·스시·기념품",
- "note": "신칸센 하카타역 개찰구 안 2층 중앙이라 신칸센 탑승 시에만 이용할 수 있어요. 12/31 하우스텐보스행 JR 특급열차는 재래선이라 1~3번(개찰구 밖 1층)을 이용하세요. 영업시간은 07:00~21:00이지만 연말연시 변동 가능. 전화 문의 092-434-6676(09:00~17:30).",
+ "note": "신칸센 하카타역 개찰구 안 2층 중앙이라 신칸센 탑승 시에만 이용할 수 있어요. 영업시간은 07:00~21:00이지만 연말연시 변동 가능. 전화 문의 092-434-6676(09:00~17:30).",
  "reserve": "예약 불가 · 현장 구매 (신칸센 개찰구 안)",
  "phone": "092-434-6676",
  "address": "〒812-0012 Fukuoka, Hakata Ward, Hakataekichūōgai, 1−1 新幹線博多駅改札内",
@@ -8884,10 +8810,10 @@ syncWeatherChecklist();
 const FRONT_JP_TEXT = [
   "すみません。本日(12月31日)から宿泊する PARK HANEOL と申します。",
   "",
-  "これから荷物を預けたいのですが、ハウステンボスのカウントダウンに行くため、帰りは1月1日の深夜2時40分〜2時50分頃になります。",
+  "チェックイン前ですが、これから荷物を預けていただくことはできますか？",
   "",
-  "① 今、先にルームキーだけ受け取ることはできますか？",
-  "② 難しい場合、1月1日の深夜2時40分〜2時50分頃にルームキーを受け取ることは可能ですか？",
+  "① 荷物を預ける前に、ルームキーだけ先に受け取ることはできますか？",
+  "② チェックインは15時以降で合っていますか？",
   "",
   "よろしくお願いいたします。"
 ].join("\n");
