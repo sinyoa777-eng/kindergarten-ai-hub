@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <meta property="og:title" content="한얼이와 요아의 후쿠오카 여행" />
 <meta property="og:image" content="https://sinyoa777-eng.github.io/kindergarten-ai-hub/fukuoka-trip/icon-512.png" />
-<meta property="og:description" content="12/31~1/4 후쿠오카 신정 여행 맛집·카페·가족탕·에키벤·일정 지도 (74곳)" />
+<meta property="og:description" content="12/31~1/4 후쿠오카 신정 여행 맛집·카페·가족탕·에키벤·일정 지도 (75곳)" />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1057,7 +1057,7 @@ main { padding: 0 14px; }
 .hs-link.fav { color: #A65456; border-color: #EDD7D0; background: #FFF8F5; }
 .hs-link.vis { color: #356E55; border-color: #CFE3D7; background: #F4FAF6; }
 
-/* ── 영역 세그먼트 (맛집 66 | 벤또 4 | 가족탕 4 | 전체 74 · 시내 지도 | 지하철 36역) ── */
+/* ── 영역 세그먼트 (맛집 66 | 벤또 4 | 가족탕 4 | 쇼핑 1 | 전체 75 · 시내 지도 | 지하철 36역) ── */
 .seg-bar { display: flex; gap: 4px; padding: 3px; border-radius: 14px; background: #F1E7E0; margin: 5px 0 4px; }
 .seg-btn {
   flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 3px; border-radius: 11px;
@@ -1498,6 +1498,213 @@ body.tab-home .topbar { display: none; }
 .wx-detail.wx-fw { margin-top: 7px; padding-top: 7px; border-top: 1px dashed #D7E3EC; }
 .wx-sheet code { font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 10.5px; font-weight: 700; padding: 1px 4px; border-radius: 5px; background: #EEF4FA; color: #2F5873; word-break: break-all; }
 
+/* ═══════════════════════════════════════════════════════════
+   v13 · 12/31 아침 동선 · 프런트 보여주기용 문구 · 스투시(쇼핑·명소)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 홈: 12/31 아침 동선 타일 (전체폭) ── */
+.home-tile.t-route {
+  grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px;
+  min-height: 62px; padding: 11px 13px;
+  background: linear-gradient(150deg, #FFFDF9 0%, #FFF0E2 100%);
+  border-color: #F0DCC8;
+}
+.home-tile.t-route::after { display: none; }
+.home-tile.t-route .ht-ico { font-size: 22px; flex: 0 0 auto; }
+.ht-route-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; text-align: left; }
+.home-tile.t-route .ht-title { font-size: 16.5px; }
+.ht-route-arrow { flex: 0 0 auto; font-size: 20px; font-weight: 800; color: #C9A68E; line-height: 1; }
+
+/* ── 일정 탭: 12/31 동선 빠른 버튼 ── */
+.route-quick {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin: 11px 0 0;
+  min-height: 56px; padding: 10px 12px; text-align: left;
+  border-radius: 16px; border: 1px solid #F0D8C2; background: linear-gradient(140deg, #FFFDF8 0%, #FFF1E2 100%);
+  box-shadow: var(--shadow);
+}
+.route-quick:active { transform: scale(0.99); }
+.rq-ico { flex: 0 0 auto; font-size: 20px; line-height: 1; }
+.rq-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.rq-txt b { font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 15.5px; color: #8A4F2A; line-height: 1.25; word-break: keep-all; }
+.rq-txt span { font-size: 11px; font-weight: 700; color: var(--ink-2); line-height: 1.3; word-break: keep-all; }
+.rq-go { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: #8A4F2A; padding: 4px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EBD3BC; white-space: nowrap; }
+
+/* ── 12/31 동선 타임라인 (날짜 카드) ── */
+.tl { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; }
+.tl-item { display: grid; grid-template-columns: 74px minmax(0, 1fr); column-gap: 6px; padding: 0 0 9px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-time {
+  font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 10.5px; font-weight: 800; color: #8A4F2A;
+  line-height: 1.55; white-space: nowrap; padding-top: 1px;
+}
+.tl-body {
+  position: relative; min-width: 0; padding-left: 13px; font-size: 12px; line-height: 1.55;
+  color: var(--ink); word-break: keep-all; overflow-wrap: anywhere;
+}
+.tl-body::before { content: ""; position: absolute; left: 0; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: #D9A77C; }
+.tl-body::after { content: ""; position: absolute; left: 3px; top: 14px; bottom: -11px; width: 1.5px; background: #EEDBC8; }
+.tl-item:last-child .tl-body::after { display: none; }
+.tl-body b { font-weight: 800; color: #4A3223; }
+.tl-body .tl-sub { display: block; margin-top: 1px; font-size: 11px; color: var(--ink-2); line-height: 1.5; }
+.tl-body .tl-sub b { color: #7A4A28; }
+.tl-return {
+  margin: 8px 0 0; padding: 7px 9px; border-radius: 11px; background: #F7FAFD; border: 1px dashed #CBDCEA;
+  font-size: 11.5px; line-height: 1.5; color: #2F4E6B; word-break: keep-all;
+}
+.tl-return b { font-weight: 800; color: #2F4E6B; }
+.tl-more {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 9px;
+  border-radius: 12px; border: 1.5px dashed #E0C4A8; background: #FFFBF6; color: #8A4F2A;
+  font-size: 12.5px; font-weight: 800;
+}
+.tl-more:active { transform: scale(0.99); }
+.memo-card.train .tl-more { border-color: #C9D8E4; background: #FFFFFF; color: #2F4E6B; }
+
+/* ── 12/31 동선 모달 ── */
+.rt-sheet { max-width: 640px; }
+.rt-close { background: rgba(60, 50, 44, 0.55); }
+.rt-grip { background: rgba(150, 110, 80, 0.35); }
+.rt-scroll { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+.rt-hero {
+  padding: 20px 16px 14px;
+  background: linear-gradient(155deg, #FFFBF7 0%, #FFF2E4 60%, #F6F3E7 100%);
+  border-bottom: 1px solid #F0E0CF;
+}
+.rt-kicker {
+  display: inline-block; max-width: calc(100% - 48px); padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EFD8C3;
+  font-size: 10.5px; font-weight: 800; color: #8A5A38; letter-spacing: 0.01em; line-height: 1.45; white-space: normal;
+}
+.rt-hero h2 { margin: 8px 30px 0 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 23px; line-height: 1.25; color: #3A2E2A; letter-spacing: -0.01em; word-break: keep-all; }
+.rt-banner {
+  margin-top: 9px; padding: 9px 11px; border-radius: 13px;
+  background: #FFF7F3; border: 1.5px solid #EFD3C8;
+  font-size: 12.5px; font-weight: 750; line-height: 1.5; color: #5A3A35; word-break: keep-all;
+}
+.rt-banner b { color: #A65456; font-weight: 800; }
+.rt-hero-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.rt-hero-chips span { padding: 3px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EEDCC9; font-size: 10.5px; font-weight: 750; color: #6E5F58; white-space: nowrap; }
+
+.rt-body { padding: 0 14px; }
+.rt-sec { margin-top: 15px; }
+.rt-sec > h3 {
+  margin: 0 0 8px; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 17px; line-height: 1.3;
+  color: #3A2E2A; letter-spacing: -0.01em; word-break: keep-all;
+}
+.rt-steps { display: flex; flex-direction: column; gap: 7px; }
+.rt-step {
+  display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px; align-items: start;
+  padding: 9px 10px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface);
+  box-shadow: 0 1px 4px rgba(140, 94, 88, 0.05);
+}
+.rt-step.star { border-color: #E4C79A; background: #FFFBF2; }
+.rt-time {
+  font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 11px; font-weight: 800; color: #8A4F2A;
+  line-height: 1.55; white-space: nowrap; padding-top: 1px;
+}
+.rt-step-body { min-width: 0; font-size: 12px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.rt-step-body b { font-weight: 800; color: #4A3223; }
+.rt-step-body p { margin: 3px 0 0; }
+.rt-step-body .rt-small { display: block; margin-top: 3px; font-size: 11px; color: var(--ink-2); line-height: 1.5; }
+
+.rt-ticket { margin-top: 7px; padding: 10px 11px; border-radius: 14px; border: 1px solid #D6E2EE; background: #F7FAFD; }
+.rt-ticket:first-of-type { margin-top: 0; }
+.rt-ticket-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.rt-ticket-when { font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: #FFFFFF; border: 1px solid #D6E2EE; color: #2F4E6B; line-height: 1.5; white-space: nowrap; }
+.rt-ticket-price { font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 16px; color: #2F4E6B; line-height: 1.2; white-space: nowrap; }
+.rt-ticket-name { margin: 5px 0 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 16.5px; line-height: 1.3; color: #2F4E6B; }
+.rt-ticket-route { margin: 2px 0 0; font-size: 12.5px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.rt-ticket-grid { display: flex; flex-wrap: wrap; gap: 5px 6px; margin-top: 6px; }
+.rt-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+  background: #FFFFFF; border: 1px solid #D6E2EE; font-size: 11px; font-weight: 750; color: #36546C;
+  line-height: 1.6; word-break: keep-all;
+}
+.rt-chip.warn { background: #FFF5F2; border-color: #EFD3C8; color: #8E4346; }
+.rt-total {
+  margin: 8px 0 0; padding: 8px 10px; border-radius: 12px; background: #FFFBF6; border: 1px dashed #E4CDB4;
+  font-size: 12px; line-height: 1.5; font-weight: 750; color: #6B4A34; word-break: keep-all;
+}
+.rt-total b { color: #A65456; font-weight: 800; }
+.rt-warn {
+  margin-top: 7px; padding: 8px 10px; border-radius: 12px; background: #FFF6F4; border: 1px solid #F1D3CC;
+  font-size: 11.5px; line-height: 1.55; color: #6B3530; word-break: keep-all;
+}
+.rt-warn b { color: #A3473D; font-weight: 800; }
+
+.rt-place { margin-top: 7px; padding: 10px 11px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.rt-place-title { margin: 0 0 2px; font-size: 13px; font-weight: 800; color: #4A3223; line-height: 1.4; word-break: keep-all; }
+.rt-place p { margin: 3px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.rt-place b { font-weight: 800; }
+.rt-jump {
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 46px; margin-top: 8px;
+  border-radius: 13px; border: 1.5px solid #E8CBAA; background: #FFF7EC; color: #8A4F2A; font-size: 13px; font-weight: 800;
+}
+.rt-jump:active { transform: scale(0.99); }
+.rt-src { margin: 14px 2px 0; font-size: 11px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.rt-done { width: 100%; margin-top: 10px; }
+
+/* ── 프런트 보여주기용 (PARK HANEOL) — 큰 글씨 대면 카드 ── */
+.front-card {
+  margin-top: 11px; padding: 15px 14px 14px; border-radius: 18px;
+  border: 1.5px solid #E8CBAA; background: linear-gradient(160deg, #FFFDF8 0%, #FFF4E6 100%);
+  box-shadow: var(--shadow);
+}
+.front-kicker {
+  display: inline-block; padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EBD3BC;
+  font-size: 10.5px; font-weight: 800; color: #8A5A38; letter-spacing: 0.01em;
+}
+.front-title { margin: 7px 0 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 21px; line-height: 1.25; color: #3A2E2A; letter-spacing: -0.01em; word-break: keep-all; }
+.front-sub { margin: 4px 0 0; font-size: 12px; font-weight: 700; color: #6E5F58; line-height: 1.45; word-break: keep-all; }
+.front-jp {
+  margin: 12px 0 0; padding: 15px 14px 14px; border-radius: 15px; background: #FFFFFF; border: 1.5px solid #EAD6C2;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Pretendard", sans-serif;
+  font-size: 18.5px; line-height: 1.95; font-weight: 500; color: #2C2621; letter-spacing: 0.01em;
+  word-break: normal; overflow-wrap: anywhere; line-break: strict;
+}
+.front-jp p { margin: 0 0 10px; }
+.front-jp p:last-child { margin-bottom: 0; }
+.front-copy {
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 50px; margin-top: 10px;
+  border-radius: 14px; border: 1.5px solid var(--accent); background: #FFFFFF; color: var(--accent-deep);
+  font-size: 14px; font-weight: 800;
+}
+.front-copy:active { transform: scale(0.99); }
+.front-copy.copied { background: #356E55; border-color: #356E55; color: #FFFFFF; }
+.front-ko { margin-top: 10px; border-radius: 13px; background: #FFFDF9; border: 1px dashed #E4CDB4; }
+.front-ko summary { cursor: pointer; padding: 11px 11px; font-size: 12.5px; font-weight: 800; color: #8A5A38; line-height: 1.45; }
+.front-ko ul { margin: 0; padding: 0 12px 11px 28px; font-size: 12.5px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+.front-ko li + li { margin-top: 3px; }
+.front-note {
+  margin: 10px 0 0; padding: 9px 10px; border-radius: 12px; background: #FFF6F4; border: 1px solid #F1D3CC;
+  font-size: 11.5px; line-height: 1.55; color: #6B3530; word-break: keep-all;
+}
+.front-note b { font-weight: 800; color: #A3473D; }
+
+/* ── 1/1~1/4 일정 카드 보조 버튼 ── */
+.day-more {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 7px;
+  border-radius: 12px; border: 1.5px dashed #CFE3D7; background: #F4FAF6; color: #356E55;
+  font-size: 12.5px; font-weight: 800;
+}
+.day-more:active { transform: scale(0.99); }
+
+/* ── 1/1 가족탕 3곳 위치·가는 법·예약 ── */
+.bath-alts { margin-top: 8px; border-radius: 13px; border: 1px solid #D6E7DE; background: #F7FBF9; }
+.bath-alts summary { cursor: pointer; padding: 10px 11px; font-size: 12.5px; font-weight: 800; color: #2C5B49; line-height: 1.45; word-break: keep-all; }
+.bath-alts-body { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 7px; }
+.bath-item { padding: 9px 10px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DCEAE3; }
+.bath-name { margin: 0; font-size: 12.5px; font-weight: 800; color: #234A3A; line-height: 1.45; word-break: keep-all; }
+.bath-tag { display: inline-block; margin-left: 3px; padding: 0 6px; border-radius: 999px; background: #E6F2EC; color: #2C6A52; font-size: 10px; font-weight: 800; line-height: 1.6; white-space: nowrap; }
+.bath-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px; margin-top: 4px; font-size: 11.5px; line-height: 1.55; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.bath-k { font-size: 10.5px; font-weight: 800; color: #4E7A68; padding-top: 1px; }
+.bath-v { min-width: 0; }
+.bath-v b { font-weight: 800; color: #234A3A; }
+.bath-v a { color: #2C6A52; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+.bath-common { margin: 0; padding: 7px 9px; border-radius: 10px; background: #FFF8EE; border: 1px dashed #E6D2B4; font-size: 11px; line-height: 1.5; color: #7A5A38; word-break: keep-all; }
+.bath-common b { color: #8A4F2A; font-weight: 800; }
+.bath-dead { margin: 0; font-size: 11px; line-height: 1.5; color: #8E4346; word-break: keep-all; }
+.bath-dead b { font-weight: 800; }
+
 </style>
 </head>
 <body>
@@ -1591,6 +1798,15 @@ body.tab-home .topbar { display: none; }
         <div class="yufuin-body" id="yufuinBody" hidden></div>
       </div>
       <div class="home-grid" aria-label="영역별 바로가기">
+        <!-- v13: 12/31 아침 동선 (누르면 타임라인 모달) -->
+        <button type="button" class="home-tile t-route" id="homeRouteTile" data-open-route aria-haspopup="dialog" aria-label="12/31 아침 동선 타임라인 열기">
+          <span class="ht-ico" aria-hidden="true">🧭</span>
+          <span class="ht-route-copy">
+            <span class="ht-title">12/31 아침 동선</span>
+            <span class="ht-sub">07:35 공항 → 6·7번 버스 → 발권 → 11:10 하우스텐보스</span>
+          </span>
+          <span class="ht-route-arrow" aria-hidden="true">›</span>
+        </button>
         <button type="button" class="home-tile t-food" data-go="food" data-scope="food">
           <span class="ht-ico" aria-hidden="true">🍜</span>
           <span class="ht-title">맛집·디저트</span>
@@ -1680,7 +1896,8 @@ body.tab-home .topbar { display: none; }
         <button type="button" class="seg-btn active" data-scope="food">맛집 <b>66</b></button>
         <button type="button" class="seg-btn" data-scope="bento">벤또 <b>4</b></button>
         <button type="button" class="seg-btn" data-scope="onsen">가족탕 <b>4</b></button>
-        <button type="button" class="seg-btn" data-scope="all">전체 <b>74</b></button>
+        <button type="button" class="seg-btn" data-scope="shop">쇼핑 <b>1</b></button>
+        <button type="button" class="seg-btn" data-scope="all">전체 <b>75</b></button>
       </div>
 
       <!-- 탐색 필터 -->
@@ -1872,6 +2089,38 @@ body.tab-home .topbar { display: none; }
 
     <!-- ══════════ 탭 4: 일정 · 숙소 ══════════ -->
     <section class="tab-panel" id="panel-schedule" aria-label="일정 · 숙소">
+      <!-- v13: 12/31 아침 동선 빠른 버튼 -->
+      <button type="button" class="route-quick" id="scheduleRouteQuick" data-open-route aria-haspopup="dialog" aria-label="12/31 아침 동선 타임라인 열기">
+        <span class="rq-ico" aria-hidden="true">🧭</span>
+        <span class="rq-txt"><b>12/31(목) 아침 동선 타임라인</b><span>07:35 공항 → 6·7번 버스 → 발권 → 11:10 하우스텐보스</span></span>
+        <span class="rq-go" aria-hidden="true">보기 ›</span>
+      </button>
+
+      <!-- v13: 프런트 보여주기용 (PARK HANEOL) -->
+      <section class="front-card" id="frontNoteCard" aria-labelledby="frontNoteTitle">
+        <span class="front-kicker">리졸 트리니티 하카타 · 13층 프런트</span>
+        <h2 class="front-title" id="frontNoteTitle">프런트 보여주기용 (PARK HANEOL)</h2>
+        <p class="front-sub">프런트 직원에게 이 화면을 그대로 보여 주세요</p>
+        <div class="front-jp" id="frontJpText" lang="ja">
+          <p>すみません。本日(12月31日)から宿泊する PARK HANEOL と申します。</p>
+          <p>これから荷物を預けたいのですが、ハウステンボスのカウントダウンに行くため、帰りは1月1日の深夜2時40分〜2時50分頃になります。</p>
+          <p>① 今、先にルームキーだけ受け取ることはできますか？<br />② 難しい場合、1月1日の深夜2時40分〜2時50分頃にルームキーを受け取ることは可能ですか？</p>
+          <p>よろしくお願いいたします。</p>
+        </div>
+        <button type="button" class="front-copy" id="frontCopyBtn" aria-label="일본어 문구 복사하기">📋 일본어 문구 복사</button>
+        <details class="front-ko">
+          <summary>한국어 뜻 보기</summary>
+          <ul>
+            <li>실례합니다. 오늘(12월 31일)부터 투숙하는 PARK HANEOL입니다.</li>
+            <li>지금 짐을 맡기려는데, 하우스텐보스 카운트다운에 다녀오느라 1월 1일 새벽 2시 40~50분쯤 돌아옵니다.</li>
+            <li>① 지금 미리 룸키만 먼저 받을 수 있을까요?</li>
+            <li>② 어렵다면 1월 1일 새벽 2시 40~50분쯤에 룸키를 받을 수 있을까요?</li>
+            <li>잘 부탁드립니다.</li>
+          </ul>
+        </details>
+        <p class="front-note">⚠️ 리졸 트리니티 하카타는 24시간 프런트지만, 안내상 최종 체크인이 <b>새벽 01:00</b>이에요. <b>1/1 새벽 02:40~02:50</b> 도착하니 노쇼 방지를 위해 사전 연락이 꼭 필요해요.</p>
+      </section>
+
       <!-- v10: 출발편 대한항공 KE777 체크인·좌석 -->
       <div class="memo-card flight" id="flightMemoCard">
         <div class="fl-top">
@@ -1897,15 +2146,18 @@ body.tab-home .topbar { display: none; }
       </div>
 
       <div class="memo-card train" id="trainMemoCard">
-        <h2 class="memo-title">🎫 하우스텐보스 열차 발권 메모</h2>
-        <p class="memo-sub">12/31(목) 11:10 탑승 전, 하카타역에서 왕복 표 2장을 같이 발권해요!</p>
+        <h2 class="memo-title">🎫 하우스텐보스 왕복 열차 확정</h2>
+        <p class="memo-sub">성인 2명 · 합계 19,400엔 · 12/31(목) 11:10 탑승 전 하카타역에서 왕복 표 2장 같이 발권!</p>
         <div class="memo-grid">
-          <div class="memo-row"><span class="mr-k">가는 열차</span><span class="mr-v"><b>HuisTenBosch 71</b> · 12/31 11:10 하카타역 → 13:08 하우스텐보스</span></div>
-          <div class="memo-row"><span class="mr-k">오는 열차</span><span class="mr-v"><b>HuisTenBosch 70</b> · 1/1 00:50 하우스텐보스 → 02:27 하카타역</span></div>
-          <div class="memo-row"><span class="mr-k">예약번호</span><span class="mr-v"><b class="code-pill">68229</b> <b class="code-pill">62720</b> · 인증번호 <b class="code-pill">7931</b></span></div>
-          <div class="memo-row"><span class="mr-k">발권</span><span class="mr-v">12/31 11:10 탑승 전 하카타역에서 <b>왕복 표 2장 같이 발권</b>해야 1/1 00:50 편을 탈 수 있어요. 창구 4:30~23:30 (지정석 발매기 23:20 마감)</span></div>
-          <div class="memo-row"><span class="mr-k">준비물</span><span class="mr-v">예약자 본인 명의 <b>실물 신용카드(3D Secure)</b> · 예약번호 2개 · 인증번호 7931</span></div>
+          <div class="memo-row"><span class="mr-k">가는 편</span><span class="mr-v"><b>HuisTenBosch 71</b> · 12/31(목) 11:10 하카타 → 13:08 하우스텐보스 · <b>4호차 6번 C·D</b> · 9,900엔 · 예약번호 <b class="code-pill">68229</b></span></div>
+          <div class="memo-row"><span class="mr-k">오는 편</span><span class="mr-v"><b>HuisTenBosch 70</b> · 1/1(금) 00:50 하우스텐보스 → 02:27 하카타 · <b>2호차 8번 A·B</b> · 9,500엔 · 예약번호 <b class="code-pill">62720</b></span></div>
+          <div class="memo-row"><span class="mr-k">확정</span><span class="mr-v">성인 2명 · 합계 <b>19,400엔</b> · 인증번호 <b class="code-pill">7931</b> · JR큐슈 공식 사이트에서 68229·62720 정상 예약 확인</span></div>
+          <div class="memo-row"><span class="mr-k">변경</span><span class="mr-v">가는 편 예약번호는 기존 <s>67289</s>에서 <b>68229</b>로 변경 · 기존 예약은 자동 취소/환불됨</span></div>
+          <div class="memo-row"><span class="mr-k">발권</span><span class="mr-v">하카타역 1층 중앙 · <b>JR큐슈 중앙 개찰구(中央改札口) 바로 옆 みどりの窓口(07:00~22:00)</b> 또는 바로 옆 <b>지정석 발매기(04:45~23:20)</b>에서 <b>왕복 표 2장 한꺼번에</b> (치쿠시구치 쪽 신칸센 창구 아님!)</span></div>
+          <div class="memo-row"><span class="mr-k">준비물</span><span class="mr-v">예약자 <b>YOAH SHIN</b> 명의 <b>실물 신용카드(끝자리 7309)</b> · 예약번호 2개(<b class="code-pill">68229</b>·<b class="code-pill">62720</b>) · 인증번호 <b class="code-pill">7931</b></span></div>
+          <div class="memo-row"><span class="mr-k">탑승</span><span class="mr-v">재래선 중앙 개찰구 입장 → 전광판에서 <b>ハウステンボス71号 (11:10)</b> 승강장 확인(보통 4번, 당일 변동) · ⚠️ 早岐역에서 사세보행 열차와 분리되니 꼭 <b>4호차</b> 탑승 (복귀 00:50은 <b>2호차</b>)</span></div>
         </div>
+        <button type="button" class="tl-more" data-open-route>전체 동선·타는 곳 자세히 보기 ›</button>
       </div>
 
       <!-- v11: 1/4 귀국날 면세·환급 받는 법 빠른 버튼 -->
@@ -1928,44 +2180,75 @@ body.tab-home .topbar { display: none; }
         <div class="day-list">
           <div class="day-block">
             <div class="day-head"><span class="day-date">12/31(목)</span><span class="day-tag">출국 · 하우스텐보스</span><span class="day-wx">🌧 12/31 비 6~11°C</span></div>
-            <ul class="day-items">
-              <li>인천공항 T2 <b>06:10 대한항공 KE777 출국</b> (A321-neo) → 07:30경 후쿠오카 공항 도착</li>
-              <li><b>좌석</b> 요아 <code>SHIN YOAH 29B</code> · 한얼이 <code>PARK HANEOL 29C</code> — 일반석 앞쪽 두 번째 줄, 29C 복도석</li>
-              <li>리졸 트리니티 하카타에 짐 맡기기 (체크인 15:00)</li>
-              <li><b>하카타역 11:10 <code>HuisTenBosch 71</code></b> → 13:08 하우스텐보스 (탑승 전 왕복 표 2장 같이 발권!)</li>
-              <li><b>1/1 00:50 <code>HuisTenBosch 70</code></b> → 02:27 하카타역 도착</li>
-            </ul>
+            <ol class="tl">
+              <li class="tl-item"><span class="tl-time">07:35</span><div class="tl-body"><b>후쿠오카공항 국제선 도착</b><span class="tl-sub">KE777 예정 · 좌석 29B·29C 앞줄이라 입국심사 유리</span></div></li>
+              <li class="tl-item"><span class="tl-time">08:15~08:30</span><div class="tl-body"><b>1층 6·7번 승강장 니시테츠 직행버스 탑승</b><span class="tl-sub">08:00부터 운행 · 15~25분 간격 · <b>완전 캐시리스 노선: IC/카드 터치결제 380엔</b> · 현금 400엔</span></div></li>
+              <li class="tl-item"><span class="tl-time">08:45~08:55</span><div class="tl-body"><b>하카타역 치쿠시구치(筑紫口) 하차</b><span class="tl-sub">소요 약 15~20분</span></div></li>
+              <li class="tl-item"><span class="tl-time">09:00~09:15</span><div class="tl-body"><b>⭐ 하카타역에서 왕복 열차표 먼저 발권</b><span class="tl-sub">예약번호 68229·62720 · 인증번호 7931 · 예약자 YOAH SHIN 명의 실물 카드(끝자리 7309) 지참 · 지정석 발매기 / 미도리노마도구치</span></div></li>
+              <li class="tl-item"><span class="tl-time">09:20~09:40</span><div class="tl-body"><b>리졸 트리니티 하카타 이동 &amp; 13층 프런트 짐 보관</b><span class="tl-sub">지하철 공항선 2정거장 나카스카와바타역 1번 출구 도보 1분 · 12/31 비 예보 98%라 도보 18~20분보다 <b>지하철/택시 약 6~7분 추천</b></span></div></li>
+              <li class="tl-item"><span class="tl-time">10:00~10:30</span><div class="tl-body"><b>하카타역 복귀</b><span class="tl-sub">여유 있으면 개찰구 밖 벤또 픽업</span></div></li>
+              <li class="tl-item"><span class="tl-time">10:45~11:10</span><div class="tl-body"><b>플랫폼 이동 → HuisTenBosch 71 (11:10 출발) 탑승</b><span class="tl-sub">13:08 하우스텐보스 도착 · 꼭 <b>4호차</b> (중간 早岐역에서 사세보행 열차와 분리)</span></div></li>
+            </ol>
+            <p class="tl-return">↩️ <b>귀가 참고</b> · 1/1 00:50 HuisTenBosch 70 → 02:27 하카타역 도착 → 02:40~02:50 호텔 도착 (2호차)</p>
+            <button type="button" class="tl-more" data-open-route>12/31 동선 · 기차표 · 타는 곳 자세히 보기 ›</button>
           </div>
           <div class="day-block">
-            <div class="day-head"><span class="day-date">1/1(금)</span><span class="day-tag">신정 · 하카타</span><span class="day-wx">💨 1/1 이슬비·강풍 0~10°C</span></div>
+            <div class="day-head"><span class="day-date">1/1(금)</span><span class="day-tag">신정 · 하카타 · 가족탕</span><span class="day-wx">💨 1/1 이슬비·강풍 0~10°C</span></div>
             <ul class="day-items">
-              <li>02:27 하카타역 도착 → 숙소(리졸 트리니티 하카타) 이동</li>
+              <li>새벽 <b>02:27 하카타역 복귀</b> → <b>02:40~02:50 리졸 트리니티 하카타 도착 · 휴식</b></li>
+              <li>♨️ <b>가족탕 방문</b> — 1/1 영업 가족탕 4곳 (나미하노유 · 나카가와 세이류 · 테리하 스파 · 후쿠노유 사와라)</li>
               <li>백화점·지하상가 대부분 휴무 (하카타 한큐·KITTE·아뮤플라자 쿠텐·마잉구·이와타야·미쓰코시·솔라리아)</li>
               <li>열고 있는 곳: 캐널시티 하카타(쇼핑 10~21시) · 돈키호테 나카스(24h) · 후쿠오카 타워 · 규슈국립박물관</li>
               <li>17:00 무사시자 예약 진행 중 (미완료 — 계열점 DM·본점 재전화 대기)</li>
               <li>1/1 확실 영업: 하카타 데이토스(11:00~20:00) · 이치란 본사(24h) · 쿠라스시 Gate's(23시까지) · 캐널시티 라멘 스타디움(22시까지)</li>
             </ul>
+            <button type="button" class="day-more" data-go="food" data-scope="onsen">♨️ 1/1 영업 가족탕 4곳 보기 ›</button>
+            <details class="bath-alts" open>
+              <summary>♨️ 1/1 가족탕 3곳 — 위치 · 가는 법 · 예약 (눌러서 접기)</summary>
+              <div class="bath-alts-body">
+                <div class="bath-item">
+                  <p class="bath-name">1️⃣ 미나토 온센 나미하노유 <span class="bath-tag">호텔에서 가장 가까움</span></p>
+                  <div class="bath-row"><span class="bath-k">주소</span><span class="bath-v">〒812-0021 福岡市博多区築港本町13-1 (베이사이드 플레이스 하카타)</span></div>
+                  <div class="bath-row"><span class="bath-k">가는 법</span><span class="bath-v">리졸 트리니티 하카타 기준 <b>나카스카와바타역 도보 약 18분(택시 약 5~7분)</b> / 텐진 솔라리아 스테이지 <b>90번 버스 약 8분</b> / 하카타역 하카타구치 <b>99번 버스 약 20분</b> (<b>博多ふ頭</b> 하차)</span></div>
+                  <div class="bath-row"><span class="bath-k">예약</span><span class="bath-v"><b>당일 내점 선착순(전화 불가)</b> · 5실 · 90분 4,500엔 · 10:00~23:00(최종 21:00)</span></div>
+                </div>
+                <div class="bath-item">
+                  <p class="bath-name">2️⃣ 테리하 스파 리조트 본점 <span class="bath-tag">무료 셔틀 · 08시 전화 예약</span></p>
+                  <div class="bath-row"><span class="bath-k">주소</span><span class="bath-v">〒813-0017 福岡市東区香椎照葉5-2-15 (테리하 가든 스퀘어)</span></div>
+                  <div class="bath-row"><span class="bath-k">가는 법</span><span class="bath-v"><b>텐진(일본은행 후쿠오카 지점 앞) · 하카타역 치쿠시구치(로손 근처) 무료 순환버스</b> (약 20~35분, 12/26~1/3 연말연시 특별 시간표 확인 필요) / 택시 약 20분</span></div>
+                  <div class="bath-row"><span class="bath-k">전화</span><span class="bath-v"><a href="tel:0926831010">092-683-1010</a> · <b>1/1 당일 08:00부터 전화·현장 예약 가능</b> · 가족탕 10:00~24:00 · 60분 약 4,990~5,890엔</span></div>
+                </div>
+                <div class="bath-item">
+                  <p class="bath-name">3️⃣ 후쿠노유 사와라점 <span class="bath-tag">가성비 최고</span></p>
+                  <div class="bath-row"><span class="bath-k">주소</span><span class="bath-v">〒814-0032 福岡市早良区小田部5-22-16</span></div>
+                  <div class="bath-row"><span class="bath-k">가는 법</span><span class="bath-v">텐진 게고신사·미츠코시 앞 <b>204번</b> 또는 텐진키타 <b>503번</b> 버스 약 40분 / 하카타 버스터미널 1F 5번 <b>503번</b>·하카타역 앞 <b>214번</b> 약 40분 (<b>小田部5丁目</b> 하차)</span></div>
+                  <div class="bath-row"><span class="bath-k">전화</span><span class="bath-v"><a href="tel:0928331126">092-833-1126</a> · 당일 전화·현장 · 60분 3,200~3,700엔(<b>현금</b>) · 09:00~03:00</span></div>
+                </div>
+                <p class="bath-dead">📌 <b>나카가와 세이류</b> — 1/1 온라인 예약 4종 전 시간대 <b>×受付終了</b> 마감 확인</p>
+                <p class="bath-common">공통 · <b>타투·스티커 불가</b> · <b>수건 지참 추천</b>!</p>
+              </div>
+            </details>
           </div>
           <div class="day-block">
-            <div class="day-head"><span class="day-date">1/2(토)</span><span class="day-tag">유후인 당일치기</span><span class="day-wx">🌦 1/2 이슬비 0~6°C</span></div>
+            <div class="day-head"><span class="day-date">1/2(토)</span><span class="day-tag">유후인 투어</span><span class="day-wx">🌦 1/2 이슬비 0~6°C</span></div>
             <ul class="day-items">
-              <li>유후인역 → 유노츠보 거리 → 플로랄 빌리지 → 긴린코 호수 (점심 먼저 → 디저트·구경 → 15:30쯤 복귀 준비)</li>
+              <li><b>유후인 투어</b> — 유후인역 → 유노츠보 거리 → 플로랄 빌리지 → 긴린코 호수 (점심 먼저 → 디저트·구경 → 15:30쯤 복귀 준비)</li>
               <li>하카타 한큐·이와타야·미쓰코시 첫 세일 · 오호리공원</li>
               <li>추운 날씨 대비 따뜻한 겉옷·핫팩·우산 챙기기</li>
             </ul>
           </div>
           <div class="day-block is-bday">
-            <div class="day-head"><span class="day-date">1/3(일)</span><span class="day-tag">🎂 한얼이 생일</span><span class="day-wx">🌦 1/3 이슬비 3~6°C</span></div>
+            <div class="day-head"><span class="day-date">1/3(일)</span><span class="day-tag">🎂 한얼이 생일 · 텐진</span><span class="day-wx">🌦 1/3 이슬비 3~6°C</span></div>
             <ul class="day-items">
               <li>리졸 체크아웃 → <b>더 로얄 파크 캔버스 후쿠오카 나카스</b> 체크인 (1박)</li>
-              <li>다이마루 텐진 영업 · 다이묘·모모치 해변</li>
-              <li>저녁: 한얼이 생일 레터링 식사 (후보 4곳 중 선택 대기)</li>
+              <li>🛍 <b>텐진</b> — <b>스투시 후쿠오카 (11:00 오픈런 추천)</b> → <b>모모치 해변</b> → <b>후쿠오카 타워</b></li>
+              <li>저녁: <b>예약한 밥집</b>에서 한얼이 생일 저녁 식사</li>
             </ul>
           </div>
           <div class="day-block">
             <div class="day-head"><span class="day-date">1/4(월)</span><span class="day-tag">귀국 · 면세 환급</span><span class="day-wx">🌦 1/4 이슬비 3~9°C</span></div>
             <ul class="day-items">
-              <li>12:30까지 후쿠오카 공항 도착 · <b>15:00 출국</b></li>
+              <li>☕ <b>맛있는 아침 식사</b> → <b>후쿠오카 공항 이동</b> (12:30까지 공항 도착 권장 · <b>15:00 출국</b>)</li>
               <li><b>면세·환급</b> — 수하물 위탁 전 국제선 3층 G~M 카운터 앞 세관 KIOSK에서 여권 스캔 <button type="button" class="tax-inline-btn" data-open-tax aria-haspopup="dialog">면세 가이드 보기 ›</button></li>
               <li>공항 점심: 국제선 3F HAKATA FOOD HALL (출국심사 후) · 디저트: 국내선 2F SWEETS HALL</li>
               <li>1/4부터 정상 영업: 아맘 다코탄(8:00~17:00) · 더 풀풀 하카타(10:00~19:00) · 마누커피 다이묘 · 다코멧카 · 아임 도넛</li>
@@ -2036,7 +2319,7 @@ body.tab-home .topbar { display: none; }
     </section>
 
     <p class="disclaimer">
-      ※ 영업 상태는 2026년 12월 26일 기준 각 가게·시설 공식 공지와 구글 지도 정보를 바탕으로 정리했어요(1/1 가족탕 4곳·하카타역 벤또 4곳은 12월 28일 확인). 1/1에는 임시 휴무·재료 소진이 많으니 출발 전 구글 지도 링크를 한 번 더 확인하세요. 대표 사진은 Google Maps 사진을 미니앱용으로 압축해 담았어요.
+      ※ 영업 상태는 2026년 12월 26일 기준 각 가게·시설 공식 공지와 구글 지도 정보를 바탕으로 정리했어요(1/1 가족탕 4곳·하카타역 벤또 4곳은 12월 28일, 스투시 후쿠오카는 12월 30일 확인). 1/1에는 임시 휴무·재료 소진이 많으니 출발 전 구글 지도 링크를 한 번 더 확인하세요. 대표 사진은 Google Maps 사진을 미니앱용으로 압축해 담았어요.
     </p>
   </main>
 </div>
@@ -2348,6 +2631,114 @@ body.tab-home .topbar { display: none; }
   </div>
 </div>
 
+<!-- v13: 12/31 아침 동선 · 하우스텐보스 왕복 기차표 모달 -->
+<div class="modal-backdrop" id="routeModal" role="dialog" aria-modal="true" aria-labelledby="routeModalTitle">
+  <div class="modal-sheet rt-sheet" id="routeSheet">
+    <div class="sheet-grip rt-grip" aria-hidden="true"></div>
+    <button type="button" class="sheet-close rt-close" id="routeClose" aria-label="닫기">×</button>
+    <div class="sheet-scroll rt-scroll" id="routeScroll">
+      <div class="rt-hero">
+        <span class="rt-kicker">12/31(목) · KE777 07:35 도착 → HuisTenBosch 71 11:10</span>
+        <h2 id="routeModalTitle">🧭 12/31 아침 동선 타임라인</h2>
+        <div class="rt-banner">🌧 12/31 비 예보 <b>98%</b> — 리졸 트리니티 하카타는 도보보다 <b>지하철/택시 약 6~7분</b> 추천</div>
+        <div class="rt-hero-chips">
+          <span>1층 6·7번 승강장</span>
+          <span>캐시리스 380엔</span>
+          <span>왕복 표 먼저 발권</span>
+          <span>4호차 탑승</span>
+        </div>
+      </div>
+      <div class="rt-body">
+
+        <section class="rt-sec">
+          <h3>⏱ 07:35 ~ 11:10 타임라인</h3>
+          <div class="rt-steps">
+            <div class="rt-step">
+              <span class="rt-time">07:35</span>
+              <div class="rt-step-body"><b>후쿠오카공항 국제선 도착</b><p>KE777 예정 · 좌석 29B·29C 앞줄이라 입국심사 유리</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">08:15~08:30</span>
+              <div class="rt-step-body"><b>1층 6·7번 승강장 니시테츠 직행버스 탑승</b><p>08:00부터 운행 · 15~25분 간격 · <b>완전 캐시리스 노선: IC/카드 터치결제 380엔</b> · 현금 400엔</p><span class="rt-small">타는 곳: 도착 로비에서 오른쪽 → TULLY'S COFFEE → GLOBAL WiFi → LAWSON 지나서 바깥 6·7번 승강장 · 앞문 탑승 시 결제</span></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">08:45~08:55</span>
+              <div class="rt-step-body"><b>하카타역 치쿠시구치(筑紫口) 하차</b><p>소요 약 15~20분</p></div>
+            </div>
+            <div class="rt-step star">
+              <span class="rt-time">09:00~09:15</span>
+              <div class="rt-step-body"><b>⭐ 하카타역에서 왕복 열차표 먼저 발권</b><p>예약번호 <b>68229</b>·<b>62720</b> · 인증번호 <b>7931</b> · 예약자 <b>YOAH SHIN</b> 명의 실물 카드(끝자리 <b>7309</b>) 지참 · 지정석 발매기 / 미도리노마도구치</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">09:20~09:40</span>
+              <div class="rt-step-body"><b>리졸 트리니티 하카타 이동 &amp; 13층 프런트 짐 보관</b><p>지하철 공항선 2정거장 <b>나카스카와바타역 1번 출구 도보 1분</b> · 12/31 비 예보 98%라 도보 18~20분보다 <b>지하철/택시 약 6~7분 추천</b></p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">10:00~10:30</span>
+              <div class="rt-step-body"><b>하카타역 복귀</b><p>여유 있으면 개찰구 밖 <b>벤또</b> 픽업</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">10:45~11:10</span>
+              <div class="rt-step-body"><b>플랫폼 이동 → HuisTenBosch 71 (11:10 출발) 탑승</b><p>13:08 하우스텐보스 도착 · 꼭 <b>4호차</b> (중간 早岐역에서 사세보행 열차와 분리)</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">00:50</span>
+              <div class="rt-step-body"><b>귀가 참고 · 1/1(금) 00:50 HuisTenBosch 70</b><p>02:27 하카타역 도착 → 02:40~02:50 호텔 도착 (2호차)</p></div>
+            </div>
+          </div>
+          <button type="button" class="rt-jump" id="routeToFront">💬 프런트 보여주기용 문구 카드 보기 ›</button>
+        </section>
+
+        <section class="rt-sec">
+          <h3>🎫 하우스텐보스 왕복 기차표 확정 내역</h3>
+          <div class="rt-ticket">
+            <div class="rt-ticket-head"><span class="rt-ticket-when">가는 편 · 12/31(목)</span><span class="rt-ticket-price">9,900엔</span></div>
+            <p class="rt-ticket-name">HuisTenBosch 71</p>
+            <p class="rt-ticket-route">11:10 하카타 → 13:08 하우스텐보스</p>
+            <div class="rt-ticket-grid">
+              <span class="rt-chip">4호차 6번 C·D</span>
+              <span class="rt-chip">예약번호 68229</span>
+              <span class="rt-chip warn">기존 67289 → 68229 변경 · 자동 취소/환불</span>
+            </div>
+          </div>
+          <div class="rt-ticket">
+            <div class="rt-ticket-head"><span class="rt-ticket-when">오는 편 · 1/1(금)</span><span class="rt-ticket-price">9,500엔</span></div>
+            <p class="rt-ticket-name">HuisTenBosch 70</p>
+            <p class="rt-ticket-route">00:50 하우스텐보스 → 02:27 하카타</p>
+            <div class="rt-ticket-grid">
+              <span class="rt-chip">2호차 8번 A·B</span>
+              <span class="rt-chip">예약번호 62720</span>
+            </div>
+          </div>
+          <p class="rt-total">👥 성인 2명 · 합계 <b>19,400엔</b> · 인증번호 <b>7931</b> · JR큐슈 공식 사이트에서 68229·62720 정상 예약 확인</p>
+          <div class="rt-warn">🧳 <b>필수 준비물</b> — 결제한 <b>실물 신용카드(끝자리 7309)</b> + 예약번호 2개(<b>68229</b>·<b>62720</b>) + 인증번호 <b>7931</b> · 예약자 <b>YOAH SHIN</b></div>
+        </section>
+
+        <section class="rt-sec">
+          <h3>📍 정확한 타는 곳 · 발권 위치</h3>
+          <div class="rt-place">
+            <h4 class="rt-place-title">1️⃣ 공항 버스 타는 곳 — 후쿠오카공항 국제선 1층</h4>
+            <p>도착 로비 나와서 <b>오른쪽</b> 이동 → <b>TULLY'S COFFEE</b> → <b>GLOBAL WiFi</b> → <b>LAWSON</b> 지나서 바깥 <b>6·7번 승강장</b> (하카타역 치쿠시구치행 직행버스).</p>
+            <p>앞문 탑승 시 결제 — <b>카드 터치/IC 380엔</b> · 현금 400엔 (완전 캐시리스 노선)</p>
+          </div>
+          <div class="rt-place">
+            <h4 class="rt-place-title">2️⃣ 기차표 뽑는 곳 — 하카타역 1층 중앙</h4>
+            <p>버스에서 내린 <b>치쿠시구치(筑紫口)</b> 쪽 신칸센 창구(JR서일본)가 <b>아니라</b>, 역사 안 <b>중앙 통로(中央通路)</b>를 따라 하카타구치 방향으로 조금 들어가면 나오는 <b>JR큐슈 중앙 개찰구(中央改札口)</b> 바로 옆 <b>「みどりの窓口(미도리노마도구치, 07:00~22:00)」</b> 또는 바로 옆 <b>지정석 발매기(04:45~23:20)</b>에서 <b>왕복 표를 한꺼번에</b> 발권.</p>
+          </div>
+          <div class="rt-place">
+            <h4 class="rt-place-title">3️⃣ 하우스텐보스 열차 타는 곳 — 재래선</h4>
+            <p>표 뽑은 바로 옆 <b>재래선 중앙 개찰구</b> 입장 → 전광판에서 <b>ハウステンボス71号 (11:10)</b> 승강장 번호 최종 확인 (<b>보통 4번 승강장</b>, 당일 변동 가능).</p>
+            <div class="rt-warn">⚠️ 중간(<b>早岐역</b>)에서 사세보행 열차와 분리되므로 꼭 <b>4호차</b> 탑승 (복귀편 00:50은 <b>2호차</b>).</div>
+          </div>
+        </section>
+
+        <p class="rt-src">※ 2026-12-30 정리 · JR큐슈 공식 사이트에서 예약 68229·62720 정상 확인 · 당일 승강장·운행은 역 전광판 안내가 우선!</p>
+        <button type="button" class="action-btn primary rt-done" id="routeDoneBtn">확인했어요</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 사진 라이트박스 -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="우리 사진 크게 보기">
   <button type="button" class="lightbox-close" id="lbClose" aria-label="닫기">×</button>
@@ -2377,7 +2768,7 @@ const DAY_KEYS = ["d31", "d01", "d02", "d03", "d04"];
 const BIRTHDAY_IDS = ["hakata-ouka", "trattoria-kikuya", "bakufu", "musasiza", "prince-of-the-fruits", "suzukake-honten", "shiawase-pancake-tenjin", "hanamidori-hakataekimae", "campbell-early-hakata"];
 
 const CATS = ["디저트·카페", "베이커리", "라멘·우동", "모츠나베", "이자카야·야키토리", "야키니쿠", "스시·해산물", "기념일·기타"];
-const ALL_CATS = CATS.concat(["온천·가족탕", "도시락·벤또"]); /* 피드·지도 필터용 (TOP 3 칩은 음식 CATS만) */
+const ALL_CATS = CATS.concat(["온천·가족탕", "도시락·벤또", "쇼핑·명소"]); /* 피드·지도 필터용 (TOP 3 칩은 음식 CATS만) */
 const CAT_COLOR = {
   "디저트·카페": "#D64F7E",
   "베이커리": "#C9831A",
@@ -2388,7 +2779,8 @@ const CAT_COLOR = {
   "스시·해산물": "#1E6E8C",
   "기념일·기타": "#2E7D5B",
   "온천·가족탕": "#3F8F8A",
-  "도시락·벤또": "#6E8B3D"
+  "도시락·벤또": "#6E8B3D",
+  "쇼핑·명소": "#9B5A72"
 };
 const ZONES = ["하카타", "텐진", "나카스", "다이묘", "야쿠인", "기타", "공항", "외곽"];
 
@@ -5870,7 +6262,54 @@ const SHOPS = [
  "lng": 130.4204315,
  "maps_url": "https://maps.google.com/?cid=8447499257132975486&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
  "img": "images/bento-omiyage.jpg"
-}
+},
+{
+  "id": "stussy-fukuoka",
+  "name": "스투시 후쿠오카 (Stüssy Fukuoka Chapter)",
+  "jp": "ステューシー 福岡チャプター",
+  "area": "텐진",
+  "station": "텐진역 도보 약 6분",
+  "genre": "패션·스트리트",
+  "price": "캡·후디·티셔츠 등 (가격대 상이)",
+  "rating": "구글 ★3.7(304)",
+  "local": false,
+  "badge": "1/3 오픈런 추천",
+  "menu": "Stüssy 캡·후디·티셔츠·액세서리",
+  "note": "연말연시 영업: 12/30(수) 11:00~17:00(단축) · 12/31(목)·1/1(금) 휴무 · 1/2(토)~1/4(월) 11:00~19:00 정상 영업. 오후엔 인기 사이즈 품절·대기(20~30분)가 많아서 오픈런 추천! 여권 지참 시 리펀드(면세) 가능. 시내 일정인 1/3(일) 오전 방문 추천.",
+  "reserve": "예약 불가 · 현장 방문",
+  "phone": "+81 92-715-6650",
+  "address": "〒810-0001 Fukuoka, Chuo Ward, Tenjin 2-5-13 마로니에 NEXT 1층",
+  "url": "",
+  "days": {
+   "d31": {
+    "s": "closed",
+    "t": "휴무"
+   },
+   "d01": {
+    "s": "closed",
+    "t": "휴무"
+   },
+   "d02": {
+    "s": "open",
+    "t": "11:00~19:00 (정상 영업)"
+   },
+   "d03": {
+    "s": "open",
+    "t": "11:00~19:00 (정상 영업)"
+   },
+   "d04": {
+    "s": "open",
+    "t": "11:00~19:00 (정상 영업)"
+   }
+  },
+  "zone": "텐진",
+  "cat": "쇼핑·명소",
+  "tip": "12/31·1/1 휴무 · 1/2~1/4 11:00~19:00 · 1/3 11:00 오픈런 추천 · 여권 챙기면 면세",
+  "lat": 33.5877376,
+  "lng": 130.3973979,
+  "maps_url": "https://maps.google.com/?cid=10249663164878827106&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "img": "images/stussy-fukuoka.jpg"
+ }
 ];
 const HOTELS = [
  {
@@ -5998,7 +6437,7 @@ if (currentTab === "feed" || currentTab === "list") currentTab = "home";
 if (currentTab === "check" || currentTab === "hours") currentTab = "schedule";
 if (currentTab === "subway") currentTab = "map";
 if (["home", "food", "map", "schedule", "album", "saved"].indexOf(currentTab) < 0) currentTab = "home";
-let scopeFilter = "food";        // food | bento | onsen | all
+let scopeFilter = "food";        // food | bento | onsen | shop | all
 let mapMode = sessionStorage.getItem("fk_mapmode") || "city";
 if (mapMode !== "subway") mapMode = "city";
 let filterDrawerOpen = false;
@@ -6095,7 +6534,7 @@ function updateStats() {
     else check++;
     if (isFav(s.id)) fav++;
     if (isVisited(s.id)) vis++;
-    if (s.cat !== "온천·가족탕" && s.cat !== "도시락·벤또") { foodCount++; if (st === "open") foodOpen++; }
+    if (s.cat !== "온천·가족탕" && s.cat !== "도시락·벤또" && s.cat !== "쇼핑·명소") { foodCount++; if (st === "open") foodOpen++; }
   }
   document.getElementById("statOpen").textContent = open;
   document.getElementById("statClosed").textContent = closed;
@@ -6155,9 +6594,10 @@ function filteredShops(ignoreScope) {
   const q = searchQuery.trim().toLowerCase();
   const list = SHOPS.filter(function (s) {
     if (!ignoreScope) {
-      if (scopeFilter === "food" && (s.cat === "온천·가족탕" || s.cat === "도시락·벤또")) return false;
+      if (scopeFilter === "food" && (s.cat === "온천·가족탕" || s.cat === "도시락·벤또" || s.cat === "쇼핑·명소")) return false;
       if (scopeFilter === "bento" && s.cat !== "도시락·벤또") return false;
       if (scopeFilter === "onsen" && s.cat !== "온천·가족탕") return false;
+      if (scopeFilter === "shop" && s.cat !== "쇼핑·명소") return false;
     }
     const st = dayInfo(s, currentDate).s;
     if (statusFilter === "open" && st !== "open") return false;
@@ -6685,8 +7125,10 @@ function applyFiltersChanged() {
   let scopeChanged = false;
   if (catFilter === "도시락·벤또" && scopeFilter !== "all" && scopeFilter !== "bento") { scopeFilter = "bento"; scopeChanged = true; }
   else if (catFilter === "온천·가족탕" && scopeFilter !== "all" && scopeFilter !== "onsen") { scopeFilter = "onsen"; scopeChanged = true; }
+  else if (catFilter === "쇼핑·명소" && scopeFilter !== "all" && scopeFilter !== "shop") { scopeFilter = "shop"; scopeChanged = true; }
   else if (catFilter !== "all" && scopeFilter === "bento" && catFilter !== "도시락·벤또") { scopeFilter = "food"; scopeChanged = true; }
   else if (catFilter !== "all" && scopeFilter === "onsen" && catFilter !== "온천·가족탕") { scopeFilter = "food"; scopeChanged = true; }
+  else if (catFilter !== "all" && scopeFilter === "shop" && catFilter !== "쇼핑·명소") { scopeFilter = "food"; scopeChanged = true; }
   if (scopeChanged) { buildCatChips(); syncScopeBar(); }
   syncChips();
   if (catFilter !== "all" && TOP3[catFilter]) {
@@ -6758,14 +7200,14 @@ function toggleVisited(id) {
 }
 
 /* ───────── v8: 홈·영역 이동 · 세그먼트 · 필터 드로어 · 날짜 선택 ───────── */
-const SCOPE_LABELS = { food: "맛집·디저트", bento: "하카타 벤또", onsen: "가족탕", all: "전체" };
+const SCOPE_LABELS = { food: "맛집·디저트", bento: "하카타 벤또", onsen: "가족탕", shop: "쇼핑·명소", all: "전체" };
 function syncScopeBar() {
   document.querySelectorAll("#foodScopeBar .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.scope === scopeFilter); });
 }
 function setScope(scope) {
-  if (["food", "bento", "onsen", "all"].indexOf(scope) < 0) scope = "food";
+  if (["food", "bento", "onsen", "shop", "all"].indexOf(scope) < 0) scope = "food";
   scopeFilter = scope;
-  if (scope === "bento" || scope === "onsen") catFilter = "all";
+  if (scope === "bento" || scope === "onsen" || scope === "shop") catFilter = "all";
   else if (scope === "food" && catFilter !== "all" && CATS.indexOf(catFilter) < 0) catFilter = "all";
   buildCatChips();
   syncScopeBar();
@@ -8180,6 +8622,72 @@ document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" && m && m.classList.contains("open")) closeWeatherGuide();
 });
 syncWeatherChecklist();
+
+/* ───────── v13: 12/31 아침 동선 모달 · 프런트 보여주기용 문구 ───────── */
+const FRONT_JP_TEXT = [
+  "すみません。本日(12月31日)から宿泊する PARK HANEOL と申します。",
+  "",
+  "これから荷物を預けたいのですが、ハウステンボスのカウントダウンに行くため、帰りは1月1日の深夜2時40分〜2時50分頃になります。",
+  "",
+  "① 今、先にルームキーだけ受け取ることはできますか？",
+  "② 難しい場合、1月1日の深夜2時40分〜2時50分頃にルームキーを受け取ることは可能ですか？",
+  "",
+  "よろしくお願いいたします。"
+].join("\n");
+function openRouteGuide() {
+  const m = document.getElementById("routeModal");
+  if (!m) return;
+  m.classList.add("open");
+  const sc = document.getElementById("routeScroll");
+  if (sc) sc.scrollTop = 0;
+  const cb = document.getElementById("routeClose");
+  if (cb) { try { cb.focus({ preventScroll: true }); } catch (e) {} }
+}
+function closeRouteGuide() {
+  const m = document.getElementById("routeModal");
+  if (m) m.classList.remove("open");
+}
+document.querySelectorAll("[data-open-route]").forEach(function (b) {
+  b.addEventListener("click", function (e) { e.preventDefault(); openRouteGuide(); });
+});
+document.getElementById("routeClose").addEventListener("click", closeRouteGuide);
+document.getElementById("routeDoneBtn").addEventListener("click", closeRouteGuide);
+document.getElementById("routeModal").addEventListener("click", function (e) { if (e.target.id === "routeModal") closeRouteGuide(); });
+document.addEventListener("keydown", function (e) {
+  const m = document.getElementById("routeModal");
+  if (e.key === "Escape" && m && m.classList.contains("open")) closeRouteGuide();
+});
+document.getElementById("routeToFront").addEventListener("click", function () {
+  closeRouteGuide();
+  setActiveTab("schedule");
+  const fc = document.getElementById("frontNoteCard");
+  if (fc && fc.scrollIntoView) fc.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+function selectFrontJpText() {
+  const el = document.getElementById("frontJpText");
+  try {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  } catch (e) {}
+}
+let frontCopyTimer = null;
+document.getElementById("frontCopyBtn").addEventListener("click", function () {
+  const btn = this;
+  copyText(FRONT_JP_TEXT).then(function (ok) {
+    if (ok) {
+      btn.classList.add("copied");
+      btn.textContent = "복사됐어요 ✓";
+      showToast("일본어 문구를 복사했어요");
+      clearTimeout(frontCopyTimer);
+      frontCopyTimer = setTimeout(function () { btn.classList.remove("copied"); btn.textContent = "📋 일본어 문구 복사"; }, 1800);
+      return;
+    }
+    selectFrontJpText();
+    showToast("문구를 선택했어요 · 길게 눌러 복사해 주세요");
+  });
+});
+document.getElementById("frontJpText").addEventListener("click", selectFrontJpText);
 
 renderAlbum();
 renderGallery();
