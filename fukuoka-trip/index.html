@@ -1244,6 +1244,138 @@ body.tab-home .topbar { display: none; }
   .sb-seat { align-self: flex-end; }
 }
 
+/* ═══════════════════════════════════════════════════════════
+   v11 · 일본 면세(리펀드)·주의사항·꿀팁 가이드
+   ═══════════════════════════════════════════════════════════ */
+.home-tile.t-tax {
+  grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px;
+  min-height: 62px; padding: 11px 13px;
+  background: linear-gradient(150deg, #FFFDF9 0%, #F2F6EC 100%);
+}
+.home-tile.t-tax::after { display: none; }
+.home-tile.t-tax .ht-ico { font-size: 22px; flex: 0 0 auto; }
+.ht-tax-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; text-align: left; }
+.home-tile.t-tax .ht-title { font-size: 16.5px; }
+.ht-tax-arrow { flex: 0 0 auto; font-size: 20px; font-weight: 800; color: #C9AFA6; line-height: 1; }
+
+.tax-quick {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 11px;
+  min-height: 56px; padding: 10px 12px; text-align: left;
+  border-radius: 16px; border: 1px solid #E3E6CF; background: linear-gradient(140deg, #FFFDF7 0%, #F3F7EA 100%);
+  box-shadow: var(--shadow);
+}
+.tax-quick:active { transform: scale(0.99); }
+.tq-ico { flex: 0 0 auto; font-size: 20px; line-height: 1; }
+.tq-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.tq-txt b { font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 15.5px; color: #4E5A36; line-height: 1.25; word-break: keep-all; }
+.tq-txt span { font-size: 11px; font-weight: 700; color: var(--ink-2); line-height: 1.3; word-break: keep-all; }
+.tq-go { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: #5F6E3F; padding: 4px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #D9DFC2; white-space: nowrap; }
+
+.tax-inline-btn {
+  display: inline-flex; align-items: center; min-height: 30px; margin: 2px 0 0; padding: 2px 9px;
+  border-radius: 999px; border: 1px solid #CDD8B4; background: #FFFFFF; color: #4E5A36;
+  font-size: 11px; font-weight: 800; white-space: nowrap; vertical-align: middle;
+}
+
+/* ── 면세·환급 가이드 모달 ── */
+.tax-sheet { max-width: 640px; }
+.tax-close { background: rgba(60, 50, 44, 0.55); }
+.tax-grip { background: rgba(140, 110, 96, 0.35); }
+.tax-scroll { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+.tax-hero {
+  padding: 20px 16px 14px;
+  background: linear-gradient(155deg, #FFFBF7 0%, #FDF1EE 55%, #F6F3E7 100%);
+  border-bottom: 1px solid #EFE0D8;
+}
+.tax-kicker {
+  display: inline-block; padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E8D2C8;
+  font-size: 10.5px; font-weight: 800; color: #8E5B54; letter-spacing: 0.01em;
+}
+.tax-hero h2 { margin: 8px 30px 0 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 23px; line-height: 1.25; color: #3A2E2A; letter-spacing: -0.01em; }
+.tax-hero p { margin: 5px 0 0; font-size: 12.5px; line-height: 1.5; color: #5E4F48; font-weight: 650; word-break: keep-all; }
+.tax-hero p b { color: #A65456; font-weight: 800; }
+.tax-hero-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.tax-hero-chips span { padding: 3px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EBD9D1; font-size: 10.5px; font-weight: 750; color: #6E5F58; white-space: nowrap; }
+
+.tax-body { padding: 0 14px; }
+.tax-sec { margin-top: 15px; }
+.tax-sec > h3 {
+  margin: 0 0 8px; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 17px; line-height: 1.3;
+  color: #3A2E2A; letter-spacing: -0.01em; word-break: keep-all;
+}
+.tax-facts { display: flex; flex-direction: column; gap: 6px; }
+.tax-fact {
+  display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 8px; align-items: start;
+  padding: 9px 10px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface);
+  font-size: 12.5px; line-height: 1.5; color: var(--ink); word-break: keep-all;
+}
+.tf-k { font-weight: 800; font-size: 12px; color: #A65456; line-height: 1.5; }
+.tf-v { min-width: 0; }
+.tf-v b { font-weight: 800; }
+.tax-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.tax-step {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 9px; align-items: start;
+  padding: 10px 11px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface);
+  box-shadow: 0 1px 4px rgba(140, 94, 88, 0.05);
+}
+.ts-num {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: #A65456; color: #FFF9F6; font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 13px; font-weight: 800;
+}
+.tax-step.green .ts-num { background: #4E7A5E; }
+.ts-body { min-width: 0; }
+.ts-t { display: block; font-size: 13px; font-weight: 800; color: #3A2E2A; line-height: 1.35; word-break: keep-all; }
+.tax-step p { margin: 3px 0 0; font-size: 12px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.tax-step p b { font-weight: 800; }
+.tax-step p.ts-alt { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); color: var(--ink-2); font-size: 11.5px; }
+.tax-sheet code { font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 10.5px; font-weight: 700; padding: 1px 4px; border-radius: 5px; background: #FFF4EF; color: #8E4346; word-break: break-all; }
+.tax-verdict { display: inline-block; padding: 1px 7px; border-radius: 6px; font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 10.5px; font-weight: 800; margin-right: 5px; }
+.tax-verdict.g { background: #E6F0EA; color: #356E55; }
+.tax-verdict.r { background: #F6E9E9; color: #A3473D; }
+.tax-callout {
+  margin-top: 8px; padding: 10px 11px; border-radius: 13px; background: #FFF7F3; border: 1.5px solid #EFD3C8;
+  display: flex; flex-direction: column; gap: 3px; font-size: 12px; line-height: 1.5; word-break: keep-all;
+}
+.tax-callout b { font-size: 12.5px; font-weight: 800; color: #A65456; }
+.tax-callout span b { font-size: 12px; color: #8E4346; }
+.tax-warn { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tax-warn li {
+  position: relative; padding: 9px 11px 9px 30px; border-radius: 13px; background: #FFF6F4; border: 1px solid #F1D3CC;
+  font-size: 12.5px; line-height: 1.5; color: #4A2E2B; word-break: keep-all;
+}
+.tax-warn li::before { content: "!"; position: absolute; left: 9px; top: 10px; width: 15px; height: 15px; border-radius: 50%; background: #C25B52; color: #FFFFFF; font-size: 10.5px; font-weight: 800; display: grid; place-items: center; line-height: 1; }
+.tax-warn li b { font-weight: 800; color: #8E3A34; }
+.tax-korea { margin-top: 8px; padding: 10px 11px; border-radius: 13px; background: var(--surface); border: 1px solid var(--line); }
+.tax-korea h4 { margin: 0 0 5px; font-size: 12.5px; font-weight: 800; color: #3A2E2A; }
+.tk-row { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 6px; padding: 4px 0; border-top: 1px dashed var(--line); font-size: 11.5px; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+.tk-k { font-weight: 800; color: var(--ink-2); }
+.tk-v { min-width: 0; }
+.tk-v b { font-weight: 800; color: #8E4346; }
+.tk-note { margin: 5px 0 0; padding-top: 5px; border-top: 1px dashed var(--line); font-size: 11.5px; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+.tk-note b { font-weight: 800; color: #356E55; }
+.tax-chk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -2px 0 7px; }
+.tax-chk-progress { margin: 0; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 14px; color: #5F6E3F; }
+.tax-chk-hint { font-size: 10.5px; font-weight: 700; color: #9A7C72; white-space: nowrap; }
+.tax-chk-list { display: flex; flex-direction: column; gap: 6px; }
+.tax-chk {
+  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 48px; padding: 8px 10px; text-align: left;
+  border-radius: 13px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  font-size: 12.5px; line-height: 1.45; font-weight: 650; word-break: keep-all; overflow-wrap: anywhere;
+}
+.tax-chk:active { transform: scale(0.99); }
+.tax-chk .tc-box {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #D8C4BA; background: #FFFDF9;
+  display: grid; place-items: center; font-size: 13px; font-weight: 800; color: transparent; line-height: 1;
+}
+.tax-chk .tc-txt { flex: 1; min-width: 0; }
+.tax-chk .tc-txt b { font-weight: 800; }
+.tax-chk.on { background: #F4F8EC; border-color: #B9CDA0; color: #3D4A2A; }
+.tax-chk.on .tc-box { background: #5F7E44; border-color: #5F7E44; }
+.tax-chk.on .tc-box::after { content: "✓"; color: #FFFFFF; }
+.tax-chk.on .tc-txt { text-decoration: line-through; text-decoration-color: rgba(93, 122, 62, 0.55); }
+.tax-src { margin: 14px 2px 0; font-size: 11px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+.tax-done { width: 100%; margin-top: 10px; }
+
 </style>
 </head>
 <body>
@@ -1366,6 +1498,15 @@ body.tab-home .topbar { display: none; }
           <span class="ht-ico" aria-hidden="true">📷</span>
           <span class="ht-title">우리 앨범</span>
           <span class="ht-sub">31컷 · 시간순</span>
+        </button>
+        <!-- v11: 일본 면세·환급 꿀팁 (누르면 가이드 모달) -->
+        <button type="button" class="home-tile t-tax" id="homeTaxTile" data-open-tax aria-haspopup="dialog" aria-label="일본 면세·환급 꿀팁 가이드 열기">
+          <span class="ht-ico" aria-hidden="true">🧾</span>
+          <span class="ht-tax-copy">
+            <span class="ht-title">일본 면세·환급 꿀팁</span>
+            <span class="ht-sub">11/1부터 사후 환급 방식 · 공항 순서·주의사항·체크리스트</span>
+          </span>
+          <span class="ht-tax-arrow" aria-hidden="true">›</span>
         </button>
       </div>
 
@@ -1636,6 +1777,13 @@ body.tab-home .topbar { display: none; }
         </div>
       </div>
 
+      <!-- v11: 1/4 귀국날 면세·환급 받는 법 빠른 버튼 -->
+      <button type="button" class="tax-quick" id="scheduleTaxQuick" data-open-tax aria-haspopup="dialog" aria-label="일본 면세·환급 받는 법 가이드 열기">
+        <span class="tq-ico" aria-hidden="true">🧾</span>
+        <span class="tq-txt"><b>1/4 귀국날 일본 면세·환급 받는 법</b><span>사후 환급 순서 · 주의사항 · 꿀팁 체크리스트</span></span>
+        <span class="tq-go" aria-hidden="true">보기 ›</span>
+      </button>
+
       <div class="section-card" id="dayPlanCard">
         <h2 class="sec-title">🗓 날짜별 일정 한눈에</h2>
         <p class="section-sub">12/31~1/4 5일 흐름을 날짜별로 정리했어요.</p>
@@ -1677,9 +1825,10 @@ body.tab-home .topbar { display: none; }
             </ul>
           </div>
           <div class="day-block">
-            <div class="day-head"><span class="day-date">1/4(월)</span><span class="day-tag">귀국</span></div>
+            <div class="day-head"><span class="day-date">1/4(월)</span><span class="day-tag">귀국 · 면세 환급</span></div>
             <ul class="day-items">
               <li>12:30까지 후쿠오카 공항 도착 · <b>15:00 출국</b></li>
+              <li><b>면세·환급</b> — 수하물 위탁 전 국제선 3층 G~M 카운터 앞 세관 KIOSK에서 여권 스캔 <button type="button" class="tax-inline-btn" data-open-tax aria-haspopup="dialog">면세 가이드 보기 ›</button></li>
               <li>공항 점심: 국제선 3F HAKATA FOOD HALL (출국심사 후) · 디저트: 국내선 2F SWEETS HALL</li>
               <li>1/4부터 정상 영업: 아맘 다코탄(8:00~17:00) · 더 풀풀 하카타(10:00~19:00) · 마누커피 다이묘 · 다코멧카 · 아임 도넛</li>
             </ul>
@@ -1837,6 +1986,116 @@ body.tab-home .topbar { display: none; }
 
         <div class="link-grid" id="modalLinks"></div>
         <a class="ask-link" href="prompt:한얼이와 요아의 후쿠오카 여행 앱에서 지금 연 가게의 영업 확인·예약 도와줘">얼얼이에게 이 가게 영업·예약 확인 부탁하기</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- v11: 일본 면세·환급 가이드 모달 -->
+<div class="modal-backdrop" id="taxModal" role="dialog" aria-modal="true" aria-labelledby="taxModalTitle">
+  <div class="modal-sheet tax-sheet" id="taxSheet">
+    <div class="sheet-grip tax-grip" aria-hidden="true"></div>
+    <button type="button" class="sheet-close tax-close" id="taxClose" aria-label="닫기">×</button>
+    <div class="sheet-scroll tax-scroll" id="taxScroll">
+      <div class="tax-hero">
+        <span class="tax-kicker">2026.11.01 시행 · 후쿠오카공항 출국 기준</span>
+        <h2 id="taxModalTitle">🧾 일본 면세 받는 법</h2>
+        <p>매장에서 10% 먼저 결제 → 출국 때 세관 확인 후 <b>사후 환급(리펀드)</b></p>
+        <div class="tax-hero-chips">
+          <span>구매일 90일 이내 출국</span>
+          <span>세전 5,000엔 이상</span>
+          <span>특수 밀봉 포장 폐지</span>
+        </div>
+      </div>
+      <div class="tax-body">
+
+        <section class="tax-sec">
+          <h3>① 2026년 11월 1일부터 이렇게 바뀌었어요</h3>
+          <div class="tax-facts">
+            <div class="tax-fact"><span class="tf-k">사후 환급</span><span class="tf-v">매장에서는 <b>세금 포함 가격(10%)으로 먼저 결제</b>하고, 출국 시 공항 세관 확인 후 소비세 상당액을 <b>사후 환급(리펀드)</b> 받아요.</span></div>
+            <div class="tax-fact"><span class="tf-k">90일</span><span class="tf-v">구매일 기준 <b>90일 이내 출국</b>할 때 적용돼요.</span></div>
+            <div class="tax-fact"><span class="tf-k">5,000엔</span><span class="tf-v"><b>같은 매장 · 같은 날</b> 합쳐서 <b>세전 5,000엔 이상</b> 구매해야 해요.</span></div>
+            <div class="tax-fact"><span class="tf-k">달라진 것</span><span class="tf-v">일반물품·소모품 구분 폐지 · 소모품 50만 엔 상한 폐지 · <b>특수 밀봉 포장 폐지</b></span></div>
+          </div>
+        </section>
+
+        <section class="tax-sec">
+          <h3>② 후쿠오카공항 출국 절차 — 순서가 제일 중요!</h3>
+          <ol class="tax-steps">
+            <li class="tax-step">
+              <span class="ts-num">0</span>
+              <div class="ts-body">
+                <b class="ts-t">매장 — 면세 구매 수속</b>
+                <p>여권 제시 후 면세 구매 수속. <b>환급사업자</b>(Global Blue · J-TaxRefund · JPrefund 등) 확인 → <b>계정 가입 · 환급 수단 등록</b>하고 QR·안내지 보관!</p>
+              </div>
+            </li>
+            <li class="tax-step">
+              <span class="ts-num">1</span>
+              <div class="ts-body">
+                <b class="ts-t">수하물 위탁 전! — 세관 KIOSK에서 여권 스캔</b>
+                <p>국제선 터미널 <b>3층 남쪽 G~M 카운터 앞 세관 KIOSK 12대</b>(이용 <b>06:00~21:00</b>)에서 여권을 스캔해요.</p>
+                <p class="ts-alt">또는 출발 로비 전용 Wi-Fi <code>Customs_WiFi_For_TaxRefund</code> (비번 <code>jcustoms</code>) 연결 → <b>Visit Japan Web</b>에서 판정! (국제선 3층 출발 로비에서만 가능 · 숙소에서는 안 돼요)</p>
+              </div>
+            </li>
+            <li class="tax-step green">
+              <span class="ts-num">2</span>
+              <div class="ts-body">
+                <b class="ts-t">판정 — GREEN / RED</b>
+                <p><span class="tax-verdict g">GREEN</span> 세관 확인 완료! 짐 위탁 후 출국</p>
+                <p><span class="tax-verdict r">RED</span> 바로 옆 세관 확인 장소(06:00~21:00)에서 <b>여권 + 면세품 실물</b> 대조 검사 후 위탁</p>
+              </div>
+            </li>
+            <li class="tax-step">
+              <span class="ts-num">3</span>
+              <div class="ts-body">
+                <b class="ts-t">현금 환급은 출국 심사 통과 후에</b>
+                <p>면세구역 <b>'HAKATA FOOD HALL' 입구 옆</b> 단말기(06:00~21:00) / 카운터(07:00~21:00)에서 엔화로 받아요. (사전 등록·수수료 별도 · 매장에 따라 현금 불가)</p>
+                <p class="ts-alt">카드·앱 환급은 환급사업자 사이트에서 처리돼요.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="tax-callout">
+            <b>1/4(월) 우리 귀국날 — 15:00 비행기 · 12:30 공항 도착</b>
+            <span><b>체크인·수하물 위탁 전에</b> 3층 G~M 카운터 앞 세관 키오스크부터! 키오스크는 06:00~21:00 열려 있어요.</span>
+          </div>
+        </section>
+
+        <section class="tax-sec">
+          <h3>③ 절대 주의사항</h3>
+          <ul class="tax-warn">
+            <li><b>수하물 먼저 맡기면 환급 불가!</b> 위탁 전 · 보안검색 전에 반드시 끝내야 해요.</li>
+            <li><b>특수 포장은 없어졌지만</b>, 과자·음료·화장품 같은 소모품을 일본에서 먹거나 뜯어 쓰면 <b>환급 불가</b>!</li>
+            <li><b>구매 기록 1건 단위 판정</b> — 한 영수증 물건 중 하나라도 빠지거나 소비하면 <b>그 기록 전체</b>가 환급 불가.</li>
+            <li><b>환급사업자 계정 미등록 시 환급 안 됨</b> — 키오스크에 '완료'만 떠도 자동 입금이 아니에요.</li>
+          </ul>
+          <div class="tax-korea">
+            <h4>🇰🇷 한국 입국 면세 한도 (일본 면세와 별개!)</h4>
+            <div class="tk-row"><span class="tk-k">일반 물품</span><span class="tk-v"><b>1인 미화 800달러</b> — 시내 + 일본 공항 + 한국 출국 면세점 전부 합산 · 가족 합산 불가</span></div>
+            <div class="tk-row"><span class="tk-k">술</span><span class="tk-v"><b>2L 이하 &amp; 400달러 이하</b> (병 수 제한 없음 · 별도)</span></div>
+            <div class="tk-row"><span class="tk-k">담배·향수</span><span class="tk-v">담배 <b>200개비</b> · 향수 <b>100mL</b></span></div>
+            <div class="tk-row"><span class="tk-k">농수산물</span><span class="tk-v">녹차 잎·건어물 등 800달러 안 · 합계 10만 원 이하 · 검역 주의</span></div>
+            <p class="tk-note">초과했다면 <b>자진신고</b>가 훨씬 유리해요 — 관세 30% 경감(최대 20만 원) vs 미신고 가산세 40%(2년 내 2회 60%).</p>
+          </div>
+        </section>
+
+        <section class="tax-sec">
+          <h3>④ 실전 꿀팁 체크리스트</h3>
+          <div class="tax-chk-head">
+            <p class="tax-chk-progress" id="taxChkProgress">0/6 완료</p>
+            <span class="tax-chk-hint">탭해서 체크 · 자동 저장</span>
+          </div>
+          <div class="tax-chk-list" id="taxChkList">
+            <button type="button" class="tax-chk" data-taxchk="1" aria-pressed="false"><span class="tc-box" aria-hidden="true"></span><span class="tc-txt">여행 중 바로 먹을 간식·쓸 화장품은 <b>면세 수속 없이 따로 결제</b>하기</span></button>
+            <button type="button" class="tax-chk" data-taxchk="2" aria-pressed="false"><span class="tc-box" aria-hidden="true"></span><span class="tc-txt">면세품은 세관 <b>RED 검사</b> 대비해 <b>캐리어 맨 위 / 꺼내기 쉬운 곳</b>에 모아 두기</span></button>
+            <button type="button" class="tax-chk" data-taxchk="3" aria-pressed="false"><span class="tc-box" aria-hidden="true"></span><span class="tc-txt">매장마다 <b>환급사업자 QR 사진</b> 찍고 그날 숙소에서 바로 <b>계정 등록</b>하기</span></button>
+            <button type="button" class="tax-chk" data-taxchk="4" aria-pressed="false"><span class="tc-box" aria-hidden="true"></span><span class="tc-txt">소비세 10% 중 <b>환급 수수료</b> 비교 확인 (영수증·예정액)</span></button>
+            <button type="button" class="tax-chk" data-taxchk="5" aria-pressed="false"><span class="tc-box" aria-hidden="true"></span><span class="tc-txt"><b>귀국 후 환급 입금 완료까지</b> 영수증 보관 &amp; 사업자 사이트 상태 확인</span></button>
+            <button type="button" class="tax-chk" data-taxchk="6" aria-pressed="false"><span class="tc-box" aria-hidden="true"></span><span class="tc-txt"><b>체크인 전 G~M 카운터 앞 키오스크</b> 먼저 들르기</span></button>
+          </div>
+        </section>
+
+        <p class="tax-src">※ 2026-12-29 일본·한국 공식 안내 기준으로 정리했어요. 공항 현장 안내가 우선!</p>
+        <button type="button" class="action-btn primary tax-done" id="taxDoneBtn">확인했어요</button>
       </div>
     </div>
   </div>
@@ -7574,6 +7833,53 @@ document.getElementById("modalSubwayBtn").addEventListener("click", function () 
   closeDetail();
   openSubwayPlan(hk, toId);
 });
+
+/* ───────── v11: 일본 면세·환급 가이드 모달 + 꿀팁 체크리스트 ───────── */
+function taxChkOn(n) { return localStorage.getItem("fk_taxchk_" + n) === "1"; }
+function syncTaxChecklist() {
+  let done = 0;
+  document.querySelectorAll("#taxChkList [data-taxchk]").forEach(function (btn) {
+    const on = taxChkOn(btn.dataset.taxchk);
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) done++;
+  });
+  const p = document.getElementById("taxChkProgress");
+  if (p) p.textContent = done + "/6 완료";
+}
+function openTaxGuide() {
+  const m = document.getElementById("taxModal");
+  if (!m) return;
+  syncTaxChecklist();
+  m.classList.add("open");
+  const sc = document.getElementById("taxScroll");
+  if (sc) sc.scrollTop = 0;
+  const cb = document.getElementById("taxClose");
+  if (cb) { try { cb.focus({ preventScroll: true }); } catch (e) {} }
+}
+function closeTaxGuide() {
+  const m = document.getElementById("taxModal");
+  if (m) m.classList.remove("open");
+}
+document.querySelectorAll("[data-open-tax]").forEach(function (b) {
+  b.addEventListener("click", function (e) { e.preventDefault(); openTaxGuide(); });
+});
+document.getElementById("taxClose").addEventListener("click", closeTaxGuide);
+document.getElementById("taxDoneBtn").addEventListener("click", closeTaxGuide);
+document.getElementById("taxModal").addEventListener("click", function (e) { if (e.target.id === "taxModal") closeTaxGuide(); });
+document.getElementById("taxChkList").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-taxchk]");
+  if (!b) return;
+  const n = b.dataset.taxchk;
+  if (taxChkOn(n)) localStorage.removeItem("fk_taxchk_" + n);
+  else localStorage.setItem("fk_taxchk_" + n, "1");
+  syncTaxChecklist();
+});
+document.addEventListener("keydown", function (e) {
+  const m = document.getElementById("taxModal");
+  if (e.key === "Escape" && m && m.classList.contains("open")) closeTaxGuide();
+});
+syncTaxChecklist();
 
 renderAlbum();
 renderGallery();
