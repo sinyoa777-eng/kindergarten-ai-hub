@@ -1184,6 +1184,66 @@ body.tab-home .topbar { display: none; }
 .home-hero .hp-card img { border-radius: 7px; }
 #panel-home .home-hero + .date-strip.slim { margin-top: 10px; }
 
+/* ═══════════════════════════════════════════════════════════
+   v10 · 출발편 대한항공 KE777 (06:10) · 좌석 29B·29C
+   ═══════════════════════════════════════════════════════════ */
+.memo-card.flight { background: linear-gradient(140deg, #FFFBF7 0%, #FDF0ED 100%); border-color: #F0D8D2; }
+.memo-card.flight .memo-title { color: #A65456; }
+.fl-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.fl-heading { min-width: 0; }
+.fl-heading .memo-sub { margin: 3px 0 0; }
+.fl-time {
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 5px 11px 4px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #EBCBC5;
+  box-shadow: 0 2px 8px rgba(166, 84, 86, 0.08);
+}
+.fl-time-num { font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 19px; font-weight: 800; line-height: 1.1; color: #8E4346; letter-spacing: -0.02em; }
+.fl-time-lbl { font-size: 9.5px; font-weight: 800; color: var(--ink-2); letter-spacing: 0.04em; }
+.fl-route {
+  display: flex; align-items: center; gap: 8px; margin: 10px 0 9px;
+  padding: 9px 11px; border-radius: 13px; background: #FFFFFF; border: 1px solid #F1E1DA;
+}
+.fr-side { display: flex; flex-direction: column; min-width: 0; flex: 0 0 auto; }
+.fr-side.right { text-align: right; }
+.fr-code { font-family: "Jua", "Pretendard", sans-serif; font-size: 20px; line-height: 1.1; color: #3A2E2A; }
+.fr-city { font-size: 10.5px; font-weight: 700; color: var(--ink-2); line-height: 1.3; white-space: nowrap; }
+.fr-track { flex: 1; min-width: 20px; display: flex; align-items: center; gap: 3px; color: #C98C86; }
+.fr-track span { flex: 1; height: 0; border-top: 1.5px dashed #DDABA5; }
+.fr-track b { font-size: 13px; font-weight: 400; line-height: 1; }
+.seat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 9px; }
+.seat-badge {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0;
+  padding: 7px 8px 7px 10px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #EBCBC5;
+}
+.sb-who { display: flex; flex-direction: column; min-width: 0; font-size: 12px; font-weight: 800; color: #3A2E2A; line-height: 1.25; }
+.sb-who small { font-size: 9px; font-weight: 700; color: var(--ink-2); letter-spacing: 0.02em; white-space: nowrap; }
+.sb-seat {
+  flex: 0 0 auto; padding: 3px 7px; border-radius: 9px; background: #A65456; color: #FFF9F6;
+  font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 14px; font-weight: 800; letter-spacing: 0.01em;
+}
+.memo-card.flight .memo-grid { gap: 5px; }
+.memo-card.flight .mr-k { flex-basis: 50px; }
+
+/* 홈 탭: 출발 항공편 요약 스트립 */
+.home-flight {
+  display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 9px;
+  padding: 9px 11px; border-radius: 14px; border: 1px solid #F0D8D2; background: #FFFBF7;
+  box-shadow: var(--shadow); text-align: left; min-height: 44px;
+}
+.hf-ico { flex: 0 0 auto; font-size: 16px; line-height: 1; }
+.hf-main { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.35; color: #3A2E2A; word-break: keep-all; }
+.hf-main b { font-weight: 800; color: #8E4346; }
+.hf-route { color: var(--ink-2); font-size: 11.5px; }
+.hf-seats { display: flex; gap: 4px; flex: 0 0 auto; }
+.hf-seat { padding: 3px 6px; border-radius: 8px; background: #FFFFFF; border: 1px solid #EBCBC5; font-size: 10px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.hf-seat b { font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 11px; color: #8E4346; }
+@media (max-width: 359px) {
+  .home-flight { flex-wrap: wrap; }
+  .hf-seats { flex-basis: 100%; justify-content: flex-end; }
+  .seat-badge { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .sb-seat { align-self: flex-end; }
+}
+
 </style>
 </head>
 <body>
@@ -1232,6 +1292,12 @@ body.tab-home .topbar { display: none; }
         </div>
       </div>
 
+      <!-- v10: 출발 항공편 요약 (누르면 일정 탭으로) -->
+      <button type="button" class="home-flight" id="homeFlightStrip" data-go="schedule" aria-label="출발편 대한항공 KE777 06:10 · 좌석 29B 29C 자세히 보기">
+        <span class="hf-ico" aria-hidden="true">✈️</span>
+        <span class="hf-main"><b>12/31(목) 06:10 KE777</b> <span class="hf-route">ICN T2 → 후쿠오카</span></span>
+        <span class="hf-seats"><span class="hf-seat">요아 <b>29B</b></span><span class="hf-seat">한얼이 <b>29C</b></span></span>
+      </button>
       <div class="date-strip slim" id="homeDates" role="tablist" aria-label="날짜 선택">
         <button class="date-btn" data-date="all" role="tab">전체</button>
         <button class="date-btn" data-date="d31" role="tab">12/31</button>
@@ -1534,6 +1600,30 @@ body.tab-home .topbar { display: none; }
 
     <!-- ══════════ 탭 4: 일정 · 숙소 ══════════ -->
     <section class="tab-panel" id="panel-schedule" aria-label="일정 · 숙소">
+      <!-- v10: 출발편 대한항공 KE777 체크인·좌석 -->
+      <div class="memo-card flight" id="flightMemoCard">
+        <div class="fl-top">
+          <div class="fl-heading">
+            <h2 class="memo-title">✈️ 출발편 대한항공 KE777</h2>
+            <p class="memo-sub">12월 31일(목) · 기종 A321-neo</p>
+          </div>
+          <div class="fl-time"><span class="fl-time-num">06:10</span><span class="fl-time-lbl">출발</span></div>
+        </div>
+        <div class="fl-route" aria-label="서울 인천 T2에서 후쿠오카 국제선">
+          <div class="fr-side"><span class="fr-code">ICN</span><span class="fr-city">서울/인천 · T2</span></div>
+          <div class="fr-track" aria-hidden="true"><span></span><b>✈</b><span></span></div>
+          <div class="fr-side right"><span class="fr-code">FUK</span><span class="fr-city">후쿠오카 · 국제선</span></div>
+        </div>
+        <div class="seat-row" aria-label="좌석 배정">
+          <div class="seat-badge"><span class="sb-who">요아 <small>SHIN YOAH</small></span><span class="sb-seat">29B</span></div>
+          <div class="seat-badge"><span class="sb-who">한얼이 <small>PARK HANEOL</small></span><span class="sb-seat">29C</span></div>
+        </div>
+        <div class="memo-grid">
+          <div class="memo-row"><span class="mr-k">좌석 팁</span><span class="mr-v">일반석 28~56열 중 <b>앞에서 두 번째 줄</b> · <b>29C는 복도석</b> → 도착하면 앞문으로 빨리 내려 <b>입국 심사 줄 서기</b>에 유리해요</span></div>
+          <div class="memo-row"><span class="mr-k">당일 안내</span><span class="mr-v">체크인 카운터·탑승구는 출발 당일 공항 안내에서 최종 확인해요</span></div>
+        </div>
+      </div>
+
       <div class="memo-card train" id="trainMemoCard">
         <h2 class="memo-title">🎫 하우스텐보스 열차 발권 메모</h2>
         <p class="memo-sub">12/31(목) 11:10 탑승 전, 하카타역에서 왕복 표 2장을 같이 발권해요!</p>
@@ -1553,7 +1643,8 @@ body.tab-home .topbar { display: none; }
           <div class="day-block">
             <div class="day-head"><span class="day-date">12/31(목)</span><span class="day-tag">출국 · 하우스텐보스</span></div>
             <ul class="day-items">
-              <li>인천공항 T2 <b>06:00 출국</b> → 07:30경 공항 도착</li>
+              <li>인천공항 T2 <b>06:10 대한항공 KE777 출국</b> (A321-neo) → 07:30경 후쿠오카 공항 도착</li>
+              <li><b>좌석</b> 요아 <code>SHIN YOAH 29B</code> · 한얼이 <code>PARK HANEOL 29C</code> — 일반석 앞쪽 두 번째 줄, 29C 복도석</li>
               <li>리졸 트리니티 하카타에 짐 맡기기 (체크인 15:00)</li>
               <li><b>하카타역 11:10 <code>HuisTenBosch 71</code></b> → 13:08 하우스텐보스 (탑승 전 왕복 표 2장 같이 발권!)</li>
               <li><b>1/1 00:50 <code>HuisTenBosch 70</code></b> → 02:27 하카타역 도착</li>
