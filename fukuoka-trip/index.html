@@ -1489,6 +1489,15 @@ body.tab-home .topbar { display: none; }
 .wx-src a { color: #2F5873; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 .wx-done { width: 100%; margin-top: 10px; }
 
+/* v12b · 하우스텐보스 불꽃 안내 + 우비 */
+.wx-tip {
+  margin: 8px 0 0; padding: 7px 10px; border-radius: 11px; background: #FFFFFF; border: 1px dashed #D2DFEA;
+  font-size: 11.5px; line-height: 1.5; font-weight: 700; color: #3E5A6E; word-break: keep-all;
+}
+.wx-tip b { color: #2F5873; font-weight: 800; }
+.wx-detail.wx-fw { margin-top: 7px; padding-top: 7px; border-top: 1px dashed #D7E3EC; }
+.wx-sheet code { font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 10.5px; font-weight: 700; padding: 1px 4px; border-radius: 5px; background: #EEF4FA; color: #2F5873; word-break: break-all; }
+
 </style>
 </head>
 <body>
@@ -2240,6 +2249,7 @@ body.tab-home .topbar { display: none; }
         <span class="wx-kicker">Apple Weather · 2026-12-29 14:54 조회</span>
         <h2 id="weatherModalTitle">🌦️ 날씨 예보 · 준비물 체크</h2>
         <div class="wx-banner">☔ 여행 내내 비·이슬비 예보! <b>우산·방수신발·핫팩 챙겨요</b></div>
+        <p class="wx-tip">🎆 하우스텐보스 카운트다운 불꽃은 악천후가 아니면 <b>비가 와도 진행</b>돼요 — 관람석에선 우산 대신 <b>우비</b>!</p>
         <div class="wx-hero-chips">
           <span>12/31~1/4 비·이슬비</span>
           <span>0~11°C</span>
@@ -2272,6 +2282,7 @@ body.tab-home .topbar { display: none; }
                 <div class="wx-card-val"><span class="wx-temp">6~11°C</span><span class="wx-cond">비</span></div>
               </div>
               <p class="wx-detail"><b>강수확률 98%</b> · 09~15시 비 73~75% · 16시~밤 이슬비 37~68% · 밤 바람 15~21km/h</p>
+              <p class="wx-detail wx-fw"><b>🎆 카운트다운 불꽃 24:00~24:10 · 약 5,000발</b> — 공식 FAQ 기준 경보(호우·홍수·폭풍·파랑 등)·강풍/폭우 같은 <b>악천후가 아니면 비가 와도 진행</b>해요. 취소 여부는 <b>당일 직전 결정</b> → 공식 X <code>@HTB_event_mg</code>(ハウステンボス当日イベント情報, 로그인 필요) 확인. 관람석 티켓 취소 시 환불 안내.</p>
             </div>
             <div class="wx-card">
               <div class="wx-card-head">
@@ -2314,17 +2325,18 @@ body.tab-home .topbar { display: none; }
         <section class="wx-sec">
           <h3>🧳 챙길 준비물 체크리스트</h3>
           <div class="wx-chk-head">
-            <p class="wx-chk-progress" id="wxChkProgress">0/7 완료</p>
+            <p class="wx-chk-progress" id="wxChkProgress">0/8 완료</p>
             <span class="wx-chk-hint">탭해서 체크 · 자동 저장</span>
           </div>
           <div class="wx-chk-list" id="wxChkList">
             <button type="button" class="wx-chk" data-wxchk="1" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">튼튼한 접이식 우산</b><span class="wc-sub">여행 내내 비/이슬비 · 1/1 강풍 대비</span></span></button>
-            <button type="button" class="wx-chk" data-wxchk="2" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">방수되는 편한 신발</b><span class="wc-sub">하우스텐보스·유후인 도보 대비</span></span></button>
-            <button type="button" class="wx-chk" data-wxchk="3" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">여분 양말 2~3켤레</b></span></button>
-            <button type="button" class="wx-chk" data-wxchk="4" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">핫팩</b><span class="wc-sub">1/1~1/2 최저 0°C · 강풍 체감 영하권</span></span></button>
-            <button type="button" class="wx-chk" data-wxchk="5" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">목도리·장갑·바람막이/두꺼운 겉옷</b></span></button>
-            <button type="button" class="wx-chk" data-wxchk="6" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">가방 방수 커버 또는 비닐 파우치</b></span></button>
-            <button type="button" class="wx-chk" data-wxchk="7" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">보조배터리·핸드크림·립밤</b><span class="wc-sub">추운 야외 카운트다운 대비</span></span></button>
+            <button type="button" class="wx-chk" data-wxchk="2" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">우비(레인코트)</b><span class="wc-sub">하우스텐보스 불꽃 특별관람석 등은 뒤쪽 시야 방해로 우산 사용 불가 → 우비 필수</span></span></button>
+            <button type="button" class="wx-chk" data-wxchk="3" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">방수되는 편한 신발</b><span class="wc-sub">하우스텐보스·유후인 도보 대비</span></span></button>
+            <button type="button" class="wx-chk" data-wxchk="4" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">여분 양말 2~3켤레</b></span></button>
+            <button type="button" class="wx-chk" data-wxchk="5" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">핫팩</b><span class="wc-sub">1/1~1/2 최저 0°C · 강풍 체감 영하권</span></span></button>
+            <button type="button" class="wx-chk" data-wxchk="6" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">목도리·장갑·바람막이/두꺼운 겉옷</b></span></button>
+            <button type="button" class="wx-chk" data-wxchk="7" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">가방 방수 커버 또는 비닐 파우치</b></span></button>
+            <button type="button" class="wx-chk" data-wxchk="8" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">보조배터리·핸드크림·립밤</b><span class="wc-sub">추운 야외 카운트다운 대비</span></span></button>
           </div>
           <button type="button" class="wx-chk-reset" id="wxChkReset" disabled>체크 초기화</button>
         </section>
@@ -8127,7 +8139,7 @@ function syncWeatherChecklist() {
     if (on) done++;
   });
   const p = document.getElementById("wxChkProgress");
-  if (p) p.textContent = done + "/7 완료";
+  if (p) p.textContent = done + "/8 완료";
   const rs = document.getElementById("wxChkReset");
   if (rs) rs.disabled = done === 0;
 }
@@ -8160,7 +8172,7 @@ document.getElementById("wxChkList").addEventListener("click", function (e) {
   syncWeatherChecklist();
 });
 document.getElementById("wxChkReset").addEventListener("click", function () {
-  for (let i = 1; i <= 7; i++) localStorage.removeItem("fk_weatherchk_" + i);
+  for (let i = 1; i <= 8; i++) localStorage.removeItem("fk_weatherchk_" + i);
   syncWeatherChecklist();
 });
 document.addEventListener("keydown", function (e) {
