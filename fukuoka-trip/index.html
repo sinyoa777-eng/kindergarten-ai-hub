@@ -1376,6 +1376,119 @@ body.tab-home .topbar { display: none; }
 .tax-src { margin: 14px 2px 0; font-size: 11px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
 .tax-done { width: 100%; margin-top: 10px; }
 
+/* ═══════════════════════════════════════════════════════════
+   v12 · 날씨 예보 & 준비물 체크리스트
+   ═══════════════════════════════════════════════════════════ */
+.home-tile.t-wx {
+  grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px;
+  min-height: 62px; padding: 11px 13px;
+  background: linear-gradient(150deg, #FFFDF9 0%, #EAF3FA 100%);
+}
+.home-tile.t-wx::after { display: none; }
+.home-tile.t-wx .ht-ico { font-size: 22px; flex: 0 0 auto; }
+.ht-wx-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; text-align: left; }
+.home-tile.t-wx .ht-title { font-size: 16.5px; }
+.ht-wx-arrow { flex: 0 0 auto; font-size: 20px; font-weight: 800; color: #A9BCCB; line-height: 1; }
+
+.wx-quick {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 11px;
+  min-height: 56px; padding: 10px 12px; text-align: left;
+  border-radius: 16px; border: 1px solid #CFDFEA; background: linear-gradient(140deg, #FFFDF8 0%, #EAF3FA 100%);
+  box-shadow: var(--shadow);
+}
+.wx-quick:active { transform: scale(0.99); }
+.wq-ico { flex: 0 0 auto; font-size: 20px; line-height: 1; }
+.wq-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.wq-txt b { font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 15.5px; color: #2F5873; line-height: 1.25; word-break: keep-all; }
+.wq-txt span { font-size: 11px; font-weight: 700; color: var(--ink-2); line-height: 1.3; word-break: keep-all; }
+.wq-go { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: #356E8E; padding: 4px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #C8DCEA; white-space: nowrap; }
+
+.day-wx {
+  display: inline-flex; align-items: center; gap: 2px; padding: 1px 7px; border-radius: 999px;
+  background: #EAF2F8; border: 1px solid #CFDDEA; color: #2F5873;
+  font-size: 10.5px; font-weight: 800; line-height: 1.5; white-space: nowrap;
+}
+
+/* ── 날씨·준비물 모달 ── */
+.wx-sheet { max-width: 640px; }
+.wx-close { background: rgba(60, 50, 44, 0.55); }
+.wx-grip { background: rgba(120, 130, 140, 0.35); }
+.wx-scroll { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+.wx-hero {
+  padding: 20px 16px 14px;
+  background: linear-gradient(155deg, #FFFBF7 0%, #EEF4F9 60%, #F6F3E7 100%);
+  border-bottom: 1px solid #E2E8EE;
+}
+.wx-kicker {
+  display: inline-block; padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid #D2DFEA;
+  font-size: 10.5px; font-weight: 800; color: #3E6683; letter-spacing: 0.01em;
+}
+.wx-hero h2 { margin: 8px 30px 0 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 23px; line-height: 1.25; color: #3A2E2A; letter-spacing: -0.01em; }
+.wx-banner {
+  margin-top: 9px; padding: 9px 11px; border-radius: 13px;
+  background: #FFF7F3; border: 1.5px solid #EFD3C8;
+  font-size: 12.5px; font-weight: 750; line-height: 1.5; color: #5A3A35; word-break: keep-all;
+}
+.wx-banner b { color: #A65456; font-weight: 800; }
+.wx-hero-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.wx-hero-chips span { padding: 3px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #D9E3EB; font-size: 10.5px; font-weight: 750; color: #5E6E7A; white-space: nowrap; }
+
+.wx-body { padding: 0 14px; }
+.wx-sec { margin-top: 15px; }
+.wx-sec > h3 {
+  margin: 0 0 8px; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 17px; line-height: 1.3;
+  color: #3A2E2A; letter-spacing: -0.01em; word-break: keep-all;
+}
+.wx-list { display: flex; flex-direction: column; gap: 7px; }
+.wx-card {
+  padding: 10px 11px; border-radius: 14px; border: 1px solid #D7E3EC; background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(90, 120, 140, 0.06);
+}
+.wx-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap; }
+.wx-card-name { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+.wx-when {
+  display: inline-block; padding: 1px 7px; border-radius: 999px; background: #EEF4FA; color: #2F5873;
+  font-size: 10.5px; font-weight: 800; line-height: 1.5; white-space: nowrap;
+}
+.wx-region { font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 15px; color: #3A2E2A; line-height: 1.25; word-break: keep-all; }
+.wx-card-val { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+.wx-temp { font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 16px; color: #2F5873; line-height: 1.2; white-space: nowrap; }
+.wx-cond { font-size: 11px; font-weight: 800; color: #3A6C8E; padding: 1px 7px; border-radius: 999px; background: #EAF2F8; white-space: nowrap; line-height: 1.5; }
+.wx-detail { margin: 5px 0 0; font-size: 12px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.wx-detail b { font-weight: 800; color: #2F5873; }
+.wx-detail.warn b { color: #A65456; }
+
+.wx-chk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -2px 0 7px; }
+.wx-chk-progress { margin: 0; font-family: "Gaegu", "Pretendard", cursive; font-weight: 700; font-size: 14px; color: #2F5873; }
+.wx-chk-hint { font-size: 10.5px; font-weight: 700; color: #7E8E9A; white-space: nowrap; }
+.wx-chk-list { display: flex; flex-direction: column; gap: 6px; }
+.wx-chk {
+  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 48px; padding: 8px 10px; text-align: left;
+  border-radius: 13px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  font-size: 12.5px; line-height: 1.45; font-weight: 650; word-break: keep-all; overflow-wrap: anywhere;
+}
+.wx-chk:active { transform: scale(0.99); }
+.wx-chk .wc-box {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #C9D5DF; background: #FFFDF9;
+  display: grid; place-items: center; font-size: 13px; font-weight: 800; color: transparent; line-height: 1;
+}
+.wx-chk .wc-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.wx-chk .wc-t { font-weight: 800; }
+.wx-chk .wc-sub { display: block; font-size: 11px; font-weight: 650; color: var(--ink-2); line-height: 1.4; }
+.wx-chk.on { background: #EEF5FA; border-color: #9FC0D6; color: #2A4254; }
+.wx-chk.on .wc-box { background: #41789A; border-color: #41789A; }
+.wx-chk.on .wc-box::after { content: "✓"; color: #FFFFFF; }
+.wx-chk.on .wc-t { text-decoration: line-through; text-decoration-color: rgba(65, 120, 154, 0.55); }
+.wx-chk-reset {
+  display: block; width: 100%; min-height: 44px; margin-top: 8px; border-radius: 13px;
+  border: 1.5px dashed #C9D8E4; background: transparent; color: #5E7285; font-size: 12.5px; font-weight: 750;
+}
+.wx-chk-reset:active { transform: scale(0.99); }
+.wx-chk-reset[disabled] { opacity: 0.45; pointer-events: none; }
+.wx-src { margin: 14px 2px 0; font-size: 11px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.wx-src a { color: #2F5873; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+.wx-done { width: 100%; margin-top: 10px; }
+
 </style>
 </head>
 <body>
@@ -1507,6 +1620,15 @@ body.tab-home .topbar { display: none; }
             <span class="ht-sub">11/1부터 사후 환급 방식 · 공항 순서·주의사항·체크리스트</span>
           </span>
           <span class="ht-tax-arrow" aria-hidden="true">›</span>
+        </button>
+        <!-- v12: 날씨·준비물 체크리스트 (누르면 예보 모달) -->
+        <button type="button" class="home-tile t-wx" id="homeWeatherTile" data-open-weather aria-haspopup="dialog" aria-label="날씨 예보·준비물 체크리스트 열기">
+          <span class="ht-ico" aria-hidden="true">🌦️</span>
+          <span class="ht-wx-copy">
+            <span class="ht-title">날씨·준비물 체크</span>
+            <span class="ht-sub">12/31~1/4 비 예보 · 0~11°C · 체크리스트</span>
+          </span>
+          <span class="ht-wx-arrow" aria-hidden="true">›</span>
         </button>
       </div>
 
@@ -1784,12 +1906,19 @@ body.tab-home .topbar { display: none; }
         <span class="tq-go" aria-hidden="true">보기 ›</span>
       </button>
 
+      <!-- v12: 날씨·준비물 체크리스트 빠른 버튼 -->
+      <button type="button" class="wx-quick" id="scheduleWeatherQuick" data-open-weather aria-haspopup="dialog" aria-label="날씨 예보·준비물 체크리스트 열기">
+        <span class="wq-ico" aria-hidden="true">🌦️</span>
+        <span class="wq-txt"><b>날씨·준비물 체크리스트</b><span>12/31~1/4 비·이슬비 · 0~11°C · 우산·핫팩</span></span>
+        <span class="wq-go" aria-hidden="true">보기 ›</span>
+      </button>
+
       <div class="section-card" id="dayPlanCard">
         <h2 class="sec-title">🗓 날짜별 일정 한눈에</h2>
         <p class="section-sub">12/31~1/4 5일 흐름을 날짜별로 정리했어요.</p>
         <div class="day-list">
           <div class="day-block">
-            <div class="day-head"><span class="day-date">12/31(목)</span><span class="day-tag">출국 · 하우스텐보스</span></div>
+            <div class="day-head"><span class="day-date">12/31(목)</span><span class="day-tag">출국 · 하우스텐보스</span><span class="day-wx">🌧 12/31 비 6~11°C</span></div>
             <ul class="day-items">
               <li>인천공항 T2 <b>06:10 대한항공 KE777 출국</b> (A321-neo) → 07:30경 후쿠오카 공항 도착</li>
               <li><b>좌석</b> 요아 <code>SHIN YOAH 29B</code> · 한얼이 <code>PARK HANEOL 29C</code> — 일반석 앞쪽 두 번째 줄, 29C 복도석</li>
@@ -1799,7 +1928,7 @@ body.tab-home .topbar { display: none; }
             </ul>
           </div>
           <div class="day-block">
-            <div class="day-head"><span class="day-date">1/1(금)</span><span class="day-tag">신정 · 하카타</span></div>
+            <div class="day-head"><span class="day-date">1/1(금)</span><span class="day-tag">신정 · 하카타</span><span class="day-wx">💨 1/1 이슬비·강풍 0~10°C</span></div>
             <ul class="day-items">
               <li>02:27 하카타역 도착 → 숙소(리졸 트리니티 하카타) 이동</li>
               <li>백화점·지하상가 대부분 휴무 (하카타 한큐·KITTE·아뮤플라자 쿠텐·마잉구·이와타야·미쓰코시·솔라리아)</li>
@@ -1809,7 +1938,7 @@ body.tab-home .topbar { display: none; }
             </ul>
           </div>
           <div class="day-block">
-            <div class="day-head"><span class="day-date">1/2(토)</span><span class="day-tag">유후인 당일치기</span></div>
+            <div class="day-head"><span class="day-date">1/2(토)</span><span class="day-tag">유후인 당일치기</span><span class="day-wx">🌦 1/2 이슬비 0~6°C</span></div>
             <ul class="day-items">
               <li>유후인역 → 유노츠보 거리 → 플로랄 빌리지 → 긴린코 호수 (점심 먼저 → 디저트·구경 → 15:30쯤 복귀 준비)</li>
               <li>하카타 한큐·이와타야·미쓰코시 첫 세일 · 오호리공원</li>
@@ -1817,7 +1946,7 @@ body.tab-home .topbar { display: none; }
             </ul>
           </div>
           <div class="day-block is-bday">
-            <div class="day-head"><span class="day-date">1/3(일)</span><span class="day-tag">🎂 한얼이 생일</span></div>
+            <div class="day-head"><span class="day-date">1/3(일)</span><span class="day-tag">🎂 한얼이 생일</span><span class="day-wx">🌦 1/3 이슬비 3~6°C</span></div>
             <ul class="day-items">
               <li>리졸 체크아웃 → <b>더 로얄 파크 캔버스 후쿠오카 나카스</b> 체크인 (1박)</li>
               <li>다이마루 텐진 영업 · 다이묘·모모치 해변</li>
@@ -1825,7 +1954,7 @@ body.tab-home .topbar { display: none; }
             </ul>
           </div>
           <div class="day-block">
-            <div class="day-head"><span class="day-date">1/4(월)</span><span class="day-tag">귀국 · 면세 환급</span></div>
+            <div class="day-head"><span class="day-date">1/4(월)</span><span class="day-tag">귀국 · 면세 환급</span><span class="day-wx">🌦 1/4 이슬비 3~9°C</span></div>
             <ul class="day-items">
               <li>12:30까지 후쿠오카 공항 도착 · <b>15:00 출국</b></li>
               <li><b>면세·환급</b> — 수하물 위탁 전 국제선 3층 G~M 카운터 앞 세관 KIOSK에서 여권 스캔 <button type="button" class="tax-inline-btn" data-open-tax aria-haspopup="dialog">면세 가이드 보기 ›</button></li>
@@ -2096,6 +2225,112 @@ body.tab-home .topbar { display: none; }
 
         <p class="tax-src">※ 2026-12-29 일본·한국 공식 안내 기준으로 정리했어요. 공항 현장 안내가 우선!</p>
         <button type="button" class="action-btn primary tax-done" id="taxDoneBtn">확인했어요</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- v12: 날씨 예보·준비물 체크리스트 모달 -->
+<div class="modal-backdrop" id="weatherModal" role="dialog" aria-modal="true" aria-labelledby="weatherModalTitle">
+  <div class="modal-sheet wx-sheet" id="weatherSheet">
+    <div class="sheet-grip wx-grip" aria-hidden="true"></div>
+    <button type="button" class="sheet-close wx-close" id="weatherClose" aria-label="닫기">×</button>
+    <div class="sheet-scroll wx-scroll" id="weatherScroll">
+      <div class="wx-hero">
+        <span class="wx-kicker">Apple Weather · 2026-12-29 14:54 조회</span>
+        <h2 id="weatherModalTitle">🌦️ 날씨 예보 · 준비물 체크</h2>
+        <div class="wx-banner">☔ 여행 내내 비·이슬비 예보! <b>우산·방수신발·핫팩 챙겨요</b></div>
+        <div class="wx-hero-chips">
+          <span>12/31~1/4 비·이슬비</span>
+          <span>0~11°C</span>
+          <span>1/1 이슬비·강풍</span>
+          <span>1/2 유후인 더 추울 수 있음</span>
+        </div>
+      </div>
+      <div class="wx-body">
+
+        <section class="wx-sec">
+          <h3>📅 날짜별 · 지역별 예보</h3>
+          <div class="wx-list" id="wxForecastList">
+            <div class="wx-card">
+              <div class="wx-card-head">
+                <div class="wx-card-name"><span class="wx-when">12/31(목) 새벽</span><b class="wx-region">인천공항 T2 · 출국 06:10</b></div>
+                <div class="wx-card-val"><span class="wx-temp">1°C</span><span class="wx-cond">흐림</span></div>
+              </div>
+              <p class="wx-detail">새벽~오전 <b>강수확률 0%</b> · 오후 13시부터 이슬비</p>
+            </div>
+            <div class="wx-card">
+              <div class="wx-card-head">
+                <div class="wx-card-name"><span class="wx-when">12/31(목)</span><b class="wx-region">후쿠오카 · 하카타</b></div>
+                <div class="wx-card-val"><span class="wx-temp">6~10°C</span><span class="wx-cond">비</span></div>
+              </div>
+              <p class="wx-detail"><b>강수확률 97%</b> · 오후~밤 비 64~76% · 낮 바람 4km/h · 밤 바람 17km/h</p>
+            </div>
+            <div class="wx-card">
+              <div class="wx-card-head">
+                <div class="wx-card-name"><span class="wx-when">12/31(목)</span><b class="wx-region">하우스텐보스 · 사세보</b></div>
+                <div class="wx-card-val"><span class="wx-temp">6~11°C</span><span class="wx-cond">비</span></div>
+              </div>
+              <p class="wx-detail"><b>강수확률 98%</b> · 09~15시 비 73~75% · 16시~밤 이슬비 37~68% · 밤 바람 15~21km/h</p>
+            </div>
+            <div class="wx-card">
+              <div class="wx-card-head">
+                <div class="wx-card-name"><span class="wx-when">12/31(목) 참고</span><b class="wx-region">나가사키 시내</b></div>
+                <div class="wx-card-val"><span class="wx-temp">8~12°C</span><span class="wx-cond">비</span></div>
+              </div>
+              <p class="wx-detail"><b>강수확률 99%</b> · 08~16시 비 68~79% · 밤 바람 19~25km/h</p>
+            </div>
+            <div class="wx-card">
+              <div class="wx-card-head">
+                <div class="wx-card-name"><span class="wx-when">1/1(금)</span><b class="wx-region">후쿠오카</b></div>
+                <div class="wx-card-val"><span class="wx-temp">0~10°C</span><span class="wx-cond">이슬비·강풍</span></div>
+              </div>
+              <p class="wx-detail warn"><b>강수확률 79%</b> · 낮 바람 28km/h → <b>체감 영하권 주의</b></p>
+            </div>
+            <div class="wx-card">
+              <div class="wx-card-head">
+                <div class="wx-card-name"><span class="wx-when">1/2(토)</span><b class="wx-region">후쿠오카 · 유후인 쪽</b></div>
+                <div class="wx-card-val"><span class="wx-temp">0~6°C</span><span class="wx-cond">이슬비</span></div>
+              </div>
+              <p class="wx-detail"><b>강수확률 57%</b> · 바람 16~18km/h · 유후인은 더 추울 수 있음</p>
+            </div>
+            <div class="wx-card">
+              <div class="wx-card-head">
+                <div class="wx-card-name"><span class="wx-when">1/3(일)</span><b class="wx-region">후쿠오카</b></div>
+                <div class="wx-card-val"><span class="wx-temp">3~6°C</span><span class="wx-cond">이슬비</span></div>
+              </div>
+              <p class="wx-detail"><b>강수확률 58%</b> · 바람 8~15km/h</p>
+            </div>
+            <div class="wx-card">
+              <div class="wx-card-head">
+                <div class="wx-card-name"><span class="wx-when">1/4(월) · 귀국</span><b class="wx-region">후쿠오카</b></div>
+                <div class="wx-card-val"><span class="wx-temp">3~9°C</span><span class="wx-cond">이슬비</span></div>
+              </div>
+              <p class="wx-detail"><b>강수확률 67%</b> · 바람 7~8km/h</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="wx-sec">
+          <h3>🧳 챙길 준비물 체크리스트</h3>
+          <div class="wx-chk-head">
+            <p class="wx-chk-progress" id="wxChkProgress">0/7 완료</p>
+            <span class="wx-chk-hint">탭해서 체크 · 자동 저장</span>
+          </div>
+          <div class="wx-chk-list" id="wxChkList">
+            <button type="button" class="wx-chk" data-wxchk="1" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">튼튼한 접이식 우산</b><span class="wc-sub">여행 내내 비/이슬비 · 1/1 강풍 대비</span></span></button>
+            <button type="button" class="wx-chk" data-wxchk="2" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">방수되는 편한 신발</b><span class="wc-sub">하우스텐보스·유후인 도보 대비</span></span></button>
+            <button type="button" class="wx-chk" data-wxchk="3" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">여분 양말 2~3켤레</b></span></button>
+            <button type="button" class="wx-chk" data-wxchk="4" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">핫팩</b><span class="wc-sub">1/1~1/2 최저 0°C · 강풍 체감 영하권</span></span></button>
+            <button type="button" class="wx-chk" data-wxchk="5" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">목도리·장갑·바람막이/두꺼운 겉옷</b></span></button>
+            <button type="button" class="wx-chk" data-wxchk="6" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">가방 방수 커버 또는 비닐 파우치</b></span></button>
+            <button type="button" class="wx-chk" data-wxchk="7" aria-pressed="false"><span class="wc-box" aria-hidden="true"></span><span class="wc-txt"><b class="wc-t">보조배터리·핸드크림·립밤</b><span class="wc-sub">추운 야외 카운트다운 대비</span></span></button>
+          </div>
+          <button type="button" class="wx-chk-reset" id="wxChkReset" disabled>체크 초기화</button>
+        </section>
+
+        <p class="wx-src">날씨 출처: <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> · 2026-12-29 14:54 기준 (변동 가능) · 출국 전 변동 확인</p>
+        <button type="button" class="action-btn primary wx-done" id="weatherDoneBtn">확인했어요</button>
       </div>
     </div>
   </div>
@@ -7880,6 +8115,59 @@ document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" && m && m.classList.contains("open")) closeTaxGuide();
 });
 syncTaxChecklist();
+
+/* ───────── v12: 날씨·준비물 체크리스트 모달 ───────── */
+function wxChkOn(n) { return localStorage.getItem("fk_weatherchk_" + n) === "1"; }
+function syncWeatherChecklist() {
+  let done = 0;
+  document.querySelectorAll("#wxChkList [data-wxchk]").forEach(function (btn) {
+    const on = wxChkOn(btn.dataset.wxchk);
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) done++;
+  });
+  const p = document.getElementById("wxChkProgress");
+  if (p) p.textContent = done + "/7 완료";
+  const rs = document.getElementById("wxChkReset");
+  if (rs) rs.disabled = done === 0;
+}
+function openWeatherGuide() {
+  const m = document.getElementById("weatherModal");
+  if (!m) return;
+  syncWeatherChecklist();
+  m.classList.add("open");
+  const sc = document.getElementById("weatherScroll");
+  if (sc) sc.scrollTop = 0;
+  const cb = document.getElementById("weatherClose");
+  if (cb) { try { cb.focus({ preventScroll: true }); } catch (e) {} }
+}
+function closeWeatherGuide() {
+  const m = document.getElementById("weatherModal");
+  if (m) m.classList.remove("open");
+}
+document.querySelectorAll("[data-open-weather]").forEach(function (b) {
+  b.addEventListener("click", function (e) { e.preventDefault(); openWeatherGuide(); });
+});
+document.getElementById("weatherClose").addEventListener("click", closeWeatherGuide);
+document.getElementById("weatherDoneBtn").addEventListener("click", closeWeatherGuide);
+document.getElementById("weatherModal").addEventListener("click", function (e) { if (e.target.id === "weatherModal") closeWeatherGuide(); });
+document.getElementById("wxChkList").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-wxchk]");
+  if (!b) return;
+  const n = b.dataset.wxchk;
+  if (wxChkOn(n)) localStorage.removeItem("fk_weatherchk_" + n);
+  else localStorage.setItem("fk_weatherchk_" + n, "1");
+  syncWeatherChecklist();
+});
+document.getElementById("wxChkReset").addEventListener("click", function () {
+  for (let i = 1; i <= 7; i++) localStorage.removeItem("fk_weatherchk_" + i);
+  syncWeatherChecklist();
+});
+document.addEventListener("keydown", function (e) {
+  const m = document.getElementById("weatherModal");
+  if (e.key === "Escape" && m && m.classList.contains("open")) closeWeatherGuide();
+});
+syncWeatherChecklist();
 
 renderAlbum();
 renderGallery();
