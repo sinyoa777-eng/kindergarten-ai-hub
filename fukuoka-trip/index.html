@@ -1578,6 +1578,19 @@ body.tab-home .topbar { display: none; }
 .cd-note { margin: 7px 0 0; font-size: 10.5px; line-height: 1.5; color: #6B5A50; word-break: keep-all; }
 .cd-note b { color: #7A4A28; font-weight: 800; }
 
+/* ═══════════════════════════════════════════════════════════
+   v18 · 🗼 12/31 텐진 실내 동선(오미소카) · ♨️ 1/1 가족탕 리졸 출발
+   ═══════════════════════════════════════════════════════════ */
+.tj-warn { margin: 9px 0 0; padding: 9px 10px 8px; border-radius: 13px; background: #FFF7E6; border: 1.5px solid #EFD3A0; }
+.tj-warn-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 14px; line-height: 1.35; color: #8A5410; word-break: keep-all; }
+.tj-warn-list { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.tj-warn-list li { position: relative; padding-left: 12px; font-size: 11px; line-height: 1.5; color: #5E4516; word-break: keep-all; overflow-wrap: anywhere; }
+.tj-warn-list li::before { content: "•"; position: absolute; left: 2px; top: 0; color: #C9892B; font-weight: 800; }
+.tj-warn-list b { color: #7A3E0A; font-weight: 800; }
+.tj-warn-note { margin: 6px 0 0; font-size: 10.5px; line-height: 1.5; color: #7A6640; word-break: keep-all; }
+.bath-from { margin: 0 0 7px; padding: 7px 9px; border-radius: 10px; background: #EEF7F2; border: 1px dashed #C3DFD0; font-size: 11px; line-height: 1.5; color: #2C5B49; word-break: keep-all; }
+.bath-from b { color: #1F4A3A; font-weight: 800; }
+
 /* ── 12/31 동선 모달 ── */
 .rt-sheet { max-width: 640px; }
 .rt-close { background: rgba(60, 50, 44, 0.55); }
@@ -1904,8 +1917,8 @@ body.tab-home .topbar { display: none; }
         <button type="button" class="home-tile t-route" id="homeRouteTile" data-open-route aria-haspopup="dialog" aria-label="12/31 하루 동선·카운트다운 추천 열기">
           <span class="ht-ico" aria-hidden="true">🧭</span>
           <span class="ht-route-copy">
-            <span class="ht-title">12/31 동선·카운트다운</span>
-            <span class="ht-sub">07:35 공항 → 짐 보관 → 🎆 카운트다운 3곳</span>
+            <span class="ht-title">12/31 텐진 동선·카운트다운</span>
+            <span class="ht-sub">07:35 공항 → 짐 보관 → 텐진 실내 → 🎆 카운트다운 3곳</span>
           </span>
           <span class="ht-route-arrow" aria-hidden="true">›</span>
         </button>
@@ -2076,6 +2089,7 @@ body.tab-home .topbar { display: none; }
         </button>
         <div class="onsen-body" id="onsenBody">
           <p class="onsen-warn"><b>🚫 네 곳 모두 문신·타투(스티커 포함)가 있으면 가족탕도 이용할 수 없어요.</b></p>
+          <p class="bath-from">🏨 <b>리졸 트리니티 하카타(나카스) 출발</b> — 나미하노유 택시 약 8분·도보 18분(1.6km) · 테리하 스파 무료 순환버스/택시 약 17분(11.0km) · 후쿠노유 사와라점 버스 약 40분·택시 약 20분(12.9km)</p>
           <div class="onsen-list" id="onsenList"></div>
           <p class="onsen-note">1/1(금) 공식 공지 확인분 · 예약·전화·지도는 카드 버튼에서 바로, 찜·메모는 ‘상세·찜’에서 할 수 있어요.</p>
         </div>
@@ -2203,7 +2217,7 @@ body.tab-home .topbar { display: none; }
       <!-- v13: 12/31 아침 동선 빠른 버튼 -->
       <button type="button" class="route-quick" id="scheduleRouteQuick" data-open-route aria-haspopup="dialog" aria-label="12/31 하루 동선·카운트다운 추천 열기">
         <span class="rq-ico" aria-hidden="true">🧭</span>
-        <span class="rq-txt"><b>12/31(목) 동선 타임라인 · 🎆 카운트다운</b><span>07:35 공항 → 6·7번 버스 → 짐 보관 → 카운트다운 3곳</span></span>
+        <span class="rq-txt"><b>12/31(목) 동선 타임라인 · 🗼 텐진 실내 · 🎆 카운트다운</b><span>07:35 공항 → 6·7번 버스 → 짐 보관 → 텐진 실내 동선 → 카운트다운 3곳</span></span>
         <span class="rq-go" aria-hidden="true">보기 ›</span>
       </button>
 
@@ -2250,17 +2264,31 @@ body.tab-home .topbar { display: none; }
         <p class="section-sub">12/31~1/4 5일 흐름을 날짜별로 정리했어요.</p>
         <div class="day-list">
           <div class="day-block">
-            <div class="day-head"><span class="day-date">12/31(목)</span><span class="day-tag">출국 · 실내 쇼핑 · 🎆 카운트다운</span><span class="day-wx">🌧 12/31 비 97% · 6~10°C</span></div>
+            <div class="day-head"><span class="day-date">12/31(목)</span><span class="day-tag">출국 · 텐진 실내 동선 · 🎆 카운트다운</span><span class="day-wx">🌧 12/31 비 97% · 6~10°C</span></div>
             <ol class="tl">
               <li class="tl-item"><span class="tl-time">06:10</span><div class="tl-body"><b>인천공항 T2 출발 · KE777</b><span class="tl-sub">좌석 29B·29C · 기종 A321-neo → 07:35 후쿠오카공항 도착 예정</span></div></li>
               <li class="tl-item"><span class="tl-time">07:35</span><div class="tl-body"><b>후쿠오카공항 국제선 도착 · 입국심사</b><span class="tl-sub">KE777 예정 · 좌석 29B·29C 앞줄이라 입국심사 유리</span></div></li>
               <li class="tl-item"><span class="tl-time">08:30~09:00</span><div class="tl-body"><b>1층 6·7번 승강장 니시테츠 직행버스 → 하카타역 치쿠시구치(筑紫口)</b><span class="tl-sub">08:00부터 운행 · 15~25분 간격 · <b>완전 캐시리스 노선: IC/카드 터치결제 380엔</b> · 현금 400엔 · 소요 약 15~20분</span></div></li>
               <li class="tl-item"><span class="tl-time">09:15~09:40</span><div class="tl-body"><b>리졸 트리니티 하카타 13층 프런트 짐 보관</b><span class="tl-sub">※ 체크인 전 짐 보관 · <b>15:00 이후 입실</b> · 지하철 공항선 2정거장 나카스카와바타역 1번 출구 도보 1분 · 12/31 비 예보 97%라 <b>지하철/택시 약 6~7분 추천</b></span></div></li>
-              <li class="tl-item"><span class="tl-time">오전~오후</span><div class="tl-body"><b>실내 쇼핑 + 점심</b><span class="tl-sub">텐진 백화점(이와타야·미쓰코시 <b>18:00 조기 마감</b>) 또는 <b>하카타 한큐·아뮤플라자</b> 실내 쇼핑</span></div></li>
-              <li class="tl-item"><span class="tl-time">15:00</span><div class="tl-body"><b>호텔 체크인 · 휴식</b><span class="tl-sub">리졸 트리니티 하카타 · 15:00 이후 입실</span></div></li>
-              <li class="tl-item"><span class="tl-time">저녁</span><div class="tl-body"><b>나카스·캐널시티 근처 저녁식사</b><span class="tl-sub">캐널시티 식당 <b>21:00 마감</b></span></div></li>
+              <li class="tl-item"><span class="tl-time">09:40~10:00</span><div class="tl-body"><b>텐진 이동 (비 안 맞는 지하철)</b><span class="tl-sub">나카스카와바타역 → <b>텐진역</b>(1정거장, 약 2분) · 바로 지하상가로 연결!</span></div></li>
+              <li class="tl-item"><span class="tl-time">10:00~12:00</span><div class="tl-body"><b>텐진 지하상가 (오미소카 단축 영업)</b><span class="tl-sub">비 97% 예보라 실내 위주로 시작! 쇼핑·잡화 <b>10:00~17:00</b> · 카페/베이커리(<b>부르앙주</b>·<b>베이크</b>·<b>프레스버터샌드</b>·<b>링고</b>·<b>산마르크</b>) <b>대부분 17:00 마감</b> · <b>스타벅스</b>·<b>로쿠메이커피</b>·<b>칼디</b>는 <b>19:00 마감</b></span></div></li>
+              <li class="tl-item"><span class="tl-time">12:00~13:30</span><div class="tl-body"><b>점심 (텐진)</b><span class="tl-sub"><b>이치란 텐진니시도리점</b>(24h · 가마다레 돈코츠)<br><b>이치란 텐진점</b>(텐진 이나치카 B2 · 11:00~23:00, LO 22:30)<br><b>후쿠오카 파르코 식당가</b>(11:00~18:00)</span></div></li>
+              <li class="tl-item"><span class="tl-time">13:30~15:30</span><div class="tl-body"><b>백화점·쇼핑몰 실내 투어 (전부 18:00 마감!)</b><span class="tl-sub"><b>미나 텐진</b>(10:00~18:00 · B1 07:00~18:00 · 유니클로/GU/로프트) — 1/1 휴무<br><b>후쿠오카 파르코</b>(10:00~18:00 · 2027/2/28 영업 종료 예정) — 1/1 휴무<br><b>이와타야 본점 · 후쿠오카 미쓰코시</b>(10:00~18:00 · 식품관 09:30~18:00) — 1/1 휴무<br><b>다이마루 후쿠오카 텐진</b>(10:00~18:00 · 1/1·1/2 이틀 휴무라 오늘이 찬스!)</span></div></li>
+              <li class="tl-item"><span class="tl-time">15:30~17:00</span><div class="tl-body"><b>리졸 트리니티 하카타 체크인 & 휴식</b><span class="tl-sub">텐진역 → 나카스카와바타역(1정거장) 복귀 → 15:00 이후 체크인, 짐 풀고 젖은 우산·옷 정리하며 쉬기!</span></div></li>
+              <li class="tl-item"><span class="tl-time">17:30~20:00</span><div class="tl-body"><b>저녁 & 밤 쇼핑 (나카스·캐널시티)</b><span class="tl-sub"><b>돈키호테 텐진 본점 · 나카스점</b>(24시간 · 연중무휴, 여권 지참 면세)<br><b>캐널시티 하카타</b>(연중무휴)<br>저녁 — <b>이치란 캐널시티점</b> 12/31 <b>09:30~21:00, LO 20:45</b> 등</span></div></li>
               <li class="tl-item"><span class="tl-time">20:00~00:30</span><div class="tl-body"><b>🎆 카운트다운 — 실내 추천 3곳</b><span class="tl-sub">리졸 트리니티 하카타 도보권 · 아래 추천 3곳 참고</span></div></li>
             </ol>
+            <div class="tj-warn">
+              <p class="tj-warn-title">⚠️ 12/31(목) 텐진 연말(오미소카) 주의</p>
+              <ul class="tj-warn-list">
+                <li>스투시 후쿠오카 → <b>12/31·1/1 휴무</b> (1/3 쇼핑 날에 방문!)</li>
+                <li>백화점·파르코·미나텐진·이와타야·미쓰코시·다이마루 → <b>18:00 마감</b></li>
+                <li>텐진 지하상가 → 상점 대부분 <b>17:00 마감</b> (지하 통로는 다음 날 새벽 <b>02:55</b>까지 개방)</li>
+                <li>솔라리아 플라자 일부 카페(노다·시티베이커리 등) → <b>17:00 마감</b></li>
+                <li>명품관(이와타야 에르메스·까르띠에, 솔라리아 반클리프) → <b>12/31 휴무</b></li>
+              </ul>
+              <p class="tj-warn-note">오늘 텐진은 대부분 17~18시에 닫아요 · 스투시 후쿠오카는 1/3(일) 쇼핑 날에!</p>
+            </div>
             <div class="cd-box">
               <p class="cd-box-title">🎆 12/31 카운트다운 추천 3곳 <small>전부 실내 · 리졸 트리니티 하카타 도보권</small></p>
               <div class="cd-list">
@@ -2281,12 +2309,12 @@ body.tab-home .topbar { display: none; }
               </div>
               <p class="cd-note">🌧 12/31 비 97%라 실내 3곳 우선 추천 · 전통 분위기 <b>쿠시다 신사 하츠모데</b>는 도보 6분 · 후쿠오카 시 지하철은 1/1 00~02시대 임시열차 30편 운행</p>
             </div>
-            <button type="button" class="tl-more" data-open-route>12/31 동선 · 버스 타는 곳 · 🎆 카운트다운 자세히 보기 ›</button>
+            <button type="button" class="tl-more" data-open-route>12/31 동선 · 버스 타는 곳 · 텐진 실내 · 🎆 카운트다운 자세히 보기 ›</button>
           </div>
           <div class="day-block">
             <div class="day-head"><span class="day-date">1/1(금)</span><span class="day-tag">신정 · 가족탕 · 캐널시티</span><span class="day-wx">💨 1/1 이슬비·강풍 28km/h</span></div>
             <ul class="day-items">
-              <li>♨️ <b>오전 · 가족탕</b> — <b>테리하 스파 리조트</b> 08:00 전화 예약 도전 또는 <b>나미하노유·후쿠노유 사와라점</b> 당일 접수 (위치·가는 법은 아래)</li>
+              <li>♨️ <b>오전 · 가족탕 (리졸 트리니티 하카타 출발)</b> — <b>나미하노유</b> 1.6km로 가장 가까움(택시 약 8분 · 도보 18분 · 텐진 90번 버스) · <b>테리하 스파 리조트</b>는 무료 순환버스 또는 택시 약 17분(08:00 전화 예약 도전) · <b>후쿠노유 사와라점</b>은 204·503번 버스 약 40분 또는 택시 약 20분 · 자세한 가는 법은 아래</li>
               <li>🛍 <b>오후~저녁 · 캐널시티 하카타</b> (1/1 10:00~21:00 · <b>최대 60% 초매·새해 행사</b>) + <b>돈키호테 나카스점</b>(24시간) 실내 쇼핑</li>
               <li>🍜 <b>저녁</b> — 캐널시티 라멘 스타디움(22시까지) · 이치란 본사(24h) · 쿠라스시 Gate's(23시까지) · 하카타 데이토스(11:00~20:00)</li>
               <li>📌 1/1 휴무: 백화점·텐진 지하상가 대부분 (하카타 한큐·KITTE·아뮤플라자 쿠텐·마잉구·이와타야·미쓰코시·솔라리아)</li>
@@ -2294,28 +2322,33 @@ body.tab-home .topbar { display: none; }
             </ul>
             <button type="button" class="day-more" data-go="food" data-scope="onsen">♨️ 1/1 영업 가족탕 4곳 보기 ›</button>
             <details class="bath-alts" open>
-              <summary>♨️ 1/1 가족탕 3곳 — 위치 · 가는 법 · 예약 (눌러서 접기)</summary>
+              <summary>♨️ 1/1 가족탕 3곳 — 리졸 트리니티 하카타(나카스) 출발 가는 법 · 예약 (눌러서 접기)</summary>
               <div class="bath-alts-body">
+                <p class="bath-from">🏨 <b>리졸 트리니티 하카타(나카스 4-4-10)</b> 출발 기준 · 1/1(금)은 <b>강풍·이슬비</b> 예보라 <b>택시</b> 또는 <b>지하철 1정거장(나카스카와바타역→텐진역)+버스</b> 추천</p>
                 <div class="bath-item">
-                  <p class="bath-name">1️⃣ 미나토 온센 나미하노유 <span class="bath-tag">호텔에서 가장 가까움</span></p>
+                  <p class="bath-name">1️⃣ 미나토 온센 나미하노유 <span class="bath-tag">호텔에서 가장 가까움 · 1.6km</span></p>
                   <div class="bath-row"><span class="bath-k">주소</span><span class="bath-v">〒812-0021 福岡市博多区築港本町13-1 (베이사이드 플레이스 하카타)</span></div>
-                  <div class="bath-row"><span class="bath-k">가는 법</span><span class="bath-v">리졸 트리니티 하카타 기준 <b>나카스카와바타역 도보 약 18분(택시 약 5~7분)</b> / 텐진 솔라리아 스테이지 <b>90번 버스 약 8분</b> / 하카타역 하카타구치 <b>99번 버스 약 20분</b> (<b>博多ふ頭</b> 하차)</span></div>
+                  <div class="bath-row"><span class="bath-k">택시</span><span class="bath-v">호텔 앞 → 약 <b>8분</b> (1.6km) · <b>1/1 강풍·이슬비 때 가장 편함!</b></span></div>
+                  <div class="bath-row"><span class="bath-k">버스</span><span class="bath-v">나카스카와바타역 → <b>텐진역</b>(지하철 1정거장) → <b>텐진 솔라리아스테이지 앞 2A</b> <b>90번</b>(博多ふ頭행) 약 8분 → 종점 <b>博多ふ頭</b> 하차(도보 2분)</span></div>
+                  <div class="bath-row"><span class="bath-k">도보</span><span class="bath-v">약 <b>18분</b></span></div>
                   <div class="bath-row"><span class="bath-k">예약</span><span class="bath-v"><b>당일 내점 선착순(전화 불가)</b> · 5실 · 90분 4,500엔 · 10:00~23:00(최종 21:00)</span></div>
                 </div>
                 <div class="bath-item">
-                  <p class="bath-name">2️⃣ 테리하 스파 리조트 본점 <span class="bath-tag">무료 셔틀 · 08시 전화 예약</span></p>
+                  <p class="bath-name">2️⃣ 테리하 스파 리조트 본점 <span class="bath-tag">무료 순환버스 · 08시 전화 예약 · 11.0km</span></p>
                   <div class="bath-row"><span class="bath-k">주소</span><span class="bath-v">〒813-0017 福岡市東区香椎照葉5-2-15 (테리하 가든 스퀘어)</span></div>
-                  <div class="bath-row"><span class="bath-k">가는 법</span><span class="bath-v"><b>텐진(일본은행 후쿠오카 지점 앞) · 하카타역 치쿠시구치(로손 근처) 무료 순환버스</b> (약 20~35분, 12/26~1/3 연말연시 특별 시간표 확인 필요) / 택시 약 20분</span></div>
-                  <div class="bath-row"><span class="bath-k">전화</span><span class="bath-v"><a href="tel:0926831010">092-683-1010</a> · <b>1/1 당일 08:00부터 전화·현장 예약 가능</b> · 가족탕 10:00~24:00 · 60분 약 4,990~5,890엔</span></div>
+                  <div class="bath-row"><span class="bath-k">셔틀</span><span class="bath-v"><b>무료 순환버스</b> — 나카스카와바타역 → <b>텐진역</b>(1정거장) → <b>텐진역 동1b 출구·미나텐진 앞</b> 또는 <b>하카타역 치쿠시구치 쟝카라 부근</b> 승차 (※ 12/26~1/3 연말연시 특별 다이아 운영, 탑승 전 공식 홈페이지 시간표 확인)</span></div>
+                  <div class="bath-row"><span class="bath-k">택시</span><span class="bath-v">호텔 앞 → 약 <b>17분</b> (11.0km · 도시고속도로 포함·통행료 별도)</span></div>
+                  <div class="bath-row"><span class="bath-k">전화</span><span class="bath-v"><a href="tel:0926831010">092-683-1010</a> · <b>1/1 당일 08:00부터 전화·현장 접수</b> · 가족탕 10:00~24:00 · 60분 약 4,990~5,890엔</span></div>
                 </div>
                 <div class="bath-item">
-                  <p class="bath-name">3️⃣ 후쿠노유 사와라점 <span class="bath-tag">가성비 최고</span></p>
+                  <p class="bath-name">3️⃣ 후쿠노유 사와라점 <span class="bath-tag">가성비 최고 · 12.9km</span></p>
                   <div class="bath-row"><span class="bath-k">주소</span><span class="bath-v">〒814-0032 福岡市早良区小田部5-22-16</span></div>
-                  <div class="bath-row"><span class="bath-k">가는 법</span><span class="bath-v">텐진 게고신사·미츠코시 앞 <b>204번</b> 또는 텐진키타 <b>503번</b> 버스 약 40분 / 하카타 버스터미널 1F 5번 <b>503번</b>·하카타역 앞 <b>214번</b> 약 40분 (<b>小田部5丁目</b> 하차)</span></div>
+                  <div class="bath-row"><span class="bath-k">버스</span><span class="bath-v">나카스카와바타역 → <b>텐진역</b>(1정거장) → <b>텐진키타 노스텐진 앞 503번</b> 또는 <b>게고신사·미쓰코시 앞 204번</b>(野方행) 약 40분 → <b>小田部5丁目</b> 하차(<b>ゆ</b> 간판)</span></div>
+                  <div class="bath-row"><span class="bath-k">택시</span><span class="bath-v">호텔 앞 → 약 <b>20분</b> (12.9km · 도시고속도로 포함·통행료 별도)</span></div>
                   <div class="bath-row"><span class="bath-k">전화</span><span class="bath-v"><a href="tel:0928331126">092-833-1126</a> · 당일 전화·현장 · 60분 3,200~3,700엔(<b>현금</b>) · 09:00~03:00</span></div>
                 </div>
                 <p class="bath-dead">📌 <b>나카가와 세이류</b> — 1/1 온라인 예약 4종 전 시간대 <b>×受付終了</b> 마감 확인</p>
-                <p class="bath-common">공통 · <b>타투·스티커 불가</b> · <b>수건 지참 추천</b>!</p>
+                <p class="bath-common">공통 · <b>타투·스티커 불가</b> · <b>수건 지참 추천</b> · 후쿠노유는 <b>현금만</b> · 택시 요금은 도시고속 <b>통행료 별도</b>!</p>
               </div>
             </details>
           </div>
@@ -2410,7 +2443,7 @@ body.tab-home .topbar { display: none; }
     </section>
 
     <p class="disclaimer">
-      ※ 영업 상태는 2026년 12월 26일 기준 각 가게·시설 공식 공지와 구글 지도 정보를 바탕으로 정리했어요(1/1 가족탕 4곳·하카타역 벤또 4곳은 12월 28일, 스투시 후쿠오카는 12월 30일 확인). 1/1에는 임시 휴무·재료 소진이 많으니 출발 전 구글 지도 링크를 한 번 더 확인하세요. 대표 사진은 Google Maps 사진을 미니앱용으로 압축해 담았어요.
+      ※ 영업 상태는 2026년 12월 26일 기준 각 가게·시설 공식 공지와 구글 지도 정보를 바탕으로 정리했어요(1/1 가족탕 4곳·하카타역 벤또 4곳은 12월 28일, 스투시 후쿠오카는 12월 30일, 12/31 텐진 연말 단축 영업·1/1 가족탕 리졸 출발 가는 법은 12월 31일 확인). 1/1에는 임시 휴무·재료 소진이 많으니 출발 전 구글 지도 링크를 한 번 더 확인하세요. 대표 사진은 Google Maps 사진을 미니앱용으로 압축해 담았어요.
     </p>
   </main>
 </div>
@@ -2714,14 +2747,15 @@ body.tab-home .topbar { display: none; }
     <button type="button" class="sheet-close rt-close" id="routeClose" aria-label="닫기">×</button>
     <div class="sheet-scroll rt-scroll" id="routeScroll">
       <div class="rt-hero">
-        <span class="rt-kicker">12/31(목) · KE777 06:10 출발 → 07:35 도착 → 리졸 트리니티 하카타 → 🎆 카운트다운</span>
+        <span class="rt-kicker">12/31(목) · KE777 06:10 출발 → 07:35 도착 → 리졸 짐 보관 → 텐진 실내 동선 → 🎆 카운트다운</span>
         <h2 id="routeModalTitle">🧭 12/31 하루 동선 타임라인</h2>
-        <div class="rt-banner">🌧 12/31 비 예보 <b>97%</b> — 공항 → 하카타역 버스 → 리졸 트리니티 하카타 <b>짐 보관</b> → <b>🎆 카운트다운 3곳</b></div>
+        <div class="rt-banner">🌧 12/31 비 예보 <b>97%</b> — 공항 → 하카타역 버스 → 리졸 <b>짐 보관</b> → <b>🗼 텐진 실내 동선</b> → <b>🎆 카운트다운 3곳</b></div>
         <div class="rt-hero-chips">
           <span>KE777 06:10 출발</span>
           <span>1층 6·7번 승강장</span>
           <span>캐시리스 380엔</span>
           <span>09:15 짐 보관</span>
+          <span>🗼 텐진 실내 10:00~15:30</span>
           <span>🎆 카운트다운 3곳</span>
         </div>
       </div>
@@ -2750,24 +2784,47 @@ body.tab-home .topbar { display: none; }
         </section>
 
         <section class="rt-sec" id="cdSec">
-          <h3>🎆 오후~자정 추천 타임라인 · 카운트다운 3곳</h3>
+          <h3>🗼 09:40~자정 텐진 실내 동선 · 🎆 카운트다운 3곳</h3>
           <div class="rt-steps">
             <div class="rt-step">
-              <span class="rt-time">오전~오후</span>
-              <div class="rt-step-body"><b>실내 쇼핑 + 점심</b><p>텐진 백화점(이와타야·미쓰코시 <b>18:00 조기 마감</b>) 또는 <b>하카타 한큐·아뮤플라자</b> 실내 쇼핑</p></div>
+              <span class="rt-time">09:40~10:00</span>
+              <div class="rt-step-body"><b>텐진 이동 (비 안 맞는 지하철)</b><p>나카스카와바타역 → <b>텐진역</b>(1정거장, 약 2분) · 바로 지하상가로 연결!</p></div>
             </div>
             <div class="rt-step">
-              <span class="rt-time">15:00</span>
-              <div class="rt-step-body"><b>호텔 체크인 · 휴식</b><p>리졸 트리니티 하카타 · 15:00 이후 입실</p></div>
+              <span class="rt-time">10:00~12:00</span>
+              <div class="rt-step-body"><b>텐진 지하상가 (오미소카 단축 영업)</b><p>비 97% 예보라 실내 위주로 시작! 쇼핑·잡화 <b>10:00~17:00</b> · 카페/베이커리(<b>부르앙주</b>·<b>베이크</b>·<b>프레스버터샌드</b>·<b>링고</b>·<b>산마르크</b>) <b>대부분 17:00 마감</b> · <b>스타벅스</b>·<b>로쿠메이커피</b>·<b>칼디</b>는 <b>19:00 마감</b></p></div>
             </div>
             <div class="rt-step">
-              <span class="rt-time">저녁</span>
-              <div class="rt-step-body"><b>나카스·캐널시티 근처 저녁식사</b><p>캐널시티 식당 <b>21:00 마감</b></p></div>
+              <span class="rt-time">12:00~13:30</span>
+              <div class="rt-step-body"><b>점심 (텐진)</b><p><b>이치란 텐진니시도리점</b>(24h · 가마다레 돈코츠)<br><b>이치란 텐진점</b>(텐진 이나치카 B2 · 11:00~23:00, LO 22:30)<br><b>후쿠오카 파르코 식당가</b>(11:00~18:00)</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">13:30~15:30</span>
+              <div class="rt-step-body"><b>백화점·쇼핑몰 실내 투어 (전부 18:00 마감!)</b><p><b>미나 텐진</b>(10:00~18:00 · B1 07:00~18:00 · 유니클로/GU/로프트) — 1/1 휴무<br><b>후쿠오카 파르코</b>(10:00~18:00 · 2027/2/28 영업 종료 예정) — 1/1 휴무<br><b>이와타야 본점 · 후쿠오카 미쓰코시</b>(10:00~18:00 · 식품관 09:30~18:00) — 1/1 휴무<br><b>다이마루 후쿠오카 텐진</b>(10:00~18:00 · 1/1·1/2 이틀 휴무라 오늘이 찬스!)</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">15:30~17:00</span>
+              <div class="rt-step-body"><b>리졸 트리니티 하카타 체크인 & 휴식</b><p>텐진역 → 나카스카와바타역(1정거장) 복귀 → 15:00 이후 체크인, 짐 풀고 젖은 우산·옷 정리하며 쉬기!</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">17:30~20:00</span>
+              <div class="rt-step-body"><b>저녁 & 밤 쇼핑 (나카스·캐널시티)</b><p><b>돈키호테 텐진 본점 · 나카스점</b>(24시간 · 연중무휴, 여권 지참 면세)<br><b>캐널시티 하카타</b>(연중무휴)<br>저녁 — <b>이치란 캐널시티점</b> 12/31 <b>09:30~21:00, LO 20:45</b> 등</p></div>
             </div>
             <div class="rt-step star">
               <span class="rt-time">20:00~00:30</span>
               <div class="rt-step-body"><b>🎆 카운트다운 — 실내 추천 3곳</b><p>전부 리졸 트리니티 하카타 <b>도보권</b> · 12/31 비 97%라 실내 3곳 우선</p></div>
             </div>
+          </div>
+          <div class="tj-warn">
+            <p class="tj-warn-title">⚠️ 12/31(목) 텐진 연말(오미소카) 주의</p>
+            <ul class="tj-warn-list">
+              <li>스투시 후쿠오카 → <b>12/31·1/1 휴무</b> (1/3 쇼핑 날에 방문!)</li>
+              <li>백화점·파르코·미나텐진·이와타야·미쓰코시·다이마루 → <b>18:00 마감</b></li>
+              <li>텐진 지하상가 → 상점 대부분 <b>17:00 마감</b> (지하 통로는 다음 날 새벽 <b>02:55</b>까지 개방)</li>
+              <li>솔라리아 플라자 일부 카페(노다·시티베이커리 등) → <b>17:00 마감</b></li>
+              <li>명품관(이와타야 에르메스·까르띠에, 솔라리아 반클리프) → <b>12/31 휴무</b></li>
+            </ul>
+            <p class="tj-warn-note">오늘 텐진은 대부분 17~18시에 닫아요 · 스투시 후쿠오카는 1/3(일) 쇼핑 날에!</p>
           </div>
           <div class="cd-box">
             <p class="cd-box-title">🎆 12/31 카운트다운 추천 3곳 <small>전부 실내 · 리졸 트리니티 하카타 도보권</small></p>
@@ -6086,7 +6143,7 @@ const SHOPS = [
  "name": "미나토 온센 나미하노유",
  "jp": "みなと温泉 波葉の湯",
  "area": "하카타·치코혼마치(베이사이드 플레이스)",
- "station": "텐진 90번 버스 약 8분 · 하카타역 99번 버스 약 20분",
+ "station": "리졸 호텔 출발: 택시 약 8분(1.6km) · 도보 18분 · 텐진 솔라리아 90번 버스 약 8분 · 하카타역 99번 버스 약 20분",
  "genre": "온천·가족탕",
  "price": "연말연시 1실 90분 4,500엔 (정원 4인·수건 별도)",
  "rating": "구글 ★4.0(3,846)",
@@ -6180,7 +6237,7 @@ const SHOPS = [
  "name": "테리하 스파 리조트 본점",
  "jp": "照葉スパリゾート 本店",
  "area": "히가시구 가시이테리하",
- "station": "하카타역·텐진 무료 순환버스 (연말연시 배차표 별도)",
+ "station": "리졸 호텔 출발: 택시 약 17분(11.0km) · 무료 순환버스(텐진 동1b 출구·미나텐진 앞 / 하카타역 치쿠시구치) 약 20~35분",
  "genre": "온천·가족탕",
  "price": "60분 약 4,990~5,890엔 (사우나 +1,000엔·수건 별도)",
  "rating": "구글 ★4.1(4,155)",
@@ -6227,7 +6284,7 @@ const SHOPS = [
  "name": "후쿠노유 사와라점",
  "jp": "ふくの湯 早良店",
  "area": "사와라구 고타베",
- "station": "하카타역에서 버스 약 40분 (서쪽 사와라구)",
+ "station": "리졸 호텔 출발: 택시 약 20분(12.9km) · 텐진 204번·503번 버스 약 40분 (서쪽 사와라구)",
  "genre": "온천·가족탕",
  "price": "1실 60분 3,200엔(安·和·憩) / 3,700엔(彩·雅) · 현금만",
  "rating": "구글 ★3.7(1,580)",
