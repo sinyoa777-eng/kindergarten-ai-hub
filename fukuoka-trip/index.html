@@ -1560,6 +1560,24 @@ body.tab-home .topbar { display: none; }
 .tl-more:active { transform: scale(0.99); }
 .memo-card.train .tl-more { border-color: #C9D8E4; background: #FFFFFF; color: #2F4E6B; }
 
+/* ═══════════════════════════════════════════════════════════
+   v17 · 🎆 12/31 카운트다운 추천 3곳 · 12/31~1/4 추천 일정
+   ═══════════════════════════════════════════════════════════ */
+.cd-box { margin: 9px 0 0; padding: 9px 10px 8px; border-radius: 13px; background: #FFF8F2; border: 1.5px solid #F1D5BE; }
+.cd-box-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 14.5px; line-height: 1.35; color: #8A4F2A; word-break: keep-all; }
+.cd-box-title small { display: inline-block; margin-left: 3px; font-family: "Pretendard", sans-serif; font-size: 10px; font-weight: 750; color: #9A6A4A; word-break: keep-all; }
+.cd-list { display: flex; flex-direction: column; gap: 6px; margin-top: 7px; }
+.cd-item { min-width: 0; padding: 8px 9px; border-radius: 11px; background: #FFFFFF; border: 1px solid #EFE0D2; }
+.cd-item.is-top { border-color: #E5B48C; background: linear-gradient(140deg, #FFFFFF 0%, #FFF3E6 100%); }
+.cd-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin: 0; }
+.cd-rank { flex: 0 0 auto; padding: 1px 6px; border-radius: 999px; background: #DDA06E; color: #FFFFFF; font-size: 10px; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+.cd-item.is-top .cd-rank { background: #C97A4B; }
+.cd-name { font-size: 12.5px; font-weight: 800; color: #3A2E2A; line-height: 1.4; word-break: keep-all; }
+.cd-meta { margin: 3px 0 0; font-size: 11px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.cd-meta b { color: #7A4A28; font-weight: 800; }
+.cd-note { margin: 7px 0 0; font-size: 10.5px; line-height: 1.5; color: #6B5A50; word-break: keep-all; }
+.cd-note b { color: #7A4A28; font-weight: 800; }
+
 /* ── 12/31 동선 모달 ── */
 .rt-sheet { max-width: 640px; }
 .rt-close { background: rgba(60, 50, 44, 0.55); }
@@ -1883,11 +1901,11 @@ body.tab-home .topbar { display: none; }
       </div>
       <div class="home-grid" aria-label="영역별 바로가기">
         <!-- v13: 12/31 아침 동선 (누르면 타임라인 모달) -->
-        <button type="button" class="home-tile t-route" id="homeRouteTile" data-open-route aria-haspopup="dialog" aria-label="12/31 아침 동선 타임라인 열기">
+        <button type="button" class="home-tile t-route" id="homeRouteTile" data-open-route aria-haspopup="dialog" aria-label="12/31 하루 동선·카운트다운 추천 열기">
           <span class="ht-ico" aria-hidden="true">🧭</span>
           <span class="ht-route-copy">
-            <span class="ht-title">12/31 아침 동선</span>
-            <span class="ht-sub">07:35 공항 → 6·7번 버스 → 리졸 트리니티 짐 보관</span>
+            <span class="ht-title">12/31 동선·카운트다운</span>
+            <span class="ht-sub">07:35 공항 → 짐 보관 → 🎆 카운트다운 3곳</span>
           </span>
           <span class="ht-route-arrow" aria-hidden="true">›</span>
         </button>
@@ -2183,9 +2201,9 @@ body.tab-home .topbar { display: none; }
     <!-- ══════════ 탭 4: 일정 · 숙소 ══════════ -->
     <section class="tab-panel" id="panel-schedule" aria-label="일정 · 숙소">
       <!-- v13: 12/31 아침 동선 빠른 버튼 -->
-      <button type="button" class="route-quick" id="scheduleRouteQuick" data-open-route aria-haspopup="dialog" aria-label="12/31 아침 동선 타임라인 열기">
+      <button type="button" class="route-quick" id="scheduleRouteQuick" data-open-route aria-haspopup="dialog" aria-label="12/31 하루 동선·카운트다운 추천 열기">
         <span class="rq-ico" aria-hidden="true">🧭</span>
-        <span class="rq-txt"><b>12/31(목) 아침 동선 타임라인</b><span>07:35 공항 → 6·7번 버스 → 리졸 트리니티 짐 보관</span></span>
+        <span class="rq-txt"><b>12/31(목) 동선 타임라인 · 🎆 카운트다운</b><span>07:35 공항 → 6·7번 버스 → 짐 보관 → 카운트다운 3곳</span></span>
         <span class="rq-go" aria-hidden="true">보기 ›</span>
       </button>
 
@@ -2232,25 +2250,47 @@ body.tab-home .topbar { display: none; }
         <p class="section-sub">12/31~1/4 5일 흐름을 날짜별로 정리했어요.</p>
         <div class="day-list">
           <div class="day-block">
-            <div class="day-head"><span class="day-date">12/31(목)</span><span class="day-tag">출국 · 하카타 · 리졸 트리니티</span><span class="day-wx">🌧 12/31 비 6~10°C</span></div>
+            <div class="day-head"><span class="day-date">12/31(목)</span><span class="day-tag">출국 · 실내 쇼핑 · 🎆 카운트다운</span><span class="day-wx">🌧 12/31 비 97% · 6~10°C</span></div>
             <ol class="tl">
               <li class="tl-item"><span class="tl-time">06:10</span><div class="tl-body"><b>인천공항 T2 출발 · KE777</b><span class="tl-sub">좌석 29B·29C · 기종 A321-neo → 07:35 후쿠오카공항 도착 예정</span></div></li>
               <li class="tl-item"><span class="tl-time">07:35</span><div class="tl-body"><b>후쿠오카공항 국제선 도착 · 입국심사</b><span class="tl-sub">KE777 예정 · 좌석 29B·29C 앞줄이라 입국심사 유리</span></div></li>
               <li class="tl-item"><span class="tl-time">08:30~09:00</span><div class="tl-body"><b>1층 6·7번 승강장 니시테츠 직행버스 → 하카타역 치쿠시구치(筑紫口)</b><span class="tl-sub">08:00부터 운행 · 15~25분 간격 · <b>완전 캐시리스 노선: IC/카드 터치결제 380엔</b> · 현금 400엔 · 소요 약 15~20분</span></div></li>
               <li class="tl-item"><span class="tl-time">09:15~09:40</span><div class="tl-body"><b>리졸 트리니티 하카타 13층 프런트 짐 보관</b><span class="tl-sub">※ 체크인 전 짐 보관 · <b>15:00 이후 입실</b> · 지하철 공항선 2정거장 나카스카와바타역 1번 출구 도보 1분 · 12/31 비 예보 97%라 <b>지하철/택시 약 6~7분 추천</b></span></div></li>
-              <li class="tl-item"><span class="tl-time">오후·저녁</span><div class="tl-body"><b>후쿠오카 시내 자유 일정</b><span class="tl-sub">점심 · 카페 · 연말 쇼핑</span></div></li>
+              <li class="tl-item"><span class="tl-time">오전~오후</span><div class="tl-body"><b>실내 쇼핑 + 점심</b><span class="tl-sub">텐진 백화점(이와타야·미쓰코시 <b>18:00 조기 마감</b>) 또는 <b>하카타 한큐·아뮤플라자</b> 실내 쇼핑</span></div></li>
+              <li class="tl-item"><span class="tl-time">15:00</span><div class="tl-body"><b>호텔 체크인 · 휴식</b><span class="tl-sub">리졸 트리니티 하카타 · 15:00 이후 입실</span></div></li>
+              <li class="tl-item"><span class="tl-time">저녁</span><div class="tl-body"><b>나카스·캐널시티 근처 저녁식사</b><span class="tl-sub">캐널시티 식당 <b>21:00 마감</b></span></div></li>
+              <li class="tl-item"><span class="tl-time">20:00~00:30</span><div class="tl-body"><b>🎆 카운트다운 — 실내 추천 3곳</b><span class="tl-sub">리졸 트리니티 하카타 도보권 · 아래 추천 3곳 참고</span></div></li>
             </ol>
-            <p class="tl-return">🌙 <b>저녁 · 연말 카운트다운 일정은 추후 입력</b></p>
-            <button type="button" class="tl-more" data-open-route>12/31 동선 · 버스 타는 곳 자세히 보기 ›</button>
+            <div class="cd-box">
+              <p class="cd-box-title">🎆 12/31 카운트다운 추천 3곳 <small>전부 실내 · 리졸 트리니티 하카타 도보권</small></p>
+              <div class="cd-list">
+                <div class="cd-item is-top">
+                  <p class="cd-top"><span class="cd-rank">1순위</span><span class="cd-name">THE LIVELY 福岡博多</span></p>
+                  <p class="cd-meta"><b>도보 1~2분</b> · <b>비숙박자 입장 무료 · 예약 불필요</b></p>
+                  <p class="cd-meta">DJ · 라이브 페인팅 · 미즈타키 오뎅 200엔 / 야키라멘 500엔 (별도)</p>
+                </div>
+                <div class="cd-item">
+                  <p class="cd-top"><span class="cd-rank">2순위</span><span class="cd-name">더 로얄 파크 캔버스 후쿠오카 나카스</span></p>
+                  <p class="cd-meta"><b>22:00~01:00</b> · 2층 캔버스 라운지 재즈 라이브</p>
+                  <p class="cd-meta">비숙박 사전 4,000엔 / 당일 5,000엔 · 프리플로우 포함</p>
+                </div>
+                <div class="cd-item">
+                  <p class="cd-top"><span class="cd-rank">3순위</span><span class="cd-name">캐널시티 크래프티아 극장 「후쿠오카 실베스터 콘서트 2026」</span></p>
+                  <p class="cd-meta"><b>22:15~00:30</b> · 예매 5,000엔 / 당일 5,500엔 · <b>매진 여부 확인 필요</b></p>
+                </div>
+              </div>
+              <p class="cd-note">🌧 12/31 비 97%라 실내 3곳 우선 추천 · 전통 분위기 <b>쿠시다 신사 하츠모데</b>는 도보 6분 · 후쿠오카 시 지하철은 1/1 00~02시대 임시열차 30편 운행</p>
+            </div>
+            <button type="button" class="tl-more" data-open-route>12/31 동선 · 버스 타는 곳 · 🎆 카운트다운 자세히 보기 ›</button>
           </div>
           <div class="day-block">
-            <div class="day-head"><span class="day-date">1/1(금)</span><span class="day-tag">신정 · 하카타 · 가족탕</span><span class="day-wx">💨 1/1 이슬비·강풍 0~10°C</span></div>
+            <div class="day-head"><span class="day-date">1/1(금)</span><span class="day-tag">신정 · 가족탕 · 캐널시티</span><span class="day-wx">💨 1/1 이슬비·강풍 28km/h</span></div>
             <ul class="day-items">
-              <li>♨️ <b>가족탕 방문</b> — 1/1 영업 가족탕 4곳 (나미하노유 · 나카가와 세이류 · 테리하 스파 · 후쿠노유 사와라)</li>
-              <li>백화점·지하상가 대부분 휴무 (하카타 한큐·KITTE·아뮤플라자 쿠텐·마잉구·이와타야·미쓰코시·솔라리아)</li>
-              <li>열고 있는 곳: 캐널시티 하카타(쇼핑 10~21시) · 돈키호테 나카스(24h) · 후쿠오카 타워 · 규슈국립박물관</li>
+              <li>♨️ <b>오전 · 가족탕</b> — <b>테리하 스파 리조트</b> 08:00 전화 예약 도전 또는 <b>나미하노유·후쿠노유 사와라점</b> 당일 접수 (위치·가는 법은 아래)</li>
+              <li>🛍 <b>오후~저녁 · 캐널시티 하카타</b> (1/1 10:00~21:00 · <b>최대 60% 초매·새해 행사</b>) + <b>돈키호테 나카스점</b>(24시간) 실내 쇼핑</li>
+              <li>🍜 <b>저녁</b> — 캐널시티 라멘 스타디움(22시까지) · 이치란 본사(24h) · 쿠라스시 Gate's(23시까지) · 하카타 데이토스(11:00~20:00)</li>
+              <li>📌 1/1 휴무: 백화점·텐진 지하상가 대부분 (하카타 한큐·KITTE·아뮤플라자 쿠텐·마잉구·이와타야·미쓰코시·솔라리아)</li>
               <li>17:00 무사시자 예약 진행 중 (미완료 — 계열점 DM·본점 재전화 대기)</li>
-              <li>1/1 확실 영업: 하카타 데이토스(11:00~20:00) · 이치란 본사(24h) · 쿠라스시 Gate's(23시까지) · 캐널시티 라멘 스타디움(22시까지)</li>
             </ul>
             <button type="button" class="day-more" data-go="food" data-scope="onsen">♨️ 1/1 영업 가족탕 4곳 보기 ›</button>
             <details class="bath-alts" open>
@@ -2280,25 +2320,26 @@ body.tab-home .topbar { display: none; }
             </details>
           </div>
           <div class="day-block">
-            <div class="day-head"><span class="day-date">1/2(토)</span><span class="day-tag">유후인 투어</span><span class="day-wx">🌦 1/2 이슬비 0~6°C</span></div>
+            <div class="day-head"><span class="day-date">1/2(토)</span><span class="day-tag">유후인 투어</span><span class="day-wx">🌨 1/2 유후인 -3~3°C 눈발</span></div>
             <ul class="day-items">
-              <li><b>유후인 투어</b> — 유후인역 → 유노츠보 거리 → 플로랄 빌리지 → 긴린코 호수 (점심 먼저 → 디저트·구경 → 15:30쯤 복귀 준비)</li>
-              <li>하카타 한큐·이와타야·미쓰코시 첫 세일 · 오호리공원</li>
-              <li>추운 날씨 대비 따뜻한 겉옷·핫팩·우산 챙기기</li>
+              <li>❄️ <b>종일 · 유후인 투어</b> — 유후인역 → 유노츠보 거리 → 플로랄 빌리지 → 긴린코 호수 (점심 먼저 → 디저트·구경 → 15:30쯤 복귀 준비)</li>
+              <li>🧥 <b>필수 준비물</b> — 히트텍 · 방풍 패딩 · 목도리 · 핫팩 · <b>방수 신발</b> (유후인 -3~3°C 눈발)</li>
+              <li>🍲 <b>저녁</b> — 후쿠오카 복귀 후 따뜻한 국물(<b>모츠나베 · 라멘</b>)이나 가벼운 야식</li>
             </ul>
           </div>
           <div class="day-block is-bday">
-            <div class="day-head"><span class="day-date">1/3(일)</span><span class="day-tag">🎂 한얼이 생일 · 텐진</span><span class="day-wx">🌦 1/3 이슬비 3~6°C</span></div>
+            <div class="day-head"><span class="day-date">1/3(일)</span><span class="day-tag">🎂 한얼이 생일 · 텐진 · 후쿠오카 타워</span><span class="day-wx">🌦 1/3 이슬비 3~6°C</span></div>
             <ul class="day-items">
-              <li>리졸 체크아웃 → <b>더 로얄 파크 캔버스 후쿠오카 나카스</b> 체크인 (1박)</li>
-              <li>🛍 <b>텐진</b> — <b>스투시 후쿠오카 (11:00 오픈런 추천)</b> → <b>모모치 해변</b> → <b>후쿠오카 타워</b></li>
-              <li>저녁: <b>예약한 밥집</b>에서 한얼이 생일 저녁 식사</li>
+              <li>🧳 <b>오전</b> — 리졸 트리니티 하카타 체크아웃 → <b>더 로얄 파크 캔버스 후쿠오카 나카스</b>에 짐 보관</li>
+              <li>🛍 <b>오전~오후 · 텐진 쇼핑 총출동</b> — <b>다이마루</b> · <b>스투시 후쿠오카</b>(11:00 오픈런 추천) · <b>텐진 지하상가</b> 세일 전부 오픈</li>
+              <li>🌇 <b>늦오후~밤</b> — <b>모모치 해변</b> → <b>후쿠오카 타워</b>(신년 일루미네이션 17:00~23:00) → <b>예약한 밥집</b>에서 한얼이 생일 저녁 → 숙소 체크인</li>
             </ul>
           </div>
           <div class="day-block">
-            <div class="day-head"><span class="day-date">1/4(월)</span><span class="day-tag">귀국 · 면세 환급</span><span class="day-wx">🌦 1/4 이슬비 3~9°C</span></div>
+            <div class="day-head"><span class="day-date">1/4(월)</span><span class="day-tag">여유 아침 · 귀국</span><span class="day-wx">🌦 1/4 이슬비 3~9°C</span></div>
             <ul class="day-items">
-              <li>☕ <b>맛있는 아침 식사</b> → <b>후쿠오카 공항 이동</b> (12:30까지 공항 도착 권장 · <b>15:00 출국</b>)</li>
+              <li>☕ <b>아침 · 브런치</b> — 호텔 근처 맛있는 아침 (<b>다코마사 · 이치란 · 명란 프랑스빵</b> 등) + 마지막 기념품 (<b>하카타역 미야게몬 이치바 · 돈키호테</b>)</li>
+              <li>🚇 <b>이동</b> — <b>후쿠오카 공항 이동</b> (12:30까지 공항 도착 권장 · <b>15:00 출국</b>) → 면세·환급 마무리</li>
               <li><b>면세·환급</b> — 수하물 위탁 전 국제선 3층 G~M 카운터 앞 세관 KIOSK에서 여권 스캔 <button type="button" class="tax-inline-btn" data-open-tax aria-haspopup="dialog">면세 가이드 보기 ›</button></li>
               <li>공항 점심: 국제선 3F HAKATA FOOD HALL (출국심사 후) · 디저트: 국내선 2F SWEETS HALL</li>
               <li>1/4부터 정상 영업: 아맘 다코탄(8:00~17:00) · 더 풀풀 하카타(10:00~19:00) · 마누커피 다이묘 · 다코멧카 · 아임 도넛</li>
@@ -2587,7 +2628,7 @@ body.tab-home .topbar { display: none; }
           <span>12/31~1/4 비·이슬비</span>
           <span>0~10°C</span>
           <span>1/1 이슬비·강풍</span>
-          <span>1/2 유후인 더 추울 수 있음</span>
+          <span>1/2 유후인 -3~3°C 눈발</span>
         </div>
       </div>
       <div class="wx-body">
@@ -2618,10 +2659,10 @@ body.tab-home .topbar { display: none; }
             </div>
             <div class="wx-card">
               <div class="wx-card-head">
-                <div class="wx-card-name"><span class="wx-when">1/2(토)</span><b class="wx-region">후쿠오카 · 유후인 쪽</b></div>
-                <div class="wx-card-val"><span class="wx-temp">0~6°C</span><span class="wx-cond">이슬비</span></div>
+                <div class="wx-card-name"><span class="wx-when">1/2(토)</span><b class="wx-region">유후인 · 후쿠오카</b></div>
+                <div class="wx-card-val"><span class="wx-temp">-3~3°C</span><span class="wx-cond">눈발</span></div>
               </div>
-              <p class="wx-detail"><b>강수확률 57%</b> · 바람 16~18km/h · 유후인은 더 추울 수 있음</p>
+              <p class="wx-detail"><b>유후인 -3~3°C 눈발(46%)</b> · 하카타 1~6°C · 바람 16~18km/h</p>
             </div>
             <div class="wx-card">
               <div class="wx-card-head">
@@ -2673,14 +2714,15 @@ body.tab-home .topbar { display: none; }
     <button type="button" class="sheet-close rt-close" id="routeClose" aria-label="닫기">×</button>
     <div class="sheet-scroll rt-scroll" id="routeScroll">
       <div class="rt-hero">
-        <span class="rt-kicker">12/31(목) · KE777 06:10 출발 → 07:35 도착 → 리졸 트리니티 하카타</span>
-        <h2 id="routeModalTitle">🧭 12/31 아침 동선 타임라인</h2>
-        <div class="rt-banner">🌧 12/31 비 예보 <b>97%</b> — 공항 → 하카타역 버스 → 리졸 트리니티 하카타 <b>짐 보관</b>까지</div>
+        <span class="rt-kicker">12/31(목) · KE777 06:10 출발 → 07:35 도착 → 리졸 트리니티 하카타 → 🎆 카운트다운</span>
+        <h2 id="routeModalTitle">🧭 12/31 하루 동선 타임라인</h2>
+        <div class="rt-banner">🌧 12/31 비 예보 <b>97%</b> — 공항 → 하카타역 버스 → 리졸 트리니티 하카타 <b>짐 보관</b> → <b>🎆 카운트다운 3곳</b></div>
         <div class="rt-hero-chips">
           <span>KE777 06:10 출발</span>
           <span>1층 6·7번 승강장</span>
           <span>캐시리스 380엔</span>
           <span>09:15 짐 보관</span>
+          <span>🎆 카운트다운 3곳</span>
         </div>
       </div>
       <div class="rt-body">
@@ -2704,10 +2746,48 @@ body.tab-home .topbar { display: none; }
               <span class="rt-time">09:15~09:40</span>
               <div class="rt-step-body"><b>⭐ 리졸 트리니티 하카타 13층 프런트 짐 보관</b><p>※ 체크인 전 짐 보관 · <b>15:00 이후 입실</b> · 지하철 공항선 2정거장 <b>나카스카와바타역 1번 출구 도보 1분</b></p></div>
             </div>
+          </div>
+        </section>
+
+        <section class="rt-sec" id="cdSec">
+          <h3>🎆 오후~자정 추천 타임라인 · 카운트다운 3곳</h3>
+          <div class="rt-steps">
             <div class="rt-step">
-              <span class="rt-time">오후·저녁</span>
-              <div class="rt-step-body"><b>후쿠오카 시내 자유 일정</b><p>점심 · 카페 · 연말 쇼핑</p><span class="rt-small">🌙 저녁 · 연말 카운트다운 일정은 추후 입력</span></div>
+              <span class="rt-time">오전~오후</span>
+              <div class="rt-step-body"><b>실내 쇼핑 + 점심</b><p>텐진 백화점(이와타야·미쓰코시 <b>18:00 조기 마감</b>) 또는 <b>하카타 한큐·아뮤플라자</b> 실내 쇼핑</p></div>
             </div>
+            <div class="rt-step">
+              <span class="rt-time">15:00</span>
+              <div class="rt-step-body"><b>호텔 체크인 · 휴식</b><p>리졸 트리니티 하카타 · 15:00 이후 입실</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">저녁</span>
+              <div class="rt-step-body"><b>나카스·캐널시티 근처 저녁식사</b><p>캐널시티 식당 <b>21:00 마감</b></p></div>
+            </div>
+            <div class="rt-step star">
+              <span class="rt-time">20:00~00:30</span>
+              <div class="rt-step-body"><b>🎆 카운트다운 — 실내 추천 3곳</b><p>전부 리졸 트리니티 하카타 <b>도보권</b> · 12/31 비 97%라 실내 3곳 우선</p></div>
+            </div>
+          </div>
+          <div class="cd-box">
+            <p class="cd-box-title">🎆 12/31 카운트다운 추천 3곳 <small>전부 실내 · 리졸 트리니티 하카타 도보권</small></p>
+            <div class="cd-list">
+              <div class="cd-item is-top">
+                <p class="cd-top"><span class="cd-rank">1순위</span><span class="cd-name">THE LIVELY 福岡博多</span></p>
+                <p class="cd-meta"><b>도보 1~2분</b> · <b>비숙박자 입장 무료 · 예약 불필요</b></p>
+                <p class="cd-meta">DJ · 라이브 페인팅 · 미즈타키 오뎅 200엔 / 야키라멘 500엔 (별도)</p>
+              </div>
+              <div class="cd-item">
+                <p class="cd-top"><span class="cd-rank">2순위</span><span class="cd-name">더 로얄 파크 캔버스 후쿠오카 나카스</span></p>
+                <p class="cd-meta"><b>22:00~01:00</b> · 2층 캔버스 라운지 재즈 라이브</p>
+                <p class="cd-meta">비숙박 사전 4,000엔 / 당일 5,000엔 · 프리플로우 포함</p>
+              </div>
+              <div class="cd-item">
+                <p class="cd-top"><span class="cd-rank">3순위</span><span class="cd-name">캐널시티 크래프티아 극장 「후쿠오카 실베스터 콘서트 2026」</span></p>
+                <p class="cd-meta"><b>22:15~00:30</b> · 예매 5,000엔 / 당일 5,500엔 · <b>매진 여부 확인 필요</b></p>
+              </div>
+            </div>
+            <p class="cd-note">🌧 12/31 비 97%라 실내 3곳 우선 추천 · 전통 분위기 <b>쿠시다 신사 하츠모데</b>는 도보 6분 · 후쿠오카 시 지하철은 1/1 00~02시대 임시열차 30편 운행</p>
           </div>
         </section>
 
