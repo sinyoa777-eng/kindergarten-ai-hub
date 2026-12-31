@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <meta property="og:title" content="한얼이와 요아의 후쿠오카 여행" />
 <meta property="og:image" content="https://sinyoa777-eng.github.io/kindergarten-ai-hub/fukuoka-trip/icon-512.png" />
-<meta property="og:description" content="12/31~1/4 후쿠오카 신정 여행 맛집·카페·가족탕·에키벤·일정 지도 (75곳)" />
+<meta property="og:description" content="12/31~1/4 후쿠오카 신정 여행 맛집·카페·가족탕·에키벤·기타큐슈(고쿠라·모지코) 일정 지도 (93곳)" />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1057,7 +1057,7 @@ main { padding: 0 14px; }
 .hs-link.fav { color: #A65456; border-color: #EDD7D0; background: #FFF8F5; }
 .hs-link.vis { color: #356E55; border-color: #CFE3D7; background: #F4FAF6; }
 
-/* ── 영역 세그먼트 (맛집 66 | 벤또 4 | 가족탕 4 | 쇼핑 1 | 전체 75 · 시내 지도 | 지하철 36역) ── */
+/* ── 영역 세그먼트 (맛집 66 | 벤또 4 | 가족탕 4 | 기타큐슈 18 | 쇼핑 1 | 전체 93 · 시내 지도 | 지하철 36역) ── */
 .seg-bar { display: flex; gap: 4px; padding: 3px; border-radius: 14px; background: #F1E7E0; margin: 5px 0 4px; }
 .seg-btn {
   flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 3px; border-radius: 11px;
@@ -1066,6 +1066,14 @@ main { padding: 0 14px; }
 }
 .seg-btn b { font-weight: 800; font-size: 11px; opacity: 0.72; }
 .seg-btn.active { background: var(--surface); color: #A65456; box-shadow: 0 2px 8px rgba(140, 94, 88, 0.16); font-weight: 800; }
+#foodScopeBar { gap: 3px; }
+#foodScopeBar .seg-btn { font-size: 11.5px; padding: 0 2px; letter-spacing: -0.02em; gap: 2px; }
+#foodScopeBar .seg-btn b { font-size: 10px; }
+@media (max-width: 344px) {
+  #foodScopeBar { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  #foodScopeBar::-webkit-scrollbar { display: none; }
+  #foodScopeBar .seg-btn { flex: 1 0 auto; padding: 0 7px; }
+}
 #mapModeBar .seg-btn.active { color: #7A4E33; }
 
 /* ── 맛집 탭: 슬림 필터 ── */
@@ -1591,6 +1599,132 @@ body.tab-home .topbar { display: none; }
 .bath-from { margin: 0 0 7px; padding: 7px 9px; border-radius: 10px; background: #EEF7F2; border: 1px dashed #C3DFD0; font-size: 11px; line-height: 1.5; color: #2C5B49; word-break: keep-all; }
 .bath-from b { color: #1F4A3A; font-weight: 800; }
 
+
+/* ═══════════════════════════════════════════════════════════
+   v19 · 🚄 1/1 기타큐슈 당일치기(고쿠라·모지코) · 🍱 벤또 테이블 · 🍣 시장 초밥
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 홈: 1/1 기타큐슈 타일 (전체폭) ── */
+.home-tile.t-kt {
+  grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px;
+  min-height: 62px; padding: 11px 13px;
+  background: linear-gradient(150deg, #FFFDF9 0%, #E9F2F8 100%);
+  border-color: #CFE0EA;
+}
+.home-tile.t-kt::after { display: none; }
+.home-tile.t-kt .ht-ico { font-size: 22px; flex: 0 0 auto; }
+.ht-kt-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; text-align: left; }
+.home-tile.t-kt .ht-title { font-size: 16.5px; }
+.ht-kt-arrow { flex: 0 0 auto; font-size: 20px; font-weight: 800; color: #8FB0C4; line-height: 1; }
+
+/* ── 일정 탭: 기타큐슈 코스 빠른 버튼 ── */
+.kt-quick {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin: 11px 0 0;
+  min-height: 56px; padding: 10px 12px; text-align: left;
+  border-radius: 16px; border: 1px solid #CFE0EA; background: linear-gradient(140deg, #FFFDF8 0%, #ECF5FA 100%);
+  box-shadow: var(--shadow);
+}
+.kt-quick:active { transform: scale(0.99); }
+.kq-ico { flex: 0 0 auto; font-size: 20px; line-height: 1; }
+.kq-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.kq-txt b { font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 15.5px; color: #2F5D7C; line-height: 1.25; word-break: keep-all; }
+.kq-txt span { font-size: 11px; font-weight: 700; color: var(--ink-2); line-height: 1.3; word-break: keep-all; }
+.kq-go { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: #2F5D7C; padding: 4px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #C9DCE8; white-space: nowrap; }
+
+/* ── 1/1 일정 블록: 기타큐슈 보조 버튼 · 복귀 · 날씨 한 줄 ── */
+.kt-more {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 7px; padding: 6px 9px;
+  border-radius: 12px; border: 1.5px dashed #B9D2E1; background: #F4FAFD; color: #2F5D7C;
+  font-size: 12.5px; font-weight: 800; line-height: 1.4; text-align: center;
+}
+.kt-more:active { transform: scale(0.99); }
+.kt-return {
+  margin: 8px 0 0; padding: 7px 9px; border-radius: 11px; background: #F7FAFD; border: 1px dashed #CBDCEA;
+  font-size: 11.5px; line-height: 1.5; color: #2F4E6B; word-break: keep-all;
+}
+.kt-return b { font-weight: 800; color: #2F4E6B; }
+.kt-wxline {
+  margin: 7px 0 0; padding: 7px 9px; border-radius: 11px; background: #EEF6FB; border: 1px solid #CFE0EC;
+  font-size: 11px; line-height: 1.5; color: #2F5873; word-break: keep-all;
+}
+.kt-wxline b { color: #234A63; font-weight: 800; }
+
+/* ── 상태 배지: 영업 O / 휴무 X / 확인 필요 / 추천 ── */
+.kt-badge {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 1px 7px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; line-height: 1.6; white-space: nowrap; letter-spacing: -0.01em;
+}
+.kt-badge.open { background: var(--open-bg); color: var(--open); border: 1px solid #BFD9CB; }
+.kt-badge.closed { background: var(--closed-bg); color: var(--closed); border: 1px solid #E6C7C2; }
+.kt-badge.check { background: var(--check-bg); color: var(--check); border: 1px solid #E4D3AC; }
+.kt-badge.reco { background: #2F5D7C; color: #FFFFFF; border: 1px solid #2F5D7C; }
+
+/* ── 기타큐슈 코스 모달 ── */
+.kt-sheet { max-width: 640px; }
+.kt-close { background: rgba(40, 60, 76, 0.55); }
+.kt-grip { background: rgba(90, 120, 140, 0.35); }
+.kt-scroll { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+.kt-hero {
+  padding: 20px 16px 14px;
+  background: linear-gradient(155deg, #FFFBF7 0%, #EAF3F8 60%, #FFF6EE 100%);
+  border-bottom: 1px solid #D9E4EB;
+}
+.kt-kicker {
+  display: inline-block; max-width: calc(100% - 48px); padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid #CFE0EA;
+  font-size: 10.5px; font-weight: 800; color: #2F5D7C; letter-spacing: 0.01em; line-height: 1.45; white-space: normal;
+}
+.kt-hero h2 { margin: 8px 30px 0 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 23px; line-height: 1.25; color: #2A3B47; letter-spacing: -0.01em; word-break: keep-all; }
+.kt-banner {
+  margin-top: 9px; padding: 9px 11px; border-radius: 13px;
+  background: #F2F8FC; border: 1.5px solid #C9DCEA;
+  font-size: 12.5px; font-weight: 750; line-height: 1.5; color: #294A60; word-break: keep-all;
+}
+.kt-banner b { color: #1E4E6E; font-weight: 800; }
+.kt-hero-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.kt-hero-chips span { padding: 3px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #CFE0EA; font-size: 10.5px; font-weight: 750; color: #5D6E7A; white-space: nowrap; }
+.kt-body { padding: 0 14px; }
+.kt-sec { margin-top: 15px; }
+.kt-sec > h3 {
+  margin: 0 0 8px; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 17px; line-height: 1.3;
+  color: #2A3B47; letter-spacing: -0.01em; word-break: keep-all;
+}
+.kt-sub { margin: 11px 0 6px; font-size: 13px; font-weight: 800; color: #2F4E6B; line-height: 1.4; word-break: keep-all; }
+.kt-note { margin: 7px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+.kt-note b { color: #4A3223; font-weight: 800; }
+.kt-src { margin: 6px 2px 0; font-size: 11px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+
+/* 가는 법 비교 */
+.kt-trains { display: flex; flex-direction: column; gap: 7px; }
+.kt-train { padding: 9px 10px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); }
+.kt-train.reco { border-color: #B9D2E1; background: #F4FAFD; }
+.kt-train-head { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.kt-train-name { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 15.5px; color: #2F4E6B; line-height: 1.3; word-break: keep-all; }
+.kt-train-meta { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.kt-train-meta b { font-weight: 800; color: #2F4E6B; }
+
+/* 맛집·명소 카드 */
+.kt-cards { display: flex; flex-direction: column; gap: 7px; }
+.kt-place { padding: 9px 10px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); }
+.kt-place-head { display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+.kt-place-name { margin: 0; flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 800; color: #3A2E2A; line-height: 1.45; word-break: keep-all; }
+.kt-place-name small { font-size: 10.5px; font-weight: 700; color: var(--ink-2); }
+.kt-place-meta { margin: 3px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.kt-place-meta b { color: #4A3A32; font-weight: 800; }
+.kt-place-act { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.kt-act {
+  display: inline-flex; align-items: center; gap: 3px; min-height: 34px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid #CFE0EA; background: #FFFDF9; font-size: 11.5px; font-weight: 800; color: #2F4E6B;
+  text-decoration: none; white-space: nowrap; line-height: 1.3;
+}
+.kt-act:active { transform: scale(0.98); }
+
+/* 휴무·대체 리스트 */
+.kt-xlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.kt-xlist li { display: flex; align-items: flex-start; gap: 6px; padding: 7px 9px; border-radius: 11px; background: #FBF7F5; border: 1px solid #EBDCD6; font-size: 11.5px; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+.kt-xlist li > span:last-child { min-width: 0; }
+.kt-xlist b { font-weight: 800; color: #4A3A32; }
+.kt-cards-btn { width: 100%; margin-top: 12px; }
+
 /* ── 12/31 동선 모달 ── */
 .rt-sheet { max-width: 640px; }
 .rt-close { background: rgba(60, 50, 44, 0.55); }
@@ -1906,13 +2040,22 @@ body.tab-home .topbar { display: none; }
           <span class="yf-ico">♨️</span>
           <span class="yf-txt">
             <span class="yufuin-title">1/2(토) 유후인 가는 날!</span>
-            <span class="yufuin-sub" id="yufuinSub">한 방향 당일치기 코스 · 눌러서 펼치기</span>
+            <span class="yufuin-sub" id="yufuinSub">🚌 유유투어 버스투어 · 🍱 장어덮밥 코스 · 눌러서 펼치기</span>
           </span>
           <span class="yufuin-arrow">▾</span>
         </button>
         <div class="yufuin-body" id="yufuinBody" hidden></div>
       </div>
       <div class="home-grid" aria-label="영역별 바로가기">
+        <!-- v19: 1/1 기타큐슈 당일치기 코스 (누르면 코스 모달) -->
+        <button type="button" class="home-tile t-kt" id="homeKtTile" data-open-kt aria-haspopup="dialog" aria-label="1/1 기타큐슈 당일치기 코스 열기">
+          <span class="ht-ico" aria-hidden="true">🚄</span>
+          <span class="ht-kt-copy">
+            <span class="ht-title">1/1 기타큐슈 당일치기</span>
+            <span class="ht-sub">고쿠라성·야사카 신사·모지코 · 소닉 벤또 테이블·시장 초밥 안내</span>
+          </span>
+          <span class="ht-kt-arrow" aria-hidden="true">›</span>
+        </button>
         <!-- v13: 12/31 아침 동선 (누르면 타임라인 모달) -->
         <button type="button" class="home-tile t-route" id="homeRouteTile" data-open-route aria-haspopup="dialog" aria-label="12/31 하루 동선·카운트다운 추천 열기">
           <span class="ht-ico" aria-hidden="true">🧭</span>
@@ -2020,8 +2163,9 @@ body.tab-home .topbar { display: none; }
         <button type="button" class="seg-btn active" data-scope="food">맛집 <b>66</b></button>
         <button type="button" class="seg-btn" data-scope="bento">벤또 <b>4</b></button>
         <button type="button" class="seg-btn" data-scope="onsen">가족탕 <b>4</b></button>
+        <button type="button" class="seg-btn" data-scope="kitakyushu">기타큐슈 <b>18</b></button>
         <button type="button" class="seg-btn" data-scope="shop">쇼핑 <b>1</b></button>
-        <button type="button" class="seg-btn" data-scope="all">전체 <b>75</b></button>
+        <button type="button" class="seg-btn" data-scope="all">전체 <b>93</b></button>
       </div>
 
       <!-- 탐색 필터 -->
@@ -2214,6 +2358,13 @@ body.tab-home .topbar { display: none; }
 
     <!-- ══════════ 탭 4: 일정 · 숙소 ══════════ -->
     <section class="tab-panel" id="panel-schedule" aria-label="일정 · 숙소">
+      <!-- v19: 1/1 기타큐슈 당일치기 코스 빠른 버튼 -->
+      <button type="button" class="kt-quick" id="scheduleKtQuick" data-open-kt aria-haspopup="dialog" aria-label="1/1 기타큐슈 당일치기 코스 열기">
+        <span class="kq-ico" aria-hidden="true">🚄</span>
+        <span class="kq-txt"><b>1/1(금) 기타큐슈 당일치기 코스</b><span>특급 소닉 11:00 · 벤또 테이블 O · 고쿠라·모지코 · 초밥·휴무 확인</span></span>
+        <span class="kq-go" aria-hidden="true">보기 ›</span>
+      </button>
+
       <!-- v13: 12/31 아침 동선 빠른 버튼 -->
       <button type="button" class="route-quick" id="scheduleRouteQuick" data-open-route aria-haspopup="dialog" aria-label="12/31 하루 동선·카운트다운 추천 열기">
         <span class="rq-ico" aria-hidden="true">🧭</span>
@@ -2272,7 +2423,7 @@ body.tab-home .topbar { display: none; }
               <li class="tl-item"><span class="tl-time">09:15~09:40</span><div class="tl-body"><b>리졸 트리니티 하카타 13층 프런트 짐 보관</b><span class="tl-sub">※ 체크인 전 짐 보관 · <b>15:00 이후 입실</b> · 지하철 공항선 2정거장 나카스카와바타역 1번 출구 도보 1분 · 12/31 비 예보 97%라 <b>지하철/택시 약 6~7분 추천</b></span></div></li>
               <li class="tl-item"><span class="tl-time">09:40~10:00</span><div class="tl-body"><b>텐진 이동 (비 안 맞는 지하철)</b><span class="tl-sub">나카스카와바타역 → <b>텐진역</b>(1정거장, 약 2분) · 바로 지하상가로 연결!</span></div></li>
               <li class="tl-item"><span class="tl-time">10:00~12:00</span><div class="tl-body"><b>텐진 지하상가 (오미소카 단축 영업)</b><span class="tl-sub">비 97% 예보라 실내 위주로 시작! 쇼핑·잡화 <b>10:00~17:00</b> · 카페/베이커리(<b>부르앙주</b>·<b>베이크</b>·<b>프레스버터샌드</b>·<b>링고</b>·<b>산마르크</b>) <b>대부분 17:00 마감</b> · <b>스타벅스</b>·<b>로쿠메이커피</b>·<b>칼디</b>는 <b>19:00 마감</b></span></div></li>
-              <li class="tl-item"><span class="tl-time">12:00~13:30</span><div class="tl-body"><b>점심 (텐진) · 라멘 말고 맛집 추천</b><span class="tl-sub"><b>⭐ 스시사카바 사시미노 사시스</b> (すし酒場 さしみのさしす · <b>텐진 비즈니스센터Ⅱ</b> · 텐진역 직결 실내) — <b>12/31 11:00~20:00 영업 확정!</b><br>※ <b>스시사카바 사시스 텐진점</b>(이마이즈미 1-13-21)은 수·목 정기휴무 & 평일 17:00 오픈이라 오늘 점심 불가 → 꼭 <b>텐진 비즈니스센터Ⅱ점</b>으로!<br><b>하카타 모츠나베 오오야마</b> (후쿠오카 파르코점 본관 B1) — 12/31 11:00~18:00 (최종 입장 17:00 · LO 17:30) ※ 본점·텐진별저는 오늘 휴무<br><b>키와미야</b> (후쿠오카 파르코점) — 12/31 11:00~18:00 (카드 가능)<br><b>규카츠 모토무라</b> (후쿠오카 파르코점 신관 B2) — 12/31 11:00~18:00 (저녁은 텐진니시도리점 11:00~22:00)<br><b>효탄 스시</b> (텐진 본점 / 솔라리아 회전초밥) · <b>토비우메</b> (신텐초 연말 소바, 11:00~17:00 예정)<br>라멘 원하면: <b>이치란 텐진니시도리점</b>(24h · 가마다레 돈코츠) / <b>이치란 텐진점</b>(텐진 이나치카 B2 · 11:00~23:00, LO 22:30) / <b>후쿠오카 파르코 식당가</b>(11:00~18:00)</span></div></li>
+              <li class="tl-item"><span class="tl-time">12:00~13:30</span><div class="tl-body"><b>점심 (텐진) · 라멘 말고 맛집 추천</b><span class="tl-sub"><b>⭐ 스시사카바 사시미노 사시스</b> (すし酒場 さしみのさしす · <b>텐진 비즈니스센터Ⅱ</b> · 텐진역 직결 실내) — <b>12/31 11:00~20:00 영업 확정!</b><br>※ <b>스시사카바 사시스 텐진점</b>(이마이즈미 1-13-21)은 수·목 정기휴무 & 평일 17:00 오픈이라 오늘 점심 불가 → 꼭 <b>텐진 비즈니스센터Ⅱ점</b>으로!<br><b>하카타 모츠나베 오오야마</b> (후쿠오카 파르코점 본관 B1) — 12/31 11:00~18:00 (최종 입장 17:00 · LO 17:30) ※ 본점·텐진별저는 오늘 휴무<br><b>키와미야</b> (후쿠오카 파르코점) — 12/31 11:00~18:00 (카드 가능)<br><b>규카츠 모토무라</b> (후쿠오카 파르코점 신관 B2) — 12/31 11:00~18:00 (저녁은 텐진니시도리점 11:00~22:00)<br><b>토비우메</b> (신텐초 연말 소바, 11:00~17:00 예정)<br>라멘 원하면: <b>이치란 텐진니시도리점</b>(24h · 가마다레 돈코츠) / <b>이치란 텐진점</b>(텐진 이나치카 B2 · 11:00~23:00, LO 22:30) / <b>후쿠오카 파르코 식당가</b>(11:00~18:00)</span></div></li>
               <li class="tl-item"><span class="tl-time">13:30~15:30</span><div class="tl-body"><b>백화점·쇼핑몰 실내 투어 (전부 18:00 마감!)</b><span class="tl-sub"><b>미나 텐진</b>(10:00~18:00 · B1 07:00~18:00 · 유니클로/GU/로프트) — 1/1 휴무<br><b>후쿠오카 파르코</b>(10:00~18:00 · 2027/2/28 영업 종료 예정) — 1/1 휴무<br><b>이와타야 본점 · 후쿠오카 미쓰코시</b>(10:00~18:00 · 식품관 09:30~18:00) — 1/1 휴무<br><b>다이마루 후쿠오카 텐진</b>(10:00~18:00 · 1/1·1/2 이틀 휴무라 오늘이 찬스!)</span></div></li>
               <li class="tl-item"><span class="tl-time">15:30~17:00</span><div class="tl-body"><b>리졸 트리니티 하카타 체크인 & 휴식</b><span class="tl-sub">텐진역 → 나카스카와바타역(1정거장) 복귀 → 15:00 이후 체크인, 짐 풀고 젖은 우산·옷 정리하며 쉬기!</span></div></li>
               <li class="tl-item"><span class="tl-time">17:30~20:00</span><div class="tl-body"><b>저녁 (멘타이쥬) & 밤 쇼핑 (나카스·캐널시티)</b><span class="tl-sub"><b>원조 하카타 멘타이쥬 니시나카스점</b> (리졸 도보권 · 매년 <b>07:00~22:30, LO 22:00</b> 연말 무휴 · <b>EPARK 대기 꿀팁</b>)<br><b>돈키호테 텐진 본점 · 나카스점</b>(24시간 · 연중무휴, 여권 지참 면세)<br><b>캐널시티 하카타</b>(연중무휴)<br>저녁 옵션 — <b>이치란 캐널시티점</b> 12/31 <b>09:30~21:00, LO 20:45</b> 등</span></div></li>
@@ -2312,17 +2463,41 @@ body.tab-home .topbar { display: none; }
             <button type="button" class="tl-more" data-open-route>12/31 동선 · 버스 타는 곳 · 텐진 실내 · 🎆 카운트다운 자세히 보기 ›</button>
           </div>
           <div class="day-block">
-            <div class="day-head"><span class="day-date">1/1(금)</span><span class="day-tag">신정 · 가족탕 · 캐널시티</span><span class="day-wx">💨 1/1 이슬비·강풍 28km/h</span></div>
+            <div class="day-head"><span class="day-date">1/1(금)</span><span class="day-tag">🚄 기타큐슈(고쿠라·모지코) 당일치기</span><span class="day-wx">💨 1/1 2~3°C · 강풍 33~40km/h · 눈발 37%</span></div>
+            <button type="button" class="kt-more" data-open-kt>🚄 1/1 기타큐슈 당일치기 코스 자세히 — 소닉 시간표 · 벤또 테이블 · 초밥 · 휴무 리스트 보기 ›</button>
+            <ol class="tl">
+              <li class="tl-item"><span class="tl-time">10:30</span><div class="tl-body"><b>하카타역 에키벤(벤또) 구매</b><span class="tl-sub"><b>에키벤또 하카타구치점</b>(개찰구 밖 1층 · 1/1 07:00~20:00 영업 O) / <b>잇핀도리</b>(08:00~21:00 영업 O · 야마나카 등 유명 벤또) → 재래선 개찰구 → <b>3번 승강장</b></span></div></li>
+              <li class="tl-item"><span class="tl-time">11:00</span><div class="tl-body"><b>⭐ 하카타역 3번 홈 · 특급 소닉 17호 → 벤또 타임!</b><span class="tl-sub">좌석 앞 <b>접이식 테이블 O</b> · 40분(11:40 고쿠라 착) · 자유석 2,110엔 / 지정석 2,640엔 · 11:20 소닉 19호(12:07 착)도 OK</span></div></li>
+              <li class="tl-item"><span class="tl-time">11:55~12:30</span><div class="tl-body"><b>⛩ 고쿠라기온 야사카 신사</b><span class="tl-sub"><b>영업 O</b> · 00:00~21:30 · ★4.2 · 새해 첫 참배(하쓰모데) · 신사 주변 새해 포장마차(야타이)</span></div></li>
+              <li class="tl-item"><span class="tl-time">12:30~13:15</span><div class="tl-body"><b>🏯 고쿠라성</b><span class="tl-sub"><b>영업 O</b> · 09:00~19:00(연중무휴) · ★4.3 · 천수각 500엔 / 정원 공통권 700엔 · 보조: 스케상 우동 우오마치점(24시간 연중무휴)</span></div></li>
+              <li class="tl-item"><span class="tl-time">13:30</span><div class="tl-body"><b>🚃 고쿠라역 8번 홈 → JR 가고시마 본선 → 모지코역</b><span class="tl-sub">약 13~14분 · 280엔 · 모지코역 <b>영업 O</b> · ★4.5 클래식 목조 역사 포토존 (스타벅스 모지코역점 09:00~20:00)</span></div></li>
+              <li class="tl-item"><span class="tl-time">14:00</span><div class="tl-body"><b>🍛 점심 (모지코) · BEAR FRUITS 야키카레 (또는 스시도코로 미츠모토 · 전화 확인)</b><span class="tl-sub"><b>영업 O</b> · 11:00~21:30(연중무휴) · ★4.1 · 슈퍼 야키카레 약 1,210엔 · 스시도코로 미츠모토(전화 확인 · ★4.2(216) · 특선 카이센동) · 카리 혼포(11:00~20:00)</span></div></li>
+              <li class="tl-item"><span class="tl-time">15:15</span><div class="tl-body"><b>🛍 가이쿄 플라자 & 레트로 거리</b><span class="tl-sub"><b>영업 O</b> · 10:00~20:00(연중무휴) · ★4.0 · 실내 기념품·바나나 디저트 · 구 미쓰이클럽·구 오사카상선·구 모지세관(09:00~17:00)</span></div></li>
+              <li class="tl-item"><span class="tl-time">16:45~18:15</span><div class="tl-body"><b>🌃 모지코 레트로 전망대 (31층)</b><span class="tl-sub"><b>영업 O</b> · 10:00~22:00(최종 입장 21:30) · 600엔 · ★4.2 · 오늘 일몰 <b>17:17</b> · <b>18:00 낭만등채 일루미네이션</b> 점등 · 실내에서 강풍 피하며 간몬해협 야경!</span></div></li>
+            </ol>
+            <p class="kt-return">🚃 <b>복귀</b> — 모지코역 → 고쿠라역(약 13~14분 · 280엔) → 하카타역 특급 소닉(약 40분) · 소닉 시각은 모지코역에서 확인! 저녁은 하카타·나카스에서.</p>
+            <div class="tj-warn">
+              <p class="tj-warn-title">🚫 1/1(금) 기타큐슈 휴무·주의</p>
+              <ul class="tj-warn-list">
+                <li><b>가라토시장(唐戸市場) → 1/1~1/4 휴장</b> · 골라먹는 초밥 노점(活きいき馬関街)은 <b>1/8(금) 오픈</b> — 오늘 배 타고 건너가도 초밥 노점은 못 먹어요!</li>
+                <li><b>탄가시장(旦過市場) → 1/1 휴무</b> · 아뮤플라자 고쿠라 → 전관 휴관(스타벅스·맥스밸류 등 일부만 영업)</li>
+                <li>고쿠라 이즈쓰야 백화점(1/2부터) · 마쓰모토 세이초 기념관(1/1~1/3) · 시오카제호 관광열차(운휴) · 미츠바치 카레(1/1 휴무)</li>
+                <li>스시로 고쿠라에키마에 · 교즈시 고쿠라 · 모지코 우즈즈시(UZU) · 스시 카이토 모지코 본점 → <b>1/1 휴무</b> (대체 스시는 코스에서!)</li>
+                <li>🚆 Yahoo! 乗換案内 06:56 기준 <b>JR 가고시마 본선 지연 표시(列車遅延)</b> — 출발 전 역 전광판 확인!</li>
+              </ul>
+              <p class="tj-warn-note">오늘 초밥은 시장 노점 대신 고쿠라·모지코 스시집에서 — 이소마루 수산(영업 O) · 스시도코로 미츠모토 · 우오마루셰 2호점(전화 확인)</p>
+            </div>
+            <p class="kt-wxline">💨 <b>오늘(1/1) 모지코 날씨</b> — 현재 06:55 <b>2°C(체감 -11°C)</b> · 북서풍 43km/h 강풍 · 낮 2~3°C·강풍 33~40km/h·눈발 37% · 일몰 17:17 → <b>방풍 패딩·목도리·장갑·핫팩 필수!</b> (Apple Weather)</p>
             <ul class="day-items">
-              <li>♨️ <b>오전 · 가족탕 (리졸 트리니티 하카타 출발)</b> — <b>나미하노유</b> 1.6km로 가장 가까움(택시 약 8분 · 도보 18분 · 텐진 90번 버스) · <b>테리하 스파 리조트</b>는 무료 순환버스 또는 택시 약 17분(08:00 전화 예약 도전) · <b>후쿠노유 사와라점</b>은 204·503번 버스 약 40분 또는 택시 약 20분 · 자세한 가는 법은 아래</li>
+              <li>♨️ <b>가족탕 옵션 (리졸 트리니티 하카타 출발)</b> — <b>나미하노유</b> 1.6km로 가장 가까움(택시 약 8분 · 도보 18분 · 텐진 90번 버스) · <b>테리하 스파 리조트</b>는 무료 순환버스 또는 택시 약 17분(08:00 전화 예약 도전) · <b>후쿠노유 사와라점</b>은 204·503번 버스 약 40분 또는 택시 약 20분 · 자세한 가는 법은 아래 '1/1 가족탕 3곳'</li>
               <li>🛍 <b>오후~저녁 · 캐널시티 하카타</b> (1/1 10:00~21:00 · <b>최대 60% 초매·새해 행사</b>) + <b>돈키호테 나카스점</b>(24시간) 실내 쇼핑</li>
               <li>🍜 <b>저녁</b> — 캐널시티 라멘 스타디움(22시까지) · 이치란 본사(24h) · 쿠라스시 Gate's(23시까지) · 하카타 데이토스(11:00~20:00)</li>
               <li>📌 1/1 휴무: 백화점·텐진 지하상가 대부분 (하카타 한큐·KITTE·아뮤플라자 쿠텐·마잉구·이와타야·미쓰코시·솔라리아)</li>
               <li>17:00 무사시자 예약 진행 중 (미완료 — 계열점 DM·본점 재전화 대기)</li>
             </ul>
             <button type="button" class="day-more" data-go="food" data-scope="onsen">♨️ 1/1 영업 가족탕 4곳 보기 ›</button>
-            <details class="bath-alts" open>
-              <summary>♨️ 1/1 가족탕 3곳 — 리졸 트리니티 하카타(나카스) 출발 가는 법 · 예약 (눌러서 접기)</summary>
+            <details class="bath-alts">
+              <summary>♨️ 1/1 가족탕 3곳 — 리졸 트리니티 하카타(나카스) 출발 가는 법 · 예약 (눌러서 펼치기)</summary>
               <div class="bath-alts-body">
                 <p class="bath-from">🏨 <b>리졸 트리니티 하카타(나카스 4-4-10)</b> 출발 기준 · 1/1(금)은 <b>강풍·이슬비</b> 예보라 <b>택시</b> 또는 <b>지하철 1정거장(나카스카와바타역→텐진역)+버스</b> 추천</p>
                 <div class="bath-item">
@@ -2353,9 +2528,11 @@ body.tab-home .topbar { display: none; }
             </details>
           </div>
           <div class="day-block">
-            <div class="day-head"><span class="day-date">1/2(토)</span><span class="day-tag">유후인 투어</span><span class="day-wx">🌨 1/2 유후인 -3~3°C 눈발</span></div>
+            <div class="day-head"><span class="day-date">1/2(토)</span><span class="day-tag">🚌 유유투어 버스투어 · 🍱 장어덮밥</span><span class="day-wx">🌨 1/2 유후인 -3~3°C 눈발</span></div>
             <ul class="day-items">
-              <li>❄️ <b>종일 · 유후인 투어</b> — 유후인역 → 유노츠보 거리 → 플로랄 빌리지 → 긴린코 호수 (점심 먼저 → 디저트·구경 → 15:30쯤 복귀 준비)</li>
+              <li>🚌 <b>오전 · 유유투어 버스투어로 유후인 이동</b> — 집결 장소·출발 시각은 <b>유유투어 예약 확인서</b>에서 확인! 버스 시간에 맞춰 코스를 짜요</li>
+              <li>🍱 <b>점심 · 장어덮밥 목표</b> — <b>유후마부시 신</b>(由布まぶし 心 · 역 앞점·긴린코 본점) 등 유후인 장어덮밥! 도착하면 먼저 웨이팅·영업 확인</li>
+              <li>❄️ <b>유후인 코스</b> — 유후인역 → 유노츠보 거리 → 플로랄 빌리지 → 긴린코 호수 (점심 먼저 → 디저트·구경 → 15:30쯤 복귀 준비)</li>
               <li>🧥 <b>필수 준비물</b> — 히트텍 · 방풍 패딩 · 목도리 · 핫팩 · <b>방수 신발</b> (유후인 -3~3°C 눈발)</li>
               <li>🍲 <b>저녁</b> — 후쿠오카 복귀 후 따뜻한 국물(<b>모츠나베 · 라멘</b>)이나 가벼운 야식</li>
             </ul>
@@ -2394,7 +2571,7 @@ body.tab-home .topbar { display: none; }
       </div>
       <div class="section-card" id="yufuinHoursCard">
         <h2 class="sec-title">♨️ 1/2(토) 유후인 당일치기 코스</h2>
-        <p class="section-sub">유후인역에서 긴린코 호수까지 한 방향 동선 · 2027-01-02(토) 기준 · 유후인 관광 공식 안내 반영</p>
+        <p class="section-sub">🚌 유유투어 버스투어 · 🍱 장어덮밥 목표 · 유후인역에서 긴린코 호수까지 한 방향 동선 · 2027-01-02(토) 기준</p>
         <div id="yufuinCourseHours"></div>
       </div>
       <div class="section-card">
@@ -2657,6 +2834,7 @@ body.tab-home .topbar { display: none; }
         <h2 id="weatherModalTitle">🌦️ 날씨 예보 · 준비물 체크</h2>
         <div class="wx-banner">☔ 여행 내내 비·이슬비 예보! <b>우산·방수신발·핫팩 챙겨요</b></div>
         <p class="wx-tip">🧥 1/1은 이슬비에 바람 <b>28km/h</b> — 방풍 겉옷·핫팩으로 체감 영하권 대비!</p>
+        <p class="wx-tip">🚄 오늘 기타큐슈(모지코) 당일치기면 <b>방풍 패딩·목도리·장갑·핫팩 필수</b> — 낮 2~3°C·강풍 33~40km/h·눈발 37%</p>
         <div class="wx-hero-chips">
           <span>12/31~1/4 비·이슬비</span>
           <span>0~10°C</span>
@@ -2689,6 +2867,7 @@ body.tab-home .topbar { display: none; }
                 <div class="wx-card-val"><span class="wx-temp">0~10°C</span><span class="wx-cond">이슬비·강풍</span></div>
               </div>
               <p class="wx-detail warn"><b>강수확률 79%</b> · 낮 바람 28km/h → <b>체감 영하권 주의</b></p>
+              <p class="wx-detail warn">🚄 <b>1/1 06:55 갱신 · 기타큐슈(모지코)</b> — 현재 2°C(체감 -11°C) · 북서풍 43km/h · 낮 2~3°C·강풍 33~40km/h·눈발 가능성 37% · 일몰 17:17 (Apple Weather)</p>
             </div>
             <div class="wx-card">
               <div class="wx-card-head">
@@ -2796,7 +2975,7 @@ body.tab-home .topbar { display: none; }
             </div>
             <div class="rt-step">
               <span class="rt-time">12:00~13:30</span>
-              <div class="rt-step-body"><b>점심 (텐진) · 라멘 말고 맛집 추천</b><p><b>⭐ 스시사카바 사시미노 사시스</b> (すし酒場 さしみのさしす · <b>텐진 비즈니스센터Ⅱ</b> · 텐진역 직결 실내) — <b>12/31 11:00~20:00 영업 확정!</b><br>※ <b>스시사카바 사시스 텐진점</b>(이마이즈미 1-13-21)은 수·목 정기휴무 & 평일 17:00 오픈이라 오늘 점심 불가 → 꼭 <b>텐진 비즈니스센터Ⅱ점</b>으로!<br><b>하카타 모츠나베 오오야마</b> (후쿠오카 파르코점 본관 B1) — 12/31 11:00~18:00 (최종 입장 17:00 · LO 17:30) ※ 본점·텐진별저는 오늘 휴무<br><b>키와미야</b> (후쿠오카 파르코점) — 12/31 11:00~18:00 (카드 가능)<br><b>규카츠 모토무라</b> (후쿠오카 파르코점 신관 B2) — 12/31 11:00~18:00 (저녁은 텐진니시도리점 11:00~22:00)<br><b>효탄 스시</b> (텐진 본점 / 솔라리아 회전초밥) · <b>토비우메</b> (신텐초 연말 소바, 11:00~17:00 예정)<br>라멘 원하면: <b>이치란 텐진니시도리점</b>(24h · 가마다레 돈코츠) / <b>이치란 텐진점</b>(텐진 이나치카 B2 · 11:00~23:00, LO 22:30) / <b>후쿠오카 파르코 식당가</b>(11:00~18:00)</p></div>
+              <div class="rt-step-body"><b>점심 (텐진) · 라멘 말고 맛집 추천</b><p><b>⭐ 스시사카바 사시미노 사시스</b> (すし酒場 さしみのさしす · <b>텐진 비즈니스센터Ⅱ</b> · 텐진역 직결 실내) — <b>12/31 11:00~20:00 영업 확정!</b><br>※ <b>스시사카바 사시스 텐진점</b>(이마이즈미 1-13-21)은 수·목 정기휴무 & 평일 17:00 오픈이라 오늘 점심 불가 → 꼭 <b>텐진 비즈니스센터Ⅱ점</b>으로!<br><b>하카타 모츠나베 오오야마</b> (후쿠오카 파르코점 본관 B1) — 12/31 11:00~18:00 (최종 입장 17:00 · LO 17:30) ※ 본점·텐진별저는 오늘 휴무<br><b>키와미야</b> (후쿠오카 파르코점) — 12/31 11:00~18:00 (카드 가능)<br><b>규카츠 모토무라</b> (후쿠오카 파르코점 신관 B2) — 12/31 11:00~18:00 (저녁은 텐진니시도리점 11:00~22:00)<br><b>토비우메</b> (신텐초 연말 소바, 11:00~17:00 예정)<br>라멘 원하면: <b>이치란 텐진니시도리점</b>(24h · 가마다레 돈코츠) / <b>이치란 텐진점</b>(텐진 이나치카 B2 · 11:00~23:00, LO 22:30) / <b>후쿠오카 파르코 식당가</b>(11:00~18:00)</p></div>
             </div>
             <div class="rt-step">
               <span class="rt-time">13:30~15:30</span>
@@ -2990,6 +3169,186 @@ body.tab-home .topbar { display: none; }
   </div>
 </div>
 
+<!-- v19: 🚄 1/1 기타큐슈(고쿠라·모지코) 당일치기 · 벤또 테이블 · 시장 초밥 모달 -->
+<div class="modal-backdrop" id="ktModal" role="dialog" aria-modal="true" aria-labelledby="ktModalTitle">
+  <div class="modal-sheet kt-sheet" id="ktSheet">
+    <div class="sheet-grip kt-grip" aria-hidden="true"></div>
+    <button type="button" class="sheet-close kt-close" id="ktClose" aria-label="닫기">×</button>
+    <div class="sheet-scroll kt-scroll" id="ktScroll">
+      <div class="kt-hero">
+        <span class="kt-kicker">2027-01-01(금) 원단 · 리졸 트리니티 하카타 출발 · 특급 소닉 11:00</span>
+        <h2 id="ktModalTitle">🚄 기타큐슈 당일치기 코스</h2>
+        <div class="kt-banner">💨 오늘 모지코 <b>2~3°C · 체감 -11°C · 강풍 33~43km/h · 눈발 37%</b> — 방풍 패딩·목도리·장갑·핫팩 필수! 일몰 <b>17:17</b></div>
+        <div class="kt-hero-chips">
+          <span>11:00 소닉 17호</span>
+          <span>40분 · 자유석 2,110엔</span>
+          <span>소닉 = 접이식 테이블 O</span>
+          <span>고쿠라성 · 야사카 신사</span>
+          <span>모지코 레트로</span>
+          <span>18:00 낭만등채</span>
+        </div>
+      </div>
+      <div class="kt-body">
+
+        <section class="kt-sec" id="ktTimelineSec">
+          <h3>🕰 10:30 ~ 18:15 추천 타임라인 (11시 출발 기준)</h3>
+          <div class="rt-steps">
+            <div class="rt-step">
+              <span class="rt-time">10:30</span>
+              <div class="rt-step-body"><b>하카타역 에키벤(벤또) 구매</b><p><b>에키벤또 하카타구치점</b>(개찰구 밖 1층 · 1/1 07:00~20:00) / <b>잇핀도리</b>(08:00~21:00 · 야마나카 등 유명 벤또) → 재래선 개찰구로 들어가 <b>3번 승강장</b>!</p></div>
+            </div>
+            <div class="rt-step star">
+              <span class="rt-time">11:00</span>
+              <div class="rt-step-body"><b>⭐ 하카타역 3번 홈 · 특급 소닉 17호 → 벤또 타임!</b><p>좌석 앞 <b>접이식 테이블 O</b> · 40분(11:40 고쿠라 착) · 자유석 2,110엔 / 지정석 2,640엔 · 11:20 소닉 19호(12:07 착)도 OK</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">11:40~12:07</span>
+              <div class="rt-step-body"><b>고쿠라역 도착 (7번 홈)</b><p>소닉 17호 11:40 / 19호 12:07 · 여기서부터 고쿠라·모지코 코스 시작!</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">11:55~12:30</span>
+              <div class="rt-step-body"><b>⛩ 고쿠라기온 야사카 신사 · 영업 O</b><p>00:00~21:30 · ★4.2 · 새해 첫 참배(하쓰모데) · 신사 주변 새해 포장마차(야타이) · 고쿠라역 도보 약 15분</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">12:30~13:15</span>
+              <div class="rt-step-body"><b>🏯 고쿠라성 · 영업 O</b><p>09:00~19:00 (연중무휴) · ★4.3 · 천수각 500엔 / 정원 공통권 700엔<br>보조 옵션 — <b>스케상 우동 우오마치점</b> · 영업 O · 24시간 연중무휴</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">13:30</span>
+              <div class="rt-step-body"><b>🚃 고쿠라역 8번 홈 → JR 가고시마 본선 → 모지코역</b><p>약 13~14분 · 280엔 · <b>모지코역</b> 영업 O · ★4.5 클래식 목조 역사 포토존<br>스타벅스 모지코역점 — 영업 O · 오늘(1/1) 09:00~20:00</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">14:00</span>
+              <div class="rt-step-body"><b>🍛 점심 (모지코) · BEAR FRUITS 야키카레 · 영업 O</b><p>오늘(금) 11:00~21:30 (연중무휴) · ★4.1 · 슈퍼 야키카레 약 1,210엔<br>또는 <b>스시도코로 미츠모토</b> · 전화 확인 · 모지코역 도보 1분 · ★4.2(216) · 특선 카이센동 2,000엔~<br>대안 — <b>카리 혼포(伽哩本舗)</b> · 영업 O · 11:00~20:00 (연중무휴)</p></div>
+            </div>
+            <div class="rt-step">
+              <span class="rt-time">15:15</span>
+              <div class="rt-step-body"><b>🛍 가이쿄 플라자 & 레트로 거리 · 영업 O</b><p>10:00~20:00 (연중무휴) · ★4.0 · 실내 기념품·바나나 디저트<br>구 미쓰이클럽·구 오사카상선·구 모지세관 — 영업 O · 09:00~17:00 (연중무휴)</p></div>
+            </div>
+            <div class="rt-step star">
+              <span class="rt-time">16:45~18:15</span>
+              <div class="rt-step-body"><b>🌃 모지코 레트로 전망대 (31층) · 영업 O</b><p>10:00~22:00 (최종 입장 21:30) · 600엔 · ★4.2 · 오늘 일몰 <b>17:17</b> / <b>18:00 낭만등채 일루미네이션</b> 점등 · 실내에서 강풍 피하며 간몬해협 야경!</p></div>
+            </div>
+          </div>
+          <p class="kt-return">🚃 <b>복귀</b> — 모지코역 → 고쿠라역(약 13~14분 · 280엔) → 하카타역 특급 소닉(약 40분) · 소닉 시각은 모지코역에서 확인! 저녁은 하카타·나카스에서.</p>
+        </section>
+
+        <section class="kt-sec" id="ktTrainSec">
+          <h3>🚄 가는 법 비교 — 벤또 먹을 '테이블' 있나?</h3>
+          <div class="kt-trains">
+            <div class="kt-train reco">
+              <div class="kt-train-head"><p class="kt-train-name">⭐ 특급 소닉 (特急ソニック)</p><span class="kt-badge reco">강력 추천</span><span class="kt-badge open">테이블 있음</span></div>
+              <p class="kt-train-meta">좌석 앞 <b>접이식 테이블 O</b> · <b>40~47분</b> 소요로 벤또 먹기 최적! · 자유석 <b>2,110엔</b> / 지정석 <b>2,640엔</b></p>
+            </div>
+            <div class="kt-train">
+              <div class="kt-train-head"><p class="kt-train-name">산요 신칸센</p><span class="kt-badge open">테이블 있음</span><span class="kt-badge check">15분 · 너무 짧음</span></div>
+              <p class="kt-train-meta">테이블은 있지만 <b>15분</b> 만에 도착해 먹기엔 너무 짧아요 · 자유석 <b>2,160엔</b><br>11:00 <b>노조미 144호</b> 12번 홈 / 11:23 <b>사쿠라 750호</b> 14번 홈</p>
+            </div>
+            <div class="kt-train">
+              <div class="kt-train-head"><p class="kt-train-name">일반 JR 쾌속 (가고시마 본선)</p><span class="kt-badge closed">테이블 없음</span></div>
+              <p class="kt-train-meta">11:10 발 → 12:33 착 · 1시간 23분 · <b>1,510엔</b> — 벤또 먹을 테이블이 없어요</p>
+            </div>
+          </div>
+          <div class="rt-place">
+            <h4 class="rt-place-title">🕚 오늘(1/1) 11시쯤 특급 소닉 — 하카타역 3번 승강장</h4>
+            <p><b>11:00 특급 소닉 17호 → 11:40 고쿠라 착</b> (40분 · 7번 홈 착 · 자유석 2,110엔)<br><b>11:20 특급 소닉 19호 → 12:07 고쿠라 착</b> (47분 · 7번 홈 착 · 자유석 2,110엔)</p>
+          </div>
+          <div class="rt-place">
+            <h4 class="rt-place-title">🏨 숙소(리졸 트리니티 하카타) → 하카타역</h4>
+            <p>지하철 공항선 <b>나카스카와바타역 → 하카타역 2정거장(약 3분, 210엔)</b> 또는 <b>택시 약 5~10분</b><br>10:30 에키벤 구매하려면 <b>10:00~10:10쯤</b> 숙소 출발!</p>
+          </div>
+          <div class="rt-place">
+            <h4 class="rt-place-title">🚃 고쿠라역 → 모지코역</h4>
+            <p>고쿠라역 <b>8번 승강장</b> JR 가고시마 본선 구간쾌속 → 모지코역 <b>약 13~14분 · 280엔</b></p>
+          </div>
+          <div class="rt-warn">⚠️ <b>주의</b> — Yahoo! 乗換案内 2027-01-01 06:56 기준 <b>JR 가고시마 본선 지연 표시(列車遅延)</b>가 있어요. 출발 전 역 전광판 꼭 확인!</div>
+          <p class="kt-src">출처 · Yahoo! 乗換案内 (2027-01-01 조회) · 요금·시각은 당일 변동 가능</p>
+        </section>
+
+        <section class="kt-sec" id="ktBentoSec">
+          <h3>🍱 하카타역 에키벤 구매처 — 오늘(1/1) 영업 O</h3>
+          <div class="kt-cards">
+            <div class="kt-place">
+              <div class="kt-place-head"><p class="kt-place-name">에키벤또 하카타구치점 <small>駅弁当 博多口店</small></p><span class="kt-badge open">영업 O</span></div>
+              <p class="kt-place-meta">개찰구 밖 1층 · 오늘(1/1) <b>07:00~20:00</b> (타베로그 가게 업데이트 확인)</p>
+              <div class="kt-place-act"><button type="button" class="kt-act" data-kt-shop="bento-ekibento-hakata">카드 보기 ›</button></div>
+            </div>
+            <div class="kt-place">
+              <div class="kt-place-head"><p class="kt-place-name">잇핀도리 <small>いっぴん通り</small></p><span class="kt-badge open">영업 O</span></div>
+              <p class="kt-place-meta">개찰구 밖 (하카타구치↔지쿠시구치 통로) · 오늘(1/1) <b>최대 08:00~21:00</b> · 야마나카 등 유명 벤또</p>
+              <div class="kt-place-act"><button type="button" class="kt-act" data-kt-shop="bento-ippindori">카드 보기 ›</button></div>
+            </div>
+          </div>
+          <p class="kt-note">🎒 <b>동선 팁</b> — 벤또 사서 재래선 개찰구로 들어가 <b>3번 승강장</b> 특급 소닉 탑승!</p>
+        </section>
+
+        <section class="kt-sec" id="ktSushiSec">
+          <h3>🍣 시장에서 골라먹는 초밥 — 오늘은 못 먹어요</h3>
+          <div class="rt-warn">🚫 <b>가라토시장(唐戸市場) 1/1~1/4 휴장 · 탄가시장(旦過市場) 1/1 휴무</b> — 모지코에서 배로 5분 건너가는 가라토시장의 명물 <b>'골라먹는 초밥 노점(活きいき馬関街)'</b>도 오늘은 문을 닫아요. 새해 첫 초밥 노점은 <b>1월 8일(금)</b> 오픈! <b>오늘은 배 타고 건너가도 초밥 노점은 못 먹어요.</b></div>
+
+          <h4 class="kt-sub">오늘(1/1) 대체 스시·해산물 맛집 3곳</h4>
+          <div class="kt-cards">
+            <div class="kt-place">
+              <div class="kt-place-head"><p class="kt-place-name">이소마루 수산 고쿠라 우오마치점 <small>磯丸水産 小倉魚町店</small></p><span class="kt-badge open">영업 O</span></div>
+              <p class="kt-place-meta">구글 next_7_days <b>11:00~05:00</b> · ★3.7(576) · 시장 포차 분위기 해산물 구이·카이센동 · 전화 <b>+81 50-5487-4533</b></p>
+              <div class="kt-place-act"><a class="kt-act" href="https://maps.google.com/?cid=10072364814192206222&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">🗺 지도</a><a class="kt-act" href="tel:+815054874533">📞 전화</a><button type="button" class="kt-act" data-kt-shop="kt-isomaru">카드 보기 ›</button></div>
+            </div>
+            <div class="kt-place">
+              <div class="kt-place-head"><p class="kt-place-name">스시도코로 미츠모토 <small>寿し処 光本</small></p><span class="kt-badge check">당일 전화 확인</span></div>
+              <p class="kt-place-meta">구글 next_7_days 11:30~14:00 / 17:00~21:30 · 정규 월휴 → <b>1/1 신정 단축·휴무 여부 전화 확인</b> · 모지코역 도보 1분 · ★4.2(216) · 간몬해협 뷰 특선 카이센동(2,000엔~)·시메사바 · 전화 <b>+81 93-321-8377</b></p>
+              <div class="kt-place-act"><a class="kt-act" href="https://maps.google.com/?cid=3142602594948889609&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">🗺 지도</a><a class="kt-act" href="tel:+81933218377">📞 전화</a><button type="button" class="kt-act" data-kt-shop="kt-mitsumoto">카드 보기 ›</button></div>
+            </div>
+            <div class="kt-place">
+              <div class="kt-place-head"><p class="kt-place-name">우오마루셰 2호점 <small>魚マルシェ 2号店</small></p><span class="kt-badge check">당일 전화 확인</span></div>
+              <p class="kt-place-meta">구글 next_7_days 11:00~15:00 / 17:00~22:00 → <b>1/1 신정 영업 여부 전화 확인</b> · 고쿠라역 근처 · ★4.1(714) · 스시·사시미·해산물 전골 · 전화 <b>+81 93-513-4424</b></p>
+              <div class="kt-place-act"><a class="kt-act" href="https://maps.google.com/?cid=5450412490787946002&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">🗺 지도</a><a class="kt-act" href="tel:+81935134424">📞 전화</a><button type="button" class="kt-act" data-kt-shop="kt-uomarche">카드 보기 ›</button></div>
+            </div>
+          </div>
+          <p class="kt-note">참고 — 기타큐슈 권역 <b>쿠라스시(くら寿司)</b>(고쿠라 미하기노 등)도 원단 영업 사례가 있어요 (지점별 당일 확인).</p>
+
+          <h4 class="kt-sub">오늘(1/1) 휴무 확인된 스시집 — 헛걸음 방지</h4>
+          <ul class="kt-xlist">
+            <li><span class="kt-badge closed">휴무 X</span><span><b>스시로 고쿠라에키마에점</b> — 공식 1/1 휴무</span></li>
+            <li><span class="kt-badge closed">휴무 X</span><span><b>교즈시(京寿司) 고쿠라점</b> — 타베로그 12/31·1/1 휴무</span></li>
+            <li><span class="kt-badge closed">휴무 X</span><span><b>모지코 레트로 우즈즈시(渦寿司 UZU)</b> — 핫페퍼 2027-01 달력 기준 1/1~1/4 휴무</span></li>
+            <li><span class="kt-badge closed">휴무 X</span><span><b>카이센도코로 스시 카이토 모지코 본점</b> — 12/31~1/3 휴무</span></li>
+          </ul>
+
+          <h4 class="kt-sub">시장 분위기 대체</h4>
+          <ul class="kt-xlist">
+            <li><span class="kt-badge open">영업 O</span><span><b>고쿠라기온 야사카 신사 주변 새해 포장마차(야타이)</b> — 신사 참배하고 따뜻한 먹거리</span></li>
+            <li><span class="kt-badge open">영업 O</span><span><b>가이쿄 플라자(10:00~20:00 · 연중무휴)</b> 안 해산물·명란(<b>히라쓰카 명란</b>)·타코센베이 먹거리 코너</span></li>
+          </ul>
+        </section>
+
+        <section class="kt-sec" id="ktClosedSec">
+          <h3>🚫 오늘(1/1) 휴무 리스트</h3>
+          <ul class="kt-xlist">
+            <li><span class="kt-badge closed">휴무 X</span><span><b>탄가시장(旦過市場)</b> — 1/1 휴무</span></li>
+            <li><span class="kt-badge closed">휴무 X</span><span><b>가라토시장(唐戸市場)</b> — 1/1~1/4 휴장 (초밥 노점 1/8 오픈)</span></li>
+            <li><span class="kt-badge closed">휴무 X</span><span><b>아뮤플라자 고쿠라</b> — 전관 휴관 (스타벅스·맥스밸류 등 일부만 영업)</span></li>
+            <li><span class="kt-badge closed">휴무 X</span><span><b>고쿠라 이즈쓰야 백화점</b> — 1/1 휴무 · 1/2부터</span></li>
+            <li><span class="kt-badge closed">휴무 X</span><span><b>마쓰모토 세이초 기념관</b> — 1/1~1/3 휴관</span></li>
+            <li><span class="kt-badge closed">휴무 X</span><span><b>시오카제호 관광열차</b> — 운휴</span></li>
+            <li><span class="kt-badge closed">휴무 X</span><span><b>미츠바치 카레(ミツバチカレー)</b> — 1/1 휴무</span></li>
+          </ul>
+        </section>
+
+        <section class="kt-sec" id="ktWxSec">
+          <h3>🌡 오늘(1/1) 모지코 날씨 · 준비물</h3>
+          <div class="kt-wxline">🌡 현재(06:55) <b>2°C (체감 -11°C)</b> · 북서풍 <b>시속 43km 강풍</b> → 낮에도 <b>2~3°C · 강풍 33~40km/h · 눈발 가능성 37%</b> · 일몰 17:17</div>
+          <p class="kt-note">🧥 <b>방풍 패딩 · 목도리 · 장갑 · 핫팩 필수!</b> 간몬해협 바람이 특히 세요. 고쿠라성·모지코 역사는 짧게 보고, 가이쿄 플라자·전망대처럼 <b>실내</b> 위주로 도세요.</p>
+          <p class="kt-src">출처 · Apple Weather</p>
+        </section>
+
+        <p class="kt-src">※ 2027-01-01(금) 06:56 기준 정리 · Yahoo! 乗換案内 (2027-01-01 조회) · Apple Weather · 구글 지도 영업정보(타베로그·핫페퍼 등) · 당일 변동은 역 전광판·전화로 확인!</p>
+        <button type="button" class="action-btn kt-cards-btn" id="ktCardsBtn">🚄 기타큐슈 카드 18곳 모아 보기 ›</button>
+        <button type="button" class="action-btn primary rt-done" id="ktDoneBtn">확인했어요</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 사진 라이트박스 -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="우리 사진 크게 보기">
   <button type="button" class="lightbox-close" id="lbClose" aria-label="닫기">×</button>
@@ -3019,7 +3378,7 @@ const DAY_KEYS = ["d31", "d01", "d02", "d03", "d04"];
 const BIRTHDAY_IDS = ["hakata-ouka", "trattoria-kikuya", "bakufu", "musasiza", "prince-of-the-fruits", "suzukake-honten", "shiawase-pancake-tenjin", "hanamidori-hakataekimae", "campbell-early-hakata"];
 
 const CATS = ["디저트·카페", "베이커리", "라멘·우동", "모츠나베", "이자카야·야키토리", "야키니쿠", "스시·해산물", "기념일·기타"];
-const ALL_CATS = CATS.concat(["온천·가족탕", "도시락·벤또", "쇼핑·명소"]); /* 피드·지도 필터용 (TOP 3 칩은 음식 CATS만) */
+const ALL_CATS = CATS.concat(["온천·가족탕", "도시락·벤또", "쇼핑·명소", "기타큐슈"]); /* 피드·지도 필터용 (TOP 3 칩은 음식 CATS만) */
 const CAT_COLOR = {
   "디저트·카페": "#D64F7E",
   "베이커리": "#C9831A",
@@ -3031,9 +3390,10 @@ const CAT_COLOR = {
   "기념일·기타": "#2E7D5B",
   "온천·가족탕": "#3F8F8A",
   "도시락·벤또": "#6E8B3D",
-  "쇼핑·명소": "#9B5A72"
+  "쇼핑·명소": "#9B5A72",
+  "기타큐슈": "#3D6E9E"
 };
-const ZONES = ["하카타", "텐진", "나카스", "다이묘", "야쿠인", "기타", "공항", "외곽"];
+const ZONES = ["하카타", "텐진", "나카스", "다이묘", "야쿠인", "기타", "공항", "외곽", "기타큐슈"];
 
 const SHOPS = [
  {
@@ -6560,7 +6920,853 @@ const SHOPS = [
   "lng": 130.3973979,
   "maps_url": "https://maps.google.com/?cid=10249663164878827106&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
   "img": "images/stussy-fukuoka.jpg"
- }
+ },
+{
+ "id": "kt-kokura-castle",
+ "name": "고쿠라성 (小倉城)",
+ "jp": "小倉城",
+ "area": "고쿠라성 · 고쿠라역 도보 약 15분",
+ "station": "고쿠라역 남쪽 출구 도보 약 15분 (고쿠라기온 야사카 신사 바로 옆)",
+ "genre": "성·전망",
+ "price": "천수각 500엔 · 정원 공통권 700엔",
+ "rating": "구글 ★4.3",
+ "local": true,
+ "badge": "1/1 영업 O · 09:00~19:00 (연중무휴)",
+ "menu": "천수각 전망(5층) · 성곽 산책 · 야사카 신사 바로 옆",
+ "note": "1/1(금) 09:00~19:00 연중무휴 영업 O! 천수각 500엔 / 천수각+정원 공통권 700엔. 새해 첫 참배하는 고쿠라기온 야사카 신사와 바로 이어져 있어 함께 걷기 좋아요. 바람 막을 실내 천수각에서 고쿠라 시내를 내려다보고 내려오세요.",
+ "reserve": "예약 불가 · 현장 매표",
+ "phone": "",
+ "address": "福岡県北九州市小倉北区城内2-2",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "평소 09:00~19:00 (확인 필요)"
+  },
+  "d01": {
+   "s": "open",
+   "t": "09:00~19:00 (연중무휴)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "평소 09:00~19:00 (확인 필요)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "평소 09:00~19:00 (확인 필요)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "평소 09:00~19:00 (확인 필요)"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 영업 O · 09:00~19:00 · 천수각 500엔 / 정원 공통권 700엔 · ★4.3",
+ "lat": 33.8844476,
+ "lng": 130.8742512,
+ "maps_url": "https://maps.google.com/?cid=1371327252959948136&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/kt-kokura-castle.jpg"
+},
+{
+ "id": "kt-yasaka-shrine",
+ "name": "고쿠라기온 야사카 신사 (小倉祇園 八坂神社)",
+ "jp": "小倉祇園 八坂神社",
+ "area": "고쿠라성 바로 옆 · 고쿠라역 도보 약 15분",
+ "station": "고쿠라성 바로 옆 (고쿠라역 남쪽 출구 도보 약 15분)",
+ "genre": "신사·하쓰모데",
+ "price": "무료",
+ "rating": "구글 ★4.2",
+ "local": true,
+ "badge": "1/1 영업 O · 00:00~21:30 · 새해 첫 참배",
+ "menu": "새해 첫 참배(하쓰모데) · 신사 주변 새해 포장마차(야타이) · 고쿠라성과 함께",
+ "note": "1/1(금) 00:00~21:30 영업 O! 새해 첫 참배(하쓰모데)로 아침부터 참배객이 모여요. 신사 주변 새해 포장마차(야타이)에서 따뜻한 걸 먹으며 시장 분위기 내기 좋아요. 고쿠라성 바로 옆이라 이어서 걷는 코스!",
+ "reserve": "예약 불가 · 자유 참배",
+ "phone": "",
+ "address": "福岡県北九州市小倉北区城内2-2",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "평소 00:00~21:30 (확인 필요)"
+  },
+  "d01": {
+   "s": "open",
+   "t": "00:00~21:30 (새해 첫 참배)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "평소 00:00~21:30 (확인 필요)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "평소 00:00~21:30 (확인 필요)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "평소 00:00~21:30 (확인 필요)"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 영업 O · 00:00~21:30 · ★4.2 · 하쓰모데·포장마차 · 고쿠라성 옆",
+ "lat": 33.8854667,
+ "lng": 130.8737194,
+ "maps_url": "https://maps.google.com/?cid=1571214946880228524&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/kt-yasaka-shrine.jpg"
+},
+{
+ "id": "kt-sukesann-udon",
+ "name": "스케상 우동 우오마치점 (資さんうどん)",
+ "jp": "資さんうどん 魚町店",
+ "area": "고쿠라 우오마치 상점가 · 고쿠라역 도보 약 8분",
+ "station": "고쿠라역 남쪽 출구 도보 약 8분 (고쿠라 우오마치 상점가)",
+ "genre": "우동·보조 옵션",
+ "price": "우동·동·곱창우동 (가게 메뉴판 참고)",
+ "rating": "",
+ "local": false,
+ "badge": "1/1 영업 O · 24시간 연중무휴",
+ "menu": "우동 · 곱창(모츠)우동 · 동(丼)",
+ "note": "1/1(금) 24시간 연중무휴 영업 O! 고쿠라성·야사카 신사 코스의 보조 옵션으로 따뜻한 우동 한 그릇 어떠세요. 고쿠라 우오마치 상점가 안이에요.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "",
+ "address": "福岡県北九州市小倉北区魚町1丁目",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "24시간 (연중무휴)"
+  },
+  "d01": {
+   "s": "open",
+   "t": "24시간 (연중무휴)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "24시간 (연중무휴)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "24시간 (연중무휴)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "24시간 (연중무휴)"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 영업 O · 24시간 연중무휴 · 고쿠라 우오마치 · 따뜻한 우동",
+ "lat": 33.8835725,
+ "lng": 130.8806789,
+ "maps_url": "https://www.google.com/maps/search/?api=1&query=%E8%B3%87%E3%81%95%E3%82%93%E3%81%86%E3%81%A9%E3%82%93%20%E9%AD%9A%E7%94%BA%E5%BA%97%20%E5%8C%97%E4%B9%9D%E5%B7%9E%E5%B8%82",
+ "img": ""
+},
+{
+ "id": "kt-mojiko-station",
+ "name": "모지코역 (門司港駅) — 클래식 목조 역사",
+ "jp": "門司港駅",
+ "area": "모지코 · 모지코역",
+ "station": "JR 가고시마 본선 모지코역 (고쿠라역 8번 홈에서 약 13~14분)",
+ "genre": "역사·포토존",
+ "price": "무료",
+ "rating": "구글 ★4.5",
+ "local": true,
+ "badge": "1/1 영업 O · 클래식 목조 역사 포토존",
+ "menu": "클래식 목조 역사 · 포토존 · 역 안 스타벅스",
+ "note": "1/1(금) 영업 O! 클래식한 목조 역사로 유명한 포토존이에요. 모지코 도착하자마자 역사부터 사진 찍고 14:00 BEAR FRUITS로 이어가세요.",
+ "reserve": "예약 불가 · 역·포토존",
+ "phone": "",
+ "address": "福岡県北九州市門司区港町",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "종일 (역 · 확인 필요)"
+  },
+  "d01": {
+   "s": "open",
+   "t": "종일 (역 · 영업 O)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "종일 (역 · 확인 필요)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "종일 (역 · 확인 필요)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "종일 (역 · 확인 필요)"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 영업 O · ★4.5 클래식 목조 역사 포토존 · 고쿠라역 8번 홈 → 약 13~14분",
+ "lat": 33.9451122,
+ "lng": 130.9614814,
+ "maps_url": "https://maps.google.com/?cid=17935131387985945506&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/kt-mojiko-station.jpg"
+},
+{
+ "id": "kt-starbucks-mojiko",
+ "name": "스타벅스 모지코역점 (スターバックス)",
+ "jp": "スターバックス 門司港駅店",
+ "area": "모지코역 안",
+ "station": "모지코역 바로 안",
+ "genre": "카페",
+ "price": "커피·라테·따뜻한 음료 (가격대 상이)",
+ "rating": "",
+ "local": false,
+ "badge": "1/1 영업 O · 09:00~20:00",
+ "menu": "커피·라테·따뜻한 음료 — 추위 피하기 좋아요",
+ "note": "1/1(금) 09:00~20:00 영업 O! 모지코역 안이라 추울 때 잠깐 들어가 몸 녹이기 좋아요.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "",
+ "address": "福岡県北九州市門司区港町 (모지코역)",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d01": {
+   "s": "open",
+   "t": "09:00~20:00"
+  },
+  "d02": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "확인 필요"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 영업 O · 09:00~20:00 · 모지코역 안 · 추위 피하기",
+ "lat": 33.9452431,
+ "lng": 130.9614249,
+ "maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9%20%E9%96%80%E5%8F%B8%E6%B8%AF%E9%A7%85%E5%BA%97",
+ "img": ""
+},
+{
+ "id": "kt-bear-fruits",
+ "name": "BEAR FRUITS (베어 프루츠) — 슈퍼 야키카레",
+ "jp": "焼きカレー専門店 BEAR FRUITS",
+ "area": "모지코역 근처",
+ "station": "모지코역 도보 약 2분",
+ "genre": "야키카레",
+ "price": "슈퍼 야키카레 약 1,210엔",
+ "rating": "구글 ★4.1",
+ "local": true,
+ "badge": "1/1 영업 O · 11:00~21:30 (연중무휴)",
+ "menu": "슈퍼 야키카레(약 1,210엔) · 모지코 명물 야키카레",
+ "note": "1/1(금) 11:00~21:30 연중무휴 영업 O! 모지코 명물 야키카레집. 14:00 도착하면 늦은 점심으로 딱 좋아요. 대안은 카리 혼포(11:00~20:00 · 연중무휴).",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "",
+ "address": "福岡県北九州市門司区港町 (西海岸一丁目)",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "평소 11:00~21:30 (연중무휴 표기)"
+  },
+  "d01": {
+   "s": "open",
+   "t": "11:00~21:30 (연중무휴)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "평소 11:00~21:30 (연중무휴 표기)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "평소 11:00~21:30 (연중무휴 표기)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "평소 11:00~21:30 (연중무휴 표기)"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 영업 O · 11:00~21:30 연중무휴 · ★4.1 · 슈퍼 야키카레 약 1,210엔",
+ "lat": 33.945642,
+ "lng": 130.9611666,
+ "maps_url": "https://maps.google.com/?cid=4799326744322264152&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/kt-bear-fruits.jpg"
+},
+{
+ "id": "kt-kari-honpo",
+ "name": "카리 혼포 (伽哩本舗) — 야키카레 대안",
+ "jp": "伽哩本舗 門司港店",
+ "area": "모지코 · 모지코역 도보 약 2분",
+ "station": "모지코역 도보 약 2분",
+ "genre": "야키카레",
+ "price": "가게 메뉴판 참고",
+ "rating": "",
+ "local": false,
+ "badge": "1/1 영업 O · 11:00~20:00 (연중무휴)",
+ "menu": "야키카레 · 해산물 야키카레",
+ "note": "BEAR FRUITS가 붐빌 때 대안! 1/1(금) 11:00~20:00 연중무휴 영업 O.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "",
+ "address": "福岡県北九州市門司区港町",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "평소 11:00~20:00 (확인 필요)"
+  },
+  "d01": {
+   "s": "open",
+   "t": "11:00~20:00 (연중무휴)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "평소 11:00~20:00 (확인 필요)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "평소 11:00~20:00 (확인 필요)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "평소 11:00~20:00 (확인 필요)"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 영업 O · 11:00~20:00 연중무휴 · BEAR FRUITS 대안",
+ "lat": 33.9459244,
+ "lng": 130.9615312,
+ "maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BC%BD%E5%93%A9%E6%9C%AC%E8%88%97%20%E9%96%80%E5%8F%B8%E6%B8%AF",
+ "img": ""
+},
+{
+ "id": "kt-kaikyo-plaza",
+ "name": "가이쿄 플라자 & 레트로 거리 (海峡プラザ)",
+ "jp": "海峡プラザ",
+ "area": "모지코 레트로 · 모지코역 도보 약 3분",
+ "station": "모지코역 도보 약 3분",
+ "genre": "쇼핑·먹거리·레트로",
+ "price": "무료 입장 (기념품·디저트 별도)",
+ "rating": "구글 ★4.0",
+ "local": true,
+ "badge": "1/1 영업 O · 10:00~20:00 (연중무휴)",
+ "menu": "실내 기념품 · 바나나 디저트 · 해산물·명란(히라쓰카 명란)·타코센베이 먹거리 코너",
+ "note": "1/1(금) 10:00~20:00 연중무휴 영업 O! 실내라 강풍 피해 구경하기 좋아요. 해산물·명란(히라쓰카 명란)·타코센베이 먹거리 코너가 있어 시장 분위기 대체로 딱! 바로 옆 레트로 거리(구 미쓰이클럽·구 오사카상선·구 모지세관 · 09:00~17:00)도 함께.",
+ "reserve": "예약 불가 · 자유 관람",
+ "phone": "",
+ "address": "福岡県北九州市門司区港町",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "평소 10:00~20:00 (확인 필요)"
+  },
+  "d01": {
+   "s": "open",
+   "t": "10:00~20:00 (연중무휴)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "평소 10:00~20:00 (확인 필요)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "평소 10:00~20:00 (확인 필요)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "평소 10:00~20:00 (확인 필요)"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 영업 O · 10:00~20:00 연중무휴 · ★4.0 · 실내 기념품·명란 먹거리 코너",
+ "lat": 33.9459179,
+ "lng": 130.9636904,
+ "maps_url": "https://maps.google.com/?cid=6022037409447489823&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/kt-kaikyo-plaza.jpg"
+},
+{
+ "id": "kt-mojiko-obs",
+ "name": "모지코 레트로 전망대 (31층)",
+ "jp": "門司港レトロ展望室 (レトロハイマート31F)",
+ "area": "모지코 레트로 · 모지코역 도보 약 5분",
+ "station": "모지코역 도보 약 5분",
+ "genre": "전망대·야경",
+ "price": "600엔",
+ "rating": "구글 ★4.2",
+ "local": true,
+ "badge": "1/1 영업 O · 10:00~22:00 (최종 입장 21:30) · 18:00 낭만등채 점등",
+ "menu": "간몬해협 야경 · 일몰 17:17 · 18:00 낭만등채 일루미네이션",
+ "note": "1/1(금) 10:00~22:00(최종 입장 21:30) 영업 O · 600엔! 오늘 일몰 17:17, 18:00 낭만등채 일루미네이션 점등. 실내 31층에서 강풍 피하며 간몬해협 야경을 봐요!",
+ "reserve": "예약 불가 · 현장 매표",
+ "phone": "",
+ "address": "福岡県北九州市門司区東本町 (門司港レトロハイマート 31F)",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "평소 10:00~22:00 (확인 필요)"
+  },
+  "d01": {
+   "s": "open",
+   "t": "10:00~22:00 (최종 입장 21:30)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "평소 10:00~22:00 (확인 필요)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "평소 10:00~22:00 (확인 필요)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "평소 10:00~22:00 (확인 필요)"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 영업 O · 10:00~22:00(최종 21:30) · 600엔 · ★4.2 · 일몰 17:17 · 18:00 낭만등채",
+ "lat": 33.9484316,
+ "lng": 130.9641434,
+ "maps_url": "https://maps.google.com/?cid=8019726019918909892&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/kt-mojiko-obs.jpg"
+},
+{
+ "id": "kt-isomaru",
+ "name": "이소마루 수산 고쿠라 우오마치점 (磯丸水産)",
+ "jp": "磯丸水産 小倉魚町店",
+ "area": "고쿠라 우오마치 · 고쿠라역 도보 약 8분",
+ "station": "고쿠라역 남쪽 출구 도보 약 8분 (小倉中央商店街)",
+ "genre": "스시·해산물·포차",
+ "price": "카이센동·해산물 구이 (가게 메뉴판 참고)",
+ "rating": "구글 ★3.7(576)",
+ "local": true,
+ "badge": "1/1 영업 O · 구글 next_7_days 11:00~05:00",
+ "menu": "카이센동 · 해산물 구이 · 사시미 · 시장 포차 분위기",
+ "note": "오늘(1/1) 대체 스시·해산물 1순위! 구글 next_7_days 11:00~05:00 영업으로 확인돼요. 시장 포차 분위기의 해산물 구이·카이센동 집. 전화 +81 50-5487-4533.",
+ "reserve": "당일 전화 확인 · 예약 없이 방문",
+ "phone": "+81 50-5487-4533",
+ "address": "福岡県北九州市小倉北区魚町1丁目",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d01": {
+   "s": "open",
+   "t": "11:00~05:00 (구글 next_7_days)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "확인 필요"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 영업 O (구글 11:00~05:00) · ★3.7(576) · 시장 포차 분위기 해산물·카이센동",
+ "lat": 33.8849809,
+ "lng": 130.8808767,
+ "maps_url": "https://maps.google.com/?cid=10072364814192206222&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/kt-isomaru.jpg"
+},
+{
+ "id": "kt-mitsumoto",
+ "name": "스시도코로 미츠모토 (寿し処 光本)",
+ "jp": "寿し処 光本",
+ "area": "모지코역 도보 1분 (港町9-2)",
+ "station": "모지코역 도보 1분",
+ "genre": "스시·카이센동",
+ "price": "특선 카이센동 2,000엔~ · 시메사바",
+ "rating": "구글 ★4.2(216)",
+ "local": true,
+ "badge": "1/1 당일 전화 확인 필요 · 신정 단축·휴무 여부",
+ "menu": "간몬해협 뷰 특선 카이센동(2,000엔~) · 시메사바 · 스시",
+ "note": "구글 next_7_days 11:30~14:00 / 17:00~21:30 · 정규 월휴. 1/1(금)은 신정 단축·휴무 여부를 전화로 꼭 확인하세요! 전화 +81 93-321-8377. 간몬해협이 보이는 자리예요.",
+ "reserve": "당일 전화 확인 권장",
+ "phone": "+81 93-321-8377",
+ "address": "〒801-0852 福岡県北九州市門司区港町9-2",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "11:30~14:00 / 17:00~21:30 (1/1 전화 확인)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "확인 필요"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 전화 확인 필요 · ★4.2(216) · 모지코역 도보 1분 · 특선 카이센동 2,000엔~ · 시메사바",
+ "lat": 33.945,
+ "lng": 130.962,
+ "maps_url": "https://maps.google.com/?cid=3142602594948889609&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/kt-mitsumoto.jpg"
+},
+{
+ "id": "kt-uomarche",
+ "name": "우오마루셰 2호점 (魚マルシェ 2号店)",
+ "jp": "魚マルシェ 2号店 (さかなマルシェ)",
+ "area": "고쿠라역 근처 (京町)",
+ "station": "고쿠라역 근처 (京町)",
+ "genre": "스시·사시미·해산물",
+ "price": "스시·사시미·해산물 전골 (메뉴판 참고)",
+ "rating": "구글 ★4.1(714)",
+ "local": true,
+ "badge": "1/1 당일 전화 확인 필요 · 신정 영업 여부",
+ "menu": "스시 · 사시미 · 해산물 전골",
+ "note": "구글 next_7_days 11:00~15:00 / 17:00~22:00. 1/1(금) 신정 영업 여부를 전화로 확인하세요! 전화 +81 93-513-4424.",
+ "reserve": "당일 전화 확인 권장",
+ "phone": "+81 93-513-4424",
+ "address": "福岡県北九州市小倉北区京町",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "11:00~15:00 / 17:00~22:00 (1/1 전화 확인)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "확인 필요"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 전화 확인 필요 · ★4.1(714) · 고쿠라역 근처 · 스시·사시미·해산물 전골",
+ "lat": 33.8855101,
+ "lng": 130.8786009,
+ "maps_url": "https://maps.google.com/?cid=5450412490787946002&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": "images/kt-uomarche.jpg"
+},
+{
+ "id": "kt-tanga-market",
+ "name": "탄가시장 (旦過市場)",
+ "jp": "旦過市場",
+ "area": "고쿠라 · 고쿠라역 도보 약 10분",
+ "station": "고쿠라역 도보 약 10분",
+ "genre": "시장",
+ "price": "",
+ "rating": "",
+ "local": false,
+ "badge": "1/1 휴무 X",
+ "menu": "시장 골목 먹거리 (평일)",
+ "note": "1/1(금) 휴무 X! 신정에는 문을 닫아요. 1/2 이후 재개 — 당일 구글 지도로 확인하세요.",
+ "reserve": "예약 불가",
+ "phone": "",
+ "address": "福岡県北九州市小倉北区魚町4丁目",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d01": {
+   "s": "closed",
+   "t": "1/1 휴무"
+  },
+  "d02": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "확인 필요"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 휴무 X · 신정에는 닫아요 · 고쿠라 우오마치",
+ "lat": 33.8811624,
+ "lng": 130.8794817,
+ "maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%97%A6%E9%81%8E%E5%B8%82%E5%A0%B4",
+ "img": ""
+},
+{
+ "id": "kt-karato-market",
+ "name": "가라토시장 (唐戸市場) · 活きいき馬関街 초밥 노점",
+ "jp": "唐戸市場 (活きいき馬関街)",
+ "area": "시모노세키 · 모지코에서 배로 약 5분",
+ "station": "모지코항 → 간몬페리 약 5분 → 가라토 하차",
+ "genre": "시장·초밥 노점",
+ "price": "",
+ "rating": "",
+ "local": false,
+ "badge": "1/1~1/4 휴장 X · 초밥 노점 1/8(금) 오픈",
+ "menu": "골라먹는 초밥 노점(活きいき馬関街)",
+ "note": "1/1~1/4 휴장 X! 모지코에서 배로 5분이지만 오늘은 배 타고 건너가도 초밥 노점(活きいき馬関街)은 못 먹어요. 새해 첫 초밥 노점은 1/8(금) 오픈!",
+ "reserve": "예약 불가",
+ "phone": "",
+ "address": "山口県下関市唐戸町5-50 (唐戸市場)",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "1/1~1/4 휴장"
+  },
+  "d01": {
+   "s": "closed",
+   "t": "1/1~1/4 휴장 (초밥 노점 1/8 오픈)"
+  },
+  "d02": {
+   "s": "closed",
+   "t": "휴장 (1/1~1/4)"
+  },
+  "d03": {
+   "s": "closed",
+   "t": "휴장 (1/1~1/4)"
+  },
+  "d04": {
+   "s": "closed",
+   "t": "휴장 (1/1~1/4)"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1~1/4 휴장 X · 골라먹는 초밥 노점(活きいき馬関街) 1/8(금) 오픈 · 모지코에서 배로 5분",
+ "lat": 33.9566245,
+ "lng": 130.945817,
+ "maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%94%90%E6%88%B8%E5%B8%82%E5%A0%B4",
+ "img": ""
+},
+{
+ "id": "kt-amu-plaza-kokura",
+ "name": "아뮤플라자 고쿠라 (アミュプラザ小倉)",
+ "jp": "アミュプラザ小倉",
+ "area": "고쿠라역 직결",
+ "station": "고쿠라역 직결",
+ "genre": "쇼핑몰",
+ "price": "",
+ "rating": "",
+ "local": false,
+ "badge": "1/1 전관 휴관 X",
+ "menu": "매장 일부만 영업 (스타벅스·맥스밸류 등)",
+ "note": "1/1(금) 전관 휴관 X! 스타벅스·맥스밸류 등 일부 매장만 영업해요.",
+ "reserve": "예약 불가",
+ "phone": "",
+ "address": "福岡県北九州市小倉北区京町2丁目 (고쿠라역)",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d01": {
+   "s": "closed",
+   "t": "전관 휴관 (스타벅스·맥스밸류 등 일부만 영업)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "확인 필요"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 전관 휴관 X · 스타벅스·맥스밸류 등 일부만 영업",
+ "lat": 33.886673,
+ "lng": 130.881887,
+ "maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E5%B0%8F%E5%80%89",
+ "img": ""
+},
+{
+ "id": "kt-izutsuya-kokura",
+ "name": "고쿠라 이즈쓰야 백화점 (井筒屋)",
+ "jp": "井筒屋 小倉店",
+ "area": "고쿠라 우오마치",
+ "station": "고쿠라역 도보 약 10분",
+ "genre": "백화점",
+ "price": "",
+ "rating": "",
+ "local": false,
+ "badge": "1/1 휴무 X · 1/2부터",
+ "menu": "",
+ "note": "1/1(금) 휴무 X! 1/2(토)부터 영업해요.",
+ "reserve": "예약 불가",
+ "phone": "",
+ "address": "福岡県北九州市小倉北区船場町1-1",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d01": {
+   "s": "closed",
+   "t": "1/1 휴무 · 1/2부터"
+  },
+  "d02": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "확인 필요"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 휴무 X · 1/2(토)부터 영업",
+ "lat": 33.8845423,
+ "lng": 130.878205,
+ "maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%95%E7%AD%92%E5%B1%8B%20%E5%B0%8F%E5%80%89",
+ "img": ""
+},
+{
+ "id": "kt-matsumoto-museum",
+ "name": "마쓰모토 세이초 기념관 (松本清張記念館)",
+ "jp": "松本清張記念館",
+ "area": "고쿠라성 옆",
+ "station": "고쿠라성 바로 옆",
+ "genre": "기념관",
+ "price": "",
+ "rating": "",
+ "local": false,
+ "badge": "1/1~1/3 휴관 X",
+ "menu": "",
+ "note": "1/1~1/3 휴관 X! 고쿠라성 옆이지만 오늘은 문을 닫아요.",
+ "reserve": "예약 불가",
+ "phone": "",
+ "address": "福岡県北九州市小倉北区城内2-3",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d01": {
+   "s": "closed",
+   "t": "1/1~1/3 휴관"
+  },
+  "d02": {
+   "s": "closed",
+   "t": "휴관 (1/1~1/3)"
+  },
+  "d03": {
+   "s": "closed",
+   "t": "휴관 (1/1~1/3)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "확인 필요"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1~1/3 휴관 X · 고쿠라성 옆",
+ "lat": 33.8837489,
+ "lng": 130.8726745,
+ "maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%9C%AC%E6%B8%85%E5%BC%B5%E8%A8%98%E5%BF%B5%E9%A4%A8",
+ "img": ""
+},
+{
+ "id": "kt-kyozushi-kokura",
+ "name": "교즈시 고쿠라점 (京寿司)",
+ "jp": "京寿司 小倉店",
+ "area": "고쿠라 · 교마치 상점가",
+ "station": "고쿠라역 도보 약 5분 (京町商店街)",
+ "genre": "스시",
+ "price": "",
+ "rating": "",
+ "local": false,
+ "badge": "1/1 휴무 X · 12/31·1/1 휴무",
+ "menu": "스시 (평일)",
+ "note": "타베로그 기준 12/31·1/1 휴무 X! 오늘 헛걸음하지 말고 대체 스시집(이소마루 수산·미츠모토·우오마루셰 2호점)을 보세요.",
+ "reserve": "예약 불가",
+ "phone": "",
+ "address": "福岡県北九州市小倉北区京町 (京町商店街)",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d01": {
+   "s": "closed",
+   "t": "1/1 휴무 (타베로그 12/31·1/1 휴무)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "확인 필요"
+  }
+ },
+ "zone": "기타큐슈",
+ "cat": "기타큐슈",
+ "tip": "1/1 휴무 X · 타베로그 12/31·1/1 휴무 · 대체 스시집을 보세요",
+ "lat": 33.8859258,
+ "lng": 130.8805888,
+ "maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E5%AF%BF%E5%8F%B8%20%E5%B0%8F%E5%80%89",
+ "img": ""
+}
 ];
 const HOTELS = [
  {
@@ -6669,6 +7875,8 @@ const MALL_CLOSURES = [
   { name: "하카타 한큐", status: "closed", note: "12/31 ~18:00 · 1/2 첫 세일 10:00~" },
   { name: "KITTE 하카타 (마루이 포함)", status: "closed", note: "12/31 ~21:00 · 1/1 전관 휴관" },
   { name: "아뮤플라자 쿠텐 (9·10F 식당가)", status: "closed", note: "12/31 ~15:00 · 1/1 전관 휴업" },
+  { name: "아뮤플라자 고쿠라", status: "closed", note: "1/1 전관 휴관 · 스타벅스·맥스밸류 등 일부만 영업" },
+  { name: "고쿠라 이즈쓰야 백화점", status: "closed", note: "1/1 휴무 · 1/2(토)부터 영업" },
   { name: "하카타 마잉구 (마잉구 요코초)", status: "closed", note: "1/1 휴관 · 1/2 9:00~21:00" },
   { name: "JRJP 에키카라 산뱌쿠호 요코초", status: "closed", note: "1/1 휴업 · 1/2 정상 영업" },
   { name: "이와타야 본점 · 미쓰코시", status: "closed", note: "12/31 ~18:00 · 1/2 첫 세일" },
@@ -6785,7 +7993,7 @@ function updateStats() {
     else check++;
     if (isFav(s.id)) fav++;
     if (isVisited(s.id)) vis++;
-    if (s.cat !== "온천·가족탕" && s.cat !== "도시락·벤또" && s.cat !== "쇼핑·명소") { foodCount++; if (st === "open") foodOpen++; }
+    if (s.cat !== "온천·가족탕" && s.cat !== "도시락·벤또" && s.cat !== "쇼핑·명소" && s.cat !== "기타큐슈") { foodCount++; if (st === "open") foodOpen++; }
   }
   document.getElementById("statOpen").textContent = open;
   document.getElementById("statClosed").textContent = closed;
@@ -6845,7 +8053,8 @@ function filteredShops(ignoreScope) {
   const q = searchQuery.trim().toLowerCase();
   const list = SHOPS.filter(function (s) {
     if (!ignoreScope) {
-      if (scopeFilter === "food" && (s.cat === "온천·가족탕" || s.cat === "도시락·벤또" || s.cat === "쇼핑·명소")) return false;
+      if (scopeFilter === "food" && (s.cat === "온천·가족탕" || s.cat === "도시락·벤또" || s.cat === "쇼핑·명소" || s.cat === "기타큐슈")) return false;
+      if (scopeFilter === "kitakyushu" && s.cat !== "기타큐슈") return false;
       if (scopeFilter === "bento" && s.cat !== "도시락·벤또") return false;
       if (scopeFilter === "onsen" && s.cat !== "온천·가족탕") return false;
       if (scopeFilter === "shop" && s.cat !== "쇼핑·명소") return false;
@@ -7067,6 +8276,7 @@ function renderMap() {
   const pins = [];
   list.forEach(function (s) {
     if (s.zone === "공항") return; // 공항은 시내 SVG 지도 범위 밖 — 카드의 구글 지도로 확인
+    if (s.cat === "기타큐슈") return; // 기타큐슈(고쿠라·모지코)는 후쿠오카 시내 지도 범위 밖 — 카드의 구글 지도로 확인
     if (s.cat === "온천·가족탕" && (s.lat > MAPB.latMax || s.lat < MAPB.latMin || s.lng < MAPB.lngMin || s.lng > MAPB.lngMax)) return; // 가족탕·온천 4곳은 시내 지도 범위 밖 — 카드 지도 버튼·상세 구글 지도로 확인
     const p = mapPx(s.lat, s.lng);
     if (!isAll) {
@@ -7280,7 +8490,7 @@ function openDetail(id) {
   }
   const subBtn = document.getElementById("modalSubwayBtn");
   const nearSt = nearestStationId(s);
-  subBtn.hidden = (s.cat === "온천·가족탕");
+  subBtn.hidden = (s.cat === "온천·가족탕" || s.cat === "기타큐슈");
   subBtn.textContent = "🚇 숙소(" + (activeHotel().key === "canvas" ? "캔버스" : "리졸") + ") → " + stationNode(nearSt).ko + " 가는 지하철 길찾기";
 
   syncModalToggles();
@@ -7377,9 +8587,11 @@ function applyFiltersChanged() {
   if (catFilter === "도시락·벤또" && scopeFilter !== "all" && scopeFilter !== "bento") { scopeFilter = "bento"; scopeChanged = true; }
   else if (catFilter === "온천·가족탕" && scopeFilter !== "all" && scopeFilter !== "onsen") { scopeFilter = "onsen"; scopeChanged = true; }
   else if (catFilter === "쇼핑·명소" && scopeFilter !== "all" && scopeFilter !== "shop") { scopeFilter = "shop"; scopeChanged = true; }
+  else if (catFilter === "기타큐슈" && scopeFilter !== "all" && scopeFilter !== "kitakyushu") { scopeFilter = "kitakyushu"; scopeChanged = true; }
   else if (catFilter !== "all" && scopeFilter === "bento" && catFilter !== "도시락·벤또") { scopeFilter = "food"; scopeChanged = true; }
   else if (catFilter !== "all" && scopeFilter === "onsen" && catFilter !== "온천·가족탕") { scopeFilter = "food"; scopeChanged = true; }
   else if (catFilter !== "all" && scopeFilter === "shop" && catFilter !== "쇼핑·명소") { scopeFilter = "food"; scopeChanged = true; }
+  else if (catFilter !== "all" && scopeFilter === "kitakyushu" && catFilter !== "기타큐슈") { scopeFilter = "food"; scopeChanged = true; }
   if (scopeChanged) { buildCatChips(); syncScopeBar(); }
   syncChips();
   if (catFilter !== "all" && TOP3[catFilter]) {
@@ -7451,14 +8663,14 @@ function toggleVisited(id) {
 }
 
 /* ───────── v8: 홈·영역 이동 · 세그먼트 · 필터 드로어 · 날짜 선택 ───────── */
-const SCOPE_LABELS = { food: "맛집·디저트", bento: "하카타 벤또", onsen: "가족탕", shop: "쇼핑·명소", all: "전체" };
+const SCOPE_LABELS = { food: "맛집·디저트", bento: "하카타 벤또", onsen: "가족탕", kitakyushu: "기타큐슈", shop: "쇼핑·명소", all: "전체" };
 function syncScopeBar() {
   document.querySelectorAll("#foodScopeBar .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.scope === scopeFilter); });
 }
 function setScope(scope) {
-  if (["food", "bento", "onsen", "shop", "all"].indexOf(scope) < 0) scope = "food";
+  if (["food", "bento", "onsen", "kitakyushu", "shop", "all"].indexOf(scope) < 0) scope = "food";
   scopeFilter = scope;
-  if (scope === "bento" || scope === "onsen" || scope === "shop") catFilter = "all";
+  if (scope === "bento" || scope === "onsen" || scope === "kitakyushu" || scope === "shop") catFilter = "all";
   else if (scope === "food" && catFilter !== "all" && CATS.indexOf(catFilter) < 0) catFilter = "all";
   buildCatChips();
   syncScopeBar();
@@ -7777,8 +8989,8 @@ const YUFUIN = {
     { name: "도토리의 숲", desc: "지브리 굿즈샵 · 17:00 마감 주의", q: "どんぐりの森 由布院" }
   ],
   food: [
-    { name: "유후마부시 심 · 역 앞점", desc: "분고규 마부시 3,200엔 · 유후인역 바로 앞", q: "由布まぶし 心 駅前店" },
-    { name: "유후마부시 심 · 긴린코 본점", desc: "긴린코 호수 앞 · 같은 메뉴 · 호수 산책과 함께", q: "由布まぶし 心 金鱗湖本店" },
+    { name: "유후마부시 심 · 역 앞점", desc: "장어덮밥 목표! · 분고규 마부시 3,200엔 · 유후인역 바로 앞", q: "由布まぶし 心 駅前店" },
+    { name: "유후마부시 심 · 긴린코 본점", desc: "장어덮밥 목표! · 긴린코 호수 앞 · 같은 메뉴 · 호수 산책과 함께", q: "由布まぶし 心 金鱗湖本店" },
     { name: "우나기·와규 카네야", desc: "공식 공지 연말연시 무휴(10:00~18:00) · 긴린코 호수 도보 5분", q: "鰻 和牛 かねや 由布院" }
   ],
   sweets: [
@@ -7790,6 +9002,8 @@ const YUFUIN = {
     { name: "비허니 (BeeHoney)", desc: "벌꿀 아이스크림 · 10:30~16:00", q: "BeeHoney 湯布院店" }
   ],
   tips: [
+    "🚌 1/2(토) 유후인 이동은 <b>유유투어</b> 버스투어로! 집결 장소·출발 시각은 유유투어 예약 확인서에서 확인하고, 버스 시간에 맞춰 코스를 줄여요.",
+    "🍱 점심 목표는 <b>장어덮밥</b> — <b>유후마부시 신</b>(역 앞점·긴린코 본점) 등! 도착하면 먼저 웨이팅·영업 확인.",
     "1/2(토)은 정상 영업일 — 관광안내소 09:00~17:00, 유후인 치키(짐 보관·배송)는 16:30까지예요. (1/1 원단은 안내소·치키·코인로커 모두 휴무!)",
     "도착하면 <b>점심 먼저</b> → 디저트·구경 → <b>15:30쯤 복귀 준비</b>가 웨이팅 없이 알찬 순서예요.",
     "유후인역에서 긴린코 호수까지는 걸어서 약 20분 남짓 · 중간중간 들르며 천천히 돌면 하루가 꽉 차요.",
@@ -7831,7 +9045,7 @@ document.getElementById("yufuinToggle").addEventListener("click", function () {
   body.hidden = !open;
   banner.classList.toggle("open", open);
   this.setAttribute("aria-expanded", open ? "true" : "false");
-  document.getElementById("yufuinSub").textContent = open ? "한 방향 당일치기 코스 · 눌러서 접기" : "한 방향 당일치기 코스 · 눌러서 펼치기";
+  document.getElementById("yufuinSub").textContent = open ? "🚌 유유투어 버스투어 · 🍱 장어덮밥 코스 · 눌러서 접기" : "🚌 유유투어 버스투어 · 🍱 장어덮밥 코스 · 눌러서 펼치기";
 });
 renderYufuinCourse();
 
@@ -8922,6 +10136,38 @@ document.getElementById("phraseModal").addEventListener("click", function (e) { 
 document.addEventListener("keydown", function (e) {
   const m = document.getElementById("phraseModal");
   if (e.key === "Escape" && m && m.classList.contains("open")) closePhraseGuide();
+});
+
+/* ───────── v19: 🚄 1/1 기타큐슈(고쿠라·모지코) 당일치기 코스 모달 ───────── */
+function openKtGuide() {
+  const m = document.getElementById("ktModal");
+  if (!m) return;
+  m.classList.add("open");
+  const sc = document.getElementById("ktScroll");
+  if (sc) sc.scrollTop = 0;
+  const cb = document.getElementById("ktClose");
+  if (cb) { try { cb.focus({ preventScroll: true }); } catch (e) {} }
+}
+function closeKtGuide() {
+  const m = document.getElementById("ktModal");
+  if (m) m.classList.remove("open");
+}
+document.querySelectorAll("[data-open-kt]").forEach(function (b) {
+  b.addEventListener("click", function (e) { e.preventDefault(); openKtGuide(); });
+});
+document.getElementById("ktClose").addEventListener("click", closeKtGuide);
+document.getElementById("ktDoneBtn").addEventListener("click", closeKtGuide);
+document.getElementById("ktModal").addEventListener("click", function (e) {
+  const shopBtn = e.target.closest("[data-kt-shop]");
+  if (shopBtn) { closeKtGuide(); openDetail(shopBtn.dataset.ktShop); return; }
+  if (e.target.id === "ktModal") closeKtGuide();
+});
+document.getElementById("ktCardsBtn").addEventListener("click", function () {
+  closeKtGuide(); setScope("kitakyushu"); setActiveTab("food");
+});
+document.addEventListener("keydown", function (e) {
+  const m = document.getElementById("ktModal");
+  if (e.key === "Escape" && m && m.classList.contains("open")) closeKtGuide();
 });
 function selectPhraseJp(card) {
   const el = card ? card.querySelector(".ph-jp") : null;
