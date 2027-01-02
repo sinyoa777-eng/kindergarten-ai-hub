@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <meta property="og:title" content="한얼이와 요아의 후쿠오카 여행" />
 <meta property="og:image" content="https://sinyoa777-eng.github.io/kindergarten-ai-hub/fukuoka-trip/icon-512.png" />
-<meta property="og:description" content="12/31~1/4 후쿠오카 신정 여행 맛집·카페·가족탕·에키벤·기타큐슈(고쿠라·모지코) 일정 지도 (93곳)" />
+<meta property="og:description" content="12/31~1/4 후쿠오카 신정 여행 맛집·카페·가족탕·에키벤·기타큐슈(고쿠라·모지코)·유후인 도보 지도(관광 명소·식사·간식 36곳) 일정 지도 (129곳)" />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1954,6 +1954,96 @@ body.tab-home .topbar { display: none; }
 .ph-src a { color: #8A4F5E; font-weight: 700; text-decoration: underline; }
 .ph-done { width: 100%; margin-top: 10px; }
 
+
+/* ═══════════════════════════════════════════════════════════
+   v20 · 🌸 유후인 도보 지도 (관광 명소 · 식사 · 간식·카페 핀 36곳)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 맛집 탭 스코프 바: 7개 버튼(유후인 추가)이 390px에서도 한 줄에 ── */
+#foodScopeBar { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+#foodScopeBar::-webkit-scrollbar { display: none; }
+#foodScopeBar .seg-btn { flex: 1 0 auto; padding: 0 4px; }
+
+/* ── 유후인 지도 탭 ── */
+.yfmap-wrap { aspect-ratio: 800 / 681; }
+#yfMap { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+#yfMap .pin { cursor: pointer; }
+#yfMap .pin-hit { fill: transparent; }
+#yfMap .pin-dot { stroke: #FFFDF8; stroke-width: 3; }
+#yfMap .pin-ring { fill: none; stroke: #C98A5E; stroke-width: 4.5; }
+#yfMap .yf-hill { fill: #DCE9D2; opacity: 0.6; }
+#yfMap .yf-lake { fill: #BFE0F1; stroke: #8FC0D6; stroke-width: 2; }
+#yfMap .yf-stream { fill: none; stroke: #CFE7F3; stroke-width: 7; stroke-linecap: round; }
+#yfMap .yf-road { fill: none; stroke: #F1DCC4; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+#yfMap .yf-rail { fill: none; stroke: #C7B2A0; stroke-width: 4; stroke-dasharray: 16 10; }
+#yfMap .yf-route { fill: none; stroke: #C98A5E; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 1 11; }
+#yfMap .yf-area { font-family: "Jua", "Pretendard", sans-serif; fill: #8A6A50; opacity: 0.9; pointer-events: none; user-select: none; }
+#yfMap .yf-area.sm { font-family: "Pretendard", sans-serif; font-weight: 700; opacity: 0.65; }
+#yfMap .yf-mtn { font-family: "Jua", "Pretendard", sans-serif; fill: #7E9B6C; opacity: 0.85; pointer-events: none; user-select: none; }
+#yfMap .yf-stepn { font-family: "Pretendard", sans-serif; font-weight: 800; fill: #FFFDF8; pointer-events: none; }
+#yfMap .yf-sellabel { font-family: "Pretendard", sans-serif; font-weight: 800; fill: #4A372C; paint-order: stroke; stroke: #FFFDF8; stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+
+.yf-kinds { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+.yfk-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 6px; border-radius: 10px; border: 1.5px solid var(--line); font-size: 11.5px; font-weight: 700; color: var(--ink-2); background: var(--surface); white-space: nowrap; }
+.yfk-btn b { font-size: 10.5px; opacity: 0.72; font-weight: 800; }
+.yfk-btn.active { background: var(--cocoa); color: #FFF8F4; border-color: var(--cocoa); }
+.yfk-btn.active b { opacity: 0.92; }
+.yf-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+.yf-route-strip { margin: 8px 0 0; padding: 7px 10px; border-radius: 11px; background: #FFF6EC; border: 1px dashed #E4CDB4; font-size: 11.5px; font-weight: 750; line-height: 1.55; color: #6B4A34; word-break: keep-all; }
+.yf-route-strip span { display: block; font-weight: 600; opacity: 0.85; }
+
+/* ── 유후인 상세 카드 ── */
+.yfsel { display: block; padding: 12px 12px 11px; }
+.yfsel-body { min-width: 0; }
+.yfsel .sel-sub { font-size: 12px; }
+.yfsel-rows { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+.yf-row { display: flex; gap: 8px; font-size: 12px; line-height: 1.5; word-break: keep-all; }
+.yf-k { flex: 0 0 60px; font-size: 10.5px; font-weight: 800; color: #8A5F41; padding-top: 2px; }
+.yf-v { flex: 1; min-width: 0; color: var(--ink); }
+.yfsel .sel-actions { margin-top: 10px; }
+.yfsel .sel-actions .action-btn { flex: 1 1 auto; }
+
+/* ── 유후인 목록 ── */
+.yf-list-h { margin: 12px 0 6px; font-size: 12.5px; font-weight: 800; color: #8A5F41; display: flex; align-items: center; gap: 5px; }
+.yf-list-h:first-child { margin-top: 2px; }
+.yf-list-h small { font-size: 10.5px; font-weight: 700; opacity: 0.7; }
+.yf-litem { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 52px; text-align: left; padding: 8px 10px; border-radius: 12px; background: var(--bg); border: 1.5px solid var(--line); font: inherit; color: inherit; }
+.yf-litem:active { transform: scale(0.99); }
+.yf-litem.sel { border-color: #C98A5E; background: #FFF6EC; }
+.yf-lico { flex: 0 0 auto; font-size: 17px; line-height: 1; }
+.yf-lbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.yf-lname { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.yf-lsub { font-size: 11px; color: var(--ink-2); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.yf-lgo { flex: 0 0 auto; font-size: 16px; font-weight: 800; color: #C3A287; }
+
+/* ── 홈: 유후인 도보 지도 타일 (전체폭) ── */
+.home-tile.t-yf { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px; min-height: 62px; padding: 11px 13px; background: linear-gradient(150deg, #FFFDF9 0%, #FBEADF 100%); border-color: #EDD7C2; }
+.home-tile.t-yf::after { display: none; }
+.home-tile.t-yf .ht-ico { font-size: 22px; flex: 0 0 auto; }
+.ht-yf-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; text-align: left; }
+.home-tile.t-yf .ht-title { font-size: 16.5px; }
+.ht-yf-arrow { flex: 0 0 auto; font-size: 20px; font-weight: 800; color: #C9A58E; line-height: 1; }
+
+/* ── 일정 탭: 유후인 지도 빠른 버튼 ── */
+.yf-quick { display: flex; align-items: center; gap: 10px; width: 100%; margin: 9px 0 2px; min-height: 54px; padding: 10px 12px; text-align: left; border-radius: 16px; border: 1px solid #EDD7C2; background: linear-gradient(140deg, #FFFDF8 0%, #FBEDE2 100%); box-shadow: var(--shadow); font: inherit; color: inherit; }
+.yf-quick:active { transform: scale(0.99); }
+.yfq-ico { flex: 0 0 auto; font-size: 20px; line-height: 1; }
+.yfq-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.yfq-title { font-size: 14.5px; font-weight: 800; color: #6B4A34; }
+.yfq-sub { font-size: 11px; color: var(--ink-2); line-height: 1.4; word-break: keep-all; }
+.yfq-arrow { flex: 0 0 auto; font-size: 20px; font-weight: 800; color: #C9A58E; }
+
+/* ── 유후인 코스 카드: 지도 버튼 + 항목 버튼 ── */
+.yf-mapbtn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 46px; margin: 2px 0 4px; padding: 8px 12px; border-radius: 13px; background: #C98A5E; color: #FFF9F2; font-size: 13.5px; font-weight: 800; font-family: inherit; box-shadow: 0 2px 8px rgba(160, 110, 70, 0.22); }
+.yf-mapbtn:active { transform: scale(0.99); }
+button.yf-item { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; align-items: center; }
+button.yf-item:active { background: #FFF3E6; }
+button.yf-item .yf-item-body { display: block; }
+button.yf-item .yf-name { display: inline-flex; flex-wrap: wrap; }
+button.yf-item .yf-desc { display: block; }
+button.yf-item .yf-go { flex: 0 0 auto; font-size: 13px; line-height: 1.5; opacity: 0.55; align-self: center; }
+.yf-sec-title small { font-size: 10.5px; font-weight: 700; opacity: 0.65; }
+
 </style>
 </head>
 <body>
@@ -2040,7 +2130,7 @@ body.tab-home .topbar { display: none; }
           <span class="yf-ico">♨️</span>
           <span class="yf-txt">
             <span class="yufuin-title">1/2(토) 유후인 가는 날!</span>
-            <span class="yufuin-sub" id="yufuinSub">🚌 유유투어 버스투어 · 🍱 장어덮밥 코스 · 눌러서 펼치기</span>
+            <span class="yufuin-sub" id="yufuinSub">🚌 유유투어 · 🍱 장어덮밥 · 🌸 유후인 지도 36곳 · 눌러서 펼치기</span>
           </span>
           <span class="yufuin-arrow">▾</span>
         </button>
@@ -2055,6 +2145,15 @@ body.tab-home .topbar { display: none; }
             <span class="ht-sub">고쿠라성·야사카 신사·모지코 · 소닉 벤또 테이블·시장 초밥 안내</span>
           </span>
           <span class="ht-kt-arrow" aria-hidden="true">›</span>
+        </button>
+        <!-- v20: 🌸 유후인 도보 지도 (누르면 지도 탭 · 유후인 모드) -->
+        <button type="button" class="home-tile t-yf" id="homeYfTile" data-open-yufuin aria-label="유후인 도보 지도 열기">
+          <span class="ht-ico" aria-hidden="true">🌸</span>
+          <span class="ht-yf-copy">
+            <span class="ht-title">유후인 도보 지도</span>
+            <span class="ht-sub">관광 명소 12 · 식사 13 · 간식·카페 11 · 핀 36곳</span>
+          </span>
+          <span class="ht-yf-arrow" aria-hidden="true">›</span>
         </button>
         <!-- v13: 12/31 아침 동선 (누르면 타임라인 모달) -->
         <button type="button" class="home-tile t-route" id="homeRouteTile" data-open-route aria-haspopup="dialog" aria-label="12/31 하루 동선·카운트다운 추천 열기">
@@ -2088,7 +2187,7 @@ body.tab-home .topbar { display: none; }
         <button type="button" class="home-tile t-map" data-go="map">
           <span class="ht-ico" aria-hidden="true">🗺️</span>
           <span class="ht-title">지도·지하철</span>
-          <span class="ht-sub">핀 지도 · 36역 길찾기</span>
+          <span class="ht-sub">유후인 지도 · 핀 지도 · 36역</span>
         </button>
         <button type="button" class="home-tile t-album" data-go="album">
           <span class="ht-ico" aria-hidden="true">📷</span>
@@ -2164,8 +2263,9 @@ body.tab-home .topbar { display: none; }
         <button type="button" class="seg-btn" data-scope="bento">벤또 <b>4</b></button>
         <button type="button" class="seg-btn" data-scope="onsen">가족탕 <b>4</b></button>
         <button type="button" class="seg-btn" data-scope="kitakyushu">기타큐슈 <b>18</b></button>
+        <button type="button" class="seg-btn" data-scope="yufuin">유후인 <b>36</b></button>
         <button type="button" class="seg-btn" data-scope="shop">쇼핑 <b>1</b></button>
-        <button type="button" class="seg-btn" data-scope="all">전체 <b>93</b></button>
+        <button type="button" class="seg-btn" data-scope="all">전체 <b>129</b></button>
       </div>
 
       <!-- 탐색 필터 -->
@@ -2258,8 +2358,9 @@ body.tab-home .topbar { display: none; }
 
     <!-- ══════════ 탭 3: 지도 · 지하철 ══════════ -->
     <section class="tab-panel" id="panel-map" aria-label="지도 · 지하철">
-      <div class="seg-bar seg-2" id="mapModeBar" role="tablist" aria-label="지도 보기">
+      <div class="seg-bar seg-3" id="mapModeBar" role="tablist" aria-label="지도 보기">
         <button type="button" class="seg-btn active" data-map-mode="city">🗺 시내 지도</button>
+        <button type="button" class="seg-btn" data-map-mode="yufuin">🌸 유후인 지도</button>
         <button type="button" class="seg-btn" data-map-mode="subway">🚇 지하철 36역</button>
       </div>
 
@@ -2307,6 +2408,61 @@ body.tab-home .topbar { display: none; }
           <a class="action-btn primary" id="gmapOpen" href="https://maps.google.com/" target="_blank" rel="noopener">구글 지도 열기</a>
           <button class="action-btn" id="gmapDetail">가게 상세 보기</button>
         </div>
+      </div>
+      </div>
+
+      <div id="mapYufuinView" hidden>
+      <div class="map-card yf-mapcard">
+        <div class="map-head">
+          <h2 class="sec-title">🌸 유후인 도보 지도</h2>
+          <span class="yf-count" id="yfCount" style="font-size:11.5px;font-weight:800;color:#8A5F41;">관광 명소 12 · 식사 13 · 간식·카페 11</span>
+        </div>
+        <div class="yf-kinds" id="yfKindBar" role="group" aria-label="유후인 장소 종류 필터">
+          <button type="button" class="yfk-btn active" data-yf-kind="all">전체 <b>36</b></button>
+          <button type="button" class="yfk-btn" data-yf-kind="sight" aria-label="관광 명소만 보기"><i class="yf-dot" style="background:#2E8B6B"></i>📸 명소 <b>12</b></button>
+          <button type="button" class="yfk-btn" data-yf-kind="meal"><i class="yf-dot" style="background:#C13A2B"></i>🍚 식사 <b>13</b></button>
+          <button type="button" class="yfk-btn" data-yf-kind="sweet"><i class="yf-dot" style="background:#D64F7E"></i>🍰 간식·카페 <b>11</b></button>
+        </div>
+        <div class="svgmap-wrap yfmap-wrap" id="yfMapWrap">
+          <svg id="yfMap" viewBox="0 0 800 681" preserveAspectRatio="xMidYMid meet" role="img" aria-label="유후인 도보 지도. 핀을 누르면 아래에 상세 카드와 구글 지도가 열려요."></svg>
+        </div>
+        <p class="yf-route-strip">🚶 <b>한 방향 동선</b> ① 유후인역 → ② 유노츠보 거리 → ③ 플로랄 빌리지 → ④ 긴린호수<span>점선이 추천 도보 동선 · 유후인역에서 긴린호수까지 약 1.4km · 도보 20분 남짓</span></p>
+        <p class="map-hint">핀을 누르면 아래 카드와 구글 지도가 그 장소로 바뀌어요 · 위 칩으로 관광 명소 / 식사 / 간식·카페만 골라 볼 수 있어요 · 핀을 못 찾겠으면 맨 아래 목록에서 눌러도 돼요.</p>
+        <p class="map-filter-note" id="yfKindNote" style="display:none;"></p>
+      </div>
+
+      <div class="selected-card yfsel" id="yfSelected" aria-live="polite">
+        <div class="yfsel-body">
+          <div class="sel-badges" id="yfSelBadges"></div>
+          <h3 class="sel-name" id="yfSelName"></h3>
+          <p class="sel-sub" id="yfSelSub"></p>
+          <p class="sel-tip" id="yfSelTip"></p>
+          <div class="yfsel-rows" id="yfSelRows"></div>
+          <div class="sel-actions">
+            <a class="action-btn primary" id="yfSelMapLink" href="https://maps.google.com/" target="_blank" rel="noopener">🗺 Google Maps 열기</a>
+            <button type="button" class="action-btn" id="yfSelDetail">상세 보기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gmap-card yf-gmapcard">
+        <div class="gmap-head">
+          <span class="gmap-name" id="yfGmapName"></span>
+          <span class="gmap-addr" id="yfGmapAddr"></span>
+        </div>
+        <div class="gmap-frame">
+          <iframe id="yfGmapFrame" title="선택한 유후인 장소 구글 지도" style="width:100%;height:240px;border:0"></iframe>
+        </div>
+        <div class="gmap-actions">
+          <a class="action-btn primary" id="yfGmapOpen" href="https://maps.google.com/" target="_blank" rel="noopener">구글 지도 열기</a>
+          <button type="button" class="action-btn" id="yfGmapDetail">가게 상세 보기</button>
+        </div>
+      </div>
+
+      <div class="section-card yf-listcard">
+        <h2 class="sec-title">유후인 장소 목록</h2>
+        <p class="section-sub">핀을 못 찾겠으면 목록에서 눌러도 지도가 그 곳으로 움직여요 · 1/2(토) 유유투어 유후인 코스 기준 · 영업시간은 현장 확인이 필요해요</p>
+        <div class="yf-list" id="yfList"></div>
       </div>
       </div>
 
@@ -2528,11 +2684,21 @@ body.tab-home .topbar { display: none; }
             </details>
           </div>
           <div class="day-block">
-            <div class="day-head"><span class="day-date">1/2(토)</span><span class="day-tag">🚌 유유투어 버스투어 · 🍱 장어덮밥</span><span class="day-wx">🌨 1/2 유후인 -3~3°C 눈발</span></div>
+            <div class="day-head"><span class="day-date">1/2(토)</span><span class="day-tag">🚌 유유투어 버스투어 · 🍱 장어덮밥 · 🌸 유후인 도보</span><span class="day-wx">🌨 1/2 유후인 -3~3°C 눈발</span></div>
+            <button type="button" class="yf-quick" data-open-yufuin aria-label="유후인 도보 지도 열기">
+              <span class="yfq-ico" aria-hidden="true">🌸</span>
+              <span class="yfq-txt">
+                <span class="yfq-title">유후인 도보 지도 · 핀 36곳</span>
+                <span class="yfq-sub">관광 명소 12 · 식사 13 · 간식·카페 11 — 핀을 누르면 거리·영업시간·구글 지도</span>
+              </span>
+              <span class="yfq-arrow" aria-hidden="true">›</span>
+            </button>
             <ul class="day-items">
               <li>🚌 <b>오전 · 유유투어 버스투어로 유후인 이동</b> — 집결 장소·출발 시각은 <b>유유투어 예약 확인서</b>에서 확인! 버스 시간에 맞춰 코스를 짜요</li>
-              <li>🍱 <b>점심 · 장어덮밥 목표</b> — <b>유후마부시 신</b>(由布まぶし 心 · 역 앞점·긴린코 본점) 등 유후인 장어덮밥! 도착하면 먼저 웨이팅·영업 확인</li>
-              <li>❄️ <b>유후인 코스</b> — 유후인역 → 유노츠보 거리 → 플로랄 빌리지 → 긴린코 호수 (점심 먼저 → 디저트·구경 → 15:30쯤 복귀 준비)</li>
+              <li>🍱 <b>점심 · 장어덮밥 목표</b> — <b>우나이치</b> · <b>우나기노나루세 긴린호점</b> · <b>유후마부시 심</b>(역 앞점·긴린코 본점) · <b>카네야</b> 중에서! 도착하면 먼저 웨이팅·영업 확인</li>
+              <li>📸 <b>유후인에서 가볼 만한 곳</b> — 코이코이도오리 · 긴린호수 · 미피샵 · 플로랄 빌리지 · 유리 공방&amp;오르골당 · 레트로 쇼와관 · 아무도 없는 한적한 산책길(蛍観橋)</li>
+              <li>🍰 <b>간식·카페</b> — 금상고로케(1·2호점) · 미루히 · 시이타케 구이 · B-speak · 두부 소프트크림 · 이마이즈미도 · 쿠쿠치 몽블랑 도라야키 · 아웅고에몽(당고)</li>
+              <li>❄️ <b>유후인 코스</b> — 유후인역 → 유노츠보 거리 → 플로랄 빌리지 → 긴린호수 (점심 먼저 → 디저트·구경 → 15:30쯤 복귀 준비)</li>
               <li>🧥 <b>필수 준비물</b> — 히트텍 · 방풍 패딩 · 목도리 · 핫팩 · <b>방수 신발</b> (유후인 -3~3°C 눈발)</li>
               <li>🍲 <b>저녁</b> — 후쿠오카 복귀 후 따뜻한 국물(<b>모츠나베 · 라멘</b>)이나 가벼운 야식</li>
             </ul>
@@ -2570,8 +2736,8 @@ body.tab-home .topbar { display: none; }
         <div id="hotelCards"></div>
       </div>
       <div class="section-card" id="yufuinHoursCard">
-        <h2 class="sec-title">♨️ 1/2(토) 유후인 당일치기 코스</h2>
-        <p class="section-sub">🚌 유유투어 버스투어 · 🍱 장어덮밥 목표 · 유후인역에서 긴린코 호수까지 한 방향 동선 · 2027-01-02(토) 기준</p>
+        <h2 class="sec-title">🌸 1/2(토) 유후인 당일치기 코스</h2>
+        <p class="section-sub">🚌 유유투어 버스투어 · 🍱 장어덮밥 목표 · 관광 명소·식사·간식·카페 36곳 (지도 핀) · 유후인역에서 긴린호수까지 한 방향 동선 · 2027-01-02(토) 기준</p>
         <div id="yufuinCourseHours"></div>
       </div>
       <div class="section-card">
@@ -3378,7 +3544,7 @@ const DAY_KEYS = ["d31", "d01", "d02", "d03", "d04"];
 const BIRTHDAY_IDS = ["hakata-ouka", "trattoria-kikuya", "bakufu", "musasiza", "prince-of-the-fruits", "suzukake-honten", "shiawase-pancake-tenjin", "hanamidori-hakataekimae", "campbell-early-hakata"];
 
 const CATS = ["디저트·카페", "베이커리", "라멘·우동", "모츠나베", "이자카야·야키토리", "야키니쿠", "스시·해산물", "기념일·기타"];
-const ALL_CATS = CATS.concat(["온천·가족탕", "도시락·벤또", "쇼핑·명소", "기타큐슈"]); /* 피드·지도 필터용 (TOP 3 칩은 음식 CATS만) */
+const ALL_CATS = CATS.concat(["온천·가족탕", "도시락·벤또", "쇼핑·명소", "기타큐슈", "유후인"]); /* 피드·지도 필터용 (TOP 3 칩은 음식 CATS만) */
 const CAT_COLOR = {
   "디저트·카페": "#D64F7E",
   "베이커리": "#C9831A",
@@ -3391,9 +3557,10 @@ const CAT_COLOR = {
   "온천·가족탕": "#3F8F8A",
   "도시락·벤또": "#6E8B3D",
   "쇼핑·명소": "#9B5A72",
-  "기타큐슈": "#3D6E9E"
+  "기타큐슈": "#3D6E9E",
+  "유후인": "#C98A5E"
 };
-const ZONES = ["하카타", "텐진", "나카스", "다이묘", "야쿠인", "기타", "공항", "외곽", "기타큐슈"];
+const ZONES = ["하카타", "텐진", "나카스", "다이묘", "야쿠인", "기타", "공항", "외곽", "기타큐슈", "유후인"];
 
 const SHOPS = [
  {
@@ -7766,6 +7933,1770 @@ const SHOPS = [
  "lng": 130.8805888,
  "maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E5%AF%BF%E5%8F%B8%20%E5%B0%8F%E5%80%89",
  "img": ""
+},
+{
+ "id": "yf-koikoi",
+ "name": "코이코이도오리",
+ "jp": "こいこい通り",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 1,110m · 도보 약 18분",
+ "genre": "어항·체험",
+ "price": "무료 입장 (먹이 별도)",
+ "rating": "구글 ★4.6(37)",
+ "local": true,
+ "badge": "무료 입장 · 어항 양식장",
+ "menu": "어항 양식장 관람 · 먹이 주기 체험",
+ "note": "어항 양식장이에요. 무료 입장이고, 먹이는 따로 구매해서 직접 줄 수 있어요.",
+ "reserve": "예약 불가 · 자유 관람",
+ "phone": "+81 977-85-2717",
+ "address": "1541-9 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sight",
+ "tip": "어항 양식장 · 무료 입장 · 먹이 구매 후 주기 체험 가능",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.266310499999996,
+ "lng": 131.36622359999998,
+ "maps_url": "https://maps.google.com/?cid=5531337365408572977&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-kinrin",
+ "name": "긴린호수",
+ "jp": "金鱗湖",
+ "area": "긴린호수 (동쪽 끝)",
+ "station": "유후인역에서 약 1,370m · 도보 약 22분",
+ "genre": "호수·산책",
+ "price": "무료",
+ "rating": "구글 ★4.1(23,570)",
+ "local": true,
+ "badge": "유후인 대표 호수",
+ "menu": "호수 산책 · 물 위 도리이 포토존 · 호수 앞 카페·식당",
+ "note": "유후인 대표 호수! 둘레는 약 400m이고, 호수 쪽에 선 붉은 도리이(텐소 신사)가 사진 명소예요. 물가 관광대(觀景台)에서 보는 뷰도 좋아요.",
+ "reserve": "예약 불가 · 자유 산책",
+ "phone": "",
+ "address": "1561-1 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "https://www.city.yufu.oita.jp/kankou/kankou-2/kankou_cate1_1/kinrinko",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "상시 개방"
+  },
+  "d01": {
+   "s": "check",
+   "t": "상시 개방"
+  },
+  "d02": {
+   "s": "check",
+   "t": "상시 개방"
+  },
+  "d03": {
+   "s": "check",
+   "t": "상시 개방"
+  },
+  "d04": {
+   "s": "check",
+   "t": "상시 개방"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sight",
+ "tip": "유후인 대표 호수 · 물 위 텐소 신사 도리이 · 둘레 약 400m",
+ "hours": "상시 개방",
+ "lat": 33.266664399999996,
+ "lng": 131.3690272,
+ "maps_url": "https://maps.google.com/?cid=10265864507533133798&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-miffy",
+ "name": "미피샵 (미피모리노 키친&베이커리)",
+ "jp": "みっふぃー森のきっちん＆ベーカリー",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 1,110m · 도보 약 18분",
+ "genre": "캐릭터 굿즈·베이커리",
+ "price": "굿즈·빵 가격대 상이",
+ "rating": "구글 ★4.3(473)",
+ "local": true,
+ "badge": "미피 굿즈·베이커리",
+ "menu": "미피 굿즈 · 베이커리 빵·과자",
+ "note": "일본의 토끼 캐릭터 미피 굿즈와 베이커리 샵이에요. 09:30 오픈!",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 977-76-5960",
+ "address": "1503-8 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "http://miffykitchenbakery.jp/goods/?category=yuhuin",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "09:30 오픈"
+  },
+  "d01": {
+   "s": "check",
+   "t": "09:30 오픈"
+  },
+  "d02": {
+   "s": "check",
+   "t": "09:30 오픈"
+  },
+  "d03": {
+   "s": "check",
+   "t": "09:30 오픈"
+  },
+  "d04": {
+   "s": "check",
+   "t": "09:30 오픈"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sight",
+ "tip": "토끼 캐릭터 미피 굿즈·베이커리 샵 · 09:30 오픈",
+ "hours": "09:30 오픈",
+ "lat": 33.267188,
+ "lng": 131.3656948,
+ "maps_url": "https://maps.google.com/?cid=17618548799155950761&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-floral",
+ "name": "플로랄 빌리지",
+ "jp": "由布院フローラルビレッジ",
+ "area": "긴린호수 가는 길",
+ "station": "유후인역에서 약 1,110m · 도보 약 18분",
+ "genre": "테마 마을",
+ "price": "입장 무료 (올빼미의 숲 700엔)",
+ "rating": "구글 ★4.1(12,895)",
+ "local": true,
+ "badge": "영국 코츠월드 마을 · 무료 입장",
+ "menu": "영국풍 마을 산책 · 올빼미의 숲(유료) · 소품샵",
+ "note": "영국 코츠월드의 마을을 재현한 곳이에요. 입장은 무료! 안의 올빼미의 숲은 성인 700엔이에요.",
+ "reserve": "예약 불가 · 자유 관람",
+ "phone": "+81 977-85-5132",
+ "address": "1503-3 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "http://floral-village.com/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "09:30~17:30"
+  },
+  "d01": {
+   "s": "check",
+   "t": "09:30~17:30"
+  },
+  "d02": {
+   "s": "check",
+   "t": "09:30~17:30"
+  },
+  "d03": {
+   "s": "check",
+   "t": "09:30~17:30"
+  },
+  "d04": {
+   "s": "check",
+   "t": "09:30~17:30"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sight",
+ "tip": "영국 코츠월드 마을 재현 · 무료 입장 · 09:30~17:30",
+ "hours": "09:30~17:30",
+ "lat": 33.2674871,
+ "lng": 131.36553569999998,
+ "maps_url": "https://maps.google.com/?cid=2696757303103107704&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-glass",
+ "name": "유리 공방 & 오르골당 (유후인 가라스노모리)",
+ "jp": "Glass Forest 由布院",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 1,160m · 도보 약 19분",
+ "genre": "유리 공예·오르골",
+ "price": "입장 무료 (상품 구매)",
+ "rating": "구글 ★4.1(168)",
+ "local": true,
+ "badge": "유리 공방·오르골당",
+ "menu": "유리 공예품 · 오르골 · 공방 구경",
+ "note": "1층은 유리 공방, 2층은 오르골당이에요. 구경하는 재미가 있어요.",
+ "reserve": "예약 불가 · 자유 관람",
+ "phone": "+81 977-85-5015",
+ "address": "〒879-5102 Oita, Yufu, Yufuinchō Kawakami, 1F",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sight",
+ "tip": "1층 유리 공방 · 2층 오르골당 · 보는 재미가 있어요",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.268066399999995,
+ "lng": 131.3657914,
+ "maps_url": "https://maps.google.com/?cid=2751993757338636700&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-showa",
+ "name": "레트로 쇼와관 (유후인 쇼와칸)",
+ "jp": "由布院 昭和館",
+ "area": "유노츠보 거리 끝",
+ "station": "유후인역에서 약 1,210m · 도보 약 20분",
+ "genre": "쇼와 레트로 세트장",
+ "price": "입장료 있음 · 문방구 100엔대~",
+ "rating": "구글 ★4.6(1,284)",
+ "local": true,
+ "badge": "쇼와 시대 세트장",
+ "menu": "쇼와 시대 세트장 · 입구 옆 문방구(湯の坪商店) 선물",
+ "note": "일본의 쇼와 시대를 재현한 세트장이에요. 입장료가 있어요. 입장보다는 쇼와관 입구 옆 문방구가 약 100엔대부터 시작해 선물용 샵으로 최고예요!",
+ "reserve": "예약 불가 · 현장 매표",
+ "phone": "+81 977-85-3788",
+ "address": "1479-1 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "https://showakan.jp/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sight",
+ "tip": "쇼와 시대 재현 세트장 · 입장료 있음 · 입구 옆 문방구 100엔대 선물",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.268362499999995,
+ "lng": 131.3662172,
+ "maps_url": "https://maps.google.com/?cid=17218117684234854314&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-bridge",
+ "name": "아무도 없는 한적한 산책길 (蛍観橋)",
+ "jp": "蛍観橋",
+ "area": "유노츠보 거리 옆",
+ "station": "유후인역에서 약 960m · 도보 약 16분",
+ "genre": "다리·산책길",
+ "price": "무료",
+ "rating": "구글 ★3.7(19)",
+ "local": true,
+ "badge": "한적한 산책길",
+ "menu": "한적한 산책길 · 사진 산책",
+ "note": "메인 상점 거리를 벗어나 사람 없는 한적한 자연을 느끼며 사진을 찍고 싶다면 이 다리로 가면 아주 긴 산책길을 만날 수 있어요.",
+ "reserve": "예약 불가 · 자유 산책",
+ "phone": "",
+ "address": "1530-3 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "상시"
+  },
+  "d01": {
+   "s": "check",
+   "t": "상시"
+  },
+  "d02": {
+   "s": "check",
+   "t": "상시"
+  },
+  "d03": {
+   "s": "check",
+   "t": "상시"
+  },
+  "d04": {
+   "s": "check",
+   "t": "상시"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sight",
+ "tip": "메인 거리 벗어난 한적한 산책길 · 사진 찍기 좋은 다리",
+ "hours": "상시",
+ "lat": 33.265921299999995,
+ "lng": 131.3646345,
+ "maps_url": "https://maps.google.com/?cid=13745173692632517417&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-yunotsubo",
+ "name": "유노츠보 거리",
+ "jp": "湯の坪街道",
+ "area": "유후인 중심 산책길",
+ "station": "유후인역에서 약 870m · 도보 약 14분",
+ "genre": "쇼핑·산책 거리",
+ "price": "무료 (구경)",
+ "rating": "",
+ "local": true,
+ "badge": "중심 산책길 약 800m",
+ "menu": "먹거리 · 소품샵 · 카페 거리",
+ "note": "유후인역에서 긴린호수 쪽으로 이어지는 약 800m의 중심 산책길이에요. 맛집·간식·소품샵이 줄지어 있어요.",
+ "reserve": "예약 불가 · 자유 산책",
+ "phone": "",
+ "address": "Yunotubo St, Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "상시"
+  },
+  "d01": {
+   "s": "check",
+   "t": "상시"
+  },
+  "d02": {
+   "s": "check",
+   "t": "상시"
+  },
+  "d03": {
+   "s": "check",
+   "t": "상시"
+  },
+  "d04": {
+   "s": "check",
+   "t": "상시"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sight",
+ "tip": "유후인역에서 이어지는 약 800m 먹거리·소품샵 거리",
+ "hours": "상시",
+ "lat": 33.266739,
+ "lng": 131.363057,
+ "maps_url": "https://maps.google.com/?cid=6166909916171885954&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-tenso",
+ "name": "텐소 신사 (天祖神社)",
+ "jp": "天祖神社",
+ "area": "긴린호수 앞",
+ "station": "유후인역에서 약 1,410m · 도보 약 23분",
+ "genre": "신사",
+ "price": "무료",
+ "rating": "구글 ★4.4(514)",
+ "local": true,
+ "badge": "호수 위 도리이",
+ "menu": "호수 위 도리이 · 참배",
+ "note": "긴린호수 바로 앞 신사예요. 물 위에 세워진 붉은 도리이가 유후인 대표 포토존이에요.",
+ "reserve": "예약 불가 · 자유 참배",
+ "phone": "+81 977-84-3111",
+ "address": "1750 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "상시"
+  },
+  "d01": {
+   "s": "check",
+   "t": "상시"
+  },
+  "d02": {
+   "s": "check",
+   "t": "상시"
+  },
+  "d03": {
+   "s": "check",
+   "t": "상시"
+  },
+  "d04": {
+   "s": "check",
+   "t": "상시"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sight",
+ "tip": "긴린호수 물 위에 선 붉은 도리이 포토존",
+ "hours": "상시",
+ "lat": 33.2660507,
+ "lng": 131.3696909,
+ "maps_url": "https://maps.google.com/?cid=12607651586608853062&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-donguri",
+ "name": "도토리의 숲",
+ "jp": "どんぐりの森 由布院店",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 690m · 도보 약 11분",
+ "genre": "지브리 굿즈샵",
+ "price": "굿즈 가격대 상이",
+ "rating": "구글 ★4.3(716)",
+ "local": true,
+ "badge": "지브리 굿즈샵",
+ "menu": "지브리 캐릭터 굿즈",
+ "note": "지브리 굿즈샵이에요. 17:00 마감이라 늦으면 못 들어가니 주의!",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 977-85-4785",
+ "address": "3019-1 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "https://www.folkart.co.jp/shop_info/20140601000020_816.html",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "17:00 마감"
+  },
+  "d01": {
+   "s": "check",
+   "t": "17:00 마감"
+  },
+  "d02": {
+   "s": "check",
+   "t": "17:00 마감"
+  },
+  "d03": {
+   "s": "check",
+   "t": "17:00 마감"
+  },
+  "d04": {
+   "s": "check",
+   "t": "17:00 마감"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sight",
+ "tip": "지브리 굿즈샵 · 17:00 마감 주의",
+ "hours": "17:00 마감",
+ "lat": 33.2662079,
+ "lng": 131.36123460000002,
+ "maps_url": "https://maps.google.com/?cid=11811943281201048217&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-station",
+ "name": "유후인역 (출발 기준점)",
+ "jp": "由布院駅",
+ "area": "유후인역 앞",
+ "station": "출발 기준점 (유후인역)",
+ "genre": "역·출발 기준점",
+ "price": "무료 (안내소)",
+ "rating": "구글 ★4.2(1,522)",
+ "local": true,
+ "badge": "출발 기준점",
+ "menu": "관광안내소 · 버스센터 · 유후인 치키(짐 보관·배송)",
+ "note": "유후인 도보 코스의 출발점이에요. 역 앞 관광안내소는 09:00~17:00, 유후인 치키(짐 보관·배송)는 16:30까지예요.",
+ "reserve": "예약 불가 · 역",
+ "phone": "+81 977-84-2021",
+ "address": "8-2 Yufuinchō Kawakita, Yufu, Oita 879-5114",
+ "url": "https://www.jrkyushu.co.jp/EkiApp?LISTID=502&EKI=91203100",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "관광안내소 09:00~17:00"
+  },
+  "d01": {
+   "s": "check",
+   "t": "관광안내소 09:00~17:00"
+  },
+  "d02": {
+   "s": "check",
+   "t": "관광안내소 09:00~17:00"
+  },
+  "d03": {
+   "s": "check",
+   "t": "관광안내소 09:00~17:00"
+  },
+  "d04": {
+   "s": "check",
+   "t": "관광안내소 09:00~17:00"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sight",
+ "tip": "출발 기준점 · 관광안내소 09:00~17:00 · 유후인 치키 16:30까지",
+ "hours": "관광안내소 09:00~17:00",
+ "lat": 33.2626697,
+ "lng": 131.355101,
+ "maps_url": "https://maps.google.com/?cid=9981118884584608729&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-info",
+ "name": "유후시 관광정보 센터",
+ "jp": "由布市 観光情報センター",
+ "area": "유후인역 앞",
+ "station": "유후인역에서 약 50m · 도보 약 1분",
+ "genre": "관광안내소",
+ "price": "무료",
+ "rating": "구글 ★4.3(246)",
+ "local": true,
+ "badge": "관광안내소",
+ "menu": "관광 안내 · 지도 · 버스 안내",
+ "note": "유후인역 앞 유후시 관광정보 센터예요. 1/2(토) 09:00~17:00 운영, 유후인 치키(짐 보관)는 16:30까지예요.",
+ "reserve": "예약 불가 · 자유 방문",
+ "phone": "+81 977-84-2446",
+ "address": "8-5 Yufuinchō Kawakita, Yufu, Oita 879-5114",
+ "url": "https://yufuin.gr.jp/spot/spot-2280/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "09:00~17:00"
+  },
+  "d01": {
+   "s": "check",
+   "t": "09:00~17:00"
+  },
+  "d02": {
+   "s": "check",
+   "t": "09:00~17:00"
+  },
+  "d03": {
+   "s": "check",
+   "t": "09:00~17:00"
+  },
+  "d04": {
+   "s": "check",
+   "t": "09:00~17:00"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sight",
+ "tip": "유후인역 앞 관광안내소 · 09:00~17:00",
+ "hours": "09:00~17:00",
+ "lat": 33.2623102,
+ "lng": 131.35543819999998,
+ "maps_url": "https://maps.google.com/?cid=9076129773276011893&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-kanso",
+ "name": "간소 분고니쿠주돈",
+ "jp": "簡草 分吾肉酒呑",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 870m · 도보 약 14분",
+ "genre": "우동·카레·정식",
+ "price": "1,000~1,400엔",
+ "rating": "구글 ★3.8(321)",
+ "local": true,
+ "badge": "대기 거의 없음",
+ "menu": "우동 · 카레 · 가라아게 등",
+ "note": "대기 거의 없는 편이에요! 키오스크로 직접 주문하고, 가격대는 1,000~1,400엔이에요.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 977-85-7248",
+ "address": "1098-1 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "11:00~"
+  },
+  "d01": {
+   "s": "check",
+   "t": "11:00~"
+  },
+  "d02": {
+   "s": "check",
+   "t": "11:00~"
+  },
+  "d03": {
+   "s": "check",
+   "t": "11:00~"
+  },
+  "d04": {
+   "s": "check",
+   "t": "11:00~"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "우동·카레·가라아게 · 대기 거의 없음 · 키오스크 주문 · 1,000~1,400엔",
+ "hours": "11:00~",
+ "lat": 33.2667204,
+ "lng": 131.3631235,
+ "maps_url": "https://maps.google.com/?cid=2234354231467510959&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-amami",
+ "name": "유후인 아마미 차야",
+ "jp": "甘味茶屋 (아마미 차야)",
+ "area": "유후인역 남쪽 (카와미나미)",
+ "station": "유후인역에서 약 590m · 도보 약 10분",
+ "genre": "일본 가정식",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4.6(461)",
+ "local": true,
+ "badge": "일본 가정식·조용한 분위기",
+ "menu": "일본 가정식 · 닭튀김 · 카레 · 튀김 · 디저트",
+ "note": "조용하고 일본 분위기 좋은 집이에요. 한국어 메뉴판이 없으니 주의! 유후인역 남쪽(카와미나미)이라 걸어서 10분 안팎이에요.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 50-1726-1802",
+ "address": "113-12 Yufuinchō Kawaminami, Yufu, Oita 879-5103",
+ "url": "https://amamichaya.greater.jp/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "10:00~"
+  },
+  "d01": {
+   "s": "check",
+   "t": "10:00~"
+  },
+  "d02": {
+   "s": "check",
+   "t": "10:00~"
+  },
+  "d03": {
+   "s": "check",
+   "t": "10:00~"
+  },
+  "d04": {
+   "s": "check",
+   "t": "10:00~"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "일본 가정식·닭튀김·카레·튀김·디저트 · 조용한 일본 분위기 · 한국어 메뉴판 없음",
+ "hours": "10:00~",
+ "lat": 33.2576891,
+ "lng": 131.3572905,
+ "maps_url": "https://maps.google.com/?cid=17449055114643794514&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-unaichi",
+ "name": "우나이치",
+ "jp": "うな市",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 1,290m · 도보 약 21분",
+ "genre": "장어덮밥",
+ "price": "2,900엔~",
+ "rating": "구글 ★4.2(404)",
+ "local": true,
+ "badge": "장어덮밥·친절한 사장님",
+ "menu": "장어덮밥(우나기동)",
+ "note": "대기시간이 길지 않고 장어 퀄리티가 좋아요. 사장님이 친절하시고 키오스크 주문이에요. 2,900엔~.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 977-75-9648",
+ "address": "1487-2 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "https://una-ichi.jp/sohonten.html",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "10:30~"
+  },
+  "d01": {
+   "s": "check",
+   "t": "10:30~"
+  },
+  "d02": {
+   "s": "check",
+   "t": "10:30~"
+  },
+  "d03": {
+   "s": "check",
+   "t": "10:30~"
+  },
+  "d04": {
+   "s": "check",
+   "t": "10:30~"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "장어덮밥 · 대기 길지 않음 · 장어 퀄리티 좋음 · 사장님 친절 · 2,900엔~",
+ "hours": "10:30~",
+ "lat": 33.2680151,
+ "lng": 131.36743629999998,
+ "maps_url": "https://maps.google.com/?cid=13661628759870622615&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-naruse",
+ "name": "우나기노나루세 긴린호점",
+ "jp": "うなぎの成瀬 由布院金鱗湖店",
+ "area": "긴린호수 가는 길",
+ "station": "유후인역에서 약 1,320m · 도보 약 22분",
+ "genre": "장어덮밥",
+ "price": "2,000엔~",
+ "rating": "구글 ★4.9(920)",
+ "local": true,
+ "badge": "장어덮밥·가성비",
+ "menu": "장어덮밥(우나기동)",
+ "note": "양이 푸짐하고 입에서 살살 녹아요. 가격대가 착한 편(2,000엔~)이에요.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 90-1958-1010",
+ "address": "1609-1 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "https://unagi-naruse.com/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "11:00~"
+  },
+  "d01": {
+   "s": "check",
+   "t": "11:00~"
+  },
+  "d02": {
+   "s": "check",
+   "t": "11:00~"
+  },
+  "d03": {
+   "s": "check",
+   "t": "11:00~"
+  },
+  "d04": {
+   "s": "check",
+   "t": "11:00~"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "장어덮밥 · 양 푸짐 · 입에서 살살 녹음 · 가격대 착한 편 2,000엔~",
+ "hours": "11:00~",
+ "lat": 33.2676242,
+ "lng": 131.3680528,
+ "maps_url": "https://maps.google.com/?cid=1405235995383805120&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-yururin",
+ "name": "유루린 (ゆるりん)",
+ "jp": "ゆるりん YURURIN",
+ "area": "유후인역 앞",
+ "station": "유후인역에서 약 50m · 도보 약 1분",
+ "genre": "연어·돈카츠 정식",
+ "price": "¥1,500~",
+ "rating": "구글 ★4.4(557)",
+ "local": true,
+ "badge": "연어덮밥·돈카츠",
+ "menu": "연어덮밥 · 카츠동 · 돈카츠 정식 · 연어카츠 정식",
+ "note": "연어덮밥, 카츠동, 돈카츠 정식, 연어카츠 정식 등이 있어요. 가격대는 ¥1,500부터예요.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "",
+ "address": "JP 879-5114, 5-6 湯布院町川北 由布市 大分県 1F",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "11:00~"
+  },
+  "d01": {
+   "s": "check",
+   "t": "11:00~"
+  },
+  "d02": {
+   "s": "check",
+   "t": "11:00~"
+  },
+  "d03": {
+   "s": "check",
+   "t": "11:00~"
+  },
+  "d04": {
+   "s": "check",
+   "t": "11:00~"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "연어덮밥·카츠동·돈카츠 정식·연어카츠 정식 · ¥1,500~",
+ "hours": "11:00~",
+ "lat": 33.2627248,
+ "lng": 131.35559609999999,
+ "maps_url": "https://maps.google.com/?cid=14841561341682761102&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-sabo",
+ "name": "사보텐조사지키 (茶房 天井棧敷)",
+ "jp": "茶房 天井棧敷",
+ "area": "긴린호수 옆 (가메노이 별장)",
+ "station": "유후인역에서 약 1,290m · 도보 약 21분",
+ "genre": "카페·샌드위치",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4.5(901)",
+ "local": true,
+ "badge": "돈카츠 샌드위치·토스트",
+ "menu": "돈카츠 샌드위치 · 토스트",
+ "note": "긴린호수 바로 옆, 오래된 별장 분위기의 찻집이에요. 돈카츠 샌드위치와 토스트가 유명해요. 09:00~.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 977-85-2866",
+ "address": "2633-1 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "https://www.kamenoi-bessou.jp/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "09:00~"
+  },
+  "d01": {
+   "s": "check",
+   "t": "09:00~"
+  },
+  "d02": {
+   "s": "check",
+   "t": "09:00~"
+  },
+  "d03": {
+   "s": "check",
+   "t": "09:00~"
+  },
+  "d04": {
+   "s": "check",
+   "t": "09:00~"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "돈카츠 샌드위치·토스트 · 09:00~ · 긴린호수 옆",
+ "hours": "09:00~",
+ "lat": 33.2660745,
+ "lng": 131.3683461,
+ "maps_url": "https://maps.google.com/?cid=6405790038134942369&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-samurai",
+ "name": "사무라이 라멘",
+ "jp": "ラーメン 侍",
+ "area": "유후인역 북쪽",
+ "station": "유후인역에서 약 280m · 도보 약 5분",
+ "genre": "라멘",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4.3(1,358)",
+ "local": true,
+ "badge": "추천 라멘집",
+ "menu": "라멘",
+ "note": "혜수기 리스트의 기타 추천 라멘집이에요. 상세 메뉴·영업시간은 현장에서 확인해요.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 977-76-5232",
+ "address": "〒879-5102 Oita, Yufu, Yufuinchō Kawakami, ３０５６−１ モトヤマビル 1F",
+ "url": "https://www.instagram.com/yufuin.samurai/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "유후인 라멘 · 혜수기 추천 기타 리스트",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.2641877,
+ "lng": 131.3575152,
+ "maps_url": "https://maps.google.com/?cid=6338099946755821498&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-koharu",
+ "name": "코하루 우동",
+ "jp": "小春うどん",
+ "area": "유노츠보 거리 위쪽",
+ "station": "유후인역에서 약 1,170m · 도보 약 19분",
+ "genre": "우동",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4.1(666)",
+ "local": true,
+ "badge": "추천 우동집",
+ "menu": "우동",
+ "note": "혜수기 리스트의 기타 추천 우동집이에요. 상세 메뉴·영업시간은 현장에서 확인해요.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 977-84-2412",
+ "address": "1476 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "유후인 우동 · 혜수기 추천 기타 리스트",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.2682928,
+ "lng": 131.3657847,
+ "maps_url": "https://maps.google.com/?cid=3433518372218333921&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-izumi",
+ "name": "소바 이즈미",
+ "jp": "そば 泉",
+ "area": "긴린호수 가는 길",
+ "station": "유후인역에서 약 1,350m · 도보 약 22분",
+ "genre": "소바",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4(621)",
+ "local": true,
+ "badge": "추천 소바집",
+ "menu": "소바",
+ "note": "혜수기 리스트의 기타 추천 소바집이에요. 상세 메뉴·영업시간은 현장에서 확인해요.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 977-85-2283",
+ "address": "1599-1 Yufuinchō Kawakami, 湯布院町 Yufu, Oita 879-5102",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "유후인 소바 · 혜수기 추천 기타 리스트",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.2673957,
+ "lng": 131.3685307,
+ "maps_url": "https://maps.google.com/?cid=17396007935696298024&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-nurukawa",
+ "name": "누루카와 소바",
+ "jp": "ぬるかわ",
+ "area": "긴린호수 가는 길",
+ "station": "유후인역에서 약 1,300m · 도보 약 21분",
+ "genre": "소바",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4.3(340)",
+ "local": true,
+ "badge": "추천 소바집",
+ "menu": "소바",
+ "note": "혜수기 리스트의 기타 추천 소바집이에요. 상세 메뉴·영업시간은 현장에서 확인해요.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 977-85-3298",
+ "address": "1490-4 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "유후인 소바 · 혜수기 추천 기타 리스트",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.267570299999996,
+ "lng": 131.3678445,
+ "maps_url": "https://maps.google.com/?cid=15077372139031992735&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-fumushi-e",
+ "name": "유후마부시 심 · 역 앞점",
+ "jp": "由布まぶし 心 駅前店",
+ "area": "유후인역 바로 앞",
+ "station": "유후인역에서 약 60m · 도보 약 1분",
+ "genre": "유후마부시·장어덮밥",
+ "price": "분고규 마부시 3,200엔",
+ "rating": "구글 ★4.1(3,132)",
+ "local": true,
+ "badge": "장어덮밥 후보",
+ "menu": "유후마부시(분고규·장어) · 장어덮밥",
+ "note": "유후인역 바로 앞의 유후마부시 심 역 앞점이에요. 1/2(토) 점심 장어덮밥 후보!",
+ "reserve": "예약 불가 · 현장 웨이팅",
+ "phone": "+81 977-84-5825",
+ "address": "5-3 Yufuinchō Kawakita, Yufu, Oita 879-5114",
+ "url": "http://yufumabushi-shin.com/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "장어덮밥 목표 · 분고규 마부시 3,200엔 · 유후인역 바로 앞",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.2629646,
+ "lng": 131.3556746,
+ "maps_url": "https://maps.google.com/?cid=4272000750359788915&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-fumushi-k",
+ "name": "유후마부시 심 · 긴린코 본점",
+ "jp": "由布まぶし 心 金鱗湖本店",
+ "area": "긴린호수 앞",
+ "station": "유후인역에서 약 1,290m · 도보 약 21분",
+ "genre": "유후마부시·장어덮밥",
+ "price": "분고규 마부시 3,200엔",
+ "rating": "구글 ★4.1(2,841)",
+ "local": true,
+ "badge": "장어덮밥 후보",
+ "menu": "유후마부시(분고규·장어) · 장어덮밥",
+ "note": "긴린호수 앞의 유후마부시 심 긴린코 본점이에요. 역 앞점과 같은 메뉴, 호수 산책과 함께!",
+ "reserve": "예약 불가 · 현장 웨이팅",
+ "phone": "+81 977-85-7880",
+ "address": "1492-1 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "http://yufumabushi-shin.com/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "장어덮밥 목표 · 긴린코 호수 앞 · 같은 메뉴 · 호수 산책과 함께",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.2671853,
+ "lng": 131.3678529,
+ "maps_url": "https://maps.google.com/?cid=3785927126435412653&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-kaneya",
+ "name": "우나기·와규 카네야",
+ "jp": "鰻 和牛 かねや 由布院店",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 1,090m · 도보 약 18분",
+ "genre": "장어·와규",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4.9(3,068)",
+ "local": true,
+ "badge": "연말연시 무휴",
+ "menu": "장어덮밥 · 와규",
+ "note": "연말연시 무휴(10:00~18:00) 공지 확인. 긴린호수에서 도보 5분이에요.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 977-76-8951",
+ "address": "1503-7 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "https://unagi-kaneya.jp/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "10:00~18:00 (연말연시 무휴)"
+  },
+  "d01": {
+   "s": "check",
+   "t": "10:00~18:00 (연말연시 무휴)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "10:00~18:00 (연말연시 무휴)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "10:00~18:00 (연말연시 무휴)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "10:00~18:00 (연말연시 무휴)"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "meal",
+ "tip": "공식 공지 연말연시 무휴(10:00~18:00) · 긴린호수 도보 5분",
+ "hours": "10:00~18:00 (연말연시 무휴)",
+ "lat": 33.2672282,
+ "lng": 131.3654714,
+ "maps_url": "https://maps.google.com/?cid=7855605582135577482&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-gold1",
+ "name": "금상고로케 1호점",
+ "jp": "湯布院金賞コロッケ",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 1,130m · 도보 약 18분",
+ "genre": "고로케",
+ "price": "200엔대",
+ "rating": "구글 ★3.9(1,295)",
+ "local": true,
+ "badge": "NHK 고로케 콩클 금상",
+ "menu": "금상고로케 · 소금고로케 등",
+ "note": "NHK 제1회 일본전국 고로케 콩클에서 금상을 받은 고로케집이에요.",
+ "reserve": "예약 불가 · 현장 구매",
+ "phone": "+81 977-85-3053",
+ "address": "1481-7 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "09:00~17:30 (주말 ~18:00)"
+  },
+  "d01": {
+   "s": "check",
+   "t": "09:00~17:30 (주말 ~18:00)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "09:00~17:30 (주말 ~18:00)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "09:00~17:30 (주말 ~18:00)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "09:00~17:30 (주말 ~18:00)"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sweet",
+ "tip": "NHK 제1회 일본전국 고로케 콩클 금상 · 200엔대",
+ "hours": "09:00~17:30 (주말 ~18:00)",
+ "lat": 33.267555099999996,
+ "lng": 131.3657228,
+ "maps_url": "https://maps.google.com/?cid=263437002528520843&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-gold2",
+ "name": "금상고로케 2호점",
+ "jp": "湯布院金賞コロッケ 2号店",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 810m · 도보 약 13분",
+ "genre": "고로케",
+ "price": "200엔대",
+ "rating": "구글 ★4.1(900)",
+ "local": true,
+ "badge": "줄 짧은 2호점",
+ "menu": "금상고로케 · 소금고로케 등",
+ "note": "금상고로케 2호점이에요. 1호점보다 줄이 짧은 편이에요.",
+ "reserve": "예약 불가 · 현장 구매",
+ "phone": "+81 977-28-8691",
+ "address": "1079-8 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "09:30~17:30 (주말 ~18:00)"
+  },
+  "d01": {
+   "s": "check",
+   "t": "09:30~17:30 (주말 ~18:00)"
+  },
+  "d02": {
+   "s": "check",
+   "t": "09:30~17:30 (주말 ~18:00)"
+  },
+  "d03": {
+   "s": "check",
+   "t": "09:30~17:30 (주말 ~18:00)"
+  },
+  "d04": {
+   "s": "check",
+   "t": "09:30~17:30 (주말 ~18:00)"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sweet",
+ "tip": "2호점이 줄이 짧아요 · 09:30~17:30 (주말 ~18:00)",
+ "hours": "09:30~17:30 (주말 ~18:00)",
+ "lat": 33.2664551,
+ "lng": 131.3625478,
+ "maps_url": "https://maps.google.com/?cid=4201187240819157160&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-miruhi",
+ "name": "미루히 (由布院ミルヒ)",
+ "jp": "由布院ミルヒ",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 720m · 도보 약 12분",
+ "genre": "수제 푸딩·치즈케이크",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4.5(1,858)",
+ "local": true,
+ "badge": "수제 푸딩·치즈케이크",
+ "menu": "컵 푸딩 · 갓 구운 치즈케이크",
+ "note": "유후인 수제 푸딩과 갓 구운 치즈케이크로 유명한 집이에요.",
+ "reserve": "예약 불가 · 현장 구매",
+ "phone": "+81 977-28-2800",
+ "address": "3015-1 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "http://milch-japan.co.jp/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sweet",
+ "tip": "유후인 수제 푸딩과 갓 구운 치즈케이크",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.2662305,
+ "lng": 131.3615926,
+ "maps_url": "https://maps.google.com/?cid=9729263317818336382&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-shiitake",
+ "name": "시이타케 구이 (시이타케 몬스터)",
+ "jp": "湯布院 shiitakemonster",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 1,130m · 도보 약 18분",
+ "genre": "표고버섯 구이",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4.3(268)",
+ "local": true,
+ "badge": "표고버섯 구이",
+ "menu": "표고버섯 구이 (치즈맛 · 버터맛)",
+ "note": "큐슈 오이타산 시이타케(표고버섯) 구이예요. 치즈·버터 두 가지 맛이 있어요.",
+ "reserve": "예약 불가 · 현장 구매",
+ "phone": "",
+ "address": "1511-4 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "https://www.instagram.com/_shiitakemonster_/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sweet",
+ "tip": "큐슈 오이타산 표고버섯 구이 · 치즈·버터 두 가지 맛",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.2678453,
+ "lng": 131.3655786,
+ "maps_url": "https://maps.google.com/?cid=2915069686780318540&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-bspeak",
+ "name": "B-speak (비스피크)",
+ "jp": "B-speak",
+ "area": "유후인역 도보 10분",
+ "station": "유후인역 도보 10분 · 약 500m",
+ "genre": "롤케이크",
+ "price": "롤케이크 가격대 상이",
+ "rating": "구글 ★4(1,309)",
+ "local": true,
+ "badge": "롤케이크 인기 전문점",
+ "menu": "P롤 (롤케이크)",
+ "note": "롤케이크 인기 전문점이에요. 매장 내 테이블이 없고 포장만 가능해요. 포크·나이프는 따로 구매해야 해요. 유후인역에서 도보 10분!",
+ "reserve": "예약 불가 · 포장만",
+ "phone": "+81 977-28-2166",
+ "address": "3040-2 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "http://www.b-speak.net/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "10:00~17:00"
+  },
+  "d01": {
+   "s": "check",
+   "t": "10:00~17:00"
+  },
+  "d02": {
+   "s": "check",
+   "t": "10:00~17:00"
+  },
+  "d03": {
+   "s": "check",
+   "t": "10:00~17:00"
+  },
+  "d04": {
+   "s": "check",
+   "t": "10:00~17:00"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sweet",
+ "tip": "롤케이크 인기 전문점 · 10:00~17:00 · 포장만 · 유후인역 도보 10분",
+ "hours": "10:00~17:00",
+ "lat": 33.2653853,
+ "lng": 131.35938439999998,
+ "maps_url": "https://maps.google.com/?cid=18030939770517066194&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-tofu",
+ "name": "두부 소프트크림 (うまいもん研究所)",
+ "jp": "由布院うまいもん研究所",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 980m · 도보 약 16분",
+ "genre": "소프트크림",
+ "price": "400엔",
+ "rating": "구글 ★4.1(42)",
+ "local": true,
+ "badge": "두부 소프트크림 400엔",
+ "menu": "두부 소프트크림",
+ "note": "400엔 두부 소프트크림이에요. 고소한 두유맛에 청량감이 있어요.",
+ "reserve": "예약 불가 · 현장 구매",
+ "phone": "",
+ "address": "1524-27 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "https://www.instagram.com/yufuin_umaimon/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sweet",
+ "tip": "두부 소프트크림 400엔 · 고소한 두유맛 · 청량감",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.2671503,
+ "lng": 131.36421239999999,
+ "maps_url": "https://maps.google.com/?cid=11171722571102253009&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-imaizumi",
+ "name": "이마이즈미도 (今泉堂)",
+ "jp": "今泉堂",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 1,320m · 도보 약 21분",
+ "genre": "도라야키·튀긴 만쥬",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4.5(264)",
+ "local": true,
+ "badge": "밤 아이스크림·튀긴 만쥬",
+ "menu": "밤 아이스크림 · 도라야키 · 튀긴 만쥬(딸기·초코·녹차·바나나·치즈맛 등)",
+ "note": "밤 아이스크림, 도라야키, 튀긴 만쥬(딸기·초코·녹차·바나나·치즈맛 등)가 있어요. 09:30~17:00.",
+ "reserve": "예약 불가 · 현장 구매",
+ "phone": "",
+ "address": "1608-1 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "https://imaizumido.com/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "09:30~17:00"
+  },
+  "d01": {
+   "s": "check",
+   "t": "09:30~17:00"
+  },
+  "d02": {
+   "s": "check",
+   "t": "09:30~17:00"
+  },
+  "d03": {
+   "s": "check",
+   "t": "09:30~17:00"
+  },
+  "d04": {
+   "s": "check",
+   "t": "09:30~17:00"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sweet",
+ "tip": "밤 아이스크림·도라야키·튀긴 만쥬 · 09:30~17:00",
+ "hours": "09:30~17:00",
+ "lat": 33.2674709,
+ "lng": 131.36806239999999,
+ "maps_url": "https://maps.google.com/?cid=4631131378340275851&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-kukuchi",
+ "name": "쿠쿠치 (鞠智) 몽블랑 도라야키",
+ "jp": "鞠智 (cucuchi)",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 750m · 도보 약 12분",
+ "genre": "도라야키·화과자",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4.3(1,189)",
+ "local": true,
+ "badge": "몽블랑 도라야키",
+ "menu": "갓 구운 도라야키 · 팥 · 와라비모찌 · 생크림 · 몽블랑 · 피스타치오 초콜릿 · 밤조림",
+ "note": "갓 구운 도라야키(팥·와라비모찌·생크림), 몽블랑 도라야키, 피스타치오 초콜릿, 밤조림이 있어요. 10:00~17:00.",
+ "reserve": "예약 불가 · 현장 구매",
+ "phone": "+81 977-85-4555",
+ "address": "3001-1 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "https://cucuchi.jp/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "10:00~17:00"
+  },
+  "d01": {
+   "s": "check",
+   "t": "10:00~17:00"
+  },
+  "d02": {
+   "s": "check",
+   "t": "10:00~17:00"
+  },
+  "d03": {
+   "s": "check",
+   "t": "10:00~17:00"
+  },
+  "d04": {
+   "s": "check",
+   "t": "10:00~17:00"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sweet",
+ "tip": "갓 구운 도라야키·몽블랑·밤조림 · 10:00~17:00",
+ "hours": "10:00~17:00",
+ "lat": 33.266252699999995,
+ "lng": 131.3619455,
+ "maps_url": "https://maps.google.com/?cid=4232595403389751382&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-aun",
+ "name": "아웅고에몽 (あ・うん 五衛門)",
+ "jp": "あ・うん 五衛門",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 760m · 도보 약 12분",
+ "genre": "카페·당고",
+ "price": "가격대 확인 필요",
+ "rating": "",
+ "local": true,
+ "badge": "전통 당고·음료",
+ "menu": "음료 · 일본 전통 당고",
+ "note": "여러 가지 음료와 일본 전통 당고를 파는 카페예요.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "",
+ "address": "3015-4 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d01": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d02": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d03": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  },
+  "d04": {
+   "s": "check",
+   "t": "영업시간 확인 필요"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sweet",
+ "tip": "여러 음료와 일본 전통 당고",
+ "hours": "영업시간 확인 필요",
+ "lat": 33.2663937,
+ "lng": 131.3618919,
+ "maps_url": "https://maps.google.com/?cid=12307018282760256749&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-snoopy",
+ "name": "스누피 찻집 (스누피차야)",
+ "jp": "SNOOPY茶屋 由布院店",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 1,070m · 도보 약 17분",
+ "genre": "캐릭터 찻집",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4.2(1,724)",
+ "local": true,
+ "badge": "스누피 테마 찻집",
+ "menu": "스누피 테마 음료·디저트",
+ "note": "SNOOPY 테마 찻집이에요. 09:30~17:30.",
+ "reserve": "예약 불가 · 현장 방문",
+ "phone": "+81 977-85-8780",
+ "address": "1540-2 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "http://www.snoopychaya.jp/",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "09:30~17:30"
+  },
+  "d01": {
+   "s": "check",
+   "t": "09:30~17:30"
+  },
+  "d02": {
+   "s": "check",
+   "t": "09:30~17:30"
+  },
+  "d03": {
+   "s": "check",
+   "t": "09:30~17:30"
+  },
+  "d04": {
+   "s": "check",
+   "t": "09:30~17:30"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sweet",
+ "tip": "스누피 테마 찻집 · 09:30~17:30",
+ "hours": "09:30~17:30",
+ "lat": 33.2665748,
+ "lng": 131.36561709999998,
+ "maps_url": "https://maps.google.com/?cid=11720794233405121057&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
+},
+{
+ "id": "yf-beehoney",
+ "name": "비허니 (BeeHoney)",
+ "jp": "BeeHoney 湯布院店",
+ "area": "유노츠보 거리 안",
+ "station": "유후인역에서 약 1,200m · 도보 약 20분",
+ "genre": "벌꿀 아이스크림",
+ "price": "가격대 확인 필요",
+ "rating": "구글 ★4.1(329)",
+ "local": true,
+ "badge": "벌꿀 아이스크림",
+ "menu": "벌꿀 아이스크림",
+ "note": "벌꿀 아이스크림 가게예요. 10:30~16:00.",
+ "reserve": "예약 불가 · 현장 구매",
+ "phone": "+81 977-85-2733",
+ "address": "1481-1 Yufuinchō Kawakami, Yufu, Oita 879-5102",
+ "url": "",
+ "days": {
+  "d31": {
+   "s": "check",
+   "t": "10:30~16:00"
+  },
+  "d01": {
+   "s": "check",
+   "t": "10:30~16:00"
+  },
+  "d02": {
+   "s": "check",
+   "t": "10:30~16:00"
+  },
+  "d03": {
+   "s": "check",
+   "t": "10:30~16:00"
+  },
+  "d04": {
+   "s": "check",
+   "t": "10:30~16:00"
+  }
+ },
+ "zone": "유후인",
+ "cat": "유후인",
+ "ykind": "sweet",
+ "tip": "벌꿀 아이스크림 · 10:30~16:00",
+ "hours": "10:30~16:00",
+ "lat": 33.2680779,
+ "lng": 131.36628729999998,
+ "maps_url": "https://maps.google.com/?cid=7416961490208173776&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "img": ""
 }
 ];
 const HOTELS = [
@@ -7970,7 +9901,9 @@ function syncBirthdayBanner() {
 
 /* 사진이 없는 장소(잇핀도리)용 도시락 일러스트 플레이스홀더 */
 const NO_PHOTO_IMG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"> <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8EE"/><stop offset="1" stop-color="#F5E0CB"/></linearGradient></defs> <rect width="640" height="480" fill="url(#bg)"/> <circle cx="92" cy="80" r="56" fill="#F7D3C8" opacity="0.5"/> <circle cx="560" cy="404" r="74" fill="#EFCDB0" opacity="0.45"/> <ellipse cx="320" cy="372" rx="184" ry="18" fill="#C9A688" opacity="0.32"/> <rect x="140" y="122" width="360" height="244" rx="46" fill="#4A372C"/> <rect x="158" y="140" width="324" height="208" rx="32" fill="#6E4B35"/> <rect x="170" y="152" width="152" height="184" rx="20" fill="#FFFBF1"/> <circle cx="246" cy="244" r="25" fill="#DB5A57"/> <rect x="336" y="152" width="134" height="84" rx="18" fill="#EBB75F"/> <rect x="350" y="170" width="30" height="22" rx="6" fill="#FFE7A6"/> <rect x="389" y="170" width="30" height="22" rx="6" fill="#FFE7A6"/> <rect x="428" y="170" width="30" height="22" rx="6" fill="#FFE7A6"/> <rect x="350" y="198" width="30" height="22" rx="6" fill="#FFE7A6"/> <rect x="389" y="198" width="30" height="22" rx="6" fill="#FFE7A6"/> <rect x="428" y="198" width="30" height="22" rx="6" fill="#FFE7A6"/> <rect x="336" y="246" width="134" height="90" rx="18" fill="#86AC6C"/> <circle cx="372" cy="280" r="12" fill="#F3D269"/> <circle cx="410" cy="296" r="11" fill="#E68F73"/> <circle cx="446" cy="276" r="11" fill="#F3D269"/> </svg>');
-function shopImg(s) { return s.img || NO_PHOTO_IMG; }
+/* v20: 유후인 장소용 일러스트(由布岳·긴린호수·도리이) */
+const YUFUIN_PH = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9F0"/><stop offset="1" stop-color="#FBE7D6"/></linearGradient></defs><rect width="640" height="480" fill="url(#g)"/><circle cx="510" cy="96" r="46" fill="#FAD9B8" opacity="0.9"/><path d="M0 306 L118 196 L206 264 L322 142 L432 258 L512 214 L640 298 L640 480 L0 480 Z" fill="#D6E5CE"/><path d="M322 142 L286 210 L322 190 L360 212 Z" fill="#FFFDF8" opacity="0.92"/><ellipse cx="330" cy="388" rx="232" ry="48" fill="#BFDCEB"/><path d="M132 388 C 220 376, 460 376, 548 388" stroke="#9CC4D8" stroke-width="6" fill="none" opacity="0.65"/><rect x="292" y="292" width="15" height="96" fill="#D2584F"/><rect x="372" y="292" width="15" height="96" fill="#D2584F"/><rect x="266" y="282" width="150" height="15" rx="5" fill="#D2584F"/><rect x="282" y="314" width="118" height="10" rx="4" fill="#D2584F"/><circle cx="152" cy="150" r="10" fill="#F7C6B4" opacity="0.8"/><circle cx="180" cy="120" r="14" fill="#F9D6C2" opacity="0.8"/></svg>');
+function shopImg(s) { return s.img || (s.cat === "유후인" ? YUFUIN_PH : NO_PHOTO_IMG); }
 
 function ratingShort(shop) {
   const r = String(shop.rating || "");
@@ -7988,12 +9921,14 @@ function updateStats() {
   let open = 0, closed = 0, check = 0, fav = 0, vis = 0, foodCount = 0, foodOpen = 0;
   for (const s of SHOPS) {
     const st = dayInfo(s, currentDate).s;
-    if (st === "open") open++;
-    else if (st === "closed") closed++;
-    else check++;
+    if (s.cat !== "유후인") { /* v20: 유후인은 별도 지역 — 오늘의 핵심 요약 통계에서 제외 */
+      if (st === "open") open++;
+      else if (st === "closed") closed++;
+      else check++;
+    }
     if (isFav(s.id)) fav++;
     if (isVisited(s.id)) vis++;
-    if (s.cat !== "온천·가족탕" && s.cat !== "도시락·벤또" && s.cat !== "쇼핑·명소" && s.cat !== "기타큐슈") { foodCount++; if (st === "open") foodOpen++; }
+    if (s.cat !== "온천·가족탕" && s.cat !== "도시락·벤또" && s.cat !== "쇼핑·명소" && s.cat !== "기타큐슈" && s.cat !== "유후인") { foodCount++; if (st === "open") foodOpen++; }
   }
   document.getElementById("statOpen").textContent = open;
   document.getElementById("statClosed").textContent = closed;
@@ -8053,8 +9988,9 @@ function filteredShops(ignoreScope) {
   const q = searchQuery.trim().toLowerCase();
   const list = SHOPS.filter(function (s) {
     if (!ignoreScope) {
-      if (scopeFilter === "food" && (s.cat === "온천·가족탕" || s.cat === "도시락·벤또" || s.cat === "쇼핑·명소" || s.cat === "기타큐슈")) return false;
+      if (scopeFilter === "food" && (s.cat === "온천·가족탕" || s.cat === "도시락·벤또" || s.cat === "쇼핑·명소" || s.cat === "기타큐슈" || s.cat === "유후인")) return false;
       if (scopeFilter === "kitakyushu" && s.cat !== "기타큐슈") return false;
+      if (scopeFilter === "yufuin" && s.cat !== "유후인") return false;
       if (scopeFilter === "bento" && s.cat !== "도시락·벤또") return false;
       if (scopeFilter === "onsen" && s.cat !== "온천·가족탕") return false;
       if (scopeFilter === "shop" && s.cat !== "쇼핑·명소") return false;
@@ -8277,6 +10213,7 @@ function renderMap() {
   list.forEach(function (s) {
     if (s.zone === "공항") return; // 공항은 시내 SVG 지도 범위 밖 — 카드의 구글 지도로 확인
     if (s.cat === "기타큐슈") return; // 기타큐슈(고쿠라·모지코)는 후쿠오카 시내 지도 범위 밖 — 카드의 구글 지도로 확인
+    if (s.cat === "유후인") return; // v20: 유후인은 "🌸 유후인 지도"(mapYufuinView)에서
     if (s.cat === "온천·가족탕" && (s.lat > MAPB.latMax || s.lat < MAPB.latMin || s.lng < MAPB.lngMin || s.lng > MAPB.lngMax)) return; // 가족탕·온천 4곳은 시내 지도 범위 밖 — 카드 지도 버튼·상세 구글 지도로 확인
     const p = mapPx(s.lat, s.lng);
     if (!isAll) {
@@ -8490,7 +10427,7 @@ function openDetail(id) {
   }
   const subBtn = document.getElementById("modalSubwayBtn");
   const nearSt = nearestStationId(s);
-  subBtn.hidden = (s.cat === "온천·가족탕" || s.cat === "기타큐슈");
+  subBtn.hidden = (s.cat === "온천·가족탕" || s.cat === "기타큐슈" || s.cat === "유후인");
   subBtn.textContent = "🚇 숙소(" + (activeHotel().key === "canvas" ? "캔버스" : "리졸") + ") → " + stationNode(nearSt).ko + " 가는 지하철 길찾기";
 
   syncModalToggles();
@@ -8588,10 +10525,12 @@ function applyFiltersChanged() {
   else if (catFilter === "온천·가족탕" && scopeFilter !== "all" && scopeFilter !== "onsen") { scopeFilter = "onsen"; scopeChanged = true; }
   else if (catFilter === "쇼핑·명소" && scopeFilter !== "all" && scopeFilter !== "shop") { scopeFilter = "shop"; scopeChanged = true; }
   else if (catFilter === "기타큐슈" && scopeFilter !== "all" && scopeFilter !== "kitakyushu") { scopeFilter = "kitakyushu"; scopeChanged = true; }
+  else if (catFilter === "유후인" && scopeFilter !== "all" && scopeFilter !== "yufuin") { scopeFilter = "yufuin"; scopeChanged = true; }
   else if (catFilter !== "all" && scopeFilter === "bento" && catFilter !== "도시락·벤또") { scopeFilter = "food"; scopeChanged = true; }
   else if (catFilter !== "all" && scopeFilter === "onsen" && catFilter !== "온천·가족탕") { scopeFilter = "food"; scopeChanged = true; }
   else if (catFilter !== "all" && scopeFilter === "shop" && catFilter !== "쇼핑·명소") { scopeFilter = "food"; scopeChanged = true; }
   else if (catFilter !== "all" && scopeFilter === "kitakyushu" && catFilter !== "기타큐슈") { scopeFilter = "food"; scopeChanged = true; }
+  else if (catFilter !== "all" && scopeFilter === "yufuin" && catFilter !== "유후인") { scopeFilter = "food"; scopeChanged = true; }
   if (scopeChanged) { buildCatChips(); syncScopeBar(); }
   syncChips();
   if (catFilter !== "all" && TOP3[catFilter]) {
@@ -8663,29 +10602,33 @@ function toggleVisited(id) {
 }
 
 /* ───────── v8: 홈·영역 이동 · 세그먼트 · 필터 드로어 · 날짜 선택 ───────── */
-const SCOPE_LABELS = { food: "맛집·디저트", bento: "하카타 벤또", onsen: "가족탕", kitakyushu: "기타큐슈", shop: "쇼핑·명소", all: "전체" };
+const SCOPE_LABELS = { food: "맛집·디저트", bento: "하카타 벤또", onsen: "가족탕", kitakyushu: "기타큐슈", yufuin: "유후인", shop: "쇼핑·명소", all: "전체" };
 function syncScopeBar() {
   document.querySelectorAll("#foodScopeBar .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.scope === scopeFilter); });
 }
 function setScope(scope) {
-  if (["food", "bento", "onsen", "kitakyushu", "shop", "all"].indexOf(scope) < 0) scope = "food";
+  if (["food", "bento", "onsen", "kitakyushu", "yufuin", "shop", "all"].indexOf(scope) < 0) scope = "food";
   scopeFilter = scope;
-  if (scope === "bento" || scope === "onsen" || scope === "kitakyushu" || scope === "shop") catFilter = "all";
+  if (scope === "bento" || scope === "onsen" || scope === "kitakyushu" || scope === "yufuin" || scope === "shop") catFilter = "all";
   else if (scope === "food" && catFilter !== "all" && CATS.indexOf(catFilter) < 0) catFilter = "all";
   buildCatChips();
   syncScopeBar();
   applyFiltersChanged();
 }
 function setMapMode(mode) {
-  mapMode = mode === "subway" ? "subway" : "city";
+  mapMode = mode === "subway" ? "subway" : (mode === "yufuin" ? "yufuin" : "city"); // v20: yufuin 모드 추가
   sessionStorage.setItem("fk_mapmode", mapMode);
   const cv = document.getElementById("mapCityView");
   const sv = document.getElementById("mapSubwayView");
+  const yv = document.getElementById("mapYufuinView");
   if (cv) cv.hidden = mapMode !== "city";
   if (sv) sv.hidden = mapMode !== "subway";
+  if (yv) yv.hidden = mapMode !== "yufuin";
   document.querySelectorAll("#mapModeBar .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.mapMode === mapMode); });
   if (mapMode === "city") {
     if (!mapInited) { mapInited = true; renderMapSelection(); }
+  } else if (mapMode === "yufuin") {
+    if (!yfInited) { yfInited = true; if (!yfSelectedId) yfSelectedId = "yf-kinrin"; renderYufuinMap(); renderYufuinList(); renderYufuinSelection(); }
   } else {
     renderSubwayRoute();
     renderSubwayHotelHint();
@@ -8719,7 +10662,7 @@ function renderDayStatus() {
   if (!wrap) return;
   wrap.innerHTML = DAY_KEYS.map(function (k) {
     let o = 0, c = 0, ch = 0;
-    SHOPS.forEach(function (s) { const st = dayInfo(s, k).s; if (st === "open") o++; else if (st === "closed") c++; else ch++; });
+    SHOPS.forEach(function (s) { if (s.cat === "유후인") return; const st = dayInfo(s, k).s; if (st === "open") o++; else if (st === "closed") c++; else ch++; });
     return '<button type="button" class="ds-cell' + (k === currentDate ? " is-cur" : "") + (k === "d03" ? " is-bday" : "") + '" data-day-jump="' + k + '" aria-label="' + DATE_SHORT[k] + ' 기준 맛집 보기">' +
       '<span class="ds-date">' + (k === "d03" ? "🎂 " : "") + DATE_SHORT[k] + '</span>' +
       '<span class="ds-num">' + o + ' 영업</span>' +
@@ -8975,58 +10918,58 @@ document.getElementById("modalMemo").addEventListener("input", function (e) {
 /* ═══════════════════════════════════════════════════════════
    ♨️ 유후인 1/2(토) 당일치기 한 방향 코스
    ═══════════════════════════════════════════════════════════ */
+const YF_B = { lngMin: 131.3538, lngMax: 131.3706, latMin: 33.2570, latMax: 33.2690, W: 800, H: 681 };
+const YF_KIND = {
+  sight: { label: "관광 명소", emoji: "📸", color: "#2E8B6B" },
+  meal: { label: "식사", emoji: "🍚", color: "#C13A2B" },
+  sweet: { label: "간식·카페", emoji: "🍰", color: "#D64F7E" }
+};
+let yfKindFilter = "all";
+let yfSelectedId = null;
+let yfInited = false;
 const YUFUIN = {
   route: [
     { name: "유후인역", jp: "由布院駅", desc: "JR 규다이 본선 · 버스센터 · 관광안내소(1/2 09:00~17:00, 유후인 치키 16:30까지)", q: "由布院駅" },
     { name: "유노츠보 거리", jp: "湯の坪街道", desc: "유후인역에서 도보로 이어지는 약 800m 먹거리·소품샵 거리", q: "湯の坪街道" },
     { name: "유후인 플로랄 빌리지", jp: "由布院フローラルビレッジ", desc: "09:30~17:30 · 입장 무료 · 올빼미의 숲 성인 700엔", q: "由布院フローラルビレッジ" },
-    { name: "긴린코 호수", jp: "金鱗湖", desc: "둘레 약 400m · 호수 속 텐소 신사 도리이 · 사진 명소", q: "金鱗湖" }
-  ],
-  sights: [
-    { name: "유노츠보 거리", desc: "먹거리·소품샵·카페가 이어지는 유후인의 중심 산책길 (약 800m)", q: "湯の坪街道" },
-    { name: "유후인 플로랄 빌리지", desc: "09:30~17:30 · 입장 무료 · 올빼미의 숲 성인 700엔", q: "由布院フローラルビレッジ" },
-    { name: "긴린코 호수 · 텐소 신사", desc: "둘레 약 400m · 물 위에 선 붉은 도리이가 포인트", q: "金鱗湖 天祖神社" },
-    { name: "도토리의 숲", desc: "지브리 굿즈샵 · 17:00 마감 주의", q: "どんぐりの森 由布院" }
-  ],
-  food: [
-    { name: "유후마부시 심 · 역 앞점", desc: "장어덮밥 목표! · 분고규 마부시 3,200엔 · 유후인역 바로 앞", q: "由布まぶし 心 駅前店" },
-    { name: "유후마부시 심 · 긴린코 본점", desc: "장어덮밥 목표! · 긴린코 호수 앞 · 같은 메뉴 · 호수 산책과 함께", q: "由布まぶし 心 金鱗湖本店" },
-    { name: "우나기·와규 카네야", desc: "공식 공지 연말연시 무휴(10:00~18:00) · 긴린코 호수 도보 5분", q: "鰻 和牛 かねや 由布院" }
-  ],
-  sweets: [
-    { name: "금상고로케", desc: "2호점이 줄이 짧아요 · 200엔대 · 09:00~18:00", q: "湯布院金賞コロッケ 2号店" },
-    { name: "미르히", desc: "컵 치즈케이크·푸딩 · 신정 11:00~16:00 단축 주의", q: "由布院ミルヒ" },
-    { name: "비스피크 (B-speak)", desc: "P롤 · 당일 소비 · 품절 주의 · 10:00~17:00", q: "B-speak 由布院" },
-    { name: "스누피 찻집", desc: "SNOOPY茶屋 · 09:30~17:30", q: "SNOOPY茶屋 由布院店" },
-    { name: "미피 숲의 키친", desc: "미피 베이커리 · 湯の坪街道 안", q: "みっふぃー森のきっちん 湯布院店" },
-    { name: "비허니 (BeeHoney)", desc: "벌꿀 아이스크림 · 10:30~16:00", q: "BeeHoney 湯布院店" }
+    { name: "긴린호수", jp: "金鱗湖", desc: "둘레 약 400m · 호수 속 텐소 신사 도리이 · 사진 명소", q: "金鱗湖" }
   ],
   tips: [
     "🚌 1/2(토) 유후인 이동은 <b>유유투어</b> 버스투어로! 집결 장소·출발 시각은 유유투어 예약 확인서에서 확인하고, 버스 시간에 맞춰 코스를 줄여요.",
-    "🍱 점심 목표는 <b>장어덮밥</b> — <b>유후마부시 신</b>(역 앞점·긴린코 본점) 등! 도착하면 먼저 웨이팅·영업 확인.",
+    "🌸 <b>유후인 도보 지도</b>에 관광 명소 12 · 식사 13 · 간식·카페 11 = <b>36곳</b> 핀을 모두 담았어요. 핀을 누르면 거리·영업시간·가격·주의사항과 구글 지도가 바로 열려요!",
+    "🍱 점심 목표는 <b>장어덮밥</b> — 우나이치 · 우나기노나루세 긴린호점 · 유후마부시 심(역 앞·긴린코) · 카네야 중에서! 도착하면 먼저 웨이팅·영업 확인.",
     "1/2(토)은 정상 영업일 — 관광안내소 09:00~17:00, 유후인 치키(짐 보관·배송)는 16:30까지예요. (1/1 원단은 안내소·치키·코인로커 모두 휴무!)",
     "도착하면 <b>점심 먼저</b> → 디저트·구경 → <b>15:30쯤 복귀 준비</b>가 웨이팅 없이 알찬 순서예요.",
-    "유후인역에서 긴린코 호수까지는 걸어서 약 20분 남짓 · 중간중간 들르며 천천히 돌면 하루가 꽉 차요.",
+    "유후인역에서 긴린호수까지는 걸어서 약 20분 남짓 · 중간중간 들르며 천천히 돌면 하루가 꽉 차요.",
     "1/2 후쿠오카 날씨는 눈·강풍 0~2°C 예보였어요 — 따뜻한 겉옷·핫팩·우산 꼭 챙기세요."
   ]
 };
 function yufuinMap(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
-function yufuinItemHTML(it) {
-  return '<div class="yf-item"><span class="yf-pin">📍</span><div class="yf-item-body">' +
-    '<span class="yf-name"><a href="' + yufuinMap(it.q) + '" target="_blank" rel="noopener">' + esc(it.name) + '</a></span>' +
-    '<p class="yf-desc">' + esc(it.desc) + '</p></div></div>';
+function yufuinShopsBy(kind) {
+  return SHOPS.filter(function (s) { return s.cat === "유후인" && (kind === "all" || s.ykind === kind); });
+}
+function yfHoursExtra(s) { return (s.hours && String(s.tip || "").indexOf(s.hours) < 0) ? " · ⏰ " + esc(s.hours) : ""; }
+function yufuinItemHTML(s) {
+  const k = YF_KIND[s.ykind] || YF_KIND.sight;
+  return '<button type="button" class="yf-item yf-item-btn" data-yf-jump="' + s.id + '" aria-label="' + esc(s.name) + ' 지도에서 보기">' +
+    '<span class="yf-pin">' + k.emoji + '</span><span class="yf-item-body">' +
+    '<span class="yf-name">' + esc(s.name) + '<span class="yf-jp">' + esc(s.jp) + '</span></span>' +
+    '<span class="yf-desc">' + esc(s.tip) + yfHoursExtra(s) + '</span></span>' +
+    '<span class="yf-go" aria-hidden="true">🗺</span></button>';
 }
 function yufuinCourseHTML() {
-  let h = '<div class="yf-sec"><h3 class="yf-sec-title">🧭 한 방향 동선 (유후인역 → 긴린코 호수)</h3><div class="yf-route">';
+  const ss = yufuinShopsBy("sight"), sm = yufuinShopsBy("meal"), sw = yufuinShopsBy("sweet");
+  let h = '<div class="yf-sec"><h3 class="yf-sec-title">🧭 한 방향 동선 (유후인역 → 긴린호수)</h3><div class="yf-route">';
   h += YUFUIN.route.map(function (r, i) {
     return '<div class="yf-step"><span class="yf-num">' + (i + 1) + '</span><div class="yf-step-body">' +
       '<span class="yf-name"><a href="' + yufuinMap(r.q) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a><span class="yf-jp">' + esc(r.jp) + '</span></span>' +
       '<p class="yf-desc">' + esc(r.desc) + '</p></div></div>';
   }).join("");
   h += '</div></div>';
-  h += '<div class="yf-sec"><h3 class="yf-sec-title">📸 꼭 갈 곳 · 명소</h3><div class="yf-list">' + YUFUIN.sights.map(yufuinItemHTML).join("") + '</div></div>';
-  h += '<div class="yf-sec"><h3 class="yf-sec-title">🍚 식사</h3><div class="yf-list">' + YUFUIN.food.map(yufuinItemHTML).join("") + '</div></div>';
-  h += '<div class="yf-sec"><h3 class="yf-sec-title">🍰 간식 · 디저트</h3><div class="yf-list">' + YUFUIN.sweets.map(yufuinItemHTML).join("") + '</div></div>';
+  h += '<button type="button" class="yf-mapbtn" data-yf-map-btn>🌸 유후인 도보 지도로 보기 — 핀 ' + (ss.length + sm.length + sw.length) + '곳</button>';
+  h += '<div class="yf-sec"><h3 class="yf-sec-title">📸 유후인에서 가볼 만한 곳 <small>' + ss.length + '곳</small></h3><div class="yf-list">' + ss.map(yufuinItemHTML).join("") + '</div></div>';
+  h += '<div class="yf-sec"><h3 class="yf-sec-title">🍚 식사 <small>' + sm.length + '곳</small></h3><div class="yf-list">' + sm.map(yufuinItemHTML).join("") + '</div></div>';
+  h += '<div class="yf-sec"><h3 class="yf-sec-title">🍰 간식 · 카페 <small>' + sw.length + '곳</small></h3><div class="yf-list">' + sw.map(yufuinItemHTML).join("") + '</div></div>';
   h += '<div class="yf-sec"><h3 class="yf-sec-title">💡 1/2(토) 신정 팁</h3><ul class="yf-tips">' + YUFUIN.tips.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul>' +
     '<p class="yf-src">공식 안내: <a href="https://yufuin.gr.jp/news/news-7248/" target="_blank" rel="noopener">yufuin.gr.jp/news/news-7248/</a> (2026-2027 연말연시 영업 안내)</p></div>';
   return h;
@@ -9045,7 +10988,7 @@ document.getElementById("yufuinToggle").addEventListener("click", function () {
   body.hidden = !open;
   banner.classList.toggle("open", open);
   this.setAttribute("aria-expanded", open ? "true" : "false");
-  document.getElementById("yufuinSub").textContent = open ? "🚌 유유투어 버스투어 · 🍱 장어덮밥 코스 · 눌러서 접기" : "🚌 유유투어 버스투어 · 🍱 장어덮밥 코스 · 눌러서 펼치기";
+  document.getElementById("yufuinSub").textContent = open ? "🚌 유유투어 · 🍱 장어덮밥 · 🌸 유후인 지도 36곳 · 눌러서 접기" : "🚌 유유투어 · 🍱 장어덮밥 · 🌸 유후인 지도 36곳 · 눌러서 펼치기";
 });
 renderYufuinCourse();
 
@@ -10199,6 +12142,227 @@ document.querySelectorAll("#phraseModal .ph-card").forEach(function (card) {
     });
   });
 });
+
+/* ═══════════════════════════════════════════════════════════
+   v20 · 🌸 유후인 도보 지도 (관광 명소 · 식사 · 간식·카페 핀 36곳)
+   ═══════════════════════════════════════════════════════════ */
+const YF_ROUTE = [[33.2626697, 131.355101], [33.2639, 131.3576], [33.2649, 131.3599], [33.2657, 131.3616], [33.2663, 131.3631], [33.2667, 131.3650], [33.2669, 131.3670], [33.2667, 131.3690]];
+const YF_STEPS = ["yf-station", "yf-yunotsubo", "yf-floral", "yf-kinrin"];
+
+function yufuinList() { return SHOPS.filter(function (s) { return s.cat === "유후인"; }); }
+function findYufuin(id) { const l = yufuinList(); for (let i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+function yfPx(lat, lng) {
+  return {
+    x: (lng - YF_B.lngMin) / (YF_B.lngMax - YF_B.lngMin) * YF_B.W,
+    y: (YF_B.latMax - lat) / (YF_B.latMax - YF_B.latMin) * YF_B.H
+  };
+}
+function yfPathD(pts) {
+  return pts.map(function (p, i) { const q = yfPx(p[0], p[1]); return (i === 0 ? "M" : "L") + q.x.toFixed(1) + " " + q.y.toFixed(1); }).join(" ");
+}
+
+function renderYufuinMap() {
+  const svg = document.getElementById("yfMap");
+  if (!svg) return;
+  const W = YF_B.W, H = YF_B.H;
+  const list = yufuinList();
+  const shown = list.filter(function (s) { return yfKindFilter === "all" || s.ykind === yfKindFilter; });
+  let h = "";
+  h += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="var(--map-bg)"></rect>';
+  /* 由布岳 능선 (장식) */
+  h += '<path class="yf-hill" d="M0 58 L72 26 L128 48 L196 10 L262 42 L318 20 L396 54 L470 18 L530 44 L610 8 L676 40 L730 22 L800 48 L800 0 L0 0 Z"></path>';
+  h += '<text class="yf-mtn" x="26" y="40" font-size="20">由布岳</text>';
+  /* 개울·긴린호수 */
+  h += '<path class="yf-stream" d="M722 140 C 640 168, 610 232, 520 268 S 380 350, 300 420 S 210 560, 170 681"></path>';
+  const lk = yfPx(33.2666644, 131.3690272);
+  h += '<ellipse class="yf-lake" cx="' + lk.x.toFixed(1) + '" cy="' + lk.y.toFixed(1) + '" rx="40" ry="24"></ellipse>';
+  /* JR 규다이 본선 (유후인역) */
+  const railY = yfPx(33.26235, 131.355).y.toFixed(1);
+  h += '<path class="yf-rail" d="M0 ' + railY + ' H' + W + '"></path>';
+  h += '<text class="yf-area sm" x="' + (W - 10) + '" y="' + (parseFloat(railY) + 20) + '" text-anchor="end" font-size="13">JR 久大本線</text>';
+  /* 유노츠보 거리(길) + 추천 도보 동선(점선) */
+  const roadD = yfPathD(YF_ROUTE);
+  h += '<path class="yf-road" d="' + roadD + '"></path>';
+  h += '<path class="yf-route" d="' + roadD + '"></path>';
+  /* 지역 라벨 */
+  h += '<text class="yf-area" x="196" y="196" text-anchor="middle" font-size="16">유노츠보 거리</text>';
+  h += '<text class="yf-area" x="712" y="202" text-anchor="middle" font-size="16">긴린호수</text>';
+  h += '<text class="yf-area sm" x="100" y="388" font-size="14">유후인역</text>';
+
+  /* 핀 배치 (겹치면 nudge) */
+  const placed = [];
+  const pins = [];
+  shown.forEach(function (s) {
+    const p = yfPx(s.lat, s.lng);
+    const q = nudge(p.x, p.y, placed, 24, [18, 14, W - 18, H - 14]);
+    placed.push(q);
+    pins.push({ s: s, x: q.x, y: q.y });
+  });
+  const stepPos = {};
+  pins.forEach(function (it) { stepPos[it.s.id] = it; });
+
+  pins.sort(function (a, b) { return Number(a.s.id === yfSelectedId) - Number(b.s.id === yfSelectedId); });
+  let selPin = null;
+  pins.forEach(function (it) {
+    const s = it.s;
+    const k = YF_KIND[s.ykind] || YF_KIND.sight;
+    const sel = s.id === yfSelectedId;
+    if (sel) selPin = it;
+    h += '<g class="pin yf-pin' + (sel ? " sel" : "") + '" data-yf-pin="' + s.id + '" transform="translate(' + it.x.toFixed(1) + ',' + it.y.toFixed(1) + ')">' +
+      '<circle class="pin-hit" r="24"></circle>' +
+      (sel ? '<circle class="pin-ring" r="22"></circle>' : '') +
+      '<circle class="pin-dot" r="13" fill="' + k.color + '"></circle>' +
+      '<circle cx="-4" cy="-4" r="3.2" fill="#fff" opacity="0.55"></circle>' +
+      '<title>' + esc(s.name) + '</title></g>';
+  });
+
+  /* 동선 번호 뱃지 (①②③④) */
+  YF_STEPS.forEach(function (id, i) {
+    const it = stepPos[id];
+    if (!it) return;
+    const bx = it.x - 19, by = it.y - 19;
+    h += '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="10.5" fill="#C98A5E" stroke="#FFFDF8" stroke-width="2.2"></circle>' +
+      '<text class="yf-stepn" x="' + bx.toFixed(1) + '" y="' + (by + 4.6).toFixed(1) + '" text-anchor="middle" font-size="13.5">' + (i + 1) + '</text>';
+  });
+
+  /* 선택한 핀 이름표 */
+  if (selPin) {
+    let nm = selPin.s.name;
+    if (nm.length > 15) nm = nm.slice(0, 14) + "…";
+    let lx = selPin.x, ly = selPin.y - 27, anc = "middle";
+    const tw = nm.length * 14 * 0.92;
+    if (ly < 22) ly = selPin.y + 36;
+    if (lx - tw / 2 < 8) { lx = 8; anc = "start"; }
+    if (lx + tw / 2 > W - 8) { lx = W - 8; anc = "end"; }
+    h += '<text class="yf-sellabel" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anc + '" font-size="15">' + esc(nm) + '</text>';
+  }
+
+  svg.innerHTML = h;
+}
+
+function renderYufuinSelection() {
+  const s = findYufuin(yfSelectedId) || yufuinList()[0];
+  if (!s) return;
+  yfSelectedId = s.id;
+  const k = YF_KIND[s.ykind] || YF_KIND.sight;
+  document.getElementById("yfSelBadges").innerHTML =
+    '<span class="pill plain" style="background:' + k.color + ';color:#FFFDF8">' + k.emoji + ' ' + k.label + '</span>' +
+    '<span class="pill plain">🚶 ' + esc(s.station || "") + '</span>';
+  document.getElementById("yfSelName").textContent = s.name;
+  document.getElementById("yfSelSub").textContent = (s.jp || "") + (s.area ? " · " + s.area : "");
+  document.getElementById("yfSelTip").textContent = s.tip || "";
+  const rows = [];
+  rows.push(["영업시간", s.hours || "확인 필요"]);
+  rows.push(["가격", s.price || "확인 필요"]);
+  if (s.rating) rows.push(["평점", s.rating]);
+  if (s.note) rows.push(["주의·설명", s.note]);
+  document.getElementById("yfSelRows").innerHTML = rows.map(function (r) {
+    return '<div class="yf-row"><span class="yf-k">' + esc(r[0]) + '</span><span class="yf-v">' + esc(r[1]) + '</span></div>';
+  }).join("");
+  const link = document.getElementById("yfSelMapLink");
+  if (s.maps_url) link.setAttribute("href", s.maps_url);
+  document.getElementById("yfGmapName").textContent = s.name + " · " + k.label;
+  document.getElementById("yfGmapAddr").textContent = s.address || "";
+  const golink = document.getElementById("yfGmapOpen");
+  if (s.maps_url) golink.setAttribute("href", s.maps_url);
+  if (yfInited) {
+    const frame = document.getElementById("yfGmapFrame");
+    const src = gmapSrc(s.lat, s.lng);
+    if (frame.getAttribute("src") !== src) frame.setAttribute("src", src);
+  }
+}
+
+function renderYufuinList() {
+  const wrap = document.getElementById("yfList");
+  if (!wrap) return;
+  const list = yufuinList().filter(function (s) { return yfKindFilter === "all" || s.ykind === yfKindFilter; });
+  let h = "";
+  ["sight", "meal", "sweet"].forEach(function (kind) {
+    const arr = list.filter(function (s) { return s.ykind === kind; });
+    if (!arr.length) return;
+    const k = YF_KIND[kind];
+    h += '<h3 class="yf-list-h"><span class="yf-dot" style="background:' + k.color + '"></span>' + k.emoji + ' ' + k.label + ' <small>' + arr.length + '곳</small></h3>';
+    h += arr.map(function (s) {
+      return '<button type="button" class="yf-litem' + (s.id === yfSelectedId ? " sel" : "") + '" data-yf-list="' + s.id + '">' +
+        '<span class="yf-lico" aria-hidden="true">' + k.emoji + '</span>' +
+        '<span class="yf-lbody"><span class="yf-lname">' + esc(s.name) + '</span>' +
+        '<span class="yf-lsub">' + esc(s.tip) + yfHoursExtra(s) + '</span></span>' +
+        '<span class="yf-lgo" aria-hidden="true">›</span></button>';
+    }).join("");
+  });
+  wrap.innerHTML = h;
+  const note = document.getElementById("yfKindNote");
+  if (note) {
+    if (yfKindFilter === "all") { note.style.display = "none"; note.innerHTML = ""; }
+    else {
+      note.style.display = "flex";
+      note.innerHTML = '<span>보는 중: ' + YF_KIND[yfKindFilter].emoji + ' ' + YF_KIND[yfKindFilter].label + ' ' + list.length + '곳</span><button type="button" id="yfKindReset">전체 보기</button>';
+    }
+  }
+}
+
+function selectYufuin(id) {
+  if (!findYufuin(id)) return;
+  yfSelectedId = id;
+  renderYufuinMap();
+  renderYufuinSelection();
+  renderYufuinList();
+}
+
+function openYufuinMap(id) {
+  setActiveTab("map");
+  setMapMode("yufuin");
+  if (id && findYufuin(id)) selectYufuin(id);
+}
+
+document.getElementById("yfKindBar").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-yf-kind]");
+  if (!b) return;
+  yfKindFilter = b.dataset.yfKind;
+  document.querySelectorAll("#yfKindBar .yfk-btn").forEach(function (x) { x.classList.toggle("active", x.dataset.yfKind === yfKindFilter); });
+  renderYufuinMap();
+  renderYufuinList();
+});
+document.getElementById("yfKindNote").addEventListener("click", function (e) {
+  if (!e.target.closest("#yfKindReset")) return;
+  yfKindFilter = "all";
+  document.querySelectorAll("#yfKindBar .yfk-btn").forEach(function (x) { x.classList.toggle("active", x.dataset.yfKind === "all"); });
+  renderYufuinMap();
+  renderYufuinList();
+});
+document.getElementById("yfMap").addEventListener("click", function (e) {
+  const g = e.target.closest("[data-yf-pin]");
+  if (!g) return;
+  selectYufuin(g.dataset.yfPin);
+});
+document.getElementById("yfList").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-yf-list]");
+  if (!b) return;
+  selectYufuin(b.dataset.yfList);
+  const el = document.getElementById("yfMapWrap");
+  if (el && el.scrollIntoView) el.scrollIntoView({ block: "center" });
+});
+document.getElementById("yfSelDetail").addEventListener("click", function () { if (yfSelectedId) openDetail(yfSelectedId); });
+document.getElementById("yfGmapDetail").addEventListener("click", function () { if (yfSelectedId) openDetail(yfSelectedId); });
+document.querySelectorAll("[data-open-yufuin]").forEach(function (b) {
+  b.addEventListener("click", function (e) { e.preventDefault(); openYufuinMap(); });
+});
+["yufuinBody", "yufuinCourseHours"].forEach(function (id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener("click", function (e) {
+    const mp = e.target.closest("[data-yf-map-btn]");
+    if (mp) { e.preventDefault(); openYufuinMap(); return; }
+    const j = e.target.closest("[data-yf-jump]");
+    if (j) { e.preventDefault(); openYufuinMap(j.dataset.yfJump); }
+  });
+});
+(function syncYfKindCounts() {
+  const l = yufuinList();
+  const n = { all: l.length, sight: 0, meal: 0, sweet: 0 };
+  l.forEach(function (s) { if (n[s.ykind] != null) n[s.ykind]++; });
+  document.querySelectorAll("#yfKindBar [data-yf-kind]").forEach(function (b) { const c = b.querySelector("b"); if (c) c.textContent = n[b.dataset.yfKind]; });
+})();
 
 renderAlbum();
 renderGallery();
