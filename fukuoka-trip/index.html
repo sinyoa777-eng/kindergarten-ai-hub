@@ -9829,7 +9829,7 @@ if (currentTab === "subway") currentTab = "map";
 if (["home", "food", "map", "schedule", "album", "saved"].indexOf(currentTab) < 0) currentTab = "home";
 let scopeFilter = "food";        // food | bento | onsen | shop | all
 let mapMode = sessionStorage.getItem("fk_mapmode") || "city";
-if (mapMode !== "subway") mapMode = "city";
+if (mapMode !== "subway" && mapMode !== "yufuin") mapMode = "city"; // v20: 유후인 모드 복원 허용
 let filterDrawerOpen = false;
 let catFilter = "all";
 let zoneFilter = "all";
